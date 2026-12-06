@@ -24,6 +24,7 @@ const st=document.createElement('style');st.textContent=`
 #amd10 table.tb{border-collapse:collapse;margin:8px 0;font-size:13.5px;width:100%}#amd10 table.tb th,#amd10 table.tb td{border:1px solid #444;padding:4px 5px;text-align:center}
 #amd10 svg{max-width:100%;height:auto}
 #amd10 .sc{margin-top:12px;padding:10px;border:2px solid #2d4a78;border-radius:10px;text-align:center;font-weight:800}
+html body#tt-body-index>#amfb{display:block!important}html body#tt-body-index>#amd10{display:flex!important}
 @media print{#amfb,#amhb,#amdd{display:none!important}}
 `;document.head.appendChild(st);
 /* 1. feedback button */
