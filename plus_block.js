@@ -1,6 +1,6 @@
 /*AMGI-PLUS*/(function(){try{
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdnbqsCJgzOiOu0YrAVUYrljN7yRA93_HbTlmkcYvjHV5PZiw/viewform';
-const PM={o2:'tqd_o2.js?v=1',c1:'tqd_c1.js?v=1',c2:'tqd_c2.js?v=1',K:'tqd_K2.js?v=1',S:'tqd_S2.js?v=1'};
+const PM={o2:'tqd_o2.js?v=1',c1:'tqd_c1.js?v=1',c2:'tqd_c2.js?v=1',K:'tqd_K2.js?v=1',S:'tqd_S2.js?v=1',M:'https://cdn.jsdelivr.net/gh/Leo-zzang/amgissam-data@e47b802d6c70dc9cb0ce7a70eee6c98e04013527/tqd_M2.js'};
 const L2={get:function(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const A=()=>window.__amgi||{};const gc=()=>{try{return A().cur?A().cur():null}catch(e){return null}};const sm=m=>{try{A().setMode(m)}catch(e){}};
 const st=document.createElement('style');st.textContent=`
@@ -48,7 +48,7 @@ function bar(){const md=document.getElementById('modes');if(!md)return;const k=g
  b.innerHTML='<button type="button" data-a="d10">🎯 오늘의 10문제<\/button>'+(n?'<button type="button" class="w" data-a="rv">📕 복습할 문제 '+n+'개 · 다시 풀기<\/button>':'');
  b.querySelector('[data-a="d10"]').onclick=function(){d10(k)};
  const r=b.querySelector('[data-a="rv"]');if(r)r.onclick=function(){sm('tb');let t=0;const iv=setInterval(function(){const w=document.getElementById('t3wv');if(w||++t>20){clearInterval(iv);if(w&&/오답만/.test(w.textContent))w.click();const p=document.getElementById('ptq');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}},250)}}
-function loadT(k,cb){if(window.TQD&&TQD[k])return cb();const s=document.createElement('script');let base='';try{base=A().img()}catch(e){}s.src=base+PM[k];s.onload=cb;s.onerror=function(){cb()};document.head.appendChild(s)}
+function loadT(k,cb){if(window.TQD&&TQD[k])return cb();const s=document.createElement('script');let base='';try{base=A().img()}catch(e){}s.src=(/^https?:/.test(PM[k])?'':base)+PM[k];s.onload=cb;s.onerror=function(){cb()};document.head.appendChild(s)}
 function seedRand(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000}}
 function today(){const n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()}
 function d10(k){const go=function(){let pool=[];let isT=false;
