@@ -23,12 +23,14 @@ body{background:radial-gradient(circle at 30% 50%,#1c2340,#070a14)}
 #cta .a{font-family:'Jua';font-size:46px}#cta .b{font-size:60px;font-weight:800;letter-spacing:1px}#cta .c{font-size:28px;font-weight:700;margin-top:4px}
 .V #cta{left:50%;bottom:auto;top:27%}.V #cta .a{font-size:54px}.V #cta .b{font-size:66px}.V #cta .c{font-size:32px;white-space:normal}
 .r small{font-size:36px}.V .big{font-size:62px}.V .end{font-size:76px}.V .p{font-size:40px}
+.ng{position:absolute;left:0;right:0;top:0;padding:14px 18px;background:linear-gradient(#000c 60%,transparent);color:#fff;font:800 34px "Noto Sans KR";border-radius:16px 16px 0 0;text-shadow:0 2px 6px #000}.ng b{display:inline-block;background:#ffd400;color:#111;font-family:Jua;font-weight:400;padding:2px 14px;border-radius:10px;margin-right:12px}.V .ng{font-size:40px}
 </style></head><body>
 <div class="bg" id="b1"></div><div class="bg" id="b2"></div><div id="roll"></div><div id="cta"><div class="a">📝 오늘 외운 단원, 문제로 확인!</div><div class="b">www.amgissam.com</div><div class="c">핵심요점정리 · 예상기출문제 · 오답노트 무료</div></div>
 <script>
 const C=window.CFG;document.body.className=C.V?'V':'';
 const b1=document.getElementById('b1'),b2=document.getElementById('b2'),roll=document.getElementById('roll');
 b1.style.backgroundImage=`url(${C.img1})`;b2.style.backgroundImage=`url(${C.img2})`;
+const ng=s=>s?`<div class="ng"><b>NG!</b>${s.replace(/^NG!\s*/,'')}</div>`:'';b1.innerHTML=ng(C.cap1);b2.innerHTML=ng(C.cap2);
 
 roll.innerHTML=`<div class="h">오늘의 출연진</div>`+C.cast.map(([a,b])=>`<div class="r1">${a} <span>— ${b}</span></div>`).join('')+
 `<div class="h">오늘의 ${C.mottoHead||'교훈'}</div><div class="big">${C.motto||'오늘 외운 한 줄이<br>시험장에서 나를 구한다'}</div>${C.mottoBy?`<div class="p">${C.mottoBy}</div>`:''}<div class="end">구독과 좋아요는<br>사랑입니다</div>`;
