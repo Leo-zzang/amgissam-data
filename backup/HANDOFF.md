@@ -26,6 +26,11 @@
 - MJ 약관은 자동 입력 자체를 금지(속도 무관). 형님이 방식을 정할 때까지 자동 입력 금지. localStorage amgi_t17_stop 설정, 큐 위치 i=30(18-08 제출까지). 남은 것: 18 나머지, 19, 숏츠 세로 그림 43장(ts2/vert_q0916.json).
 - **확정(형님): Midjourney 입력은 형님이 직접 한다.** 저는 프롬프트를 곡·장면 순서대로 정리한 복사 페이지만 만든다(현재 https://claude.ai/artifact/1zLzxVmCDiESQo3y74VVVf : 세로 43·18 나머지 14·19 22). 그림 받기, 고르기 페이지, 영상은 제가 계속 한다. 스크립트·자동 입력은 쓰지 않는다.
 
+## 12-08 형님 PC 앞에서 할 일 (순서)
+1. Claude 데스크톱 앱 → 설정 → 컴퓨터 사용 켜기 → 롱폼 5편(t09·10·14·15·16) 업로드(조각: Downloads/t*_L.part0~2, 브라우저에서 합쳐 업로드 input에 넣기).
+2. aistudio.google.com → Get API key → 결제 켜기 → 키를 작업 환경 변수 GEMINI_API_KEY로 등록 → 숏츠 세로 그림 3장 시험(Gemini 이미지, 가로 그림 넣고 위아래 확장 9:16) → 비교본 → 43장(ts2/vert_q0916.json).
+3. 18 나머지·19: 12/23 Fast 충전 후 묶음 입력(Standard는 한 줄 10장) 또는 Gemini. MJ 자동 입력 금지.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
