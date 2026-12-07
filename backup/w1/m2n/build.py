@@ -6,6 +6,43 @@ sys.path.insert(0,'/home/claude/w1/m2'); sys.path.insert(0,'/home/claude/w1/tq')
 CIR='①②③④⑤'
 MODS=['u1','u2','u3','u4','u5','u6']
 from add_figs import FIG
+
+UNIT=r'(\s*(?:cm²|cm³|km²|cm|km|m|가지|개|명|번|배|분|원|°|점|π cm³|π))?$'
+def split_num(x):
+    m=re.fullmatch(r'(-?\d+(?:\.\d+)?)'+UNIT,x.strip())
+    return (float(m.group(1)),m.group(2) or '') if m else None
+def fmtn(v,dec):
+    return str(int(round(v))) if abs(v-round(v))<1e-9 else f'{v:.{dec}f}'.rstrip('0').rstrip('.')
+TCNT=collections.defaultdict(lambda:{i:0 for i in range(1,6)})
+def rebal(o,wr,key,seed):
+    sp=[split_num(x) for x in o]
+    if any(z is None for z in sp) or len(set(z[1] for z in sp))!=1: return o,wr
+    unit=sp[0][1];a=sp[0][0];dec=max((len(x.split(' ')[0].split('.')[1]) if '.' in x.split(' ')[0] else 0) for x in o)
+    ds=[z[0] for z in sp[1:]];cnt=TCNT[key]
+    order=sorted(range(1,6),key=lambda k:(cnt[k],(seed+k)%5))
+    step=(10**-dec) if dec else max(1,round(abs(a)*.15))
+    if dec: step=0.5 if abs(a)<20 else 1
+    for tgt in order:
+        ns=tgt-1;nl=5-tgt
+        sm=sorted([d for d in ds if d<a],reverse=True)[:ns];lg=sorted([d for d in ds if d>a])[:nl]
+        k=1;guard=0
+        while len(sm)<ns and guard<50:
+            c=round((min(sm+[a]))-step*k,dec);k+=1;guard+=1
+            if c>0 and c not in sm and c!=a: sm.append(c)
+        k=1
+        while len(lg)<nl: 
+            c=round(max(lg+[a])+step*k,dec);k+=1
+            if c not in lg: lg.append(c)
+        if len(sm)==ns:
+            cnt[tgt]+=1
+            vals=[a]+sm+lg; nw=[fmtn(v,dec)+unit for v in vals]
+            keep={x for x in nw}
+            wr2={}
+            for kk,v in (wr or {}).items():
+                old=o[kk-1]
+                if old in nw: wr2[nw.index(old)+1]=v
+            return nw,wr2
+    return o,wr
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i,s in enumerate(l))
 def solfig(s): return '\n<b>[해설 그림]</b>'+s if s else ''
 D=[];UN=[];bad=[]
@@ -19,7 +56,8 @@ for mn in MODS:
             q=dict(t=t,q=p['q']+' (풀이 과정을 쓰고 답을 구하시오.) [서술형]',ex='[예시 답안]\n'+steps(st)+f'\n답: {p["ans"]}\n[채점 기준]\n'+'\n'.join(rub)+f'\n[핵심] {tip}')
             if fig: q['extra']=fig(False); q['ex']+=solfig(fig(True))
             Q.append(q); continue
-        o=p['o']
+        o,wr0=rebal(p['o'],p.get('wr'),uk+t,zlib.crc32(p['q'].encode()))
+        p=dict(p,wr=wr0)
         if len(o)!=5 or len(set(o))!=5: bad.append((uk,p['q'][:30],'opts'))
         ex=f'[정답 ①] {o[0]}\n[풀이]\n'+steps(p['st'])
         if p.get('wr'): ex+='\n[오답 바로잡기]\n'+'\n'.join(f'{CIR[k-1]} {o[k-1]} → {v}' for k,v in sorted(p['wr'].items()))
@@ -30,7 +68,7 @@ for mn in MODS:
     # 정답 위치 분산 (숫자 보기는 오름차순 유지)
     cnt={i:0 for i in range(1,6)}
     def num(x):
-        x=re.sub(r'\s*(cm²|cm³|cm|km|m|가지|개|명|번|배|°|점)$','',x.strip())
+        x=re.sub(r'\s*(cm²|cm³|km²|cm|km|m|가지|개|명|번|배|분|원|°|점)$','',x.strip())
         try:
             if '/' in x and re.fullmatch(r'-?\d+/\d+',x): a,b=x.split('/'); return int(a)/int(b)
             return float(x)
@@ -38,7 +76,9 @@ for mn in MODS:
     for q in Q:
         if not q.get('o'): continue
         o=q['o']; ans=o[0]
-        if True:
+        if all(num(x) is not None for x in o):
+            new=sorted(o,key=num)
+        else:
             tgt=min(cnt,key=lambda k:(cnt[k],(zlib.crc32(q['q'].encode())+k)%5)); new=[None]*5; sh=tgt-1
             for i,x in enumerate(o): new[(i+sh)%5]=x
         mp={i:new.index(o[i]) for i in range(5)}
