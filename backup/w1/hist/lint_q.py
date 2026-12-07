@@ -25,6 +25,9 @@ for u in sys.argv[1:]:
             n_sent += 1; L = [len(x) for x in o]
             if L[a] == max(L) and L.count(max(L)) == 1: longest += 1
             if min(L) >= 8 and max(L) / min(L) > 2.2: bad.append(f'{tag} 보기 길이 차 {max(L)}/{min(L)}')
+    import collections
+    cnt = collections.Counter(q['t'] for q in Q)
+    if cnt != {'b': 10, 'e': 20, 'h': 10}: bad.append(f'개수 {dict(cnt)}')
     gn = sum(1 for q in e if q.get('o') and q['o'][0].startswith('ㄱ'))
     neg = sum(1 for q in e if re.search(r'옳지 않은|않은 것|틀린', q['q']))
     dat = sum(1 for q in e if has_data(q)); hdat = sum(1 for q in h if has_data(q))
