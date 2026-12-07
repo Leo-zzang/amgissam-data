@@ -21,3 +21,4 @@
 - 12-07 T01~T07 280문항 개편 완료(lint_q.py 7단원 0건, 정답 분포 고름). tqd_T.js·sdx8.js(SDX.T.qs) 재빌드 → 커밋 7044e04. plus_block PM T 해시 갱신 → 1aca545.
 - apply_pending.js의 sdx8·plus·tqd_T 해시를 위 커밋으로 바꿔 둠 → 형님 로그인 후 apply_pending 한 번 실행하면 T 새 문제까지 반영. (작업 브랜치 claude/project-thread-vaa3fr, main 병합은 PR로)
 - 다음: 같은 기준으로 o1(통합사회2 1회)·j(한국사)·H·W 순서로 개편, 검사기로 먼저 측정.
+- 12-07 13:00 주의: 실제 스킨은 이미 sdx8 @24bb990, plus @ee98659(다른 스레드 최신)로 올라가 있음. apply_pending의 sdx8·plus 해시를 이 값으로 맞춰 되돌림 방지. T 반영은 스킨 TQ 맵의 tqd_T 해시만 7044e04로 바꾸면 됨(plus_block PM의 T는 오늘의 10문제용, 다음 plus 갱신 때 함께).
