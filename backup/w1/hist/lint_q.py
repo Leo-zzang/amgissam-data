@@ -6,7 +6,7 @@ import sys, re, importlib.util
 EXT = re.compile(r'아무 (관계|상관)|관계(가)? 없|상관없|언제나|항상|무조건|끝없이|절대|전혀|모두 없|필요 없|키워야|버려야|않아도 된다')
 def load(u):
     sp = importlib.util.spec_from_file_location(u, f'{u}.py' if '/' in u else f'/home/claude/w1/hist/{u}.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
-def is_combo(o): return all(re.match(r'^[ㄱ-ㅎ](,|$)', x) for x in o) or all(re.search(r' - |\(가\)|갑 ', x) for x in o)
+def is_combo(o): return all(re.match(r'^[ㄱ-ㅎ㉠-㉤갑을병정무A-E](,|$)', x) for x in o) or all(re.search(r' - |\(가\)|갑 ', x) for x in o)
 def has_data(q): return bool(q.get('box')) or len(q['q']) > 70
 tot_bad = 0
 for u in sys.argv[1:]:
