@@ -57,7 +57,21 @@ def TF(f, p, t, c=K, size=15, bold=False, anchor='middle'):
 
 
 def cap(f, t, y=None, c=R, size=15):
-    TF(f, (f.w/2, f.h-12 if y is None else y), t, c=c, size=size, bold=True)
+    """설명 글씨는 그림 밖(HTML)으로 → 크게 보이게"""
+    if not hasattr(f, 'caps'): f.caps = []; f.capy = []
+    f.caps.append(t); f.capy.append(f.h if y is None else y)
+
+
+def WR(f):
+    caps = getattr(f, 'caps', [])
+    low = [y for y in getattr(f, 'capy', []) if y > f.h*.6]
+    if low: f.h = int(min(low)-8)
+    hi = [y for y in getattr(f, 'capy', []) if y < 40]
+    svg = f.out()
+    if hi:
+        t = max(hi)+6; svg = svg.replace(f'viewBox="0 0 {f.w} {f.h}"', f'viewBox="0 {t} {f.w} {f.h-t}"', 1)
+    return '<div class="amfg">'+svg+''.join(f'<div class="amcap">{esc(t)}</div>' for t in caps)+'</div>'
+
 
 # ───────── M01 ─────────
 
@@ -71,7 +85,7 @@ def m01_tri():
     f.pt(D, 'D', (-14, -2)); f.pt(E, 'E', (14, -2))
     f.lab(A, D, 'a', c=R); f.lab(D, Bp, 'b', c=B); f.lab(A, E, 'c', c=R); f.lab(E, C, 'd', c=B)
     cap(f, 'a : b = c : d   ·   작은 △ADE ∽ 큰 △ABC', y=232, size=13)
-    return f.out()
+    return WR(f)
 
 
 def m01_ext():
@@ -81,7 +95,7 @@ def m01_ext():
     f.poly([A, Bp, C]); f.L(D, E); f.L(A, D); f.L(A, E); f.par(E, D); f.par(Bp, C)
     f.pt(A, 'A', (18, 2)); f.pt(Bp, 'B'); f.pt(C, 'C'); f.pt(D, 'D', (12, -8)); f.pt(E, 'E', (-12, -8))
     cap(f, '모래시계 모양도 같은 비', y=238, size=13)
-    return f.out()
+    return WR(f)
 
 
 def m01_bis():
@@ -96,7 +110,7 @@ def m01_bis():
     f.pt(D, 'D', (0, 16))
     f.lab(A, Bp, 'a', c=R); f.lab(A, C, 'b', c=B); f.lab(Bp, D, 'x', ref=A, c=R); f.lab(D, C, 'y', ref=A, c=B)
     cap(f, 'x : y = a : b', y=232)
-    return f.out()
+    return WR(f)
 
 
 def m01_exbis():
@@ -108,7 +122,7 @@ def m01_exbis():
     f.pt(Dd, 'D', (0, 16))
     f.lab(A, Bp, 'a', c=R); f.lab(A, C, 'b', ref=Bp, c=B)
     cap(f, '외각의 이등분선: BD : CD = a : b', y=215, size=13)
-    return f.out()
+    return WR(f)
 
 
 def m01_par3():
@@ -120,7 +134,7 @@ def m01_par3():
     f.lab(p[0], p[1], 'a', ref=(400, 100), c=R); f.lab(p[1], p[2], 'b', ref=(400, 100), c=B)
     f.lab(q[0], q[1], "a′", ref=(0, 100), c=R); f.lab(q[1], q[2], "b′", ref=(0, 100), c=B)
     cap(f, "a : b = a′ : b′", y=215)
-    return f.out()
+    return WR(f)
 
 
 def m01_trap():
@@ -133,7 +147,7 @@ def m01_trap():
     f.pt(G, 'G', (-2, -13))
     f.lab(A, E, 'm', c=R); f.lab(E, Bp, 'n', c=B)
     cap(f, 'EF = EG + GF', y=232)
-    return f.out()
+    return WR(f)
 
 
 def m01_poles():
@@ -145,7 +159,7 @@ def m01_poles():
     f.pt(E, 'E', (0, -14))
     f.lab(A, Bp, 'a', c=K); f.lab(C, Dd, 'b', c=K); f.lab(E, Fp, 'EF', c=R, size=12)
     cap(f, 'EF = ab ÷ (a + b)', y=238)
-    return f.out()
+    return WR(f)
 
 # ───────── M02 ─────────
 
@@ -160,7 +174,7 @@ def m02_mid():
     f.pt(M, 'M', (-15, 0)); f.pt(N, 'N', (15, 0))
     f.lab(Bp, C, '2k', ref=A); f.lab(M, N, 'k', ref=(170, 400), c=R)
     cap(f, 'MN // BC,  MN = BC의 절반', y=230, size=13)
-    return f.out()
+    return WR(f)
 
 
 def m02_quad():
@@ -170,7 +184,7 @@ def m02_quad():
     for p, n in ((A, 'A'), (Bp, 'B'), (C, 'C'), (Dd, 'D')): f.pt(p, n)
     for z in Ps: f.dot(z)
     cap(f, '네 중점을 이으면 평행사변형', y=226, size=13)
-    return f.out()
+    return WR(f)
 
 
 def m02_trap():
@@ -182,7 +196,7 @@ def m02_trap():
     f.pt(M, 'M', (-15, 0)); f.pt(N, 'N', (15, 0))
     f.lab(A, Dd, 'a', ref=(165, 300)); f.lab(Bp, C, 'b', ref=(165, 0))
     cap(f, 'MN = (a + b) ÷ 2', y=212)
-    return f.out()
+    return WR(f)
 
 
 def m02_cen():
@@ -195,7 +209,7 @@ def m02_cen():
     f.pt(D, 'D', (0, 15)); f.pt(Gc, 'G', (16, -2), c=R)
     f.lab(A, Gc, '2', c=R, size=15); f.lab(Gc, D, '1', c=R, size=15)
     cap(f, 'AG : GD = 2 : 1', y=232)
-    return f.out()
+    return WR(f)
 
 
 def m02_six():
@@ -207,27 +221,25 @@ def m02_six():
     f.poly([A, Bp, C]); f.L(A, D); f.L(Bp, E); f.L(C, Fp); f.dot(Gc, R, 3)
     f.pt(Gc, 'G', (16, 4), c=R)
     cap(f, '6조각 넓이가 모두 같다 (각 1/6)', y=222, size=14)
-    return f.out()
+    return WR(f)
 
 # ───────── M03 ─────────
 
 
 def m03_ratio():
-    f = F(330, 225)
+    f = F(330, 185)
     for (x0, s, lb, cl) in ((30, 1, 'm', B), (175, 1.6, 'n', R)):
-        a = 55*s; d = a*.35; y0 = 185
+        a = 55*s; d = a*.35; y0 = 150
         f.poly([P(x0, y0-a), P(x0+a, y0-a), P(x0+a, y0), P(x0, y0)], fill=cl, op=.08, stroke=K)
         f.poly([P(x0, y0-a), P(x0+d, y0-a-d), P(x0+a+d, y0-a-d), P(x0+a, y0-a)])
         f.poly([P(x0+a, y0-a), P(x0+a+d, y0-a-d), P(x0+a+d, y0-d), P(x0+a, y0)])
         f.T((x0+a/2, y0+15), lb, c=cl, size=15, it=True, bold=True)
-    f.T((22, 22), '길이 m : n', size=14, anchor='start', c=K, bold=True)
-    f.T((22, 44), '넓이 m² : n²', size=14, anchor='start', c=B, bold=True)
-    f.T((22, 66), '부피 m³ : n³', size=14, anchor='start', c=R, bold=True)
-    return f.out()
+    cap(f, '길이의 비  m : n'); cap(f, '넓이의 비  m² : n²'); cap(f, '부피의 비  m³ : n³')
+    return WR(f)
 
 
 def m03_cone():
-    f = F(330, 240); Ap = P(120, 20); by = 200; W = 95
+    f = F(240, 225); Ap = P(120, 20); by = 200; W = 95
     ys = [Ap[1]+(by-Ap[1])*k for k in (2/3, 1/3)]
     def half(y): return W*(y-Ap[1])/(by-Ap[1])
     cl = [R, B, G2]
@@ -236,13 +248,9 @@ def m03_cone():
     f.shade([P(Ap[0]-half(ys[0]), ys[0]), P(Ap[0]+half(ys[0]), ys[0]), P(Ap[0]+W, by), P(Ap[0]-W, by)], G2, .12)
     f.L(Ap, P(Ap[0]-W, by)); f.L(Ap, P(Ap[0]+W, by)); f.ell(P(Ap[0], by), W, W/6)
     for y in ys: f.ell(P(Ap[0], y), half(y), half(y)/6, dash=True)
-    f.T((265, 55), '부피의 비', size=13, bold=True)
-    f.T((265, 80), '1³ : 2³ : 3³', size=13)
-    f.T((265, 100), '= 1 : 8 : 27', size=13)
-    f.T((265, 132), '나눈 부분', size=13, bold=True)
-    f.T((265, 155), '1 : 7 : 19', size=15, c=R, bold=True)
+    cap(f, '부피의 비  1 : 8 : 27'); cap(f, '나눈 세 부분  1 : 7 : 19')
     for y, t, c in ((ys[1]-18, '1', R), ((ys[0]+ys[1])/2, '7', B), ((ys[0]+by)/2, '19', G2)): f.T((Ap[0], y+6), t, c=c, size=14, bold=True)
-    return f.out()
+    return WR(f)
 
 
 def m03_rt():
@@ -252,7 +260,7 @@ def m03_rt():
     for p, n in ((A, 'A'), (Bp, 'B'), (C, 'C')): f.pt(p, n)
     f.pt(D, 'D', (0, 15))
     cap(f, 'AD² = BD × DC,  AB² = BD × BC', y=185, size=14)
-    return f.out()
+    return WR(f)
 
 
 def m03_shadow():
@@ -264,8 +272,8 @@ def m03_shadow():
     f.L(t1, P(310, g), dash=True, c='#c9a227'); f.L(t0, P(310, g), c=R, w=2.2)
     f.T((25, g-25), '막대', size=12); f.T((65, g+14), '그림자', size=12, c=R)
     f.T((140, g-75), '나무', size=12); f.T((235, g+14), '나무 그림자', size=12, c=R)
-    f.T((165, 212), '막대 : 그림자 = 나무 : 나무 그림자', size=13, c=B, bold=True)
-    return f.out()
+    cap(f, '막대 : 그림자 = 나무 : 나무 그림자', y=212)
+    return WR(f)
 
 # ───────── M04 ─────────
 
@@ -282,12 +290,12 @@ def m04_pyth():
     f.T((130-a/2, 155), 'a²', c=B, size=16, bold=True); f.T((177, 240), 'b²', c=G2, size=16, bold=True)
     f.T(((A[0]+Bp[0]+q1[0]+q2[0])/4, (A[1]+Bp[1]+q1[1]+q2[1])/4), 'c²', c=R, size=16, bold=True)
     f.T((122, 156), 'a', it=True, size=14); f.T((177, 200), 'b', it=True, size=14); f.T((185, 148), 'c', it=True, size=14)
-    f.T((285, 250), 'a² + b² = c²', c=R, size=14, bold=True)
-    return f.out()
+    cap(f, 'a² + b² = c²', y=10)
+    return WR(f)
 
 
 def m04_kinds():
-    f = F(340, 160)
+    f = F(340, 140)
     tris = [((15, 120), (105, 120), (70, 40), '예각', 'c² < a² + b²'), ((125, 120), (215, 120), (125, 40), '직각', 'c² = a² + b²'), ((235, 120), (330, 120), (250, 70), '둔각', 'c² > a² + b²')]
     for i, (p, q, r, nm, fm) in enumerate(tris):
         p, q, r = P(*p), P(*q), P(*r); f.poly([p, q, r])
@@ -296,8 +304,8 @@ def m04_kinds():
         if i == 1: f.ra(p, q, r)
         cx = (p[0]+q[0])/2
         f.T((cx, 18), nm+'삼각형', size=13, bold=True)
-        f.T((cx, 148), fm, size=11.5, c=B)
-    return f.out()
+    cap(f, '예각: c² < a² + b²'); cap(f, '직각: c² = a² + b²'); cap(f, '둔각: c² > a² + b²')
+    return WR(f)
 
 
 def m04_xy():
@@ -312,8 +320,8 @@ def m04_xy():
     f.dot(A); f.dot(Bp)
     f.T((A[0]-4, A[1]-14), 'A(1, 1)', size=12); f.T((Bp[0]-30, Bp[1]-6), 'B(7, 6)', size=12)
     f.T(((A[0]+H[0])/2, A[1]+14), '6', c=B, size=13, bold=True); f.T((H[0]+12, (H[1]+Bp[1])/2), '5', c=B, size=13, bold=True)
-    f.T((150, 18), 'AB² = 6² + 5²', c=R, size=13, bold=True)
-    return f.out()
+    cap(f, 'AB² = 6² + 5²', y=10)
+    return WR(f)
 
 
 def m04_cuboid():
@@ -325,8 +333,8 @@ def m04_cuboid():
     f.poly([up(A), up(Bp), up(C), up(Dd)])
     f.L(A, C, c=B, w=1.8, dash=True); f.L(A, up(C), c=R, w=2.4)
     f.T(((A[0]+Bp[0])/2, y0+14), '가로', size=12); f.T((Bp[0]+d/2+12, (Bp[1]+C[1])/2+8), '세로', size=12); f.T((C[0]+18, C[1]-b/2), '높이', size=12)
-    f.T((150, 16), '대각선² = 가로² + 세로² + 높이²', c=R, size=12.5, bold=True)
-    return f.out()
+    cap(f, '대각선² = 가로² + 세로² + 높이²', y=10)
+    return WR(f)
 
 # ───────── M05 ─────────
 
@@ -340,8 +348,8 @@ def m05_tree():
         for j in range(3):
             q = P(200, r[1]-28+28*j); f.L(P(r[0]+15, r[1]), P(q[0]-12, q[1]), w=1.2); f.circ(q, 11, stroke=R); f.T(q, str(j+1), size=11, c=R)
     f.T((285, 92), '2 × 3', size=15, bold=True, c=R); f.T((285, 114), '= 6가지', size=13, bold=True, c=R)
-    f.T((165, 205), '동시에(잇달아) → 곱하기', size=13, c=K, bold=True)
-    return f.out()
+    cap(f, '동시에(잇달아) 일어나면 → 곱하기', y=205)
+    return WR(f)
 
 
 def m05_line():
@@ -351,8 +359,8 @@ def m05_line():
         f.T((x+24, 94), f'{i+1}번째', size=11)
         if i < 3: f.T((x+55, 54), '×', size=15)
     f.T((295, 54), '= 24', size=15, bold=True, c=R)
-    f.T((165, 14), '4명을 한 줄로: 자리마다 남은 사람 수', size=12, c=B)
-    return f.out()
+    cap(f, '4명을 한 줄로: 자리마다 남은 사람 수를 곱한다', y=10)
+    return WR(f)
 
 
 def m05_num():
@@ -360,21 +368,19 @@ def m05_num():
     for i, (nm, t, c) in enumerate([('십의 자리', '4', R), ('일의 자리', '4', B)]):
         x = 60+i*110; f.poly([P(x, 35), P(x+70, 35), P(x+70, 85), P(x, 85)]); f.T((x+35, 60), t, size=20, bold=True, c=c); f.T((x+35, 100), nm, size=12)
     f.T((150, 60), '×', size=16); f.T((280, 60), '= 16', size=16, bold=True, c=R)
-    f.T((165, 14), '0, 1, 2, 3, 4 카드로 두 자리 수', size=12, c=K)
-    f.T((165, 120), '십의 자리: 0 빼고 4장 / 일의 자리: 남은 4장', size=11.5, c=B)
-    return f.out()
+    cap(f, '0, 1, 2, 3, 4 카드로 두 자리 수 만들기', y=10)
+    cap(f, '십의 자리는 0 빼고 4장, 일의 자리는 남은 4장', y=120)
+    return WR(f)
 
 
 def m05_pick():
-    f = F(330, 175); pts = {'A': P(60, 30), 'B': P(160, 30), 'C': P(160, 130), 'D': P(60, 130)}
+    f = F(220, 165); pts = {'A': P(60, 30), 'B': P(160, 30), 'C': P(160, 130), 'D': P(60, 130)}
     ks = list(pts)
     for i in range(4):
         for j in range(i+1, 4): f.L(pts[ks[i]], pts[ks[j]], c=R, w=1.6)
     for k, p in pts.items(): f.dot(p, r=4); f.pt(p, k, (0, -14) if p[1] < 80 else (0, 15))
-    f.T((255, 55), '4명 중 2명 (같은 자격)', size=12)
-    f.T((255, 80), '4 × 3 ÷ 2 = 6', size=14, c=R, bold=True)
-    f.T((255, 105), '= 선분 6개', size=12, c=B)
-    return f.out()
+    cap(f, '4명 중 2명 뽑기(같은 자격): 4 × 3 ÷ 2 = 6 → 선분 6개', y=10)
+    return WR(f)
 
 # ───────── M06 ─────────
 
@@ -384,8 +390,8 @@ def m06_line():
     f.L(P(x0, y), P(x1, y), w=2)
     for x, t, d in ((x0, '0', '절대 안 일어남'), ((x0+x1)/2, '1/2', '반반'), (x1, '1', '반드시 일어남')):
         f.L(P(x, y-8), P(x, y+8), w=2); TF(f, (x, y-22), t, size=15, bold=True, c=R); f.T((x, y+24), d, size=11.5, c=B)
-    f.T((165, 102), '0 ≤ p ≤ 1', size=15, bold=True)
-    return f.out()
+    cap(f, '0 ≤ p ≤ 1', y=102)
+    return WR(f)
 
 
 def m06_not():
@@ -394,8 +400,8 @@ def m06_not():
     f.poly([P(x0, y), P(xp, y), P(xp, y+30), P(x0, y+30)], fill=R, op=.2, stroke=K)
     f.poly([P(xp, y), P(x1, y), P(x1, y+30), P(xp, y+30)], fill=B, op=.1, stroke=K)
     f.T(((x0+xp)/2, y+15), 'p', size=15, bold=True, c=R, it=True); f.T(((xp+x1)/2, y+15), '1 − p', size=15, bold=True, c=B)
-    f.T((165, 70), '일어날 확률 + 일어나지 않을 확률 = 1', size=12)
-    return f.out()
+    cap(f, '일어날 확률 + 일어나지 않을 확률 = 1', y=70)
+    return WR(f)
 
 
 def m06_tree():
@@ -406,8 +412,8 @@ def m06_tree():
         for j, (b, pb) in enumerate((('앞', '1/2'), ('뒤', '1/2'))):
             s = P(210, q[1]-22+44*j); f.L(P(q[0]+12, q[1]), P(s[0]-11, s[1]), w=1.2); f.circ(s, 11, stroke=B); f.T(s, b, size=11, c=B)
             if i == 0 and j == 0: TF(f, (282, s[1]), '1/2 × 1/2 = 1/4', size=13, c=R, bold=True)
-    f.T((165, 205), '동전 2번 다 앞면: 곱하기', size=13, bold=True)
-    return f.out()
+    cap(f, '동전 2번 다 앞면일 확률: 곱하기', y=205)
+    return WR(f)
 
 
 def m06_bag():
@@ -420,11 +426,11 @@ def m06_bag():
             f.circ(P(px, py), 11, stroke=K, fill=col, w=1.2)
         f.T((x+76, 142), '빨강 2번 연속', size=12)
         TF(f, (x+76, 170), sec, size=15, bold=True, c=c)
-    return f.out()
+    return WR(f)
 
 
 def m06_dice():
-    f = F(300, 255); x0, y0, s = 70, 40, 30
+    f = F(300, 265); x0, y0, s = 70, 50, 30
     f.T((x0+3*s, 16), '주사위 A', size=12, bold=True); f.T((22, y0+3*s), 'B', size=12, bold=True)
     for i in range(6):
         f.T((x0+s*i+s/2, y0-10), str(i+1), size=12, c=B); f.T((x0-12, y0+s*i+s/2), str(i+1), size=12, c=B)
@@ -432,8 +438,8 @@ def m06_dice():
             sm = i+j+2; xx, yy = x0+s*i, y0+s*j
             f.poly([P(xx, yy), P(xx+s, yy), P(xx+s, yy+s), P(xx, yy+s)], fill=R if sm == 7 else 'none', op=.2, stroke='#999', w=.8)
             f.T((xx+s/2, yy+s/2), str(sm), size=11, c=R if sm == 7 else K, bold=sm == 7)
-    TF(f, (x0+3*s, y0+6*s+25), '모두 36가지, 합 7은 6가지 → 6/36', size=13, c=R, bold=True)
-    return f.out()
+    cap(f, '모두 36가지, 합 7은 6가지 → 6/36 = 1/6', y=y0+6*s+25)
+    return WR(f)
 
 
 MNFIG = {
@@ -450,7 +456,7 @@ if __name__ == '__main__':
     js = js.replace('</', '<\\/')
     open(sys.argv[1] if len(sys.argv) > 1 else '/home/user/amgissam-data/mnfig.js', 'w').write(js)
     # 미리보기
-    h = ['<html><head><meta charset="utf-8"><style>body{width:390px;margin:0;padding:8px;font-family:sans-serif}svg{width:70%!important;max-width:270px!important;margin:6px auto!important;display:block}svg [stroke="#222"]{stroke-width:1.15}h4{margin:10px 0 2px}</style></head><body>']
+    h = ['<html><head><meta charset="utf-8"><style>body{width:390px;margin:0;padding:8px;font-family:sans-serif}.amfg{width:100%;margin:4px auto}.amfg svg{width:58%!important;max-width:230px!important;margin:0 auto!important;display:block}.amcap{font-size:15.5px;font-weight:700;color:#c0392b;text-align:center;line-height:1.4}svg [stroke="#222"]{stroke-width:1.15}h4{margin:10px 0 2px}</style></head><body>']
     for u, L in MNFIG.items():
         for sec, svgs in L:
             h.append(f'<h4>{u} ▶ {sec}</h4>'+''.join(svgs))
