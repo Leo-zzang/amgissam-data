@@ -18,6 +18,9 @@
 - 곡을 만들 때 숏츠 구간 장면의 세로 그림도 같이 계획한다(곡당 7~10장). 고르기 페이지 → 형님 선택 → render_w1v3.html + recv_ts4.py + asm_v.py.
 - 통합사회2 09·10·14·15·16 세로 그림 43장: 12-08 자정 이후 한 장씩 진행.
 
+## 업로드 전 크레딧·NG 검사 (2026-12-07 형님, 기본값)
+- 엔딩 크레딧 자막(오늘의 출연진·오늘의 교훈)과 NG 장면 그림·캡션은 업로드 전에 형님께 보여 드리고 검사받는다. 통과한 내용만 저장(ts2/ng_captions.json, rend_cred.py CAST)하고 올린다.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
