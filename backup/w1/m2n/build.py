@@ -5,13 +5,14 @@ import sys, json, re, zlib, importlib, collections
 sys.path.insert(0,'/home/claude/w1/m2'); sys.path.insert(0,'/home/claude/w1/tq'); sys.path.insert(0,'/home/claude/w1/m2n')
 CIR='①②③④⑤'
 MODS=['u1','u2','u3','u4','u5','u6']
+from add_figs import FIG
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i,s in enumerate(l))
 def solfig(s): return '\n<b>[해설 그림]</b>'+s if s else ''
 D=[];UN=[];bad=[]
 for mn in MODS:
     m=importlib.import_module(mn); uk,uname,tip,trap=m.U; UN.append((uk,uname)); Q=[]
     for p in m.P:
-        t=p['t']; fig=p.get('fig')
+        t=p['t']; fig=p.get('fig') or next((f for k,f in FIG.items() if p['q'].startswith(k)),None)
         if 'ans' in p:   # 서술형
             st=p['st']; n=len(st); c1=max(1,round(n*.4)); c2=max(c1+1,n-1) if n>2 else n
             rub=[f'1단계 (40%): {"; ".join(st[:c1])}',f'2단계 (40%): {"; ".join(st[c1:c2]) or "식을 세워 계산하기"}',f'3단계 (20%): 답 {p["ans"]} 쓰기']
