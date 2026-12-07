@@ -50,7 +50,8 @@ def TF(f, p, t, c=K, size=15, bold=False, anchor='middle'):
             lead = len(z[1])-len(z[1].lstrip(' '))
             if z[1].strip(): f.T((x+lead*.3*size, y), z[1].strip(' '), c=c, size=size, bold=bold, anchor='start')
         else:
-            cx = x+w/2; f.T((cx, y-fs*.62), z[1], c=c, size=fs, bold=bold); f.T((cx, y+fs*.68), z[2], c=c, size=fs, bold=bold)
+            cx = x+w/2; f.T((cx, y-fs*.62), z[1], c=c, size=fs, bold=bold); f.top[-1] = f.top[-1].replace('<text ', '<text data-f="n" ', 1)
+            f.T((cx, y+fs*.68), z[2], c=c, size=fs, bold=bold); f.top[-1] = f.top[-1].replace('<text ', '<text data-f="d" ', 1)
             f.top.append(f'<line x1="{x+1:.1f}" y1="{y:.1f}" x2="{x+w-1:.1f}" y2="{y:.1f}" stroke="{c}" stroke-width="1.1"/>')
         x += w
 
