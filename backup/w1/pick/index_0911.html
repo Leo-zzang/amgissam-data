@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>암기송 그림 고르기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업용 고르기판, 차분하고 빠르게
+IDEA: 사진 현상소의 밀착 인화지(contact sheet)에 체크 표시
+PICTURE: 장면마다 4장 사진, 누르면 노란 체크
+COLOUR and TYPE: 암실 먹색 바탕, 인화지 흰 테두리, 체크는 노랑 / Gowun Dodum
+LAYOUT: 곡 탭 → 장면 목록, 휴대폰 2열 · PC 4열 */
+:root{color-scheme:light dark;--bg:light-dark(#f2efe8,#141414);--card:light-dark(#fff,#1f1f1f);--ink:light-dark(#1a1a1a,#f3f1ea);--mut:light-dark(#6b6660,#a8a39a);--ac:#ffcc1a;--red:#e0483e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(4vw,12px) 10px;border-bottom:1px solid light-dark(#ddd6c8,#2c2c2c)}
+h1{margin:0 0 8px;font-size:22px;line-height:1.1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid light-dark(#cfc7b6,#3a3a3a);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs b{font-weight:400;opacity:.7;margin-left:4px}
+#st{font-size:13px;color:var(--mut);margin-top:6px}
+main{padding:10px max(3vw,8px) 80px;max-width:1500px;margin:auto}
+.sc{background:var(--card);border-radius:10px;padding:10px;margin:0 0 12px}
+.sc.done{outline:2px solid color-mix(in srgb,var(--ac) 60%,transparent)}
+.sc.redo{outline:2px solid var(--red)}
+.hd{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.hd h2{font-size:16px;margin:0;flex:1}
+.hd .n{font-weight:700;margin-right:4px}
+.rd{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);cursor:pointer;min-height:36px}
+.rd input{width:20px;height:20px;accent-color:var(--red)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr)}}
+.t{position:relative;display:block;cursor:pointer;border-radius:6px;overflow:hidden;border:3px solid transparent}
+.t img{display:block;width:100%;aspect-ratio:382/213;object-fit:cover}
+.t input{position:absolute;opacity:0}
+.t .bx{position:absolute;left:8px;top:8px;width:40px;height:40px;border-radius:6px;background:rgba(0,0,0,.55);border:2px solid #fff;color:#111;display:grid;place-items:center;font-weight:700;font-size:20px}
+.t .bx::after{content:attr(data-n);color:#fff}
+.t input:checked~.bx{background:var(--ac);border-color:var(--ac)}
+.t input:checked~.bx::after{content:"✓";color:#111}
+.t:has(input:checked){border-color:var(--ac)}
+.t input:focus-visible~.bx{outline:3px solid #4aa3ff}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid light-dark(#ddd6c8,#2c2c2c);padding:8px max(4vw,12px);display:flex;gap:8px;align-items:center;z-index:5}
+footer span{flex:1;font-size:14px;color:var(--mut)}
+footer button{font:inherit;min-height:44px;padding:6px 14px;border-radius:8px;border:0;background:var(--ac);color:#111;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.t{transition:border-color .15s}}
+</style></head><body>
+<header><h1>암기송 그림 고르기</h1><div class="tabs" id="tabs"></div><div id="st">불러오는 중…</div></header>
+<main id="m"></main>
+<footer><span id="sum"></span><button id="cp">결과 복사</button></footer>
+<script id="d" type="application/json">{"L": {"09": ["제국주의 경쟁, 식민지를 더 많이", "삼국 동맹 : 독일 오스트리아 이탈리아", "삼국 협상 : 영국 프랑스 러시아", "범게르만주의 대 범슬라브주의", "발칸반도, 유럽의 화약고", "1914 사라예보 사건", "오스트리아가 세르비아에 선전 포고", "동맹 따라 줄줄이, 세계 대전 시작", "서부 전선 참호 파고 몇 년을 버텨", "탱크 비행기 독가스 기관총, 처음 보는 신무기", "총력전, 여성은 군수 공장으로", "식민지 사람들까지 전쟁에 끌려가", "이탈리아는 협상국 편으로, 일본도 참전", "1917 독일의 무제한 잠수함 작전", "미국이 참전", "같은 해 러시아 혁명, 전쟁에서 빠져", "1918 독일 킬 군항 수병 봉기", "황제는 물러나고 독일은 공화국", "1918 독일 항복, 전쟁 끝", "동맹국의 패배, 협상국의 승리 · 정리"], "10": ["차르가 모든 권력 쥔 전제 정치 러시아", "농노는 풀려났어도 땅도 빵도 부족해", "공장 노동자들 하루 종일 일해도 가난해", "1905 겨울 궁전 앞 평화 시위", "군대가 막아서 '피의 일요일'", "차르는 약속했지, 의회 두마를 열게", "전쟁은 길어지고 도시엔 빵이 없어", "1917 삼월 혁명, 노동자 병사들이 일어나", "니콜라이 2세 퇴위, 로마노프 왕조 끝", "케렌스키의 임시 정부, 그래도 전쟁 계속", "노동자 병사 대표 모임, 소비에트", "망명에서 돌아온 레닌, 사월 테제", "11월 혁명, 볼셰비키가 임시 정부를 무너뜨려", "토지는 나라의 것, 농민에게 나눠", "1918 브레스트리토프스크 조약, 전쟁에서 빠져", "백군과 붉은 군대, 몇 년의 내전", "전시 공산주의, 곡식까지 강제로 거둬", "레닌의 신경제 정책, 시장 경제 일부 허용", "1922 소련 탄생", "스탈린, 5개년 계획과 농업 집단화"], "11": ["전쟁은 끝, 이제는 평화", "1919 파리 강화 회의", "윌슨 14개조, 민족 자결주의", "승전국 식민지는 그대로", "3·1 운동, 5·4 운동", "베르사유 조약, 모든 책임은 독일", "식민지 잃고 군대 줄이고 배상금", "오스트리아-헝가리 나뉘고 새 나라들", "1920 국제 연맹, 본부는 제네바", "미국은 불참, 독일 소련도 빠져", "군대가 없어 힘이 약해", "1921 워싱턴 회의, 군함 줄이자", "태평양·중국 문제, 일본 견제", "1925 로카르노 조약", "독일도 국제 연맹 가입", "1928 부전 조약, 전쟁은 그만", "바이마르 공화국, 바이마르 헌법", "국민 주권, 보통 선거, 노동자 권리", "여성들 참정권 얻어", "평화와 민주주의의 시대 · 정리"]}, "T": {"09": "제1차 세계 대전", "10": "러시아 혁명", "11": "베르사유 체제와 국제 협조"}}</script>
+<script>{
+const D=JSON.parse(document.getElementById('d').textContent);
+const SONGS=['09','10','11'];
+let cur=(location.hash||'').replace('#s','');if(!SONGS.includes(cur))cur='09';
+const S={};SONGS.forEach(s=>S[s]={pick:{},redo:{}});
+try{const c=JSON.parse(localStorage.getItem('amgiPicks')||'null');if(c)SONGS.forEach(s=>{if(c[s])S[s]=c[s]})}catch(e){}
+let db=null;const q={};
+const $=id=>document.getElementById(id);
+function counts(s){const p=S[s].pick,r=S[s].redo;let n=0;for(let i=0;i<20;i++)if(p[i]||r[i])n++;return n}
+function tabs(){$('tabs').innerHTML=SONGS.map(s=>`<button data-s="${s}" aria-pressed="${s===cur}">${s}곡 ${D.T[s]}<b>${counts(s)}/20</b></button>`).join('')}
+function render(){tabs();const s=cur,p=S[s].pick,r=S[s].redo;
+$('m').innerHTML=D.L[s].map((lab,i)=>{const ch=p[i];return `<section class="sc ${ch?'done':''} ${r[i]?'redo':''}" id="r${i}"><div class="hd"><h2><span class="n">${String(i+1).padStart(2,'0')}</span>${lab}</h2><label class="rd"><input type="checkbox" data-redo="${i}" ${r[i]?'checked':''}>다시 그리기</label></div><div class="g">${[1,2,3,4].map(m=>`<label class="t"><img loading="lazy" src="img/${s}_${String(i).padStart(2,'0')}_${m-1}.jpg" alt="${i+1}번 장면 ${m}번째 그림"><input type="checkbox" data-i="${i}" data-m="${m}" ${ch===m?'checked':''}><span class="bx" data-n="${m}"></span></label>`).join('')}</div></section>`}).join('');sum()}
+function sum(){const t=SONGS.map(s=>counts(s)).reduce((a,b)=>a+b,0);$('sum').textContent=`${cur}곡 ${counts(cur)}/20 · 전체 ${t}/60`}
+function save(s){try{localStorage.setItem('amgiPicks',JSON.stringify(S))}catch(e){}
+ if(!db)return;q[s]=(q[s]||Promise.resolve()).then(()=>db.doc('picks/s'+s).set({pick:S[s].pick,redo:S[s].redo,at:new Date().toISOString()})).then(()=>{$('st').textContent='저장됨 ✓ (Claude가 바로 볼 수 있어요)'}).catch(e=>{$('st').textContent='서버 저장 실패: 결과 복사 버튼으로 보내 주세요'})}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;history.replaceState(null,'','#s'+cur);render();scrollTo(0,0)});
+$('m').addEventListener('change',e=>{const t=e.target;const s=cur;
+ if(t.dataset.redo!==undefined){const i=t.dataset.redo;if(t.checked)S[s].redo[i]=true;else delete S[s].redo[i]}
+ else{const i=t.dataset.i,m=+t.dataset.m;if(t.checked)S[s].pick[i]=m;else delete S[s].pick[i]}
+ const sec=$('r'+(t.dataset.i??t.dataset.redo));const i=t.dataset.i??t.dataset.redo;
+ sec.querySelectorAll('input[data-m]').forEach(x=>x.checked=S[s].pick[i]===+x.dataset.m);
+ sec.classList.toggle('done',!!S[s].pick[i]);sec.classList.toggle('redo',!!S[s].redo[i]);tabs();sum();save(s)});
+$('cp').addEventListener('click',async()=>{const txt=SONGS.map(s=>{const a=[];for(let i=0;i<20;i++){const v=S[s].redo[i]?'다시':(S[s].pick[i]||'-');a.push((i+1)+':'+v)}return s+'곡 '+a.join(' ')}).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('cp').textContent='복사됨!'}catch(e){$('st').textContent=txt}setTimeout(()=>$('cp').textContent='결과 복사',1500)});
+render();
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){$('st').textContent='이 기기에만 저장돼요. 다 고르면 결과 복사를 눌러 보내 주세요.';return}
+ let n=0;const tm=setTimeout(()=>{$('st').textContent='서버 연결이 늦어요. 고른 건 이 기기에 저장돼요.'},10000);
+ SONGS.forEach(s=>db.doc('picks/s'+s).get().then(d=>{if(d.exists){const v=d.data();S[s]={pick:{...(v.pick||{})},redo:{...(v.redo||{})}}}if(++n===3){clearTimeout(tm);$('st').textContent='그림을 누르면 체크돼요. 고르면 바로 저장돼요.';render()}}).catch(()=>{if(++n===3){clearTimeout(tm);$('st').textContent='서버 읽기 실패: 이 기기에 저장돼요.'}}))})();
+}</script></body></html>

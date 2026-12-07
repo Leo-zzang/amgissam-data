@@ -1,0 +1,1 @@
+while read k h; do id="${h:0:8}-${h:8:4}-${h:12:4}-${h:16:4}-${h:20:12}"; for m in 0 1 2 3; do f=mjraw/${k}_$m.png; [ -s $f ] || curl -s -f -o $f "https://cdn.midjourney.com/$id/0_$m.png" || echo "FAIL $k $m"; done; done < jobs_ts2.txt

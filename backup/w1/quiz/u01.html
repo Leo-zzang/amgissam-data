@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>암기쌤 세계사 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친근한 시험 대비 노트, 학생 손에 맞는 큰 버튼
+   IDEA: 형광펜 칠한 암기 노트 + OMR 답안지 번호
+   PICTURE: 문제 화면 자체(번호 버튼 다섯 개)가 주인공
+   COLOUR and TYPE: 흰 종이, 먹색 글씨, 베레모 빨강 + 형광 노랑 / Black Han Sans + Noto Sans KR
+   LAYOUT: 한 열, 휴대폰 기준 480px 폭, 아래쪽 고정 버튼 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16161a);--paper:light-dark(#fafaf7,#1f1f25);--ink:light-dark(#1b1b1f,#f1f0ec);
+--mute:light-dark(#62626b,#a9a8b2);--line:light-dark(#e4e3dd,#34343c);
+--red:light-dark(#d42f2a,#ff5b52);--hl:light-dark(#fff07a,#6b5f00);--ok:light-dark(#1f8a4c,#4fd389);--okbg:light-dark(#e6f6ec,#173326);--nobg:light-dark(#fdeceb,#3a1c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 170px}
+h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,8vw,42px);text-wrap:balance}
+h2{font-size:24px;margin:30px 0 10px}
+.kick{color:var(--red);font-weight:700;font-size:14px}
+.sub{color:var(--mute);font-size:15px;margin:8px 0 0}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.note h3{margin:0 0 8px;font-size:17px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0}
+.yr{font-weight:900;color:var(--red);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-top:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer;color:#fff;background:var(--red);margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+a.yt{color:var(--red);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:14px 0 18px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qn{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.qt{font-size:20px;font-weight:700;line-height:1.45;margin:8px 0 16px;text-wrap:pretty}
+.box{background:var(--paper);border-left:4px solid var(--red);padding:10px 14px;border-radius:6px;margin:-4px 0 16px;font-size:15px}
+.opt{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px;width:100%;min-height:56px;margin:8px 0;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Sans KR",sans-serif;text-align:start;cursor:pointer}
+.opt b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font-size:16px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--red);background:var(--nobg)}.opt.no b{background:var(--red);border-color:var(--red);color:#fff}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb .big{font-size:26px}.fb.ok .big{color:var(--ok)}.fb.no .big{color:var(--red)}
+.fb p{margin:6px 0 0}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+.dock .btn{max-width:524px;margin:0 auto}
+.score{font-family:"Black Han Sans",sans-serif;font-size:72px;color:var(--red);line-height:1;margin:18px 0 4px}
+.hide{display:none!important}
+.mini{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <div class="kick">중2 역사① 세계사 · Ⅴ-1 시민 혁명</div>
+  <h1>01 영국 혁명과 미국 혁명</h1>
+  <p class="sub">먼저 암기 노트를 읽고 → 문제 12개를 풀어요. 틀린 문제는 모아서 다시 풀 수 있어요.</p>
+  <p class="sub">🎵 노래로 복습: <a class="yt" href="https://youtu.be/E7xNVl2VyZo">암기쌤 노래 영상 보기</a></p>
+
+  <h2>핵심 암기 노트</h2>
+  <div class="note">
+    <h3>① 영국 혁명 — 왕보다 의회!</h3>
+    <ul class="tl">
+      <li><span class="yr">17세기</span><span>왕은 <mark>왕권신수설</mark>, 찰스 1세가 의회 동의 없이 세금</span></li>
+      <li><span class="yr">1628</span><span><mark>권리 청원</mark> — 의회 동의 없이 세금 X (왕은 서명 후 무시)</span></li>
+      <li><span class="yr">청교도<br>혁명</span><span>왕당파 vs 의회파 → <mark>크롬웰</mark>의 의회파 승리, 찰스 1세 처형, <mark>공화정</mark></span></li>
+      <li><span class="yr">크롬웰</span><span><mark>호국경</mark>, 엄격한 청교도 독재 → 죽은 뒤 <mark>왕정 복고</mark>(찰스 2세)</span></li>
+      <li><span class="yr">1688</span><span><mark>명예혁명</mark> — 피 없이 제임스 2세 몰아냄, 윌리엄과 메리 공동 왕</span></li>
+      <li><span class="yr">1689</span><span><mark>권리 장전</mark> — 의회 동의 없이 법 제정 X, 세금 X</span></li>
+      <li><span class="yr">결과</span><span><mark>입헌 군주제</mark> "왕은 군림하나 통치하지 않는다" + 다수당이 내각 구성하는 <mark>내각 책임제</mark></span></li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>② 계몽사상 — 짝 맞추기</h3>
+    <table>
+      <tr><th>사상가</th><th>핵심</th></tr>
+      <tr><td><b>로크</b></td><td><mark>사회 계약설</mark>, 정부가 잘못하면 <mark>저항권</mark></td></tr>
+      <tr><td><b>몽테스키외</b></td><td><mark>삼권 분립</mark> (입법·행정·사법)</td></tr>
+      <tr><td><b>루소</b></td><td><mark>인민 주권</mark></td></tr>
+    </table>
+  </div>
+  <div class="note">
+    <h3>③ 미국 혁명 — 대표 없이 과세 없다!</h3>
+    <ul class="tl">
+      <li><span class="yr">배경</span><span>북아메리카 <mark>13개 식민지</mark>에 영국이 세금 부과(인지세법 등) → "<mark>대표 없이 과세 없다</mark>"</span></li>
+      <li><span class="yr">1773</span><span><mark>보스턴 차 사건</mark> — 차 상자를 바다에 버림</span></li>
+      <li><span class="yr">1775</span><span>렉싱턴·콩코드 전투 → <mark>독립 전쟁</mark> 시작 (총사령관 워싱턴, 프랑스 지원)</span></li>
+      <li><span class="yr">1776</span><span><mark>독립 선언</mark>(7월 4일, 제퍼슨) — 천부 인권, 저항권</span></li>
+      <li><span class="yr">1783</span><span>요크타운 승리 후 <mark>파리 조약</mark> → 영국이 독립 인정</span></li>
+      <li><span class="yr">1787</span><span><mark>연방 헌법</mark> — 연방제, <mark>삼권 분립</mark>, 대통령제 <mark>민주 공화국</mark></span></li>
+      <li><span class="yr">1789</span><span>초대 대통령 <mark>조지 워싱턴</mark></span></li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>④ 한눈에 비교</h3>
+    <table>
+      <tr><th></th><th>영국 혁명</th><th>미국 혁명</th></tr>
+      <tr><td><b>결과</b></td><td>입헌 군주제</td><td>민주 공화정</td></tr>
+      <tr><td><b>핵심 문서</b></td><td>권리 장전(1689)</td><td>독립 선언(1776)·연방 헌법(1787)</td></tr>
+      <tr><td><b>공통점</b></td><td colspan="2">시민이 주인 되는 <mark>시민 혁명</mark></td></tr>
+    </table>
+  </div>
+  <p class="mini" id="wrongInfo"></p>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="qn"><span id="qMode">문제 풀기</span><span id="qCount"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="qt" id="qText"></div>
+  <div class="box hide" id="qBox"></div>
+  <div id="qOpts"></div>
+  <div id="qFb"></div>
+</section>
+
+<section id="result" class="hide">
+  <div class="kick">01 영국 혁명과 미국 혁명</div>
+  <div class="score" id="rScore"></div>
+  <p class="sub" id="rMsg"></p>
+</section>
+
+</div>
+
+<div class="dock"><div id="dock"></div></div>
+
+<script>
+{
+const KEY='amgi-w1-u01-wrong';
+const Q=[
+{q:'의회의 동의 없이 세금을 걷지 못하게 한 1628년 문서는?',o:['권리 청원','권리 장전','인권 선언','독립 선언','인민헌장'],a:0,e:'1628년 의회가 찰스 1세에게 낸 <b>권리 청원</b>이에요. 왕은 서명했지만 곧 무시했어요. 권리 장전은 1689년 명예혁명 뒤의 문서예요.'},
+{q:'청교도 혁명에 대한 설명으로 옳은 것은?',o:['피를 흘리지 않고 성공했다','크롬웰이 이끈 의회파가 승리했다','윌리엄과 메리가 공동 왕이 되었다','혁명의 결과 권리 장전이 승인되었다','보스턴 차 사건이 계기가 되었다'],a:1,e:'왕당파와 의회파의 내전에서 <b>크롬웰의 의회파</b>가 이기고 찰스 1세를 처형해 공화정을 세웠어요. ①③④는 명예혁명, ⑤는 미국 혁명이에요.'},
+{q:'크롬웰이 권력을 잡은 뒤의 상황으로 옳은 것은?',o:['입헌 군주제가 확립되었다','호국경이 되어 엄격한 청교도 독재를 했다','미국이 독립을 선언했다','대륙 봉쇄령을 내렸다','차티스트 운동이 일어났다'],a:1,e:'크롬웰은 <b>호국경</b>이 되어 엄격한 청교도 독재를 했어요. 그가 죽은 뒤 찰스 2세가 돌아와 <b>왕정 복고</b>가 이루어졌어요.'},
+{q:'1688년 명예혁명 직후(1689) 의회가 제출하고 왕이 승인한 문서는?',o:['권리 청원','마그나 카르타','권리 장전','인권 선언','연방 헌법'],a:2,e:'명예혁명으로 윌리엄과 메리가 왕이 되면서 <b>권리 장전</b>(1689)을 승인했어요. 의회 동의 없이 법을 만들거나 세금을 걷을 수 없게 했어요.'},
+{q:'"왕은 군림하나 통치하지 않는다"는 말과 가장 관련 깊은 정치 체제는?',o:['절대 왕정','입헌 군주제','총재 정부','대통령제 공화정','통령 정부'],a:1,e:'명예혁명 뒤 영국은 왕이 있지만 법과 의회에 따라 나라를 다스리는 <b>입헌 군주제</b>가 되었어요.'},
+{q:'계몽사상가와 주장을 바르게 연결한 것은?',o:['로크 – 저항권','몽테스키외 – 인민 주권','루소 – 삼권 분립','로크 – 삼권 분립','루소 – 왕권신수설'],a:0,e:'<b>로크</b> – 사회 계약설·저항권, <b>몽테스키외</b> – 삼권 분립, <b>루소</b> – 인민 주권. 이 짝은 꼭 외워 두세요!'},
+{q:'다음 구호가 나오게 된 배경으로 알맞은 것은?',box:'"대표 없이 과세 없다"',o:['영국이 인지세법 등으로 식민지에 세금을 부과했다','프랑스가 대륙 봉쇄령을 내렸다','영국이 곡물법을 폐지했다','찰스 1세가 의회를 해산했다','나폴레옹이 황제가 되었다'],a:0,e:'영국 의회에 대표를 보내지 못한 <b>13개 식민지</b>에 영국이 인지세법 등으로 세금을 매기자, 식민지 사람들이 반대하며 외친 구호예요.'},
+{q:'미국 혁명의 사건을 일어난 순서대로 바르게 나열한 것은?',box:'(가) 독립 선언 (나) 보스턴 차 사건 (다) 파리 조약 (라) 렉싱턴·콩코드 전투',o:['(가)→(나)→(다)→(라)','(나)→(라)→(가)→(다)','(나)→(가)→(라)→(다)','(라)→(나)→(가)→(다)','(가)→(라)→(나)→(다)'],a:1,e:'보스턴 차 사건(1773) → 렉싱턴·콩코드 전투(1775) → 독립 선언(1776) → 파리 조약(1783) 순서예요.'},
+{q:'1776년 미국 독립 선언에 대한 설명으로 옳은 것은?',o:['제퍼슨이 기초했고 천부 인권과 저항권을 담았다','크롬웰이 발표했다','영국 의회가 승인했다','입헌 군주제를 선포했다','1789년 루이 16세 때 발표되었다'],a:0,e:'7월 4일 발표된 독립 선언은 <b>제퍼슨</b>이 기초했어요. 사람은 태어날 때부터 평등하고 생명·자유·행복 추구의 권리(<b>천부 인권</b>)가 있으며, 정부가 이를 해치면 바꿀 수 있다(<b>저항권</b>)고 했어요.'},
+{q:'영국이 미국의 독립을 인정한 1783년 조약은?',o:['베스트팔렌 조약','난징 조약','파리 조약','빈 회의','권리 장전'],a:2,e:'워싱턴이 이끈 독립군이 프랑스의 도움을 받아 요크타운에서 이긴 뒤, 1783년 <b>파리 조약</b>으로 영국이 독립을 인정했어요.'},
+{q:'1787년 미국 연방 헌법의 내용으로 옳지 않은 것은?',o:['연방제를 택해 각 주의 자치를 인정했다','입법·행정·사법의 삼권 분립을 정했다','대통령제를 택했다','국왕이 다스리는 입헌 군주제를 정했다','국민이 주인인 민주 공화국을 세웠다'],a:3,e:'미국은 왕이 없는 <b>민주 공화국</b>이에요. 입헌 군주제는 영국이에요. 연방제·삼권 분립·대통령제가 미국 연방 헌법의 핵심이에요.'},
+{q:'미국의 초대 대통령은?',o:['토머스 제퍼슨','조지 워싱턴','올리버 크롬웰','에이브러햄 링컨','벤저민 프랭클린'],a:1,e:'독립 전쟁의 총사령관이었던 <b>조지 워싱턴</b>이 1789년 초대 대통령이 되었어요. 제퍼슨은 독립 선언을 기초한 사람이에요.'}
+];
+const $=id=>document.getElementById(id);
+const N='①②③④⑤';
+let wrong=[];try{wrong=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(wrong))}catch(e){}};
+let set=[],i=0,score=0,mode='all',answered=false;
+
+function show(id){for(const s of['home','quiz','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+function home(){
+  show('home');
+  $('wrongInfo').textContent=wrong.length?`지금 틀린 문제 노트에 ${wrong.length}문제가 있어요.`:'';
+  $('dock').innerHTML=`<button class="btn" id="bStart">문제 풀기 (${Q.length}문항)</button>`+
+    (wrong.length?`<button class="btn alt" id="bWrong">틀린 문제만 다시 풀기 (${wrong.length})</button>`:'');
+  $('bStart').onclick=()=>start('all');
+  if(wrong.length)$('bWrong').onclick=()=>start('wrong');
+}
+function start(m){
+  mode=m;set=m==='all'?Q.map((_,k)=>k):wrong.slice();i=0;score=0;show('quiz');
+  $('qMode').textContent=m==='all'?'문제 풀기':'틀린 문제 다시 풀기';draw();
+}
+function draw(){
+  const k=set[i],it=Q[k];answered=false;
+  $('qCount').textContent=`${i+1} / ${set.length}`;
+  $('qBar').style.width=(i/set.length*100)+'%';
+  $('qText').textContent=`${k+1}. ${it.q}`;
+  $('qBox').classList.toggle('hide',!it.box);$('qBox').textContent=it.box||'';
+  $('qOpts').innerHTML=it.o.map((t,j)=>`<button class="opt" data-j="${j}"><b>${N[j]}</b><span>${t}</span></button>`).join('');
+  $('qFb').innerHTML='';
+  $('dock').innerHTML='<button class="btn" disabled>번호를 눌러 답을 고르세요</button>';
+  for(const b of $('qOpts').children)b.onclick=()=>pick(+b.dataset.j);
+}
+function pick(j){
+  if(answered)return;answered=true;
+  const k=set[i],it=Q[k],ok=j===it.a,bs=$('qOpts').children;
+  bs[it.a].classList.add('ok');if(!ok)bs[j].classList.add('no');
+  if(ok){score++;wrong=wrong.filter(x=>x!==k)}else if(!wrong.includes(k))wrong.push(k);
+  save();
+  $('qFb').innerHTML=ok?`<div class="fb ok"><div class="big">정답! ⭕</div><p>${it.e}</p></div>`
+    :`<div class="fb no"><div class="big">아쉬워요 ❌</div><p><b>정답: ${N[it.a]} ${it.o[it.a]}</b></p><p>${it.e}</p></div>`;
+  $('qBar').style.width=((i+1)/set.length*100)+'%';
+  const last=i===set.length-1;
+  $('dock').innerHTML=`<button class="btn" id="bNext">${last?'결과 보기':'다음 문제 →'}</button>`;
+  $('bNext').onclick=()=>{if(last)result();else{i++;draw();window.scrollTo(0,0)}};
+  $('qFb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function result(){
+  show('result');
+  $('rScore').textContent=`${score} / ${set.length}`;
+  const p=score/set.length;
+  $('rMsg').textContent=(p===1?'완벽해요! 시험 준비 끝! 🎉':p>=.7?'잘했어요! 틀린 문제만 한 번 더 보면 완벽해요.':'암기 노트를 한 번 더 읽고 다시 도전해요!')+
+    (wrong.length?` 틀린 문제 노트: ${wrong.length}문제`:'');
+  $('dock').innerHTML=(wrong.length?`<button class="btn" id="bW">틀린 문제만 다시 풀기 (${wrong.length})</button>`:'')+
+    `<button class="btn alt" id="bH">암기 노트로 돌아가기</button>`;
+  if(wrong.length)$('bW').onclick=()=>start('wrong');
+  $('bH').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>

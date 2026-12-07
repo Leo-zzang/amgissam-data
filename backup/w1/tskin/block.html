@@ -1,0 +1,315 @@
+<!-- AMGISSAM HOME START -->
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>#amgi-home{--ink:#0b0f1c;--ink2:#121829;--line:rgba(214,184,120,.22);--gold:#d6b878;--gold2:#f1dca8;--cream:#f4ecdc;--mute:#a7a28f;--red:#c8463c}
+#amgi-home,#amgi-home *{box-sizing:border-box;margin:0;padding:0}
+
+#amgi-home{background:var(--ink);color:var(--cream);font-family:'Noto Sans KR',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+#amgi-home a{color:inherit;text-decoration:none}
+#amgi-home .serif{font-family:'Nanum Myeongjo',serif}
+#amgi-home .en{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.04em}
+#amgi-home .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+#amgi-home /* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s}
+#amgi-home header.solid{background:rgba(11,15,28,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#amgi-home .hd{display:flex;align-items:center;justify-content:space-between;height:74px}
+#amgi-home .logo{display:flex;align-items:center;gap:12px}
+#amgi-home .logo .mk{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Nanum Myeongjo';font-weight:800;color:var(--gold);font-size:17px}
+#amgi-home .logo b{font-family:'Nanum Myeongjo';font-weight:800;font-size:21px;letter-spacing:.06em}
+#amgi-home .logo small{display:block;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-top:-4px}
+#amgi-home nav{display:flex;gap:30px;font-size:14px;font-weight:400;letter-spacing:.04em}
+#amgi-home nav a{opacity:.82;transition:.2s}
+#amgi-home nav a:hover{opacity:1;color:var(--gold2)}
+#amgi-home nav .yt{border:1px solid var(--gold);padding:7px 16px;border-radius:30px;color:var(--gold2)}
+#amgi-home /* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+#amgi-home .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s linear}
+#amgi-home .slide.on{opacity:1;transform:scale(1)}
+#amgi-home .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,15,28,.94) 0%,rgba(11,15,28,.7) 38%,rgba(11,15,28,.1) 72%),linear-gradient(0deg,var(--ink) 0%,transparent 30%)}
+#amgi-home .hc{position:absolute;z-index:2;left:0;right:0;bottom:16vh}
+#amgi-home .eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:12px;letter-spacing:.38em;font-weight:500}
+#amgi-home .eyebrow:before{content:"";width:46px;height:1px;background:var(--gold)}
+#amgi-home .hero h1{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(40px,6vw,78px);line-height:1.22;margin:22px 0 22px;letter-spacing:-.01em}
+#amgi-home .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#amgi-home .hero p.lead{max-width:470px;color:#d9d1bf;font-size:16px}
+#amgi-home .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+#amgi-home .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:40px;font-size:15px;font-weight:500;transition:.25s}
+#amgi-home .btn.g{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407}
+#amgi-home .btn.g:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(214,184,120,.35)}
+#amgi-home .btn.o{border:1px solid rgba(244,236,220,.4)}
+#amgi-home .btn.o:hover{border-color:var(--gold);color:var(--gold2)}
+#amgi-home .dots{position:absolute;z-index:3;right:28px;bottom:16vh;display:flex;flex-direction:column;gap:10px}
+#amgi-home .dots i{width:2px;height:26px;background:rgba(244,236,220,.25);cursor:pointer;transition:.3s}
+#amgi-home .dots i.on{background:var(--gold);height:44px}
+#amgi-home .cap{position:absolute;z-index:3;right:60px;bottom:calc(16vh - 4px);text-align:right;font-size:12px;color:var(--mute);letter-spacing:.1em}
+#amgi-home .cap b{display:block;font-family:'Nanum Myeongjo';color:var(--cream);font-size:15px;letter-spacing:.02em}
+#amgi-home .scroll{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;color:var(--mute)}
+#amgi-home /* dashboard strip */
+.dash{position:relative;z-index:5;margin-top:-70px}
+#amgi-home .dg{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;border:1px solid var(--line);background:rgba(18,24,41,.88);backdrop-filter:blur(16px);border-radius:18px;overflow:hidden}
+#amgi-home .dg>div{padding:28px 30px;border-right:1px solid var(--line)}
+#amgi-home .dg>div:last-child{border:0}
+#amgi-home .lab{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:500}
+#amgi-home .big{font-family:'Nanum Myeongjo';font-weight:800;font-size:44px;line-height:1.15;margin-top:8px}
+#amgi-home .big small{font-size:16px;color:var(--mute);font-family:'Noto Sans KR';font-weight:300;margin-left:6px}
+#amgi-home .sub{font-size:13px;color:var(--mute);margin-top:4px}
+#amgi-home .sub button{background:none;border:0;color:var(--gold2);text-decoration:underline;cursor:pointer;font:inherit}
+#amgi-home .bar{height:4px;background:rgba(244,236,220,.1);border-radius:4px;margin-top:14px;overflow:hidden}
+#amgi-home .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:1s}
+#amgi-home .resume{display:flex;gap:16px;align-items:center;margin-top:12px}
+#amgi-home .resume img{width:110px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+#amgi-home .resume b{font-family:'Nanum Myeongjo';font-size:17px;display:block}
+#amgi-home /* sections */
+section{padding:120px 0 0}
+#amgi-home .sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;gap:20px}
+#amgi-home .sh h2{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.3;margin-top:10px}
+#amgi-home .sh p{color:var(--mute);font-size:14px;max-width:340px}
+#amgi-home /* episodes */
+.eps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#amgi-home .ep{position:relative;border-radius:14px;overflow:hidden;background:var(--ink2);border:1px solid var(--line);transition:.35s;cursor:pointer}
+#amgi-home .ep:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#amgi-home .ep .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+#amgi-home .ep img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+#amgi-home .ep:hover img{transform:scale(1.07)}
+#amgi-home .ep .im:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:rgba(11,15,28,.35);opacity:0;transition:.3s}
+#amgi-home .ep:hover .im:after{opacity:1}
+#amgi-home .ep .no{position:absolute;top:12px;left:14px;z-index:2;font-family:'Cormorant Garamond';font-style:italic;font-size:34px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);line-height:1}
+#amgi-home .ep .tx{padding:18px 18px 20px}
+#amgi-home .ep .u{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+#amgi-home .ep h3{font-family:'Nanum Myeongjo';font-weight:800;font-size:18px;margin:6px 0 4px;line-height:1.4}
+#amgi-home .ep p{font-size:13px;color:var(--mute)}
+#amgi-home .chk{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+#amgi-home .chk input{appearance:none;width:16px;height:16px;border:1px solid var(--gold);border-radius:4px;cursor:pointer;display:grid;place-items:center}
+#amgi-home .chk input:checked{background:var(--gold)}
+#amgi-home .chk input:checked:after{content:"✓";color:#1a1407;font-size:11px;font-weight:700}
+#amgi-home .soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:22px}
+#amgi-home .soon div{border:1px dashed var(--line);border-radius:12px;padding:16px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+#amgi-home .soon b{font-family:'Cormorant Garamond';font-style:italic;font-size:22px;color:var(--gold);line-height:1}
+#amgi-home /* daily question */
+.daily{display:grid;grid-template-columns:1fr 1.2fr;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#151c31,#0e1322)}
+#amgi-home .daily .ph{background-size:cover;background-position:center;min-height:440px;position:relative}
+#amgi-home .daily .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,#151c31)}
+#amgi-home .daily .q{padding:52px 50px}
+#amgi-home .daily h3{font-family:'Nanum Myeongjo';font-weight:800;font-size:24px;line-height:1.55;margin:14px 0 26px}
+#amgi-home .opt{display:block;width:100%;text-align:left;background:rgba(244,236,220,.04);border:1px solid var(--line);color:var(--cream);font:inherit;font-size:15px;padding:13px 18px;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.2s}
+#amgi-home .opt:hover{border-color:var(--gold)}
+#amgi-home .opt span{color:var(--gold);font-family:'Cormorant Garamond';font-style:italic;font-size:19px;margin-right:12px}
+#amgi-home .opt.ok{border-color:#6fbf8e;background:rgba(111,191,142,.12)}
+#amgi-home .opt.no{border-color:var(--red);background:rgba(200,70,60,.12)}
+#amgi-home .exp{margin-top:16px;font-size:14px;color:#d9d1bf;border-left:2px solid var(--gold);padding-left:14px;display:none}
+#amgi-home .streak{font-size:13px;color:var(--mute);margin-top:18px}
+#amgi-home .streak b{color:var(--gold2)}
+#amgi-home /* method */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+#amgi-home .st{padding:38px 34px 10px 0}
+#amgi-home .st+.st{padding-left:34px;border-left:1px solid var(--line)}
+#amgi-home .st .n{font-family:'Cormorant Garamond';font-style:italic;font-size:54px;color:var(--gold);line-height:1}
+#amgi-home .st h4{font-family:'Nanum Myeongjo';font-size:21px;margin:12px 0 8px}
+#amgi-home .st p{font-size:14px;color:var(--mute)}
+#amgi-home /* grades */
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#amgi-home .gr{border:1px solid var(--line);border-radius:14px;padding:28px 24px;transition:.3s;position:relative;overflow:hidden}
+#amgi-home .gr:hover{border-color:var(--gold);background:rgba(214,184,120,.05)}
+#amgi-home .gr .en{color:var(--gold);font-size:15px}
+#amgi-home .gr h4{font-family:'Nanum Myeongjo';font-size:26px;margin:4px 0 10px}
+#amgi-home .gr p{font-size:13px;color:var(--mute)}
+#amgi-home .gr .tag{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.2em;border:1px solid var(--gold);color:var(--gold2);padding:3px 9px;border-radius:20px}
+#amgi-home /* quote / subscribe */
+.cta{margin:130px 0 0;position:relative;border-radius:24px;overflow:hidden;min-height:380px;display:grid;place-items:center;text-align:center}
+#amgi-home .cta .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9)}
+#amgi-home .cta:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(11,15,28,.62),rgba(11,15,28,.92))}
+#amgi-home .cta>div{position:relative;z-index:2;padding:40px}
+#amgi-home .cta h2{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(26px,3.6vw,44px);line-height:1.4;margin:14px 0 28px}
+#amgi-home footer{margin-top:110px;border-top:1px solid var(--line);padding:46px 0 60px;font-size:13px;color:var(--mute)}
+#amgi-home .ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#amgi-home .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+#amgi-home .rv.in{opacity:1;transform:none}
+@media(max-width:900px){#amgi-home nav a:not(.yt){display:none}
+#amgi-home .dg{grid-template-columns:1fr}
+#amgi-home .dg>div{border-right:0;border-bottom:1px solid var(--line)}
+#amgi-home .eps{grid-template-columns:repeat(2,1fr)}
+#amgi-home .daily{grid-template-columns:1fr}
+#amgi-home .daily .ph{min-height:220px}
+#amgi-home .daily .ph:after{background:linear-gradient(0deg,#151c31,transparent 60%)}
+#amgi-home .daily .q{padding:30px 24px}
+#amgi-home .steps{grid-template-columns:1fr}
+#amgi-home .st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+#amgi-home .grades{grid-template-columns:repeat(2,1fr)}
+#amgi-home .sh{flex-direction:column;align-items:flex-start}
+#amgi-home .cap{display:none}}
+@media(max-width:520px){#amgi-home .wrap{padding:0 20px}
+#amgi-home .eps{grid-template-columns:1fr}
+#amgi-home .hero h1{font-size:38px}
+#amgi-home .big{font-size:36px}
+#amgi-home .hc{bottom:14vh}
+#amgi-home .dots{display:none}}
+html:has(body#tt-body-index){scroll-behavior:smooth;background:#0b0f1c}
+body#tt-body-index{background:#0b0f1c!important;margin:0}
+body#tt-body-index > *:not(#amgi-home):not(script):not(style){display:none!important}
+body:not(#tt-body-index) #amgi-home{display:none!important}
+#amgi-home{min-height:100vh}
+#amgi-home a{color:inherit}
+#amgi-home .blogbtn{border:1px solid rgba(244,236,220,.4)}
+</style>
+<div id="amgi-home">
+
+<header id="hd"><div class="wrap hd">
+  <a class="logo" href="#"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></a>
+  <nav><a href="#now">이번 시험</a><a href="#daily">오늘의 한 문제</a><a href="#method">공부법</a><a href="#grades">학년별</a><a href="/category">블로그 글</a><a class="yt" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A" target="_blank">YouTube ↗</a></nav>
+</div></header>
+
+<div class="hero" id="hero">
+  <div class="slide" style="background-image:url(./images/hero1.webp)" data-t="시간을 여행하는 암기송" data-s="노래로 떠나는 역사 여행"></div>
+  <div class="slide" style="background-image:url(./images/hero2.webp)" data-t="산업 혁명의 증기 기관차" data-s="중2 세계사 · 03"></div>
+  <div class="slide" style="background-image:url(./images/hero3.webp)" data-t="구름 위의 모래시계" data-s="한 번 들으면 오래 기억나는 역사"></div>
+  <div class="hc wrap">
+    <div class="eyebrow">MEMORIZE · WITH · MUSIC</div>
+    <h1>한 번 들으면<br><em>시험장까지</em> 기억나는 역사</h1>
+    <p class="lead">교과서 단원을 노래 한 곡에 담았습니다. 듣고, 따라 부르고, 문제로 확인하세요. 외우는 시간이 즐거워집니다.</p>
+    <div class="btns"><a class="btn g" href="#now">▶ 이번 시험 노래 듣기</a><a class="btn o" href="#daily">오늘의 한 문제 풀기</a></div>
+  </div>
+  <div class="cap" id="cap"><b></b><span></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="scroll">SCROLL</div>
+</div>
+
+<div class="dash wrap"><div class="dg rv">
+  <div>
+    <div class="lab">기말고사까지</div>
+    <div class="big" id="dd">D-?</div>
+    <div class="sub" id="ddsub">우리 학교 시험 날짜를 <button id="setd">설정하기</button></div>
+  </div>
+  <div>
+    <div class="lab">내 암기 진도</div>
+    <div class="big"><span id="pc">0</span><small>/ 17곡</small></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="sub">노래 카드의 '다 외웠어요'를 체크하세요</div>
+  </div>
+  <div>
+    <div class="lab">이어서 보기</div>
+    <div class="resume" id="resume"><img src="./images/w1_01_05.jpg" alt=""><div><b>영국 혁명과 미국 혁명</b><span class="sub">첫 곡부터 시작해 보세요</span></div></div>
+  </div>
+</div></div>
+
+<section id="now"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">THIS EXAM</div><h2>중2 역사 ① 세계사<br>2학기 암기송</h2></div><p>시험 범위 순서대로 올라옵니다. 한 곡에 3분 남짓, 등굣길에 한 곡씩 들어 보세요.</p></div>
+  <div class="eps" id="eps"></div>
+  <div class="soon rv" id="soon"></div>
+</div></section>
+
+<section id="daily"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">DAILY QUESTION</div><h2>오늘의 한 문제</h2></div><p>매일 새로운 문제가 나옵니다. 하루 한 문제씩, 연속 기록을 이어 가 보세요.</p></div>
+  <div class="daily rv">
+    <div class="ph" id="qph"></div>
+    <div class="q">
+      <div class="lab" id="qno">TODAY</div>
+      <h3 id="qq"></h3>
+      <div id="qo"></div>
+      <div class="exp" id="qe"></div>
+      <div class="streak">연속 정답 <b id="sk">0</b>일 · 내일 또 만나요</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">HOW TO STUDY</div><h2>암기쌤 3단계 공부법</h2></div></div>
+  <div class="steps rv">
+    <div class="st"><div class="n">i.</div><h4>노래로 흐름 잡기</h4><p>장면 그림과 함께 노래를 들으며 사건의 순서와 인물을 머릿속에 그립니다.</p></div>
+    <div class="st"><div class="n">ii.</div><h4>암기 노트로 다지기</h4><p>노래에 다 담지 못한 연도, 원인과 결과를 필기 노트로 꼼꼼히 정리합니다.</p></div>
+    <div class="st"><div class="n">iii.</div><h4>문제로 확인하기</h4><p>휴대폰으로 한 문제씩 풀고, 틀린 문제만 모아 다시 풀어 완벽하게 만듭니다.</p></div>
+  </div>
+</div></section>
+
+<section id="grades"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">BY GRADE</div><h2>학년별 자료실</h2></div></div>
+  <div class="grades rv">
+    <a class="gr" href="#"><div class="en">Middle 1</div><h4>중1</h4><p>사회 · 역사 기초</p></a>
+    <a class="gr" href="#now"><span class="tag">NOW</span><div class="en">Middle 2</div><h4>중2</h4><p>역사 ① 세계사</p></a>
+    <a class="gr" href="#"><div class="en">Middle 3</div><h4>중3</h4><p>역사 ② 한국사</p></a>
+    <a class="gr" href="#"><div class="en">High 1</div><h4>고1</h4><p>한국사 · 문제 풀이</p></a>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="cta rv">
+  <div class="bg" style="background-image:url(./images/w1_04_19.jpg)"></div>
+  <div><div class="eyebrow" style="justify-content:center">NEW SONGS EVERY WEEK</div>
+  <h2>새 암기송이 나오면<br>가장 먼저 들어 보세요</h2>
+  <a class="btn g" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A?sub_confirmation=1" target="_blank">YouTube 구독하기</a></div>
+</div></div>
+
+<footer><div class="wrap ft">
+  <div><div class="logo"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></div><p style="margin-top:14px">노래로 외우는 역사 · amgissam.com</p></div>
+  <div style="text-align:right">© 2026 암기쌤<br>YouTube @암기쌤</div>
+</div></footer>
+
+
+</div>
+<script>(function(){if(document.body.id!=="tt-body-index")return;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* hero slider */
+const sl=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),cap=document.getElementById('cap');let si=0,tm;
+sl.forEach((s,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){sl[si].classList.remove('on');dots.children[si].classList.remove('on');si=i;sl[si].classList.add('on');dots.children[si].classList.add('on');cap.querySelector('b').textContent=sl[si].dataset.t;cap.querySelector('span').textContent=sl[si].dataset.s;clearTimeout(tm);tm=setTimeout(()=>go((si+1)%sl.length),6500)}
+go(0);
+addEventListener('scroll',()=>document.getElementById('hd').classList.toggle('solid',scrollY>40));
+
+/* episodes */
+const EP=[
+ {n:'01',u:'Ⅴ-1',t:'영국 혁명과 미국 혁명',d:'권리 장전부터 독립 선언까지',img:'./images/w1_01_05.jpg',url:'https://youtu.be/E7xNVl2VyZo'},
+ {n:'02',u:'Ⅴ-1',t:'프랑스 혁명과 나폴레옹',d:'바스티유부터 워털루까지',img:'./images/w1_02_03.jpg',url:'https://youtu.be/Pit-D2CcVu4'},
+ {n:'03',u:'Ⅴ-2',t:'산업 혁명과 사회 변화',d:'와트의 증기 기관과 노동 문제',img:'./images/w1_03_08.jpg',url:'https://youtu.be/1Pz5JOGx_6w'},
+ {n:'04',u:'Ⅴ-2',t:'국민 국가의 발전',d:'이탈리아·독일 통일, 남북 전쟁',img:'./images/w1_04_05.jpg',url:'https://youtu.be/qHH29FhrRek'}];
+const done=LS.get('amgi-done',{});
+const eps=document.getElementById('eps');
+EP.forEach((e,i)=>{const a=document.createElement('div');a.className='ep rv';a.style.transitionDelay=(i*.08)+'s';
+ a.innerHTML=`<div class="im"><span class="no">${e.n}</span><img src="${e.img}" alt=""></div><div class="tx"><div class="u">${e.u} · SONG ${e.n}</div><h3>${e.t}</h3><p>${e.d}</p><label class="chk"><input type="checkbox" ${done[e.n]?'checked':''}> 다 외웠어요</label></div>`;
+ a.querySelector('.im').onclick=a.querySelector('h3').onclick=()=>{LS.set('amgi-last',e.n);window.open(e.url,'_blank');resume()};
+ a.querySelector('input').onchange=ev=>{done[e.n]=ev.target.checked;LS.set('amgi-done',done);prog()};
+ eps.appendChild(a)});
+const soon=document.getElementById('soon');for(let n=5;n<=17;n++){soon.innerHTML+=`<div><span>곧 공개</span><b>${String(n).padStart(2,'0')}</b></div>`}
+function prog(){const c=Object.values(done).filter(Boolean).length;document.getElementById('pc').textContent=c;document.getElementById('pb').style.width=(c/17*100)+'%'}
+function resume(){const n=LS.get('amgi-last',null);if(!n)return;const i=EP.findIndex(e=>e.n===n);const e=EP[Math.min(i+1,EP.length-1)];const r=document.getElementById('resume');
+ r.innerHTML=`<img src="${e.img}" alt=""><div><b>${e.n} · ${e.t}</b><span class="sub">${i+1<EP.length?'다음 곡으로 이어 가기':'다시 듣기'}</span></div>`;r.style.cursor='pointer';r.onclick=()=>{LS.set('amgi-last',e.n);window.open(e.url,'_blank');resume()}}
+prog();resume();
+
+/* d-day */
+function dday(){const d=LS.get('amgi-exam',null),el=document.getElementById('dd'),sub=document.getElementById('ddsub');
+ if(!d){el.textContent='D-?';return}
+ const t=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const k=Math.round((t-n)/864e5);
+ el.textContent=k>0?'D-'+k:(k===0?'D-DAY':'D+'+(-k));
+ sub.innerHTML=`${d.replace(/-/g,'.')} 시험 · <button id="setd">날짜 바꾸기</button>`;document.getElementById('setd').onclick=setD}
+function setD(){const sub=document.getElementById('ddsub');sub.innerHTML='<input type="date" id="din" style="background:transparent;border:1px solid var(--gold);color:var(--cream);border-radius:6px;padding:3px 6px;font:inherit;color-scheme:dark"> <button id="dok">저장</button>';
+ document.getElementById('dok').onclick=()=>{const v=document.getElementById('din').value;if(v){LS.set('amgi-exam',v)}dday();if(!v)sub.innerHTML='우리 학교 시험 날짜를 <button id="setd">설정하기</button>',document.getElementById('setd').onclick=setD}}
+document.getElementById('setd').onclick=setD;dday();
+
+/* daily question */
+const Q=[
+ ['명예혁명 직후 의회가 제출하고 국왕이 승인한 문서로, 입헌 군주제의 기틀이 된 것은?',['권리 장전','권리 청원','대헌장','인권 선언'],'1689년 권리 장전으로 의회의 동의 없이 법을 만들거나 세금을 거둘 수 없게 되었습니다.','./images/w1_01_00.jpg'],
+ ['1776년 아메리카 13개 식민지 대표들이 발표한 문서는?',['독립 선언','권리 장전','인권 선언','노예 해방 선언'],'토머스 제퍼슨이 초안을 쓴 독립 선언으로, 인간의 자유와 평등, 저항권을 밝혔습니다.','./images/w1_01_05.jpg'],
+ ['1789년 7월 14일, 파리 시민들이 습격하면서 프랑스 혁명이 본격적으로 시작된 곳은?',['바스티유 감옥','베르사유 궁전','테니스 코트','튀일리 궁전'],'바스티유 감옥 습격은 프랑스 혁명의 상징적 사건입니다.','./images/w1_02_03.jpg'],
+ ['나폴레옹이 영국에 타격을 주기 위해 유럽 대륙과 영국의 무역을 막은 정책은?',['대륙 봉쇄령','곡물법','항해법','인클로저 운동'],'대륙 봉쇄령(1806)은 오히려 러시아의 반발을 불러 러시아 원정으로 이어졌습니다.','./images/w1_02_12.jpg'],
+ ['증기 기관을 개량하여 산업 혁명에 큰 동력을 제공한 인물은?',['제임스 와트','스티븐슨','아크라이트','풀턴'],'와트가 개량한 증기 기관은 공장과 교통의 동력원이 되었습니다.','./images/w1_03_08.jpg'],
+ ['산업 혁명기 일자리를 잃은 노동자들이 기계를 부순 운동은?',['러다이트 운동','차티스트 운동','인클로저 운동','계몽 운동'],'러다이트 운동은 기계가 일자리를 빼앗는다고 여긴 노동자들의 기계 파괴 운동입니다.','./images/w1_03_17.jpg'],
+ ['"철혈 정책"을 내세워 독일 통일을 이끈 프로이센의 재상은?',['비스마르크','메테르니히','카보우르','가리발디'],'비스마르크는 군비 확장을 통해 전쟁에서 승리하고 1871년 독일 제국을 세웠습니다.','./images/w1_04_12.jpg'],
+ ['붉은 셔츠단을 이끌고 남부 이탈리아를 점령해 이탈리아 통일에 기여한 인물은?',['가리발디','카보우르','마치니','비스마르크'],'가리발디는 점령한 남부를 사르데냐 왕국에 바쳐 통일에 기여했습니다.','./images/w1_04_05.jpg'],
+ ['미국 남북 전쟁 중 링컨 대통령이 발표한 것은?',['노예 해방 선언','독립 선언','먼로 선언','권리 장전'],'링컨은 1863년 노예 해방 선언을 발표했고, 북부가 승리하며 노예제가 폐지되었습니다.','./images/w1_04_19.jpg'],
+ ['나폴레옹 몰락 후 메테르니히의 주도로 유럽을 혁명 이전으로 되돌리려 한 회의는?',['빈 회의','파리 강화 회의','베를린 회의','국민 공회'],'빈 회의(1814~1815)는 보수적인 빈 체제를 만들었습니다.','./images/w1_03_00.jpg']];
+const day=Math.floor((Date.now()+9*3600e3)/864e5),qi=day%Q.length,q=Q[qi];
+document.getElementById('qph').style.backgroundImage=`url(${q[3]})`;
+document.getElementById('qno').textContent='TODAY · No.'+String(day%1000).padStart(3,'0');
+document.getElementById('qq').textContent=q[0];
+const ord=[0,1,2,3].sort((a,b)=>((a*7+day)%5)-((b*7+day)%5));
+const qo=document.getElementById('qo'),st=LS.get('amgi-q',{last:-1,streak:0,ans:null});
+document.getElementById('sk').textContent=st.streak;
+ord.forEach((oi,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span>${'abcd'[k]}.</span>${q[1][oi]}`;b.dataset.oi=oi;b.onclick=()=>answer(oi);qo.appendChild(b)});
+function answer(oi,silent){if(qo.dataset.done)return;qo.dataset.done=1;
+ [...qo.children].forEach(b=>{if(+b.dataset.oi===0)b.classList.add('ok');else if(+b.dataset.oi===oi)b.classList.add('no')});
+ const e=document.getElementById('qe');e.style.display='block';e.innerHTML=(oi===0?'<b>정답입니다!</b> ':'<b>아쉬워요.</b> 정답은 '+q[1][0]+'. ')+q[2];
+ if(!silent){st.streak=oi===0?(st.last===day-1||st.last===day?st.streak+(st.last===day?0:1):1):0;st.last=day;st.ans=oi;LS.set('amgi-q',st);document.getElementById('sk').textContent=st.streak}}
+if(st.last===day&&st.ans!=null)answer(st.ans,true);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();</script>
+<!-- AMGISSAM HOME END -->

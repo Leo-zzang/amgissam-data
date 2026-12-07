@@ -1,0 +1,1064 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body id="tt-body-index"><!-- AMGISSAM HOME START -->
+<link href="https://fonts.googleapis.com/css2?family=Dokdo&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>#amgi-home{--ink:#0b0f1c;--ink2:#121829;--line:rgba(214,184,120,.22);--gold:#d6b878;--gold2:#f1dca8;--cream:#f4ecdc;--mute:#a7a28f;--red:#c8463c}
+#amgi-home,#amgi-home *{box-sizing:border-box;margin:0;padding:0}
+
+#amgi-home{background:var(--ink);color:var(--cream);font-family:'Noto Sans KR',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+#amgi-home a{color:inherit;text-decoration:none}
+#amgi-home .serif{font-family:'Nanum Myeongjo',serif}
+#amgi-home .en{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.04em}
+#amgi-home .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+#amgi-home /* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s}
+#amgi-home header.solid{background:rgba(11,15,28,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#amgi-home .hd{display:flex;align-items:center;justify-content:space-between;height:74px}
+#amgi-home .logo{display:flex;align-items:center;gap:12px}
+#amgi-home .logo .mk{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Nanum Myeongjo';font-weight:800;color:var(--gold);font-size:17px}
+#amgi-home .logo b{font-family:'Nanum Myeongjo';font-weight:800;font-size:21px;letter-spacing:.06em}
+#amgi-home .logo small{display:block;font-size:10px;letter-spacing:.32em;color:var(--gold);margin-top:-4px}
+#amgi-home nav{display:flex;gap:30px;font-size:14px;font-weight:400;letter-spacing:.04em}
+#amgi-home nav a{opacity:.82;transition:.2s}
+#amgi-home nav a:hover{opacity:1;color:var(--gold2)}
+#amgi-home nav .yt{border:1px solid var(--gold);padding:7px 16px;border-radius:30px;color:var(--gold2)}
+#amgi-home /* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+#amgi-home .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s linear}
+#amgi-home .slide.on{opacity:1;transform:scale(1)}
+#amgi-home .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,15,28,.94) 0%,rgba(11,15,28,.7) 38%,rgba(11,15,28,.1) 72%),linear-gradient(0deg,var(--ink) 0%,transparent 30%)}
+#amgi-home .hc{position:absolute;z-index:2;left:0;right:0;bottom:16vh}
+#amgi-home .eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:12px;letter-spacing:.38em;font-weight:500}
+#amgi-home .eyebrow:before{content:"";width:46px;height:1px;background:var(--gold)}
+#amgi-home .hero h1{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(40px,6vw,78px);line-height:1.22;margin:22px 0 22px;letter-spacing:-.01em}
+#amgi-home .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#amgi-home .hero p.lead{max-width:470px;color:#d9d1bf;font-size:16px}
+#amgi-home .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+#amgi-home .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:40px;font-size:15px;font-weight:500;transition:.25s}
+#amgi-home .btn.g{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407}
+#amgi-home .btn.g:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(214,184,120,.35)}
+#amgi-home .btn.o{border:1px solid rgba(244,236,220,.4)}
+#amgi-home .btn.o:hover{border-color:var(--gold);color:var(--gold2)}
+#amgi-home .dots{position:absolute;z-index:3;right:28px;bottom:16vh;display:flex;flex-direction:column;gap:10px}
+#amgi-home .dots i{width:2px;height:26px;background:rgba(244,236,220,.25);cursor:pointer;transition:.3s}
+#amgi-home .dots i.on{background:var(--gold);height:44px}
+#amgi-home .cap{position:absolute;z-index:3;right:60px;bottom:calc(16vh - 4px);text-align:right;font-size:12px;color:var(--mute);letter-spacing:.1em}
+#amgi-home .cap b{display:block;font-family:'Nanum Myeongjo';color:var(--cream);font-size:15px;letter-spacing:.02em}
+#amgi-home .scroll{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font-size:10px;letter-spacing:.4em;color:var(--mute)}
+#amgi-home /* dashboard strip */
+.dash{position:relative;z-index:5;margin-top:-70px}
+#amgi-home .dg{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;border:1px solid var(--line);background:rgba(18,24,41,.88);backdrop-filter:blur(16px);border-radius:18px;overflow:hidden}
+#amgi-home .dg>div{padding:28px 30px;border-right:1px solid var(--line)}
+#amgi-home .dg>div:last-child{border:0}
+#amgi-home .lab{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:500}
+#amgi-home .big{font-family:'Nanum Myeongjo';font-weight:800;font-size:44px;line-height:1.15;margin-top:8px}
+#amgi-home .big small{font-size:16px;color:var(--mute);font-family:'Noto Sans KR';font-weight:300;margin-left:6px}
+#amgi-home .sub{font-size:13px;color:var(--mute);margin-top:4px}
+#amgi-home .sub button{background:none;border:0;color:var(--gold2);text-decoration:underline;cursor:pointer;font:inherit}
+#amgi-home .bar{height:4px;background:rgba(244,236,220,.1);border-radius:4px;margin-top:14px;overflow:hidden}
+#amgi-home .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:1s}
+#amgi-home .resume{display:flex;gap:16px;align-items:center;margin-top:12px}
+#amgi-home .resume img{width:110px;height:62px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+#amgi-home .resume b{font-family:'Nanum Myeongjo';font-size:17px;display:block}
+#amgi-home /* sections */
+section{padding:120px 0 0}
+#amgi-home .sh{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;gap:20px}
+#amgi-home .sh h2{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.3;margin-top:10px}
+#amgi-home .sh p{color:var(--mute);font-size:14px;max-width:340px}
+#amgi-home /* episodes */
+.eps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#amgi-home .ep{position:relative;border-radius:14px;overflow:hidden;background:var(--ink2);border:1px solid var(--line);transition:.35s;cursor:pointer}
+#amgi-home .ep:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#amgi-home .ep .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+#amgi-home .ep img{width:100%;height:100%;object-fit:cover;transition:1.2s}
+#amgi-home .ep:hover img{transform:scale(1.07)}
+#amgi-home .ep .im:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:rgba(11,15,28,.35);opacity:0;transition:.3s}
+#amgi-home .ep:hover .im:after{opacity:1}
+#amgi-home .ep .no{position:absolute;top:12px;left:14px;z-index:2;font-family:'Cormorant Garamond';font-style:italic;font-size:34px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);line-height:1}
+#amgi-home .ep .tx{padding:18px 18px 20px}
+#amgi-home .ep .u{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+#amgi-home .ep h3{font-family:'Nanum Myeongjo';font-weight:800;font-size:18px;margin:6px 0 4px;line-height:1.4}
+#amgi-home .ep p{font-size:13px;color:var(--mute)}
+#amgi-home .chk{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+#amgi-home .chk input{appearance:none;width:16px;height:16px;border:1px solid var(--gold);border-radius:4px;cursor:pointer;display:grid;place-items:center}
+#amgi-home .chk input:checked{background:var(--gold)}
+#amgi-home .chk input:checked:after{content:"✓";color:#1a1407;font-size:11px;font-weight:700}
+#amgi-home .soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:22px}
+#amgi-home .soon div{border:1px dashed var(--line);border-radius:12px;padding:16px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+#amgi-home .soon b{font-family:'Cormorant Garamond';font-style:italic;font-size:22px;color:var(--gold);line-height:1}
+#amgi-home /* daily question */
+.daily{display:grid;grid-template-columns:1fr 1.2fr;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#151c31,#0e1322)}
+#amgi-home .daily .ph{background-size:cover;background-position:center;min-height:440px;position:relative}
+#amgi-home .daily .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,#151c31)}
+#amgi-home .daily .q{padding:52px 50px}
+#amgi-home .daily h3{font-family:'Nanum Myeongjo';font-weight:800;font-size:24px;line-height:1.55;margin:14px 0 26px}
+#amgi-home .opt{display:block;width:100%;text-align:left;background:rgba(244,236,220,.04);border:1px solid var(--line);color:var(--cream);font:inherit;font-size:15px;padding:13px 18px;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.2s}
+#amgi-home .opt:hover{border-color:var(--gold)}
+#amgi-home .opt span{color:var(--gold);font-family:'Cormorant Garamond';font-style:italic;font-size:19px;margin-right:12px}
+#amgi-home .opt.ok{border-color:#6fbf8e;background:rgba(111,191,142,.12)}
+#amgi-home .opt.no{border-color:var(--red);background:rgba(200,70,60,.12)}
+#amgi-home .qopts .opt{padding:8px 14px!important;margin-bottom:5px!important;font-size:14.5px!important;line-height:1.35!important;border-radius:10px!important}
+#amgi-home .qopts .opt span{font-size:16px!important;margin-right:8px!important}
+#amgi-home .qcard h3{margin:8px 0 10px!important;font-size:17px!important;line-height:1.45!important}
+#amgi-home .exp{margin-top:8px!important;font-size:13.5px!important}
+#amgi-home #qnext{position:sticky;bottom:12px;z-index:5;display:block;width:100%;margin-top:10px;padding:14px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#amgi-home #qnext[hidden]{display:none}
+@media(max-width:700px){#amgi-home .modes button{white-space:nowrap!important;font-size:12.5px!important;padding:13px 2px!important;letter-spacing:-.03em}}
+#amgi-home #exams em{display:none!important}
+@media(max-width:700px){#amgi-home #hd{display:none!important}#amgi-home .wrap{padding:0 8px!important}#amgi-home .qcard{padding:14px 10px 16px!important;border-radius:12px!important}}
+@media(max-width:700px){#amgi-home .qopts .opt{padding:8px 12px!important;font-size:14px!important}}
+#amgi-home .exp{margin-top:16px;font-size:14px;color:#d9d1bf;border-left:2px solid var(--gold);padding-left:14px;display:none}
+#amgi-home .streak{font-size:13px;color:var(--mute);margin-top:18px}
+#amgi-home .streak b{color:var(--gold2)}
+#amgi-home /* method */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+#amgi-home .st{padding:38px 34px 10px 0}
+#amgi-home .st+.st{padding-left:34px;border-left:1px solid var(--line)}
+#amgi-home .st .n{font-family:'Cormorant Garamond';font-style:italic;font-size:54px;color:var(--gold);line-height:1}
+#amgi-home .st h4{font-family:'Nanum Myeongjo';font-size:21px;margin:12px 0 8px}
+#amgi-home .st p{font-size:14px;color:var(--mute)}
+#amgi-home /* grades */
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#amgi-home .gr{border:1px solid var(--line);border-radius:14px;padding:28px 24px;transition:.3s;position:relative;overflow:hidden}
+#amgi-home .gr:hover{border-color:var(--gold);background:rgba(214,184,120,.05)}
+#amgi-home .gr .en{color:var(--gold);font-size:15px}
+#amgi-home .gr h4{font-family:'Nanum Myeongjo';font-size:26px;margin:4px 0 10px}
+#amgi-home .gr p{font-size:13px;color:var(--mute)}
+#amgi-home .gr .tag{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.2em;border:1px solid var(--gold);color:var(--gold2);padding:3px 9px;border-radius:20px}
+#amgi-home /* quote / subscribe */
+.cta{margin:130px 0 0;position:relative;border-radius:24px;overflow:hidden;min-height:380px;display:grid;place-items:center;text-align:center}
+#amgi-home .cta .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.9)}
+#amgi-home .cta:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(11,15,28,.62),rgba(11,15,28,.92))}
+#amgi-home .cta>div{position:relative;z-index:2;padding:40px}
+#amgi-home .cta h2{font-family:'Nanum Myeongjo';font-weight:800;font-size:clamp(26px,3.6vw,44px);line-height:1.4;margin:14px 0 28px}
+#amgi-home footer{margin-top:110px;border-top:1px solid var(--line);padding:46px 0 60px;font-size:13px;color:var(--mute)}
+#amgi-home .ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#amgi-home .rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+#amgi-home .rv.in{opacity:1;transform:none}
+@media(max-width:900px){#amgi-home nav a:not(.yt){display:none}
+#amgi-home .dg{grid-template-columns:1fr}
+#amgi-home .dg>div{border-right:0;border-bottom:1px solid var(--line)}
+#amgi-home .eps{grid-template-columns:repeat(2,1fr)}
+#amgi-home .daily{grid-template-columns:1fr}
+#amgi-home .daily .ph{min-height:220px}
+#amgi-home .daily .ph:after{background:linear-gradient(0deg,#151c31,transparent 60%)}
+#amgi-home .daily .q{padding:30px 24px}
+#amgi-home .steps{grid-template-columns:1fr}
+#amgi-home .st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+#amgi-home .grades{grid-template-columns:repeat(2,1fr)}
+#amgi-home .sh{flex-direction:column;align-items:flex-start}
+#amgi-home .cap{display:none}}
+@media(max-width:520px){#amgi-home .wrap{padding:0 20px}
+#amgi-home .eps{grid-template-columns:1fr}
+#amgi-home .hero h1{font-size:38px}
+#amgi-home .big{font-size:36px}
+#amgi-home .hc{bottom:14vh}
+#amgi-home .dots{display:none}}
+html:has(body#tt-body-index){scroll-behavior:smooth;background:#0b0f1c}
+body#tt-body-index{background:#0b0f1c!important;margin:0}
+body#tt-body-index > *:not(#amgi-home):not(script):not(style){display:none!important}
+body:not(#tt-body-index) #amgi-home{display:none!important}
+#amgi-home{min-height:100vh}
+#amgi-home a{color:inherit}
+#amgi-home .blogbtn{border:1px solid rgba(244,236,220,.4)}
+#amgi-home .hg-lab{margin-top:30px;font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:500}
+#amgi-home .hgrade{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+#amgi-home .hgrade button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:150px;padding:14px 20px;border-radius:16px;border:1px solid rgba(241,220,168,.45);background:rgba(11,15,28,.55);backdrop-filter:blur(10px);color:var(--cream);font:inherit;cursor:pointer;text-align:left;transition:.25s}
+#amgi-home .hgrade button i{font-style:normal;font-size:12px;color:var(--gold);letter-spacing:.08em;font-weight:500}
+#amgi-home .hgrade button b{font-family:'Nanum Myeongjo';font-weight:800;font-size:18px}
+#amgi-home .hgrade button:hover,#amgi-home .hgrade button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407;border-color:transparent;transform:translateY(-2px)}
+#amgi-home .hgrade button:hover i,#amgi-home .hgrade button.on i{color:#5a4519}
+#amgi-home .hgrade button.soon{opacity:.45;cursor:default;transform:none;background:rgba(11,15,28,.4);color:var(--cream)}
+#amgi-home .gpill{margin-right:auto;margin-left:22px;background:rgba(214,184,120,.12);border:1px solid var(--gold);color:var(--gold2);font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:30px;cursor:pointer}
+#amgi-home .chg{background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;cursor:pointer}
+#amgi-home .tabs{display:flex;gap:8px;margin:-20px 0 26px}
+#amgi-home .tabs button{font:inherit;font-size:14px;padding:9px 18px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+#amgi-home .tabs button.on{background:var(--gold);color:#1a1407;border-color:var(--gold);font-weight:500}
+#amgi-home .ni{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#2a3352,#121829 70%);color:var(--gold2)}
+#amgi-home .ni b{font-family:'Cormorant Garamond';font-style:italic;font-size:54px;font-weight:500;line-height:1}
+#amgi-home .ni span{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+#amgi-home .ni.sm{width:110px;height:62px;border-radius:8px;border:1px solid var(--line);flex:none}
+#amgi-home .ni.sm b{font-size:28px}
+#amgi-home .ep .im:has(.ni) .no{display:none}
+#amgi-home .resume{cursor:pointer}
+#amgi-home #din{background:transparent;border:1px solid var(--gold);color:var(--cream);border-radius:6px;padding:6px 8px;font:inherit;color-scheme:dark}
+#amgi-home .gr{cursor:pointer}
+#amgi-home .gr.me{border-color:var(--gold);background:rgba(214,184,120,.08)}
+#amgi-home .gr.off{opacity:.45;cursor:default}
+/* grade picker */
+#amgi-home #gsel{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,10,20,.82);backdrop-filter:blur(14px)}
+#amgi-home #gsel.on{display:flex}
+#amgi-home .gbox{width:100%;max-width:560px;text-align:center;background:linear-gradient(160deg,#18203a,#0e1322);border:1px solid var(--line);border-radius:24px;padding:34px 26px 22px}
+#amgi-home .gbox .logo{justify-content:center;margin-bottom:22px}
+#amgi-home .gbox h2{font-family:'Nanum Myeongjo';font-weight:800;font-size:28px}
+#amgi-home .gbox p{color:var(--mute);font-size:14px;margin:6px 0 22px}
+#amgi-home .gbox p b{color:var(--gold2);font-weight:500}
+#amgi-home .gbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#amgi-home .gbtns.one{grid-template-columns:1fr}
+#amgi-home .gbtns button{display:flex;flex-direction:column;gap:2px;padding:18px 16px;min-height:96px;justify-content:center;border-radius:16px;border:1px solid var(--line);background:rgba(244,236,220,.04);color:var(--cream);font:inherit;cursor:pointer;transition:.2s}
+#amgi-home .gbtns button:hover{border-color:var(--gold);background:rgba(214,184,120,.1)}
+#amgi-home .gbtns i{font-family:'Cormorant Garamond';color:var(--gold);font-size:15px}
+#amgi-home .gbtns b{font-family:'Nanum Myeongjo';font-size:24px;font-weight:800}
+#amgi-home .gbtns span{font-size:12px;color:var(--mute)}
+#amgi-home .gbtns .soon{opacity:.5}
+#amgi-home .gsl{margin-top:16px;background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+html.amgi-lock,html.amgi-lock body{overflow:hidden}
+/* mobile tab bar */
+#amgi-home #tbar{display:none}
+@media(max-width:900px){
+#amgi-home #tbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(11,15,28,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#amgi-home #tbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);padding:4px 0;min-height:48px;justify-content:center}
+#amgi-home #tbar a.on{color:var(--gold2)}
+#amgi-home #tbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#amgi-home footer{padding-bottom:110px}
+#amgi-home .hd{height:62px}
+#amgi-home .logo .mk{width:34px;height:34px;font-size:15px}
+#amgi-home .logo b{font-size:18px}
+#amgi-home .gpill{margin-left:12px}
+#amgi-home nav{gap:0}
+#amgi-home nav .yt{padding:6px 12px;font-size:12px}
+#amgi-home section{padding-top:72px}
+#amgi-home .sh{margin-bottom:26px}
+#amgi-home .tabs{margin:-6px 0 20px}
+#amgi-home .tabs button{flex:1;padding:11px 8px}
+#amgi-home .eps{grid-template-columns:1fr;gap:12px}
+#amgi-home .ep{display:grid;grid-template-columns:128px 1fr;align-items:stretch}
+#amgi-home .ep:hover{transform:none}
+#amgi-home .ep .im{aspect-ratio:auto;min-height:100%}
+#amgi-home .ep .im:after{opacity:1;font-size:16px;background:rgba(11,15,28,.25)}
+#amgi-home .ep .no{font-size:24px;top:8px;left:10px}
+#amgi-home .ni b{font-size:38px}
+#amgi-home .ep .tx{padding:12px 14px}
+#amgi-home .ep h3{font-size:16px;margin:2px 0}
+#amgi-home .ep p{font-size:12px}
+#amgi-home .chk{margin-top:8px;padding-top:8px;font-size:13px;min-height:32px}
+#amgi-home .chk input{width:20px;height:20px}
+#amgi-home .dash{margin-top:-40px}
+#amgi-home .dg>div{padding:20px 22px}
+#amgi-home .big{font-size:34px}
+#amgi-home .daily .q{padding:24px 20px 28px}
+#amgi-home .daily h3{font-size:19px;margin:10px 0 18px}
+#amgi-home .opt{padding:15px 16px;font-size:15px}
+#amgi-home .st{padding:26px 0 18px}
+#amgi-home .cta{margin-top:80px;min-height:300px}
+}
+@media(max-width:520px){
+#amgi-home .hero{height:auto;min-height:100svh}
+#amgi-home .hero:after{background:linear-gradient(0deg,rgba(11,15,28,.97) 0%,rgba(11,15,28,.82) 45%,rgba(11,15,28,.25) 80%)}
+#amgi-home .hc{position:relative;bottom:auto;padding-top:30svh;padding-bottom:96px}
+#amgi-home .hero h1{font-size:34px;margin:14px 0 12px}
+#amgi-home .hero p.lead{font-size:14.5px}
+#amgi-home .eyebrow{font-size:11px;letter-spacing:.3em}
+#amgi-home .eyebrow:before{width:28px}
+#amgi-home .hg-lab{margin-top:22px}
+#amgi-home .hgrade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#amgi-home .hgrade button{min-width:0;padding:13px 14px;min-height:64px}
+#amgi-home .hgrade button b{font-size:16px}
+#amgi-home .scroll,#amgi-home .cap{display:none}
+#amgi-home nav .yt{display:none}
+#amgi-home .gpill{margin-left:auto;margin-right:0}
+#amgi-home .gbtns b{font-size:21px}
+#amgi-home .gbox{padding:28px 18px 16px}
+#amgi-home .daily .ph{min-height:170px}
+#amgi-home .resume img{width:96px;height:56px}
+}
+#amgi-home .pick{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:-14px 0 22px;background:rgba(18,24,41,.6);display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center}
+#amgi-home .plab{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+#amgi-home .exams,#amgi-home .subs{display:flex;gap:8px;flex-wrap:wrap}
+#amgi-home .exams button,#amgi-home .subs button{position:relative;font:inherit;font-size:14px;padding:9px 16px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer;transition:.2s}
+#amgi-home .exams button.empty{color:var(--mute);border-style:dashed}
+#amgi-home .exams button em{font-style:normal;font-size:10px;margin-left:6px;color:var(--gold2);border:1px solid var(--gold);border-radius:10px;padding:1px 6px;vertical-align:2px}
+#amgi-home .exams button.on,#amgi-home .subs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407;border-color:transparent;font-weight:500}
+#amgi-home .exams button.on em{color:#1a1407;border-color:#1a1407}
+#amgi-home .subs button{padding:10px 26px;font-family:'Nanum Myeongjo';font-weight:800;font-size:16px}
+#amgi-home .tabs button{font-size:13px}
+#amgi-home .empty{border:1px dashed var(--line);border-radius:18px;padding:46px 20px;text-align:center;display:flex;flex-direction:column;gap:8px}
+#amgi-home .empty b{font-family:'Nanum Myeongjo';font-size:20px}
+#amgi-home .empty span{color:var(--mute);font-size:14px}
+#amgi-home .empty button{background:none;border:0;color:var(--gold2);text-decoration:underline;font:inherit;cursor:pointer}
+#amgi-home [hidden]{display:none!important}
+#amgi-home .hgrade button{min-width:120px}
+#amgi-home .hgrade button i{font-family:'Cormorant Garamond';font-style:italic;font-size:14px}
+#amgi-home .hgrade button b{font-size:22px}
+@media(max-width:900px){#amgi-home .pick{grid-template-columns:1fr;padding:14px;gap:8px}
+#amgi-home .exams{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#amgi-home .exams button{padding:10px 6px;font-size:13px}
+#amgi-home .exams button em{display:block;margin:2px 0 0;width:max-content;margin-inline:auto}
+#amgi-home .plab{margin-top:4px}}
+#amgi-home .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#amgi-home .acts button{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:20px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--cream);transition:.2s}
+#amgi-home .acts .full{background:rgba(214,184,120,.14);border-color:var(--gold);color:var(--gold2)}
+#amgi-home .acts button:hover{border-color:var(--gold2)}
+#amgi-home .binge{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 18px;padding:15px;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(241,220,168,.16),rgba(214,184,120,.06));color:var(--gold2);font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+#amgi-home .binge small{font-size:12px;color:var(--mute);font-weight:300}
+@media(max-width:900px){#amgi-home .acts button{padding:8px 10px;font-size:12px;flex:1;min-height:36px}
+#amgi-home .ep{grid-template-columns:120px 1fr}
+#amgi-home .binge{flex-direction:column;gap:2px;font-size:15px}}
+#amgi-home .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+#amgi-home .modes button{position:relative;font:inherit;font-size:16px;font-weight:500;padding:16px 10px;border-radius:16px;border:1px solid var(--line);background:rgba(18,24,41,.7);color:var(--cream);cursor:pointer;transition:.2s}
+#amgi-home .modes button i{position:absolute;top:6px;left:10px;font-family:'Cormorant Garamond';font-size:15px;color:var(--gold)}
+#amgi-home .modes button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407;border-color:transparent}
+#amgi-home .modes button.on i{color:#5a4519}
+#amgi-home .ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#amgi-home .ptop b{font-family:'Nanum Myeongjo';font-size:21px;display:block}
+#amgi-home .ptop span{font-size:13px;color:var(--mute)}#amgi-home .ptop em{font-style:normal;color:var(--gold2)}
+#amgi-home .pr{font:inherit;font-size:13px;padding:9px 14px;border-radius:20px;border:1px solid var(--gold);background:none;color:var(--gold2);cursor:pointer;white-space:nowrap}
+#amgi-home .nt{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--ink2);overflow:hidden}
+#amgi-home .nt summary{list-style:none;display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+#amgi-home .nt summary::-webkit-details-marker{display:none}
+#amgi-home .nt summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:22px;line-height:1}
+#amgi-home .nt[open] summary:after{content:"−"}
+#amgi-home .nn{flex:none;min-width:58px;text-align:center;font-size:11px;letter-spacing:.05em;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:6px 4px;line-height:1.3}
+#amgi-home .nh b{font-family:'Nanum Myeongjo';font-size:17px;display:block}
+#amgi-home .nh small{font-size:12px;color:var(--mute);display:block;line-height:1.5}
+#amgi-home .nb{padding:4px 18px 18px;border-top:1px solid var(--line)}
+#amgi-home .nb ul{margin:12px 0 0 18px;font-size:14.5px}#amgi-home .nb li{margin-bottom:6px;color:#e8dfcc}
+#amgi-home .tips{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+#amgi-home .tips span{font-size:13.5px;color:var(--gold2);background:rgba(214,184,120,.1);border-radius:8px;padding:7px 10px}
+#amgi-home .nact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#amgi-home .nact button{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:22px;border:1px solid var(--gold);background:rgba(214,184,120,.12);color:var(--gold2);cursor:pointer}
+#amgi-home .qstart{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--ink2)}
+#amgi-home .qstart label{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+#amgi-home .qstart select{flex:1;min-width:200px;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;background:#0e1322;color:var(--cream);border:1px solid var(--line)}
+#amgi-home .go{font:inherit;font-size:15px;font-weight:700;padding:12px 22px;border-radius:30px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1407;cursor:pointer}
+#amgi-home .qcard{border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;background:linear-gradient(135deg,#151c31,#0e1322)}
+#amgi-home .qhd{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--gold)}
+#amgi-home .qbar{flex:1;height:4px;background:rgba(244,236,220,.1);border-radius:4px;overflow:hidden}#amgi-home .qbar i{display:block;height:100%;background:var(--gold)}
+#amgi-home .qx{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+#amgi-home .qcard h3{font-family:'Nanum Myeongjo';font-weight:800;font-size:20px;line-height:1.55;margin:16px 0 18px}
+#amgi-home .qcard .nx{margin-top:16px;width:100%}
+#amgi-home .qend{text-align:center}#amgi-home .qend .big{font-size:64px}#amgi-home .qend p{color:#d9d1bf;margin:6px 0 4px}#amgi-home .qend .nact{justify-content:center}
+#amgi-home #inst{position:fixed;left:50%;bottom:-260px;transform:translateX(-50%);width:min(520px,calc(100% - 20px));z-index:150;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,#1b2440,#0e1322);border:1px solid var(--gold);border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);transition:bottom .45s cubic-bezier(.2,.8,.2,1)}
+#amgi-home #inst.on{bottom:calc(84px + env(safe-area-inset-bottom))}
+#amgi-home #inst img{width:58px;height:58px;border-radius:14px;flex:none}
+#amgi-home #inst b{font-size:15.5px;font-weight:500;line-height:1.5}#amgi-home #inst b b{color:var(--gold2)}
+#amgi-home #inst p{font-size:13px;color:#d9d1bf;margin:4px 0 10px}#amgi-home #inst p b{color:var(--gold2)}
+#amgi-home .shr{display:inline-block;border:1px solid var(--gold2);border-radius:5px;padding:0 4px;font-size:12px}
+#amgi-home .ib{display:flex;gap:8px;align-items:center}#amgi-home .ib .go{padding:10px 16px;font-size:14px}
+#amgi-home #instn{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:8px}
+#amgi-home .instlink{display:inline-block;margin-top:12px;color:var(--gold2);font-size:13px;border:1px solid var(--line);border-radius:20px;padding:7px 14px}
+@media(min-width:901px){#amgi-home #inst.on{bottom:28px}}
+@media(max-width:900px){#amgi-home .modes{gap:6px;position:sticky;top:62px;z-index:20;background:rgba(11,15,28,.94);backdrop-filter:blur(10px);padding:8px 0;margin:0 0 14px}
+#amgi-home .modes button{font-size:14px;padding:13px 4px}#amgi-home .modes button i{display:none}
+#amgi-home .ptop{flex-wrap:wrap}#amgi-home .ptop b{font-size:18px}
+#amgi-home .nt summary{padding:12px}#amgi-home .nh b{font-size:15.5px}#amgi-home .nb{padding:2px 14px 16px}#amgi-home .nb ul{font-size:14px}
+#amgi-home .qstart select{min-width:0;width:100%}#amgi-home .qstart .go{width:100%}
+#amgi-home .qcard{padding:18px 14px 20px}#amgi-home .qcard h3{font-size:18px}
+#amgi-home .nact button{flex:1}
+#amgi-home .qend .nact{flex-direction:column}#amgi-home .qend .nact button{width:100%}}
+
+/* ===== blog pages: same dark-gold theme ===== */
+#amgi-top{display:none}
+body:not(#tt-body-index) #amgi-top{display:block;position:sticky;top:0;z-index:1000;background:rgba(11,15,28,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(214,184,120,.22);font-family:'Noto Sans KR',sans-serif}
+#amgi-top .in{max-width:1080px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;justify-content:space-between}
+#amgi-top .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4ecdc}
+#amgi-top .mk{width:36px;height:36px;border:1px solid #d6b878;border-radius:50%;display:grid;place-items:center;font-family:'Nanum Myeongjo',serif;font-weight:800;color:#d6b878;font-size:16px}
+#amgi-top b{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:19px;letter-spacing:.06em;display:block;line-height:1.2}
+#amgi-top small{display:block;font-size:9px;letter-spacing:.32em;color:#d6b878}
+#amgi-top nav{display:flex;gap:22px;font-size:14px}
+#amgi-top nav a{color:#f4ecdc;opacity:.85;text-decoration:none}#amgi-top nav a:hover{color:#f1dca8;opacity:1}
+#amgi-top nav .yt{border:1px solid #d6b878;color:#f1dca8;padding:6px 14px;border-radius:30px}
+@media(max-width:600px){#amgi-top nav{gap:14px;font-size:13px}#amgi-top nav .yt{display:none}#amgi-top .in{padding:0 14px}}
+html:has(body:not(#tt-body-index)){background:#0b0f1c}
+body:not(#tt-body-index){background:#0b0f1c!important;color:#e8dfcc!important;font-family:'Noto Sans KR',sans-serif!important}
+body:not(#tt-body-index) #wrap>.header,body:not(#tt-body-index) .amg-home{display:none!important}
+body:not(#tt-body-index) #wrap,body:not(#tt-body-index) #container,body:not(#tt-body-index) .main,body:not(#tt-body-index) .area-main,body:not(#tt-body-index) .area-aside,body:not(#tt-body-index) .area-common,body:not(#tt-body-index) .area-view,body:not(#tt-body-index) .article-view,body:not(#tt-body-index) .article-footer,body:not(#tt-body-index) [class*="box-"],body:not(#tt-body-index) .inner-box{background:transparent!important;color:#e8dfcc!important}
+body:not(#tt-body-index) #container{padding-top:36px}
+body:not(#tt-body-index) a{color:#f1dca8}
+body:not(#tt-body-index) .area-main a,body:not(#tt-body-index) .area-aside a{color:#e8dfcc!important}
+body:not(#tt-body-index) .area-main a:hover,body:not(#tt-body-index) .area-aside a:hover{color:#f1dca8!important}
+body:not(#tt-body-index) h1,body:not(#tt-body-index) h2,body:not(#tt-body-index) h3,body:not(#tt-body-index) h4{color:#f4ecdc!important;font-family:'Nanum Myeongjo',serif!important}
+body:not(#tt-body-index) .title-search{border-color:rgba(214,184,120,.35)!important;color:#d6b878!important;font-family:'Noto Sans KR',sans-serif!important;letter-spacing:.05em}
+body:not(#tt-body-index) article.article-type-common{border:1px solid rgba(214,184,120,.22)!important;border-radius:14px;padding:16px 18px!important;margin:0 0 12px!important;background:#121829!important;transition:.25s}
+body:not(#tt-body-index) article.article-type-common:hover{border-color:#d6b878!important;transform:translateY(-2px)}
+body:not(#tt-body-index) article.article-type-common .title,body:not(#tt-body-index) article.article-type-common strong{font-family:'Nanum Myeongjo',serif;color:#f4ecdc!important}
+body:not(#tt-body-index) article.article-type-common p,body:not(#tt-body-index) .summary,body:not(#tt-body-index) .date,body:not(#tt-body-index) .category,body:not(#tt-body-index) time,body:not(#tt-body-index) .info,body:not(#tt-body-index) .box-meta{color:#a7a28f!important}
+body:not(#tt-body-index) .article-header{background:linear-gradient(135deg,#18203a,#0b0f1c)!important;border-bottom:1px solid rgba(214,184,120,.22)}
+body:not(#tt-body-index) .article-header:before,body:not(#tt-body-index) .article-header:after{background:none!important}
+body:not(#tt-body-index) .article-header *{color:#f4ecdc!important}
+body:not(#tt-body-index) .article-header .category,body:not(#tt-body-index) .article-header a{color:#d6b878!important}
+body:not(#tt-body-index) .article-view,body:not(#tt-body-index) .article-view p,body:not(#tt-body-index) .article-view li,body:not(#tt-body-index) .article-view span,body:not(#tt-body-index) .article-view div{color:#e8dfcc!important;font-size:16px;line-height:1.85}
+body:not(#tt-body-index) .article-view b,body:not(#tt-body-index) .article-view strong{color:#f1dca8!important}
+body:not(#tt-body-index) .article-view h2,body:not(#tt-body-index) .article-view h3,body:not(#tt-body-index) .article-view h4{border-left:3px solid #d6b878;padding-left:12px;margin:28px 0 12px}
+body:not(#tt-body-index) .article-view blockquote{border-left:3px solid #d6b878!important;background:rgba(214,184,120,.08)!important;color:#e8dfcc!important;padding:12px 16px!important}
+body:not(#tt-body-index) .article-view table,body:not(#tt-body-index) .article-view td,body:not(#tt-body-index) .article-view th,body:not(#tt-body-index) .another_category table,body:not(#tt-body-index) .another_category td,body:not(#tt-body-index) .another_category th{border-color:rgba(214,184,120,.25)!important;background:transparent!important;color:#e8dfcc!important}
+body:not(#tt-body-index) .another_category{border:1px solid rgba(214,184,120,.25)!important;border-radius:12px;background:#121829!important}
+body:not(#tt-body-index) .another_category h4,body:not(#tt-body-index) .another_category a{color:#e8dfcc!important;font-family:'Noto Sans KR',sans-serif!important}
+body:not(#tt-body-index) hr{border-color:rgba(214,184,120,.22)!important}
+body:not(#tt-body-index) .box-tag a,body:not(#tt-body-index) .area-paging a,body:not(#tt-body-index) .area-paging span{border:1px solid rgba(214,184,120,.3)!important;background:transparent!important;color:#e8dfcc!important;border-radius:20px}
+body:not(#tt-body-index) .area-paging .selected,body:not(#tt-body-index) .area-paging .current{background:#d6b878!important;color:#1a1407!important}
+body:not(#tt-body-index) .box-profile{border:1px solid rgba(214,184,120,.22)!important;border-radius:16px;background:#121829!important}
+body:not(#tt-body-index) .box-profile button,body:not(#tt-body-index) .box-profile .btn{background:linear-gradient(135deg,#f1dca8,#d6b878)!important;color:#1a1407!important;border:0!important}
+body:not(#tt-body-index) .area-aside [class*="box-"]>h3,body:not(#tt-body-index) .area-aside .title-sidebar{color:#d6b878!important;font-family:'Noto Sans KR',sans-serif!important;border-color:rgba(214,184,120,.25)!important}
+body:not(#tt-body-index) .search input,body:not(#tt-body-index) input[type=text],body:not(#tt-body-index) textarea{background:#121829!important;color:#f4ecdc!important;border:1px solid rgba(214,184,120,.3)!important}
+body:not(#tt-body-index) .container_postbtn,body:not(#tt-body-index) .container_postbtn *{background-color:transparent!important;color:#e8dfcc!important;border-color:rgba(214,184,120,.3)!important}
+body:not(#tt-body-index) [class*="comment"],body:not(#tt-body-index) [class*="tt-"]{color:#e8dfcc}
+body:not(#tt-body-index) #footer,body:not(#tt-body-index) footer{background:#0b0f1c!important;color:#a7a28f!important;border-top:1px solid rgba(214,184,120,.22)}
+#amgi-home .modes{grid-template-columns:repeat(4,1fr)}
+#amgi-home .wb{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;border:1px solid rgba(200,70,60,.45);background:rgba(200,70,60,.07);border-radius:16px;padding:16px 18px}
+#amgi-home .wb.empty{border-color:var(--line);background:none}
+#amgi-home .wb b{font-family:'Nanum Myeongjo';font-size:17px;display:block}#amgi-home .wb em{font-style:normal;color:#f08a7e;font-family:'Noto Sans KR';font-size:14px;margin-left:6px}
+#amgi-home .wb span{font-size:12.5px;color:var(--mute)}
+#amgi-home .wbb{display:flex;gap:8px}#amgi-home .wbb button:not(.go){font:inherit;font-size:13px;padding:10px 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+#amgi-home #wlist{margin-top:10px}
+#amgi-home .wi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--ink2)}
+#amgi-home .wi p{font-size:14.5px;margin-bottom:6px}#amgi-home .wa{font-size:13px;color:#d9d1bf}#amgi-home .wa b{color:#8fd1a8}
+#amgi-home .wi button{margin-top:8px;font:inherit;font-size:12px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+#amgi-home .wnote{color:#f08a7e!important;font-size:14px}
+#amgi-home .lysel{display:flex;gap:8px;margin-bottom:10px}
+#amgi-home .lysel select{flex:1;min-width:0;font:inherit;font-size:15px;padding:11px 12px;border-radius:10px;background:#0e1322;color:var(--cream);border:1px solid var(--line)}
+#amgi-home .lysel .nav{width:46px;border-radius:10px;border:1px solid var(--line);background:var(--ink2);color:var(--gold2);font-size:16px;cursor:pointer}
+#amgi-home .lysel .nav:disabled{opacity:.3}
+#amgi-home .lybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#amgi-home .lybar span{font-size:13px;color:var(--gold);margin-right:auto}
+#amgi-home .lybar button{font:inherit;font-size:12.5px;padding:8px 12px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+#amgi-home .lyr{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:linear-gradient(135deg,#151c31,#0e1322);font-size:16.5px;line-height:2.15}
+#amgi-home .ll{padding:2px 0;border-bottom:1px dashed rgba(214,184,120,.08)}
+#amgi-home .blk{display:inline-block;vertical-align:middle;height:1.75em;margin:0 3px;padding:0 6px;border:0;border-bottom:2px solid var(--gold);border-radius:6px 6px 2px 2px;background:rgba(214,184,120,.13);color:transparent;font:inherit;font-weight:700;cursor:pointer;line-height:1.75em;transition:.2s;position:relative}
+#amgi-home .blk span{visibility:hidden}
+#amgi-home .blk:before{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:13px;opacity:.75}
+#amgi-home .blk.open{background:rgba(111,191,142,.16);border-bottom-color:#6fbf8e;color:#bff0cf}
+#amgi-home .blk.open span{visibility:visible}#amgi-home .blk.open:before{display:none}
+#amgi-home .lyend{margin-top:14px}#amgi-home .lyend .go{width:100%}
+@media(max-width:900px){#amgi-home .modes{grid-template-columns:repeat(4,1fr)}#amgi-home .modes button{font-size:12.5px;padding:10px 2px;line-height:1.35;white-space:normal}
+#amgi-home .lyr{padding:14px 14px;font-size:15.5px;line-height:2.1}#amgi-home .lybar button{flex:1}#amgi-home .lybar span{width:100%}
+#amgi-home .wbb{width:100%}#amgi-home .wbb button{flex:1}}
+#amgi-home .hshare{display:inline-block;margin-top:16px;font-size:14px;color:var(--gold2);border-bottom:1px solid rgba(241,220,168,.5);padding-bottom:2px}
+#amgi-home #amgiToast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#f1dca8;color:#1a1407;font-weight:500;font-size:14px;padding:12px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90%;text-align:center}
+#amgi-home #amgiToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== notebook (handwritten) notes ===== */
+#amgi-home .nt{position:relative;border:0;border-radius:6px 14px 14px 6px;margin-bottom:14px;overflow:hidden;background-color:#fdfaf0;
+ background-image:linear-gradient(90deg,transparent 52px,rgba(226,98,98,.55) 52px,rgba(226,98,98,.55) 54px,transparent 54px),repeating-linear-gradient(180deg,transparent 0,transparent 33px,#cfdcf0 33px,#cfdcf0 34px);
+ box-shadow:0 1px 0 #e9e1cc,0 8px 22px rgba(0,0,0,.35);color:#1f2a44;font-family:'Gaegu','Noto Sans KR',sans-serif}
+#amgi-home .nt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:radial-gradient(circle at 11px 17px,#0b0f1c 5px,transparent 6px) 0 0/22px 34px repeat-y;opacity:.85}
+#amgi-home .nt summary{padding:12px 16px 10px 66px;min-height:68px;gap:12px}
+#amgi-home .nt summary:after{content:"펼치기 ✎";font-family:'Nanum Pen Script';font-size:20px;color:#3a5fb0;white-space:nowrap}
+#amgi-home .nt[open] summary:after{content:"접기"}
+#amgi-home .nn{position:absolute;left:4px;top:14px;min-width:0;width:46px;border:0;padding:0;font-family:'Nanum Pen Script';font-size:17px;line-height:1.1;color:#d14b4b;letter-spacing:0;transform:rotate(-6deg)}
+#amgi-home .nh b{font-family:'Nanum Pen Script';font-weight:400;font-size:27px;line-height:1.1;color:#1b2a52}
+#amgi-home .nh small{font-family:'Gaegu';font-size:15.5px;line-height:1.45;color:#5a6782;margin-top:4px}
+#amgi-home .nb{padding:4px 20px 20px 66px;border-top:2px dashed rgba(58,95,176,.25)}
+#amgi-home .nb ul{list-style:none;margin:8px 0 0;padding:0;font-size:19px;line-height:34px}
+#amgi-home .nb li{position:relative;color:#1f2a44;margin:0;padding-left:22px}
+#amgi-home .nb li:before{content:"✓";position:absolute;left:0;color:#3a5fb0;font-weight:700}
+#amgi-home .nb li b{font-weight:700;color:#1b2a52;background:linear-gradient(transparent 62%,rgba(120,170,255,.35) 62%)}
+#amgi-home .nb mark{background:linear-gradient(transparent 50%,#ffe36b 50%,#ffe36b 92%,transparent 92%);color:#1f2a44;padding:0 2px;font-weight:700}
+#amgi-home .tips{position:relative;margin:16px 4px 0 -6px;padding:14px 16px 14px;background:#fff3a6;border-radius:2px;transform:rotate(-.8deg);box-shadow:0 6px 14px rgba(0,0,0,.25);gap:2px}
+#amgi-home .tips:before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#amgi-home .tips i{font-style:normal;font-family:'Nanum Pen Script';font-size:22px;color:#d14b4b;text-decoration:underline wavy rgba(209,75,75,.6);text-underline-offset:4px}
+#amgi-home .tips span{background:none;padding:0;border-radius:0;font-family:'Gaegu';font-weight:700;font-size:18.5px;line-height:1.55;color:#b23a3a}
+#amgi-home .nt .nact button{border:2px solid #1b2a52;background:#1b2a52;color:#fdfaf0;font-family:'Noto Sans KR';font-weight:500}
+#amgi-home .nt .nact button+button{background:transparent;color:#1b2a52}
+@media(max-width:900px){#amgi-home .nt summary{padding:10px 12px 8px 58px}#amgi-home .nt summary:after{font-size:17px}
+#amgi-home .nb{padding:2px 12px 16px 58px}#amgi-home .nb ul{font-size:17.5px}#amgi-home .nh b{font-size:24px}#amgi-home .nh small{font-size:14.5px}
+#amgi-home .nt{background-image:linear-gradient(90deg,transparent 46px,rgba(226,98,98,.55) 46px,rgba(226,98,98,.55) 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0,transparent 33px,#cfdcf0 33px,#cfdcf0 34px)}
+#amgi-home .nn{width:40px;font-size:15px}#amgi-home .tips{margin-left:-4px}}
+/* ===== mobile hero: full picture banner (no cropping) ===== */
+@media(max-width:600px){
+#amgi-home .hero{min-height:0!important;height:auto!important;background:var(--ink)}
+#amgi-home .slide{top:62px!important;bottom:auto!important;left:0!important;right:0!important;height:56.04vw!important;transform:none!important;background-size:cover!important}
+#amgi-home .slide:not(.gp){background-size:100% auto!important;background-position:center 45%!important;background-repeat:no-repeat!important;background-color:var(--ink)!important}
+#amgi-home .hero:after{top:62px!important;bottom:auto!important;height:calc(56.04vw + 2px)!important;background:linear-gradient(180deg,rgba(11,15,28,0) 58%,rgba(11,15,28,.75) 85%,var(--ink) 100%)!important}
+#amgi-home .hc{position:relative!important;bottom:auto!important;padding-top:calc(62px + 56.04vw + 8px)!important;padding-bottom:44px!important}
+#amgi-home .dots{display:flex!important;flex-direction:row;left:50%;right:auto;transform:translateX(-50%);top:calc(62px + 56.04vw - 16px);bottom:auto;gap:6px}
+#amgi-home .dots i{width:16px;height:3px}#amgi-home .dots i.on{width:30px;height:3px}
+#amgi-home .hero h1{font-size:31px!important;margin:10px 0 10px!important}
+#amgi-home .eyebrow{margin-top:0}
+#amgi-home .hg-lab{margin-top:18px}
+#amgi-home .dash{margin-top:0!important}
+}
+#amgi-home .nn{font-size:24px!important;top:16px!important;left:8px!important;width:38px!important}
+#amgi-home .nh em{display:inline-block;font-style:normal;font-family:'Gaegu';font-weight:700;font-size:13px;color:#fff;background:#3a5fb0;border-radius:10px;padding:0 8px;line-height:20px;margin-bottom:2px}
+#amgi-home .nt summary{position:relative;padding-right:16px}
+#amgi-home .nt summary:after{position:absolute;top:10px;right:14px;font-size:17px!important;margin:0}
+#amgi-home .nh{padding-right:54px}
+/* v6b: wide note, no rings / margin line */
+#amgi-home .nt,#amgi-home .nt[open]{background-image:repeating-linear-gradient(180deg,transparent 0,transparent 33px,#cfdcf0 33px,#cfdcf0 34px)!important;border-radius:14px!important}
+#amgi-home .nt:before{display:none!important}
+#amgi-home .nt summary{padding:12px 16px 10px 16px!important;display:block!important}
+#amgi-home .nn{position:static!important;display:inline-block!important;width:auto!important;transform:rotate(-4deg)!important;font-size:26px!important;margin-right:8px!important;vertical-align:middle}
+#amgi-home .nh{display:block;padding-right:0!important}
+#amgi-home .nh em{vertical-align:middle}
+#amgi-home .nt summary .nn+.nh{display:inline}
+#amgi-home .nh b{display:block;margin-top:2px}
+#amgi-home .nb{padding:4px 18px 20px 18px!important}
+#amgi-home .nt summary:after{top:12px!important}
+#amgi-home .nt,#amgi-home .nt *{font-family:'Gaegu','Nanum Pen Script',cursive}
+#amgi-home .nh b,#amgi-home .nn,#amgi-home .tips i,#amgi-home .nt summary:after{font-family:'Nanum Pen Script',cursive!important}
+#amgi-home .nt .nact button{font-family:'Gaegu',cursive!important;font-weight:700;font-size:16px}
+@media(max-width:900px){#amgi-home .nt summary{padding:10px 12px 8px 12px!important}#amgi-home .nb{padding:2px 12px 16px 12px!important}#amgi-home .tips{margin-left:0!important}}
+#amgi-home .nh b{font-size:34px!important;line-height:1.15}
+#amgi-home .nh small{font-size:18px!important}
+#amgi-home .nb ul{font-size:21px!important;line-height:34px}
+#amgi-home .tips span{font-size:20px!important}
+#amgi-home .tips i{font-size:26px!important}
+#amgi-home .nn{font-size:28px!important}
+@media(max-width:900px){#amgi-home .nh b{font-size:29px!important}#amgi-home .nb ul{font-size:19.5px!important}#amgi-home .nh small{font-size:16.5px!important}}
+/* ===== lyric blanks: notebook style ===== */
+#amgi-home .lyr{background-color:#fdfaf0!important;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 41px,#cfdcf0 41px,#cfdcf0 42px)!important;border:0!important;border-radius:14px!important;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:10px 22px 18px!important;color:#1f2a44;font-family:'Gaegu','Nanum Pen Script',cursive;font-size:22px!important;line-height:42px!important}
+#amgi-home .ll{border:0!important;padding:0!important;min-height:42px}
+#amgi-home .lyr .blk{height:32px;line-height:32px;margin:0 4px;padding:0 6px;vertical-align:baseline;background:transparent;border:0;border-bottom:2.5px solid #3a5fb0;border-radius:0;font-family:'Gaegu',cursive;font-weight:700;font-size:21px;color:transparent}
+#amgi-home .lyr .blk:before{content:"?";color:#3a5fb0;font-family:'Nanum Pen Script',cursive;font-size:24px;opacity:.7}
+#amgi-home .lyr .blk.open{background:linear-gradient(transparent 55%,#ffe36b 55%,#ffe36b 95%,transparent 95%);border-bottom-color:#d14b4b;color:#c0392b}
+#amgi-home .lyr .blk.open span{font-family:'Gaegu',cursive;font-weight:700}
+@media(max-width:900px){#amgi-home .lyr{font-size:19.5px!important;padding:8px 14px 14px!important}#amgi-home .lyr .blk{font-size:19px}}
+#amgi-home .lyr{font-size:24px!important}#amgi-home .lyr .blk{font-size:23px}@media(max-width:900px){#amgi-home .lyr{font-size:20.5px!important}#amgi-home .lyr .blk{font-size:20px}}
+/* ===== v7 brighter & more vivid ===== */
+#amgi-home{--ink:#0d1430;--ink2:#16204a;--gold:#f2c14e;--gold2:#ffe08a;--cream:#fff8ea;--mute:#c9c3b0;--line:rgba(242,193,78,.35)}
+#amgi-home .slide{filter:saturate(1.35) contrast(1.12) brightness(1.08)}
+#amgi-home .hero:after{background:linear-gradient(90deg,rgba(13,20,48,.82) 0%,rgba(13,20,48,.45) 36%,rgba(13,20,48,0) 66%),linear-gradient(0deg,var(--ink) 0%,transparent 22%)!important}
+#amgi-home .hero h1{text-shadow:0 4px 24px rgba(0,0,0,.55);margin-bottom:6px!important}
+#amgi-home .hero h1,#amgi-home .hero h1 em{font-family:'Dokdo','Nanum Myeongjo',serif!important;font-weight:400!important;letter-spacing:-.06em!important}
+#amgi-home .hero h1{font-size:clamp(64px,8.6vw,112px)!important;line-height:.98!important;margin-top:90px!important}
+#amgi-home .hero h1 em{background:none!important;-webkit-text-fill-color:#ffcf4a!important;color:#ffcf4a!important}
+#amgi-home .hero h1 .gl{display:inline-block;-webkit-text-stroke:2px #8a5a14;paint-order:stroke fill;text-shadow:1px 1px 0 #5a3a0c,2px 2px 0 #4e320a,3px 3px 0 #432b09,4px 4px 0 #382407,5px 5px 0 #2e1d06,7px 9px 16px rgba(0,0,0,.65);animation:amgiEdge 3.4s ease-in-out infinite}
+#amgi-home .hero h1 > .gl{-webkit-text-fill-color:#fff;color:#fff}
+@keyframes amgiEdge{0%,70%,100%{-webkit-text-stroke-color:#8a5a14}12%{-webkit-text-stroke-color:#fff6b8}}
+@media(max-width:700px){#amgi-home .hero h1{font-size:54px!important;margin-top:40px!important}}
+#amgi-home .h1en{font-size:15px;letter-spacing:.12em;color:#fff;font-style:italic;margin:0 0 18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@media(max-width:700px){#amgi-home .h1en{font-size:12px;margin-bottom:10px}}
+#amgi-home .hero h1 em{background:linear-gradient(90deg,#fff2b8,#f2c14e 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text}
+#amgi-home .hero p.lead{color:#fff3dc;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#amgi-home .hgrade button{background:rgba(13,20,48,.7);border-color:rgba(255,224,138,.75);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#amgi-home .hgrade button:hover,#amgi-home .hgrade button.on,#amgi-home .modes button.on,#amgi-home .exams button.on,#amgi-home .subs button.on,#amgi-home .go{background:linear-gradient(135deg,#ffe08a,#f2c14e 55%,#ff9b42)!important;box-shadow:0 6px 20px rgba(242,150,60,.45)}
+#amgi-home section{background:radial-gradient(ellipse at 20% 0%,rgba(70,110,255,.16),transparent 55%),radial-gradient(ellipse at 90% 30%,rgba(255,120,60,.12),transparent 50%)}
+#amgi-home .ep,#amgi-home .qcard,#amgi-home .modes button,#amgi-home .pick{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#amgi-home .ep img{filter:saturate(1.25) contrast(1.08)}
+@media(max-width:600px){#amgi-home .hero:after{background:linear-gradient(180deg,rgba(13,20,48,0) 65%,rgba(13,20,48,.6) 88%,var(--ink) 100%)!important}}
+body:not(#tt-body-index){background:#0d1430!important}
+/* guardian slides */
+#amgi-home .slide.g{background:#0d1430;overflow:hidden}
+#amgi-home .slide.g:before{content:"";position:absolute;inset:-60px;background:var(--img) center/cover;filter:blur(36px) saturate(1.5) brightness(.75)}
+#amgi-home .slide.g:after{content:"";position:absolute;top:0;bottom:0;right:3%;width:58%;background:var(--img) right center/contain no-repeat;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+@media(max-width:600px){#amgi-home .slide.g:after{right:0;width:100%;background-position:center 15%;background-size:cover}}
+/* futuristic backdrop for guardian slides */
+#amgi-home .slide.g{background:
+ radial-gradient(ellipse 60% 70% at 72% 45%,rgba(80,170,255,.55),transparent 60%),
+ radial-gradient(ellipse 40% 50% at 85% 80%,rgba(255,120,60,.35),transparent 60%),
+ radial-gradient(ellipse 50% 60% at 20% 20%,rgba(140,80,255,.35),transparent 60%),
+ linear-gradient(160deg,#050a24 0%,#0b1d4a 45%,#06102c 100%)!important}
+#amgi-home .slide.g:before{inset:0!important;filter:none!important;opacity:.9;background:
+ linear-gradient(rgba(120,200,255,.18) 1px,transparent 1px) 0 0/60px 60px,
+ linear-gradient(90deg,rgba(120,200,255,.18) 1px,transparent 1px) 0 0/60px 60px!important;
+ -webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 75%);mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 40%,transparent 75%);
+ transform:perspective(600px) rotateX(55deg) translateY(28%) scale(1.8);transform-origin:bottom}
+#amgi-home .slide.g i.fx{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(2px 2px at 12% 30%,#bfe6ff,transparent),radial-gradient(2px 2px at 35% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#9fd8ff,transparent),radial-gradient(2px 2px at 80% 15%,#ffd9a0,transparent),radial-gradient(1.5px 1.5px at 90% 40%,#fff,transparent),radial-gradient(2px 2px at 65% 60%,#bfe6ff,transparent),radial-gradient(1.5px 1.5px at 45% 70%,#fff,transparent),
+ conic-gradient(from 200deg at 72% 40%,transparent 0deg,rgba(120,210,255,.18) 12deg,transparent 24deg,transparent 60deg,rgba(255,200,120,.14) 70deg,transparent 80deg);animation:amgiTw 6s ease-in-out infinite alternate}
+@keyframes amgiTw{from{opacity:.6}to{opacity:1}}
+#amgi-home .slide.g:after{z-index:1;filter:drop-shadow(0 0 30px rgba(110,190,255,.55)) drop-shadow(0 20px 40px rgba(0,0,0,.5))!important}
+#amgi-home .slide.g:after{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 88%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 14%);mask-composite:intersect;filter:saturate(1.25) contrast(1.1) brightness(1.1) drop-shadow(0 0 30px rgba(110,190,255,.55))!important}
+#amgi-home .slide.g{background:
+ radial-gradient(ellipse 60% 70% at 72% 45%,rgba(90,190,255,.75),transparent 62%),
+ radial-gradient(ellipse 40% 50% at 88% 85%,rgba(255,140,70,.5),transparent 60%),
+ radial-gradient(ellipse 50% 60% at 18% 18%,rgba(160,100,255,.5),transparent 60%),
+ linear-gradient(160deg,#0a1a52 0%,#1544a0 48%,#0b2466 100%)!important}
+@media(max-width:600px){#amgi-home .slide.g:after{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 25%);mask-image:linear-gradient(0deg,transparent 0%,#000 25%)}}
+#amgi-home .slide.g:after{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 12%,#000 28%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.6) 12%,#000 28%,#000 90%,transparent 100%)!important;-webkit-mask-composite:initial;mask-composite:initial}
+@media(max-width:600px){#amgi-home .slide.g:after{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 25%)!important;mask-image:linear-gradient(0deg,transparent 0%,#000 25%)!important}}
+@media(min-width:601px){#amgi-home .slide.g:after{width:auto!important;height:100%;aspect-ratio:2/3;right:4%!important;background-size:cover!important;background-position:center top!important}}
+#amgi-home .slide.gp{background-size:cover;background-position:center 22%;filter:saturate(1.3) contrast(1.12) brightness(1.12)}
+@media(max-width:600px){#amgi-home .slide.gp{background-position:center 18%}}
+#amgi-home .hd nav{gap:10px}
+</style>
+<style id="amgi-mhero">
+#amgi-home .hgrade{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;flex-wrap:nowrap}
+#amgi-home .hgrade button{min-width:0!important;width:100%;margin:0!important;align-self:stretch!important;vertical-align:top}
+#amgi-home .hgrade button.soon::after{content:"준비 중";font-size:10px;opacity:.8}
+@media(max-width:600px){
+#amgi-home .hero{background:#050507!important;height:100vh!important;height:100svh!important;min-height:560px!important}
+#amgi-home .slide{top:0!important;bottom:auto!important;height:60svh!important;left:0!important;right:0!important;border-radius:0;overflow:hidden}
+#amgi-home .slide:not(.gp){background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#050507!important}
+#amgi-home .hero:after{top:0!important;bottom:auto!important;height:calc(60svh + 2px)!important;left:0!important;right:0!important;border-radius:0;background:linear-gradient(180deg,rgba(5,5,7,0) 55%,rgba(5,5,7,.6) 80%,#050507 100%)!important}
+#amgi-home .slide.gp::before{display:none!important}
+#amgi-home .slide.gp::after,#amgi-home .slide.gp.wide::after{background-size:cover!important;background-position:center 8%!important;-webkit-mask-image:none!important;mask-image:none!important}
+#amgi-home .slide.gp.wide::after{background-position:58% center!important}
+#amgi-home .hc{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;padding-top:0!important;padding-bottom:0!important}
+#amgi-home .hero h1{font-size:46px!important;margin:0 0 2px!important}
+#amgi-home .h1en{margin:0 0 10px!important}
+#amgi-home .dots{top:10px!important;bottom:auto!important}
+#amgi-home .hgrade{gap:8px;max-width:none;margin-top:0!important;align-items:stretch}
+#amgi-home .hgrade button{height:58px;padding:4px 6px!important;border-radius:12px!important;align-items:center!important;justify-content:center!important;text-align:center!important;transform:none!important;gap:0!important}
+#amgi-home .hgrade button i{font-size:10px!important}
+#amgi-home .hgrade button b{font-size:17px!important;line-height:1.2}
+#amgi-home .hshare{margin-top:8px!important;display:inline-block}
+}</style>
+<div id="amgi-top"><div class="in">
+  <a class="lg" href="/"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></a>
+  <nav><a class="yt" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A" target="_blank">YouTube ↗</a></nav>
+</div></div>
+<div id="amgi-home">
+
+<header id="hd"><div class="wrap hd">
+  <a class="logo" href="#"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></a>
+  <button class="gpill js-grade" type="button"><span class="js-gname">학년 선택</span> ▾</button>
+  <nav><a class="yt" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A" target="_blank">YouTube ↗</a></nav>
+</div></header>
+
+<div class="hero" id="hero">
+  <div class="slide gp" style="background-image:url(./images/guard1.webp)" data-t="암기쌤 역사 수호자" data-s="노래로 지키는 우리의 역사"></div>
+<div class="slide gp" style="background-image:url(./images/guard2.webp)" data-t="암기쌤 역사 수호자" data-s="노래로 지키는 우리의 역사"></div>
+<div class="slide gp" style="background-image:url(./images/guard3.webp)" data-t="암기쌤 역사 수호자" data-s="노래로 지키는 우리의 역사"></div>
+<div class="slide gp" style="background-image:url(./images/guard4.webp)" data-t="암기쌤 역사 수호자" data-s="노래로 지키는 우리의 역사"></div>
+<div class="slide gp" style="background-image:url(./images/guard5.webp)" data-t="암기쌤 역사 수호자" data-s="함께 지키는 우리의 역사"></div>
+<div class="slide" style="background-image:url(./images/hero1.webp)" data-t="시간을 여행하는 암기송" data-s="노래로 떠나는 역사 여행"></div>
+  <div class="slide" style="background-image:url(./images/hero2.webp)" data-t="산업 혁명의 증기 기관차" data-s="중2 세계사 · 03"></div>
+  <div class="slide" style="background-image:url(./images/hero3.webp)" data-t="구름 위의 모래시계" data-s="한 번 들으면 오래 기억나는 역사"></div>
+  <div class="hc wrap">
+    <h1><span class="gl" style="animation-delay:0.00s">노</span><span class="gl" style="animation-delay:0.18s">래</span><span class="gl" style="animation-delay:0.36s">로</span> <span class="gl" style="animation-delay:0.72s">외</span><span class="gl" style="animation-delay:0.90s">우</span><span class="gl" style="animation-delay:1.08s">는</span><br><em><span class="gl" style="animation-delay:1.26s">암</span><span class="gl" style="animation-delay:1.44s">기</span><span class="gl" style="animation-delay:1.62s">과</span><span class="gl" style="animation-delay:1.80s">목</span></em></h1>
+    <div class="h1en">Memorize every subject through songs</div>
+    <div class="hgrade">
+      <button type="button" class="soon" disabled><i>Middle 1</i><b>중1</b></button>
+      <button type="button" data-hg="중2"><i>Middle 2</i><b>중2</b></button>
+      <button type="button" class="soon" disabled><i>Middle 3</i><b>중3</b></button>
+      <button type="button" data-hg="고1"><i>High 1</i><b>고1</b></button>
+      <button type="button" class="soon" disabled><i>High 2</i><b>고2</b></button>
+      <button type="button" class="soon" disabled><i>High 3</i><b>고3</b></button>
+    </div>
+    <a href="#" class="js-share hshare">📤 친구에게 암기쌤 알려 주기</a>
+  </div>
+  <div class="cap" id="cap"><b></b><span></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="scroll">SCROLL</div>
+</div>
+
+<div class="dash wrap"><div class="dg rv">
+  <div>
+    <div class="lab">기말고사까지</div>
+    <div class="big" id="dd">D-?</div>
+    <div class="sub" id="ddsub">우리 학교 시험 날짜를 <button id="setd">설정하기</button></div>
+  </div>
+  <div>
+    <div class="lab">내 암기 진도</div>
+    <div class="big"><span id="pc">0</span><small id="ptot">/ 17곡</small></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="sub">노래 카드의 '다 외웠어요'를 체크하세요</div>
+  </div>
+  <div>
+    <div class="lab">이어서 보기</div>
+    <div class="resume" id="resume"><img src="./images/w1_01_05.jpg" alt=""><div><b>영국 혁명과 미국 혁명</b><span class="sub">첫 곡부터 시작해 보세요</span></div></div>
+  </div>
+</div></div>
+
+<section id="now"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">THIS EXAM</div><h2 id="nowt"></h2></div><p>시험 범위 순서대로 정리했습니다. 한 곡에 3분 남짓, 등굣길에 한 곡씩 들어 보세요. <button class="chg js-grade" type="button">학년 바꾸기</button></p></div>
+  <div class="pick">
+    <div class="plab">시험</div><div class="exams" id="exams"></div>
+    <div class="plab">과목</div><div class="subs" id="subs"></div>
+  </div>
+  <div class="empty" id="empty" hidden></div>
+  <div class="modes" id="modes"><button type="button" data-m="note"><i>1</i>📒 핵심요점정리</button><button type="button" data-m="quiz"><i>2</i>✏️ 문제풀이</button><button type="button" data-m="lyric"><i>3</i>🎤 가사 빈칸</button><button type="button" data-m="song"><i>4</i>🎵 암기송</button></div>
+  <div class="panel" id="pnote"></div>
+  <div class="panel" id="pquiz"></div>
+  <div class="panel" id="plyric"></div>
+  <div class="panel" id="psong">
+  <div class="tabs" id="tabs"></div>
+  <button type="button" class="binge" id="binge" hidden></button>
+  <div class="eps" id="eps"></div>
+  <div class="soon" id="soon"></div>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">DAILY QUESTION</div><h2>오늘의 한 문제</h2></div><p>매일 새로운 문제가 나옵니다. 하루 한 문제씩, 연속 기록을 이어 가 보세요.</p></div>
+  <div class="daily rv">
+    <div class="ph" id="qph"></div>
+    <div class="q">
+      <div class="lab" id="qno">TODAY</div>
+      <h3 id="qq"></h3>
+      <div id="qo"></div>
+      <div class="exp" id="qe"></div>
+      <div class="streak">연속 정답 <b id="sk">0</b>일 · 내일 또 만나요</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">HOW TO STUDY</div><h2>암기쌤 3단계 공부법</h2></div></div>
+  <div class="steps rv">
+    <div class="st"><div class="n">i.</div><h4>노래로 흐름 잡기</h4><p>장면 그림과 함께 노래를 들으며 사건의 순서와 인물을 머릿속에 그립니다.</p></div>
+    <div class="st"><div class="n">ii.</div><h4>암기 노트로 다지기</h4><p>노래에 다 담지 못한 연도, 원인과 결과를 필기 노트로 꼼꼼히 정리합니다.</p></div>
+    <div class="st"><div class="n">iii.</div><h4>문제로 확인하기</h4><p>휴대폰으로 한 문제씩 풀고, 틀린 문제만 모아 다시 풀어 완벽하게 만듭니다.</p></div>
+  </div>
+</div></section>
+
+<section id="grades"><div class="wrap">
+  <div class="sh rv"><div><div class="eyebrow">BY GRADE</div><h2>학년별 자료실</h2></div></div>
+  <div class="grades rv">
+    <div class="gr off"><div class="en">Middle 1</div><h4>중1</h4><p>준비 중이에요</p></div>
+    <a class="gr" href="#now" data-g="중2"><div class="en">Middle 2</div><h4>중2</h4><p>2학기 2회고사 · 역사</p></a>
+    <div class="gr off"><div class="en">Middle 3</div><h4>중3</h4><p>준비 중이에요</p></div>
+    <a class="gr" href="#now" data-g="고1"><div class="en">High 1</div><h4>고1</h4><p>2학기 2회고사 · 한국사</p></a>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="cta rv">
+  <div class="bg" style="background-image:url(./images/w1_04_19.jpg)"></div>
+  <div><div class="eyebrow" style="justify-content:center">NEW SONGS EVERY WEEK</div>
+  <h2>새 암기송이 나오면<br>가장 먼저 들어 보세요</h2>
+  <a class="btn g" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A?sub_confirmation=1" target="_blank">YouTube 구독하기</a></div>
+</div></div>
+
+<footer><div class="wrap ft">
+  <div><div class="logo"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></div><p style="margin-top:14px">노래로 외우는 암기과목 · amgissam.com</p><a href="#" class="js-install instlink">📲 홈 화면에 암기쌤 추가하기</a> <a href="#" class="js-share instlink">📤 친구에게 공유하기</a></div>
+  <div style="text-align:right">© 2026 암기쌤<br>YouTube @암기쌤</div>
+</div></footer>
+
+
+
+<div id="gsel" role="dialog" aria-modal="true" aria-label="학년 선택">
+  <div class="gbox">
+    <div class="logo"><span class="mk">암</span><span><b>암기쌤</b><small>AMGISSAM</small></span></div>
+    <div id="gs1">
+      <h2>몇 학년이에요?</h2>
+      <p>학년을 고르면 <b>이번 시험 범위 암기송</b>부터 보여 드려요</p>
+      <div class="gbtns">
+        <button type="button" data-g="중2"><i>Middle 2</i><b>중2</b><span>2학기 2회고사 · 역사</span></button>
+        <button type="button" data-g="고1"><i>High 1</i><b>고1</b><span>2학기 2회고사 · 한국사</span></button>
+        <button type="button" data-g="중1" class="soon"><i>Middle 1</i><b>중1</b><span class="msg">준비 중</span></button>
+        <button type="button" data-g="중3" class="soon"><i>Middle 3</i><b>중3</b><span class="msg">준비 중</span></button>
+      </div>
+    </div>
+    <button type="button" class="gsl" id="gsskip">닫기</button>
+  </div>
+</div>
+
+
+<div id="inst" role="dialog" aria-label="홈 화면에 추가">
+  <img src="./images/amgi-icon-192.png" alt="">
+  <div class="it"><b id="insth"></b><p id="instb"></p>
+  <div class="ib"><button type="button" class="go" id="insty">📲 홈 화면에 추가</button><button type="button" id="instn">나중에</button></div></div>
+</div>
+<nav id="tbar" aria-label="빠른 메뉴">
+  <a href="#hero" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="#now"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>암기송</a>
+  <a href="#daily"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>오늘 문제</a>
+  <a href="#" class="js-grade"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span class="js-gname">학년</span></a>
+</nav>
+</div>
+<script>(function(){if(document.body.id!=="tt-body-index")return;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const yt=id=>'https://youtu.be/'+id, ytimg=id=>'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+
+/* ---------- courses ---------- */
+const H1=[{"n": "01", "t": "광복과 분단의 위기", "id": "t2FA3nN8BqM"}, {"n": "02", "t": "대한민국 정부 수립", "id": "MotBzoxLKyw"}, {"n": "03", "t": "6·25 전쟁", "id": "HhqEveO5pKc"}, {"n": "04", "t": "이승만 정부와 4·19 혁명", "id": "RQIG_fP1nYs"}, {"n": "05", "t": "5·16 군사 정변과 박정희 정부", "id": "YlUJ4KgK5yU"}, {"n": "06", "t": "유신 체제", "id": "cawbPfLU83E"}, {"n": "07", "t": "5·18 민주화 운동", "id": "5cDQKOe1OME"}, {"n": "08", "t": "6월 민주 항쟁", "id": "3itFBvaWbHk"}, {"n": "09", "t": "민주화 이후의 정부들", "id": "qGqIGDT6PQs"}, {"n": "10", "t": "경제 성장과 한강의 기적", "id": "s6GfdXEH4jA"}, {"n": "11", "t": "3저 호황과 외환 위기", "id": "OSHemRYuLZI"}, {"n": "12", "t": "독도와 역사 갈등", "id": "wEBBJtVEmF0"}, {"n": "13", "t": "남북 관계 ① 7·4 남북 공동 성명에서 기본 합의서까지", "id": "bTxIefNMNvc"}, {"n": "14", "t": "남북 관계 ② 햇볕 정책과 판문점 선언", "id": "7dfuOxwcuDg"}, {"n": "15", "t": "총정리 문답송 30문제", "id": "ULDogSlAzhA"}], M2K=[{"n": "01", "t": "조선 건국과 태종", "u": "Ⅳ-1", "d": "조선의 성립", "s": 0}, {"n": "02", "t": "세종·세조·성종의 통치 체제", "u": "Ⅳ-1", "d": "조선의 성립", "s": 178}, {"n": "03", "t": "사대교린과 세종의 과학·문화", "u": "Ⅳ-1", "d": "조선의 성립", "s": 360}, {"n": "04", "t": "사림의 성장과 사화·붕당", "u": "Ⅳ-2", "d": "사림의 성장과 성리학적 질서의 확산", "s": 557}, {"n": "05", "t": "서원과 향약, 성리학적 질서의 확산", "u": "Ⅳ-2", "d": "사림의 성장과 성리학적 질서의 확산", "s": 778}, {"n": "06", "t": "임진왜란", "u": "Ⅳ-3", "d": "왜란과 호란", "s": 977}, {"n": "07", "t": "광해군과 호란", "u": "Ⅳ-3", "d": "왜란과 호란", "s": 1191}, {"n": "08", "t": "양난 이후 체제 정비와 수취 제도", "u": "Ⅴ-1", "d": "왜란과 호란 이후 체제의 재정비", "s": 1352}, {"n": "09", "t": "붕당 정치의 변질과 탕평 정치", "u": "Ⅴ-1", "d": "왜란과 호란 이후 체제의 재정비", "s": 1512}, {"n": "10", "t": "실학과 국학", "u": "Ⅴ-2", "d": "조선 후기 문화의 변화", "s": 1665}, {"n": "11", "t": "서민 문화와 예술", "u": "Ⅴ-2", "d": "조선 후기 문화의 변화", "s": 1860}, {"n": "12", "t": "조선 후기 경제와 신분제 변화", "u": "Ⅴ-3", "d": "조선 후기 사회 모순과 대응", "s": 2042}, {"n": "13", "t": "세도 정치와 농민 봉기", "u": "Ⅴ-3", "d": "조선 후기 사회 모순과 대응", "s": 2221}, {"n": "14", "t": "흥선 대원군과 개항", "u": "Ⅵ-1", "d": "근대 국가 수립을 위한 노력", "s": 2395}, {"n": "15", "t": "근대 국가 수립 운동", "u": "Ⅵ-1", "d": "근대 국가 수립을 위한 노력", "s": 2587}, {"n": "16", "t": "국권 피탈과 독립운동", "u": "Ⅵ-2", "d": "국권 피탈과 극복", "s": 2771}, {"n": "17", "t": "민주주의의 발전과 평화 통일", "u": "Ⅵ-3", "d": "민주주의의 발전", "s": 3016}];
+const SH={w:{'01':'4MpEJreaSSo','02':'3Ta_KVYOwtM','03':'6-k1UQy0V7k','04':'REnxjXSTsnc'},
+ k:{'01':'2wYAMoQjhUM','02':'4BFLZ84LDno','03':'Ga9mRp0oqck','04':'BDsvBYGGmV0','05':'oj-CHc7rzWg','06':'9G2O-X9RF5U','07':'okXVTL231sU','08':'9QjWgk69KZE','09':'VL7eZSbCsCE','10':'tn1fksdvpa0','11':'OpvGx-CfHRY','12':'KmKshbG111E','13':'9o8gDxYoUoE','14':'JgnInpMJifM','15':'6C0dqGbYAUM','16':'RcGuDfsQ8J4','17':'UYQiyf4CIsg'},
+ h:{'01':'fKbGSvVuy1g','02':'QtWC7NMpy0k','03':'JPZCwf763uU','04':'st9Ho9mwpsA','05':'Hl1T7YAviXs','06':'iK0JnrLa-zY','07':'sUgCSRPbuJU','08':'vOmpn0K9Ta4','09':'CXORVe4F8rE','10':'jMJudfHE5xk','11':'cRo_QZDLKrQ','12':'-SVf5bxyutw','13':'U0PHj3duyXQ','14':'8cKQAPl5IG0','15':'6vbppPhmvSU'}};
+const KL={'01':'QOmlXcsUzo8','02':'c1JCbEiojo0','03':'P4Z4ln3rD98','04':'kk9-ypDy9Ss','05':'kN53GDr5Na0','06':'ab9wsgvZ570','07':'6gdehJ4EHjg','08':'GAY-BOjRu-w','09':'vP9vATaydI8','10':'K3k9z5m77LA','11':'KaSGa3Qt8-M','12':'eqgVVBoVV1U','13':'WEbB7B7ypEw','14':'r6dL5nB-YOU','15':'Bdqz0EX7EhU','16':'MCBYjlVwbOM','17':'AfbzYNcuDXA'};
+const C={
+ w:{g:'중2',name:'역사 ① 세계사',short:'중2 · 세계사',title:'중2 역사 ① 세계사<br>2학기 암기송',total:17,
+  eps:[
+   {n:'01',u:'Ⅴ-1',t:'영국 혁명과 미국 혁명',d:'권리 장전부터 독립 선언까지',img:'./images/w1_01_05.jpg',url:yt('E7xNVl2VyZo')},
+   {n:'02',u:'Ⅴ-1',t:'프랑스 혁명과 나폴레옹',d:'바스티유부터 워털루까지',img:'./images/w1_02_03.jpg',url:yt('Pit-D2CcVu4')},
+   {n:'03',u:'Ⅴ-2',t:'산업 혁명과 사회 변화',d:'와트의 증기 기관과 노동 문제',img:'./images/w1_03_08.jpg',url:yt('1Pz5JOGx_6w')},
+   {n:'04',u:'Ⅴ-2',t:'국민 국가의 발전',d:'이탈리아·독일 통일, 남북 전쟁',img:'./images/w1_04_05.jpg',url:yt('qHH29FhrRek')}]},
+ k:{g:'중2',name:'역사 ② 한국사',short:'중2 · 한국사',title:'중2 역사 ② 한국사<br>2학기 암기송 17곡',total:17,
+  eps:M2K.map(e=>({n:e.n,u:e.u,t:e.t,d:e.d,img:ytimg(KL[e.n]),url:yt(KL[e.n])}))},
+ h:{g:'고1',name:'한국사',short:'고1 · 한국사',title:'고1 한국사<br>2학기 기말 암기송 15곡',total:15,
+  eps:H1.map(e=>({n:e.n,u:'기말 '+e.n,t:e.t,d:'2학기 기말 범위',img:ytimg(e.id),url:yt(e.id)}))}
+};
+for(const k of ['w','k','h'])C[k].eps.forEach(e=>{const id=SH[k][e.n];if(id)e.sh='https://youtube.com/shorts/'+id,e.shid=id});
+C.m={g:'중2',name:'역사',short:'중2 · 역사',total:C.w.eps.length+C.k.eps.length,
+ eps:[...C.w.eps.map(e=>({...e,n:'w'+e.n,lab:e.n,u:'세계사 '+e.u})),...C.k.eps.map(e=>({...e,n:'k'+e.n,lab:e.n,u:'한국사 '+e.u}))]};
+C.h.eps=[...C.h.eps.filter(e=>e.n==='15').map(e=>({...e,u:'문제풀이',d:'총정리 30문제로 먼저 실력 점검'})),...C.h.eps.filter(e=>e.n!=='15')];
+const Q={
+ w:[
+ ['명예혁명 직후 의회가 제출하고 국왕이 승인한 문서로, 입헌 군주제의 기틀이 된 것은?',['권리 장전','권리 청원','대헌장','인권 선언'],'1689년 권리 장전으로 의회의 동의 없이 법을 만들거나 세금을 거둘 수 없게 되었습니다.'],
+ ['1776년 아메리카 13개 식민지 대표들이 발표한 문서는?',['독립 선언','권리 장전','인권 선언','노예 해방 선언'],'토머스 제퍼슨이 초안을 쓴 독립 선언으로, 인간의 자유와 평등, 저항권을 밝혔습니다.'],
+ ['1789년 7월 14일, 파리 시민들이 습격하면서 프랑스 혁명이 본격적으로 시작된 곳은?',['바스티유 감옥','베르사유 궁전','테니스 코트','튀일리 궁전'],'바스티유 감옥 습격은 프랑스 혁명의 상징적 사건입니다.'],
+ ['나폴레옹이 영국에 타격을 주기 위해 유럽 대륙과 영국의 무역을 막은 정책은?',['대륙 봉쇄령','곡물법','항해법','인클로저 운동'],'대륙 봉쇄령(1806)은 오히려 러시아의 반발을 불러 러시아 원정으로 이어졌습니다.'],
+ ['증기 기관을 개량하여 산업 혁명에 큰 동력을 제공한 인물은?',['제임스 와트','스티븐슨','아크라이트','풀턴'],'와트가 개량한 증기 기관은 공장과 교통의 동력원이 되었습니다.'],
+ ['산업 혁명기 일자리를 잃은 노동자들이 기계를 부순 운동은?',['러다이트 운동','차티스트 운동','인클로저 운동','계몽 운동'],'러다이트 운동은 기계가 일자리를 빼앗는다고 여긴 노동자들의 기계 파괴 운동입니다.'],
+ ['"철혈 정책"을 내세워 독일 통일을 이끈 프로이센의 재상은?',['비스마르크','메테르니히','카보우르','가리발디'],'비스마르크는 군비 확장을 통해 전쟁에서 승리하고 1871년 독일 제국을 세웠습니다.'],
+ ['붉은 셔츠단을 이끌고 남부 이탈리아를 점령해 이탈리아 통일에 기여한 인물은?',['가리발디','카보우르','마치니','비스마르크'],'가리발디는 점령한 남부를 사르데냐 왕국에 바쳐 통일에 기여했습니다.'],
+ ['미국 남북 전쟁 중 링컨 대통령이 발표한 것은?',['노예 해방 선언','독립 선언','먼로 선언','권리 장전'],'링컨은 1863년 노예 해방 선언을 발표했고, 북부가 승리하며 노예제가 폐지되었습니다.'],
+ ['나폴레옹 몰락 후 메테르니히의 주도로 유럽을 혁명 이전으로 되돌리려 한 회의는?',['빈 회의','파리 강화 회의','베를린 회의','국민 공회'],'빈 회의(1814~1815)는 보수적인 빈 체제를 만들었습니다.']],
+ k:[
+ ['태종이 실시하여 16세 이상 남자에게 신분증을 차고 다니게 한 제도는?',['호패법','대동법','균역법','영정법'],'호패법으로 인구를 파악하고 군역과 요역을 부과했습니다.'],
+ ['세종 때 창제되어 1446년에 반포된 우리 고유의 문자는?',['훈민정음','이두','향찰','구결'],'세종은 백성이 쉽게 익혀 쓰도록 훈민정음을 만들었습니다.'],
+ ['성종 때 완성·반포된 조선의 기본 법전은?',['경국대전','속대전','대전통편','조선경국전'],'세조 때 편찬을 시작한 경국대전이 성종 때 완성되어 통치 체제가 정비되었습니다.'],
+ ['임진왜란 때 이순신이 학익진 전법으로 일본 수군을 크게 무찌른 전투는?',['한산도 대첩','행주 대첩','진주 대첩','명량 해전'],'1592년 한산도 대첩으로 조선 수군이 남해의 제해권을 지켰습니다.'],
+ ['광해군 때 경기도에서 처음 실시되어 공납을 쌀 등으로 내게 한 제도는?',['대동법','균역법','영정법','호패법'],'대동법은 토지 결수에 따라 쌀·베·동전으로 공납을 내게 해 농민 부담을 줄였습니다.'],
+ ['영조가 군포를 1년에 2필에서 1필로 줄여 농민 부담을 덜어 준 제도는?',['균역법','대동법','영정법','과전법'],'균역법으로 줄어든 재정은 결작, 선무군관포 등으로 보충했습니다.'],
+ ['정조가 설치한 왕실 도서관이자 정책 연구 기관은?',['규장각','집현전','홍문관','성균관'],'정조는 규장각에서 서얼 출신 학자도 검서관으로 등용했습니다.'],
+ ['『목민심서』를 지어 지방관의 도리를 밝힌 실학자는?',['정약용','박지원','유형원','박제가'],'정약용은 목민심서, 경세유표 등을 남겼고 거중기를 고안했습니다.'],
+ ['1876년 일본과 맺은 우리나라 최초의 근대적 조약(불평등 조약)은?',['강화도 조약','조미 수호 통상 조약','을사늑약','한성 조약'],'강화도 조약으로 부산 등 3개 항구를 열고 치외 법권을 인정했습니다.'],
+ ['3·1 운동 이후 독립운동을 체계적으로 이끌기 위해 상하이에 세운 정부는?',['대한민국 임시 정부','대한 제국','통감부','조선 총독부'],'1919년 상하이에 수립된 대한민국 임시 정부는 민주 공화제를 채택했습니다.']],
+ h:[
+ ['1945년 12월 한반도 임시 정부 수립과 신탁 통치 문제를 논의한 회의는?',['모스크바 3국 외상 회의','카이로 회담','얄타 회담','포츠담 회담'],'이 회의 결정이 알려지면서 신탁 통치 반대·찬성 운동이 대립했습니다.'],
+ ['5·10 총선거로 구성되어 헌법을 제정한 기관은?',['제헌 국회','국가 재건 최고 회의','통일 주체 국민 회의','반민 특위'],'제헌 국회는 1948년 7월 17일 헌법을 공포하고 이승만을 대통령으로 선출했습니다.'],
+ ['1950년 9월 국군과 유엔군이 전세를 뒤집은 작전은?',['인천 상륙 작전','흥남 철수','1·4 후퇴','낙동강 방어'],'인천 상륙 작전 성공으로 서울을 되찾고 북진했습니다.'],
+ ['3·15 부정 선거에 항의하여 이승만 정부를 무너뜨린 민주 혁명은?',['4·19 혁명','5·18 민주화 운동','6월 민주 항쟁','부마 민주 항쟁'],'1960년 4·19 혁명으로 이승만이 물러나고 장면 내각이 들어섰습니다.'],
+ ['1972년 대통령 간선제와 장기 집권의 길을 연 헌법은?',['유신 헌법','발췌 개헌','사사오입 개헌','3선 개헌'],'유신 헌법으로 통일 주체 국민 회의가 대통령을 뽑고 긴급 조치권이 주어졌습니다.'],
+ ['1980년 신군부의 비상계엄 확대에 맞서 광주에서 일어난 민주화 운동은?',['5·18 민주화 운동','4·19 혁명','6월 민주 항쟁','부마 민주 항쟁'],'5·18 민주화 운동 기록물은 유네스코 세계 기록 유산으로 등재되었습니다.'],
+ ['1987년 "호헌 철폐, 독재 타도"를 외치며 대통령 직선제 개헌을 이끈 운동은?',['6월 민주 항쟁','4·19 혁명','5·18 민주화 운동','3·1 운동'],'6월 민주 항쟁의 결과 6·29 선언이 나오고 5년 단임 직선제 헌법이 만들어졌습니다.'],
+ ['1997년 외환 위기 때 우리 정부가 긴급 자금을 지원받은 국제기구는?',['국제 통화 기금(IMF)','세계 무역 기구(WTO)','국제 연합(UN)','경제 협력 개발 기구(OECD)'],'국민들은 금 모으기 운동으로 위기 극복에 힘을 보탰습니다.'],
+ ['1972년 남북이 자주·평화·민족적 대단결의 통일 3원칙에 합의한 성명은?',['7·4 남북 공동 성명','6·15 남북 공동 선언','남북 기본 합의서','판문점 선언'],'7·4 남북 공동 성명은 분단 이후 남북이 처음 합의한 통일 원칙입니다.'],
+ ['2000년 첫 남북 정상 회담 뒤 발표된 선언은?',['6·15 남북 공동 선언','10·4 남북 정상 선언','7·4 남북 공동 성명','판문점 선언'],'김대중 정부의 햇볕 정책 속에 6·15 남북 공동 선언이 나왔습니다.']]
+};
+const QIMG={w:['./images/w1_01_05.jpg','./images/w1_02_03.jpg','./images/w1_03_08.jpg','./images/w1_04_12.jpg','./images/w1_04_05.jpg','./images/w1_04_19.jpg','./images/w1_03_00.jpg'],
+ k:['./images/hero1.webp','./images/hero3.webp','./images/hero2.webp'],
+ h:H1.map(e=>'https://i.ytimg.com/vi/'+e.id+'/hqdefault.jpg')};
+
+/* ---------- grade / exam / subject ---------- */
+const DATA={'중2':{'2-2':{'역사':['m']}},'고1':{'2-2':{'한국사':['h']}}};
+const GRADES=['중1','중2','중3','고1'];
+const EXAMS=[['1-1','1학기 1회고사'],['1-2','1학기 2회고사'],['2-1','2학기 1회고사'],['2-2','2학기 2회고사']];
+function nowExam(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd;if(k>=301&&k<=430)return '1-1';if(k>=501&&k<=720)return '1-2';if(k>=721&&k<=1015)return '2-1';return '2-2'}
+let sel=LS.get('amgi-sel',null);
+let cur=LS.get('amgi-course',null);
+if(!sel){sel={g:null,e:nowExam(),s:null}}
+function subjects(){return Object.keys((DATA[sel.g]||{})[sel.e]||{})}
+function courseOf(){const l=((DATA[sel.g]||{})[sel.e]||{})[sel.s];if(!l)return null;return l.includes(cur)?cur:l[0]}
+function setGrade(g){sel.g=g;sel.e=nowExam();const ss=subjects();sel.s=ss[0]||null;save();render();toNow()}
+function save(){LS.set('amgi-sel',sel);const c=courseOf();if(c){cur=c;LS.set('amgi-course',c)}}
+function toNow(){setTimeout(()=>{const s=$('now');if(s)scrollTo({top:s.offsetTop-70,behavior:'smooth'})},60)}
+const gs=$('gsel');
+function openPicker(){gs.classList.add('on');document.documentElement.classList.add('amgi-lock')}
+function closePicker(){gs.classList.remove('on');document.documentElement.classList.remove('amgi-lock')}
+gs.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.classList.contains('soon')){const m=b.querySelector('.msg');if(m)m.textContent='곧 열려요!';return}closePicker();setGrade(b.dataset.g)});
+$('gsskip').onclick=closePicker;
+document.querySelectorAll('.js-grade').forEach(b=>b.onclick=e=>{e.preventDefault();openPicker()});
+document.querySelectorAll('[data-hg]').forEach(b=>b.onclick=()=>setGrade(b.dataset.hg));
+
+/* ---------- hero slider ---------- */
+const sl=[...document.querySelectorAll('#amgi-home .slide')],dots=$('dots'),cap=$('cap');let si=0,tm;
+sl.forEach((s,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){sl[si].classList.remove('on');dots.children[si].classList.remove('on');si=i;sl[si].classList.add('on');dots.children[si].classList.add('on');cap.querySelector('b').textContent=sl[si].dataset.t;cap.querySelector('span').textContent=sl[si].dataset.s;clearTimeout(tm);tm=setTimeout(()=>go((si+1)%sl.length),6500)}
+go(0);
+addEventListener('scroll',()=>$('hd').classList.toggle('solid',scrollY>40),{passive:true});
+
+/* ---------- render per course ---------- */
+function open(e){LS.set('amgi-last-'+cur,e.n);window.open(e.url,'_blank');resume()}
+let done={};
+function render(){
+ if(!sel.g){sel.g=cur?(C[cur].g):'중2';sel.s=subjects()[0]||null}
+ const has=EXAMS.map(([k])=>Object.keys((DATA[sel.g]||{})[k]||{}).length>0);
+ $('exams').innerHTML=EXAMS.map(([k,l],i)=>`<button data-e="${k}" class="${sel.e===k?'on':''} ${has[i]?'':'empty'}">${l}${k===nowExam()?'<em>이번 시험<\/em>':''}<\/button>`).join('');
+ $('exams').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.e=b.dataset.e;sel.s=subjects()[0]||null;save();render()});
+ const ss=subjects();if(!ss.includes(sel.s))sel.s=ss[0]||null;
+ $('subs').innerHTML=ss.map(x=>`<button data-s="${x}" class="${sel.s===x?'on':''}">${x}<\/button>`).join('');
+ $('subs').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.s=b.dataset.s;save();render()});
+ const el=EXAMS.find(x=>x[0]===sel.e)[1];
+ document.querySelectorAll('[data-hg]').forEach(b=>b.classList.toggle('on',b.dataset.hg===sel.g&&!!LS.get('amgi-sel',null)));
+ document.querySelectorAll('#grades .gr[data-g]').forEach(g=>g.classList.toggle('me',g.dataset.g===sel.g));
+ const c=courseOf();
+ $('empty').hidden=!!c;$('eps').hidden=!c;if(!c)$('binge').hidden=true;$('soon').hidden=!c;$('tabs').hidden=!c;
+ if(!c){$('modes').hidden=true;['pnote','pquiz','plyric','psong'].forEach(x=>$(x).hidden=true);$('nowt').innerHTML=`${sel.g} ${el}`;$('empty').innerHTML=`<b>${sel.g} ${el} 암기송은 준비 중이에요<\/b><span>지금은 <button type="button" id="gonow">${sel.g==='고1'?'고1':'중2'} 2학기 2회고사<\/button> 노래부터 들어 보세요<\/span>`;
+  $('gonow').onclick=()=>{sel.e='2-2';sel.s=subjects()[0];save();render()};
+  document.querySelectorAll('.js-gname').forEach(x=>x.textContent=sel.g);return}
+ cur=c;const C0=C[c];
+ document.querySelectorAll('.js-gname').forEach(x=>x.textContent=sel.g+' · '+sel.s);
+ $('nowt').innerHTML=`${sel.g} ${el}<br>${sel.s} 암기송`;
+ const list=DATA[sel.g][sel.e][sel.s];
+ $('tabs').innerHTML=list.length>1?list.map(k=>`<button data-c="${k}" class="${cur===k?'on':''}">${C[k].name}<\/button>`).join(''):'';
+ $('tabs').hidden=list.length<2;
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;LS.set('amgi-course',cur);render()});
+ done=LS.get('amgi-done-'+cur,null);if(!done){done={};if(cur==='m'){const a=LS.get('amgi-done-w',LS.get('amgi-done',{})),b=LS.get('amgi-done-k',{});for(const k in a)done['w'+k]=a[k];for(const k in b)done['k'+k]=b[k]}}
+ const eps=$('eps');eps.innerHTML='';
+ C0.eps.forEach(e=>{const a=document.createElement('div');a.className='ep';
+  const im=e.img?`<img src="${e.img}" alt="" loading="lazy">`:`<div class="ni"><b>${e.lab||e.n}<\/b><span>${e.u.split(" ").pop()}<\/span><\/div>`;
+  a.innerHTML=`<div class="im"><span class="no">${e.lab||e.n}<\/span>${im}<\/div><div class="tx"><div class="u">${e.u} · SONG ${e.lab||e.n}<\/div><h3>${e.t}<\/h3><p>${e.d}<\/p><div class="acts"><button type="button" class="full">▶ 전체 듣기<\/button>${e.sh?'<button type="button" class="shb">⚡ 1분 쇼츠<\/button>':''}<\/div><label class="chk"><input type="checkbox" ${done[e.n]?'checked':''}> 다 외웠어요<\/label><\/div>`;
+  a.querySelector('.im').onclick=a.querySelector('h3').onclick=a.querySelector('.full').onclick=()=>open(e);if(e.sh)a.querySelector('.shb').onclick=()=>{LS.set('amgi-last-'+cur,e.n);window.open(e.sh,'_blank');resume()};
+  a.querySelector('input').onchange=ev=>{done[e.n]=ev.target.checked;LS.set('amgi-done-'+cur,done);prog()};
+  eps.appendChild(a)});
+ const soon=$('soon');soon.innerHTML='';for(let n=C0.eps.length+1;n<=C0.total;n++){soon.innerHTML+=`<div><span>곧 공개<\/span><b>${String(n).padStart(2,'0')}<\/b><\/div>`}
+ $('ptot').textContent='/ '+C0.total+'곡';const ids=C0.eps.map(e=>e.shid).filter(Boolean);const bb=$('binge');bb.hidden=!ids.length;bb.innerHTML=`⚡ 1분 쇼츠 몰아보기 <small>${ids.length}편 · 시험 전날 복습용<\/small>`;bb.onclick=()=>window.open('https://www.youtube.com/watch_videos?video_ids='+ids.slice(0,50).join(','),'_blank');
+ prog();resume();quiz();$('modes').hidden=false;renderNotes();renderQuizHome();lyIdx=0;renderLyric();setMode(mode)}
+function prog(){const c=C[cur];const n=Object.values(done).filter(Boolean).length;$('pc').textContent=n;$('pb').style.width=(n/c.total*100)+'%'}
+function resume(){const c=C[cur],n=LS.get('amgi-last-'+cur,null),r=$('resume');let e,label;
+ if(!n){e=c.eps[0];label='첫 곡부터 시작해 보세요'}else{const i=c.eps.findIndex(x=>x.n===n);e=c.eps[Math.min(i+1,c.eps.length-1)];label=i+1<c.eps.length?'다음 곡으로 이어 가기':'다시 듣기'}
+ const th=e.img?`<img src="${e.img}" alt="">`:`<div class="ni sm"><b>${e.lab||e.n}<\/b><\/div>`;
+ r.innerHTML=`${th}<div><b>${e.lab||e.n} · ${e.t}<\/b><span class="sub">${label} ▶<\/span><\/div>`;r.onclick=()=>open(e)}
+
+/* ---------- d-day ---------- */
+function dday(){const d=LS.get('amgi-exam',null),el=$('dd'),sub=$('ddsub');
+ if(!d){el.textContent='D-?';sub.innerHTML='우리 학교 시험 날짜를 <button id="setd">설정하기<\/button>';$('setd').onclick=setD;return}
+ const t=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const k=Math.round((t-n)/864e5);
+ el.textContent=k>0?'D-'+k:(k===0?'D-DAY':'D+'+(-k));
+ sub.innerHTML=`${d.replace(/-/g,'.')} 시험 · <button id="setd">날짜 바꾸기<\/button>`;$('setd').onclick=setD}
+function setD(){const sub=$('ddsub');sub.innerHTML='<input type="date" id="din"> <button id="dok">저장<\/button>';
+ $('dok').onclick=()=>{const v=$('din').value;if(v)LS.set('amgi-exam',v);dday()}}
+dday();
+
+/* ---------- daily question ---------- */
+const day=Math.floor((Date.now()+9*3600e3)/864e5);
+function quiz(){const qk=cur==='m'?(day%2?'k':'w'):cur;const qs=Q[qk],qi=day%qs.length,q=qs[qi],imgs=QIMG[qk];
+ $('qph').style.backgroundImage=`url(${imgs[qi%imgs.length]})`;
+ $('qno').textContent='TODAY · '+C[cur].short;
+ $('qq').textContent=q[0];
+ const ord=[0,1,2,3].sort((a,b)=>((a*7+day)%5)-((b*7+day)%5));
+ const qo=$('qo');qo.innerHTML='';delete qo.dataset.done;$('qe').style.display='none';
+ const st=LS.get('amgi-q-'+cur,{last:-1,streak:0,ans:null});$('sk').textContent=st.streak;
+ ord.forEach((oi,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span>${'abcd'[k]}.<\/span>${q[1][oi]}`;b.dataset.oi=oi;b.onclick=()=>answer(oi);qo.appendChild(b)});
+ function answer(oi,silent){if(qo.dataset.done)return;qo.dataset.done=1;
+  [...qo.children].forEach(b=>{if(+b.dataset.oi===0)b.classList.add('ok');else if(+b.dataset.oi===oi)b.classList.add('no')});
+  const e=$('qe');e.style.display='block';e.innerHTML=(oi===0?'<b>정답입니다!<\/b> ':'<b>아쉬워요.<\/b> 정답은 '+q[1][0]+'. ')+q[2];
+  if(!silent){st.streak=oi===0?(st.last===day-1?st.streak+1:(st.last===day?st.streak:1)):0;st.last=day;st.ans=oi;LS.set('amgi-q-'+cur,st);$('sk').textContent=st.streak}}
+ if(st.last===day&&st.ans!=null)answer(st.ans,true)}
+
+/* grades section */
+document.querySelectorAll("#grades .gr[data-g]").forEach(g=>g.onclick=e=>{e.preventDefault();setGrade(g.dataset.g)});
+
+/* ---------- tab bar active ---------- */
+const tabs=[...document.querySelectorAll('#tbar a[href^="#"]')];
+const secs=['hero','now','daily'].map($);
+addEventListener('scroll',()=>{let a=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)a=i});tabs.forEach((t,i)=>t.classList.toggle('on',i===a))},{passive:true});
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('#amgi-home .rv').forEach(el=>io.observe(el));
+
+/* ---------- study: notes / quiz / print / install ---------- */
+const SD={"m":{"notes":[["w01","영국 혁명과 미국 혁명","권리 청원 → 청교도 혁명 → 명예혁명·권리 장전 → 인지세법 반발 → 보스턴 차 사건 → 독립 선언 → 독립 전쟁 → 미국 헌법",["1628 권리 청원: 의회 동의 없는 과세·불법 체포 금지 요구","청교도 혁명: 크롬웰이 의회파를 이끌고 국왕 처형 → 공화정","1688 명예혁명: 피를 흘리지 않고 왕을 바꿈","1689 권리 장전: 의회 동의 없이 법·세금 불가 → 입헌 군주제","인지세법 등 영국의 과세 → '대표 없이 과세 없다'","1773 보스턴 차 사건 → 대륙 회의","1776 독립 선언(제퍼슨): 자유·평등·저항권","1783 파리 조약으로 독립 승인, 1787 미국 헌법(연방제·삼권 분립)"],["권리 장전 = 입헌 군주제의 기틀","미국 혁명 = 최초의 민주 공화국, 삼권 분립"]],["w02","프랑스 혁명과 나폴레옹","구제도 모순 → 삼부회 → 국민 의회·테니스코트 서약 → 바스티유 습격 → 인권 선언 → 공화정 → 나폴레옹 → 빈 체제",["구제도: 제1·2신분(성직자·귀족) 특권, 제3신분 세금 부담","1789 삼부회 → 제3신분이 국민 의회 결성(테니스코트 서약)","1789.7.14 바스티유 감옥 습격 → 혁명 시작","인권 선언: 자유·평등, 국민 주권, 재산권","입법 의회 → 국민 공회: 왕정 폐지, 공화정, 루이 16세 처형","로베스피에르 공포 정치 → 총재 정부 → 나폴레옹 집권","나폴레옹 법전, 대륙 봉쇄령(1806) → 러시아 원정 실패 → 워털루 패배","빈 회의(메테르니히): 혁명 이전으로 되돌리려는 빈 체제"],["바스티유 습격 = 혁명의 시작","나폴레옹 전쟁 → 유럽에 자유주의·민족주의 확산"]],["w03","산업 혁명과 사회 변화","영국에서 시작 → 면직물 공업 기계화 → 와트 증기 기관 → 교통 혁명 → 산업 사회 → 노동 문제 → 사회주의·노동 운동",["영국에서 먼저 시작한 이유: 풍부한 석탄·철, 인클로저로 노동력, 넓은 식민지(시장)","면직물 공업에서 방적기·방직기 발명 → 공장제 기계 공업","와트가 증기 기관 개량 → 기계·교통의 동력","스티븐슨 증기 기관차, 풀턴 증기선 → 교통 혁명","산업 자본가 성장, 도시 인구 증가","노동 문제: 장시간 노동, 아동 노동, 열악한 환경","러다이트 운동(기계 파괴), 차티스트 운동(노동자 선거권 요구)","오언 등 초기 사회주의, 마르크스의 사회주의"],["증기 기관 = 와트","러다이트 = 기계 파괴 / 차티스트 = 선거권 요구"]],["w04","국민 국가의 발전","빈 체제 → 프랑스 7월·2월 혁명 → 영국 선거법 개정 → 이탈리아 통일 → 독일 통일 → 러시아 개혁 → 미국 남북 전쟁",["1830 7월 혁명, 1848 2월 혁명 → 빈 체제 붕괴","영국: 선거법 개정으로 선거권 확대, 곡물법 폐지","이탈리아: 사르데냐 왕국 중심, 카보우르(북부)·가리발디(붉은 셔츠단, 남부) → 1861 통일","독일: 프로이센 중심, 관세 동맹 → 비스마르크 철혈 정책 → 1871 독일 제국","러시아: 알렉산드르 2세 농노 해방령(1861)","미국: 서부 개척, 노예제 두고 남북 대립","링컨 노예 해방 선언(1863) → 북부 승리, 대륙 횡단 철도"],["비스마르크 = 철혈 정책·독일 통일","가리발디 = 붉은 셔츠단, 남부 이탈리아"]],["k01","조선 건국과 태종","위화도 회군(1388) → 과전법(1391) → 조선 건국(1392) → 한양 천도(1394) → 왕자의 난 → 태종 왕권 강화",["고려 말 권문세족의 횡포, 홍건적·왜구 침입 → 신흥 무인 세력 이성계 성장","신진 사대부: 성리학을 공부한 개혁 세력","1388 위화도 회군(4불가론) → 이성계 권력 장악","1391 과전법: 신진 사대부의 경제 기반","온건파 정몽주 vs 혁명파 정도전 → 1392 조선 건국","1394 한양 천도: 경복궁, 종묘(왼쪽), 사직(오른쪽)","정도전: 조선경국전, 불씨잡변, 재상 중심 정치","태종: 사병 혁파, 6조 직계제, 사간원 독립, 호패법, 신문고, 양전 사업, 주자소(계미자)"],["태종 = 6조 직계제·호패법·사병 혁파","정도전 = 조선경국전·재상 중심"]],["k02","세종·세조·성종의 통치 체제","세종 의정부 서사제 → 세조 6조 직계제 → 성종 경국대전 완성 → 의정부·6조·3사 / 8도·수령",["세종: 의정부 서사제, 집현전, 경연, 훈민정음 창제(1443)·반포(1446)","세조: 6조 직계제, 집현전·경연 폐지, 직전법(현직 관리에게만 수조권)","성종: 홍문관 설치, 경연 부활, 사림 등용, 경국대전 완성·반포","중앙: 의정부 → 6조(이·호·예·병·형·공조)","3사(사헌부·사간원·홍문관): 언론, 권력 독점 견제","승정원(왕의 비서), 의금부(큰 죄인), 한성부, 춘추관(역사 기록)","지방: 8도 관찰사, 모든 군현에 수령 파견, 향리는 행정 실무, 유향소는 수령 보좌·향리 감찰","관리 선발: 과거(문과·무과·잡과), 음서는 고려보다 축소 / 군사: 양인 개병, 5위"],["세종 의정부 서사제 ↔ 태종·세조 6조 직계제","3사 = 사헌부·사간원·홍문관"]],["k03","사대교린과 세종의 과학·문화","사대(명) + 교린(여진·일본) → 4군 6진 → 쓰시마 정벌·3포 개항·계해약조 → 세종의 과학 기술",["사대: 명에 조공·책봉, 왕권 안정과 선진 문물 수용","교린: 여진·일본에 강경책(토벌)과 회유책(무역 허락)을 함께 사용","최윤덕 4군(압록강), 김종서 6진(두만강) → 오늘날 국경선","사민 정책(남쪽 백성 이주), 토관 제도","1419 이종무 쓰시마섬 정벌 → 1426 3포 개항(부산포·제포·염포) → 1443 계해약조","과학: 측우기, 자격루(장영실), 앙부일구, 혼천의","칠정산(한양 기준 역법), 농사직설(우리 농법), 향약집성방","갑인자, 박연의 아악 정리"],["4군 = 최윤덕·압록강 / 6진 = 김종서·두만강","칠정산 = 우리 실정에 맞는 역법"]],["k04","사림의 성장과 사화·붕당","훈구 vs 사림 → 성종 때 사림 등용 → 4대 사화 → 서원·향약으로 성장 → 선조 때 집권 → 동인·서인 → 남인·북인",["훈구: 세조 집권을 도운 공신, 높은 관직과 넓은 토지","사림: 길재·김종직 계승, 지방에서 성리학 연구, 왕도 정치 추구","성종 때 3사 언관직에 진출하여 훈구 비판","무오사화(1498, 조의제문)·갑자사화(1504, 폐비 윤씨) - 연산군","중종반정(1506) → 조광조 개혁: 현량과, 소격서 폐지, 소학·향약 보급, 위훈 삭제","기묘사화(1519)로 조광조 몰락, 을사사화(1545) 외척 다툼","선조 때 사림 집권 → 이조 전랑 문제로 동인(김효원)·서인(심의겸) 분열","동인은 정여립 사건 후 남인·북인으로 분열"],["4대 사화 순서: 무오 → 갑자 → 기묘 → 을사","조광조 = 현량과·위훈 삭제"]],["k05","서원과 향약, 성리학적 질서의 확산","백운동 서원(주세붕) → 소수 서원(최초 사액 서원) → 향약 보급 → 이황·이이 → 예학·보학",["1543 주세붕, 백운동 서원 설립(안향 제사)","이황의 건의로 '소수 서원' 이름 받음 → 최초의 사액 서원","서원: 선현 제사 + 양반 자제 교육, 사림의 근거지","향약 4대 덕목: 덕업상권·과실상규·예속상교·환난상휼","조광조가 처음 보급, 이황 예안 향약·이이 해주 향약","향약은 농민 교화·질서 유지, 동시에 양반 지배력 강화","이황: 성학십도, 도산 서원, 일본 성리학에 영향","이이: 성학집요, 동호문답, 격몽요결, 수미법 주장"],["최초 사액 서원 = 소수 서원","이황 = 성학십도 / 이이 = 성학집요"]],["k06","임진왜란","도요토미 히데요시의 침략(1592) → 부산진·동래성 함락 → 이순신·의병 활약 → 3대 대첩 → 정유재란(1597) → 명량·노량 → 전쟁 영향",["1592 일본 침략: 부산진(정발)·동래성(송상현) 함락, 신립 충주 탄금대 패배","선조 의주 피란, 명에 원군 요청","이순신: 옥포 첫 승리, 사천(거북선), 한산도 대첩(학익진) → 남해 제해권·전라도 곡창 지대 수호","의병: 곽재우·고경명·조헌, 승병 휴정·유정, 함경도 정문부","3대 대첩: 한산도(이순신)·진주(김시민)·행주(권율)","1593 조·명 연합군 평양성 탈환, 훈련도감 설치(포수·사수·살수)","1597 정유재란: 칠천량 패배 → 명량 해전(13척) → 1598 노량 해전, 이순신 전사","영향: 인구 감소·농토 황폐, 공명첩 발급, 문화재 소실 / 명 약화, 여진 성장 → 후금 건국(1616)"],["3대 대첩 = 한산도·진주·행주","훈련도감 = 삼수병(포수·사수·살수)"]],["k07","광해군과 호란","광해군 전후 복구·중립 외교 → 인조반정(1623) → 친명배금 → 정묘호란(1627) → 병자호란(1636) → 삼전도 항복 → 북벌론",["광해군: 양안·호적 정리, 경기도 대동법 실시, 동의보감(허준) 완성","후금 건국(1616) → 명의 원군 요청 → 강홍립 파견, 중립 외교","서인 반발(영창 대군 죽음·인목 대비 유폐) → 1623 인조반정","인조·서인 정권: 친명배금 정책, 1624 이괄의 난","1627 정묘호란: 인조 강화도 피란, 정봉수·이립 의병, 형제 관계","1636 청의 군신 관계 요구 → 주화론(최명길) vs 주전론(김상헌)","병자호란: 인조 남한산성 항전 → 1637 삼전도 항복, 소현세자·봉림대군 볼모","효종(봉림대군)·송시열 북벌론 → 실제로는 나선 정벌(러시아)"],["정묘호란 = 형제 관계 / 병자호란 = 군신 관계","주화론 최명길 ↔ 주전론 김상헌"]],["k08","양난 이후 체제 정비와 수취 제도","비변사 최고 기구화 → 5군영·속오군 → 영정법 → 대동법 → 균역법",["비변사: 원래 국방 임시 기구 → 왜란 뒤 최고 기구, 의정부·6조 기능 약화","5군영: 훈련도감·어영청·총융청·수어청·금위영","훈련도감: 삼수병, 급료를 받는 직업 군인(상비군)","지방군: 속오군(양반부터 노비까지 편제)","영정법(인조, 1635): 풍흉 관계없이 토지 1결당 쌀 4~6두","대동법: 특산물 대신 쌀·베·동전, 토지 1결당 12두, 광해군 때 경기도 → 숙종 때 전국","대동법 영향: 공인 등장 → 상공업·장시 발달","균역법(영조, 1750): 군포 2필 → 1필, 부족분은 결작·선무군관포·어장세·염세·선박세"],["영정법 = 전세 / 대동법 = 공납 / 균역법 = 군역","대동법 → 공인 등장"]],["k09","붕당 정치의 변질과 탕평 정치","예송(현종) → 환국(숙종) → 일당 전제화 → 영조 탕평책 → 정조 준론 탕평",["붕당 정치: 원래 서로 견제하며 공론 중시","현종 때 예송: 기해예송(서인 승리), 갑인예송(남인 승리)","숙종 때 환국: 경신·기사·갑술환국 → 한 붕당이 정권 독점","서인이 노론·소론으로 분열","영조: 탕평파 육성, 탕평비 건립, 이조 전랑 권한 축소, 서원 정리","영조: 균역법, 청계천 준설, 신문고 부활, 속대전 편찬","정조: 준론 탕평, 규장각(서얼 검서관 등용), 초계문신제, 장용영","정조: 수원 화성(거중기), 신해통공(1791, 금난전권 폐지), 대전통편"],["영조 = 탕평비·균역법·속대전","정조 = 규장각·장용영·수원 화성·신해통공"]],["k10","실학과 국학","성리학의 한계 → 농업 중심 실학 → 상공업 중심 실학(북학파) → 국학 연구",["농업 중심(중농학파): 토지 개혁, 자영농 육성","유형원 반계수록·균전론 / 이익 성호사설·한전론 / 정약용 여전론·목민심서·경세유표·거중기","상공업 중심(북학파): 청 문물 수용, 상공업 진흥","유수원 우서 / 홍대용 의산문답·지전설·무한 우주론","박지원 열하일기, 수레·선박·화폐 유통 주장, 양반전·허생전","박제가 북학의: 소비 권장(우물론), 청과 통상","국학: 안정복 동사강목, 유득공 발해고(남북국 시대)","이중환 택리지, 정상기 동국지도(백리척), 김정호 대동여지도(1861), 이수광 지봉유설"],["균전론 유형원 / 한전론 이익 / 여전론 정약용","발해고 = 남북국 시대 용어"]],["k11","서민 문화와 예술","서민 경제력·의식 성장 → 한글 소설·사설시조·판소리·탈춤 → 진경산수화·풍속화·민화 → 추사체·청화 백자",["서당 보급, 서민 경제력 성장 → 서민 문화 발달","한글 소설: 홍길동전(허균), 춘향전·심청전·흥부전, 전기수","사설시조: 형식에 얽매이지 않고 감정을 솔직하게 표현","판소리: 소리꾼과 고수, 다섯 마당 / 신재효가 사설 정리","탈춤: 양반·승려의 위선 풍자","정선 진경산수화(인왕제색도·금강전도), 김홍도 풍속화(서당·씨름), 신윤복(단오풍정·미인도)","민화(까치 호랑이·문자도·책가도), 김정희 추사체·세한도","청화 백자, 수원 화성, 법주사 팔상전·금산사 미륵전·화엄사 각황전"],["진경산수화 = 정선 / 풍속화 = 김홍도·신윤복","추사체·세한도 = 김정희"]],["k12","조선 후기 경제와 신분제 변화","모내기법 확대 → 이모작·광작 → 상품 작물 → 민영 수공업·광업 → 사상·장시 → 상평통보 → 신분제 동요",["모내기법 전국 확대 → 벼·보리 이모작, 광작 유행 → 농민층 분화","상품 작물: 인삼·담배·면화·채소 / 도조법(일정 액수 지대) 등장","민영 수공업 발달, 선대제 / 광산은 덕대가 경영","대동법 → 공인 / 장시 전국 1천여 곳, 보부상","사상: 송상(개성, 인삼·송방)·만상(의주, 청)·내상(동래, 일본)·경강상인(한강)","객주·여각: 물건 보관·숙박·금융","상평통보 전국 유통(숙종) → 전황 발생","공명첩·납속·족보 위조로 양반 증가, 서얼 허통·중인 소청 운동, 1801 공노비 해방"],["송상=개성 / 만상=의주 / 내상=동래 / 경강상인=한강","1801 순조 때 공노비 해방"]],["k13","세도 정치와 농민 봉기","정조 사후 세도 정치(순조·헌종·철종) → 삼정의 문란 → 홍경래의 난(1811) → 임술 농민 봉기(1862) → 동학·천주교",["세도 정치: 안동 김씨·풍양 조씨 등 외척 가문이 비변사 장악","매관매직, 과거 문란 → 수령의 수탈","삼정의 문란: 전정·군정·환곡","군정 문란: 백골징포, 황구첨정, 인징·족징","1811 홍경래의 난: 서북 지역 차별, 영세 농민·광산 노동자 참여, 정주성 항전","1862 임술 농민 봉기: 진주(백낙신 수탈, 유계춘) → 전국 확산 → 삼정이정청 설치","동학(1860 최제우): 인내천, 평등 사상","천주교(서학): 제사 거부로 탄압, 1801 신유박해"],["홍경래의 난 = 서북 지역 차별","임술 농민 봉기 = 진주, 삼정이정청"]],["k14","흥선 대원군과 개항","고종 즉위(1863) → 대원군 개혁 → 병인양요(1866) → 신미양요(1871) → 척화비 → 운요호 사건(1875) → 강화도 조약(1876) → 조미 조약(1882)",["대원군 개혁: 세도 가문 축출, 비변사 축소·의정부 삼군부 부활, 대전회통","서원 47곳만 남기고 정리, 호포제(양반도 군포), 사창제","경복궁 중건: 원납전·당백전 → 물가 폭등","1866 병인박해·제너럴셔먼호 사건 → 병인양요(프랑스, 한성근·양헌수, 외규장각 의궤 약탈)","1868 오페르트 남연군 묘 도굴 시도","1871 신미양요(미국, 어재연 광성보) → 척화비 건립, 통상 수교 거부","1875 운요호 사건 → 1876 강화도 조약: 부산·원산·인천 개항, 치외 법권, 해안 측량권","1882 조미 수호 통상 조약: 서양과의 첫 조약, 최혜국 대우"],["병인양요 = 프랑스 / 신미양요 = 미국","강화도 조약 = 최초의 근대적·불평등 조약"]],["k15","근대 국가 수립 운동","개화 정책 → 위정척사 → 임오군란(1882) → 갑신정변(1884) → 동학 농민 운동(1894) → 갑오개혁 → 을미사변 → 독립 협회 → 대한 제국(1897)",["개화 정책: 통리기무아문, 별기군, 수신사·영선사·조사 시찰단","위정척사 운동: 이항로·최익현","1882 임오군란: 구식 군인 차별 → 청 간섭 강화, 제물포 조약","1884 갑신정변: 김옥균 등 급진 개화파, 우정총국, 14개조 정강 → 3일 천하","1894 동학 농민 운동: 고부 조병갑 → 전주성 점령·전주 화약·집강소 → 우금치 패배","갑오개혁(군국기무처): 과거제·신분제 폐지, 과부 재가 허용, 조혼 금지","1895 을미사변 → 단발령 → 을미의병, 1896 아관파천","독립 협회(서재필): 독립신문·독립문, 만민 공동회·관민 공동회(헌의 6조) / 1897 대한 제국, 광무개혁(구본신참, 양전·지계)"],["갑신정변 = 김옥균·14개조 정강·3일 천하","광무개혁 = 구본신참"]],["k16","국권 피탈과 독립운동","러일 전쟁(1904) → 을사늑약(1905) → 헤이그 특사(1907) → 군대 해산 → 국권 피탈(1910) → 3·1 운동 → 임시 정부 → 무장 투쟁",["1904 러일 전쟁, 한일 의정서 → 1905 을사늑약: 외교권 박탈, 통감부","시일야방성대곡(장지연), 민영환 자결","1907 헤이그 특사(이준·이상설·이위종) → 고종 강제 퇴위, 군대 해산","의병: 을미(유생)·을사(신돌석 평민 의병장)·정미(해산 군인, 13도 창의군 서울 진공)","1909 안중근 하얼빈 의거, 동양 평화론","애국 계몽 운동: 보안회, 신민회(안창호·양기탁, 대성·오산 학교, 신흥 강습소), 국채 보상 운동(1907, 대구)","1900 대한 제국 칙령 제41호: 울릉도·독도 관할","1919 3·1 운동 → 상하이 대한민국 임시 정부 / 1920 봉오동(홍범도)·청산리(김좌진), 1932 윤봉길, 1927 신간회, 1940 한국광복군"],["을사늑약 = 외교권 박탈·통감부","봉오동 = 홍범도 / 청산리 = 김좌진"]],["k17","민주주의의 발전과 평화 통일","광복 → 5·10 총선거 → 정부 수립 → 6·25 전쟁 → 4·19 혁명 → 유신 → 5·18 → 6월 민주 항쟁 → 평화 통일 노력",["1948 5·10 총선거(최초 보통 선거) → 제헌 국회·헌법 → 대한민국 정부 수립","1950 6·25 전쟁 → 1953 정전 협정","1960 3·15 부정 선거 → 4·19 혁명","1961 5·16 군사 정변 → 1972 유신 헌법 → 1979 부마 민주 항쟁","12·12 사태 → 1980 5·18 민주화 운동(세계 기록 유산)","1987 6월 민주 항쟁 → 6·29 선언, 대통령 직선제","경제 개발 5개년 계획, 경부 고속 국도, 1997 외환 위기·금 모으기","통일 노력: 7·4 남북 공동 성명(1972), 남북 기본 합의서(1991), 6·15 남북 공동 선언(2000)"],["6월 민주 항쟁 → 대통령 직선제","7·4 = 자주·평화·민족 대단결"]]],"qs":[["w01","1689년 의회가 제출하고 국왕이 승인하여 입헌 군주제의 기틀이 된 문서는?",["권리 장전","권리 청원","대헌장","인권 선언","항해법"],0,"명예혁명 뒤 권리 장전으로 의회 동의 없이 법을 만들거나 세금을 거둘 수 없게 되었습니다."],["w01","1773년 영국의 차 독점에 반발한 식민지 주민들이 차를 바다에 버린 사건은?",["보스턴 차 사건","인지세법 사건","렉싱턴 전투","파리 조약","명예혁명"],0,"보스턴 차 사건 뒤 영국이 탄압하자 식민지는 대륙 회의를 열어 맞섰습니다."],["w01","미국 헌법(1787)의 특징으로 옳은 것은?",["연방제와 삼권 분립","절대 왕정 강화","국교 강요","귀족 의회 중심","왕권신수설 채택"],0,"미국 헌법은 연방제, 삼권 분립을 채택한 민주 공화국 헌법입니다."],["w02","1789년 7월 14일 파리 시민들이 습격하며 프랑스 혁명이 본격화된 곳은?",["바스티유 감옥","베르사유 궁전","테니스 코트","튀일리 궁전","노트르담 대성당"],0,"바스티유 감옥 습격은 프랑스 혁명의 상징적 시작입니다."],["w02","국민 의회가 발표하여 자유·평등, 국민 주권을 밝힌 문서는?",["인권 선언","권리 장전","독립 선언","나폴레옹 법전","빈 의정서"],0,"인권 선언은 프랑스 혁명의 이념을 담은 문서입니다."],["w02","나폴레옹이 영국을 경제적으로 고립시키려 내린 명령은?",["대륙 봉쇄령","곡물법","항해법","인지세법","자유 무역 협정"],0,"대륙 봉쇄령을 어긴 러시아를 원정하다 실패하며 나폴레옹이 몰락했습니다."],["w03","증기 기관을 개량하여 산업 혁명의 동력을 제공한 사람은?",["와트","스티븐슨","풀턴","아크라이트","에디슨"],0,"와트의 증기 기관은 공장 기계와 교통수단의 동력이 되었습니다."],["w03","산업 혁명이 영국에서 먼저 일어난 까닭으로 옳지 않은 것은?",["노동력이 매우 부족했다","석탄과 철이 풍부했다","넓은 식민지 시장이 있었다","인클로저 운동으로 노동력이 생겼다","정치가 비교적 안정되어 있었다"],0,"인클로저 운동으로 농촌을 떠난 사람들이 도시 노동력이 되었습니다."],["w03","노동자들이 선거권을 요구하며 벌인 운동은?",["차티스트 운동","러다이트 운동","인클로저 운동","계몽 운동","명예혁명"],0,"러다이트 운동은 기계 파괴, 차티스트 운동은 선거권 요구입니다."],["w04","철혈 정책으로 독일 통일을 이끈 프로이센의 재상은?",["비스마르크","메테르니히","카보우르","가리발디","나폴레옹 3세"],0,"비스마르크는 1871년 독일 제국을 세웠습니다."],["w04","붉은 셔츠단을 이끌고 남부 이탈리아를 점령한 인물은?",["가리발디","카보우르","마치니","비스마르크","빌헬름 1세"],0,"가리발디는 점령지를 사르데냐 왕국에 바쳐 통일에 기여했습니다."],["w04","미국 남북 전쟁 중 링컨이 발표한 것은?",["노예 해방 선언","독립 선언","먼로 선언","권리 장전","인권 선언"],0,"1863년 노예 해방 선언 후 북부가 승리했습니다."],["k01","1388년 이성계가 요동 정벌을 중단하고 군대를 돌려 권력을 잡은 사건은?",["위화도 회군","왕자의 난","무신 정변","중종반정","이자겸의 난"],0,"이성계는 4불가론을 내세워 위화도에서 회군했습니다."],["k01","『조선경국전』을 지어 재상 중심 정치를 강조한 인물은?",["정도전","정몽주","이방원","최영","이색"],0,"정도전은 조선의 설계자로 불교를 비판한 불씨잡변도 썼습니다."],["k01","태종의 정책으로 옳지 않은 것은?",["의정부 서사제","6조 직계제","사병 혁파","호패법","주자소 설치"],0,"의정부 서사제는 세종의 정책입니다."],["k02","세종 때 창제(1443)되고 반포(1446)된 것은?",["훈민정음","경국대전","칠정산","농사직설","속대전"],0,"백성이 쉽게 익히도록 만든 우리 글자입니다."],["k02","성종 때 완성·반포된 조선의 기본 법전은?",["경국대전","속대전","대전통편","대전회통","조선경국전"],0,"세조 때 편찬을 시작해 성종 때 완성했습니다."],["k02","조선의 3사에 속하는 기관은?",["사간원","의금부","승정원","춘추관","한성부"],0,"3사는 사헌부·사간원·홍문관으로, 언론을 맡아 권력 독점을 막았습니다."],["k03","세종 때 김종서가 두만강 유역에 설치한 것은?",["6진","4군","3포","비변사","5군영"],0,"최윤덕은 압록강 4군, 김종서는 두만강 6진입니다."],["k03","1443년 일본과 맺어 무역선과 쌀의 양을 제한한 약조는?",["계해약조","강화도 조약","기유약조","정미약조","을사늑약"],0,"쓰시마 정벌 → 3포 개항 → 계해약조 순서입니다."],["k03","한양을 기준으로 천체 운동을 계산한 역법서는?",["칠정산","농사직설","향약집성방","의방유취","동의보감"],0,"칠정산은 우리 실정에 맞춘 역법입니다."],["k04","연산군 때 김종직의 조의제문이 발단이 된 사화는?",["무오사화","갑자사화","기묘사화","을사사화","신임사화"],0,"1498년 무오사화입니다. 갑자사화는 폐비 윤씨 사건입니다."],["k04","현량과 실시, 위훈 삭제 등을 추진한 인물은?",["조광조","김종직","이황","정여립","정몽주"],0,"조광조의 개혁은 기묘사화(1519)로 좌절되었습니다."],["k04","선조 때 이조 전랑 자리를 두고 사림이 나뉜 붕당은?",["동인과 서인","남인과 북인","노론과 소론","훈구와 사림","시파와 벽파"],0,"김효원은 동인, 심의겸은 서인입니다."],["k05","주세붕이 세운 백운동 서원이 이황의 건의로 받은 이름은?",["소수 서원","도산 서원","병산 서원","도동 서원","옥산 서원"],0,"소수 서원은 최초의 사액 서원입니다."],["k05","향약의 4대 덕목이 아닌 것은?",["삼강오륜","덕업상권","과실상규","환난상휼","예속상교"],0,"4대 덕목은 덕업상권·과실상규·예속상교·환난상휼입니다."],["k05","『성학십도』를 지어 왕의 성리학 공부를 열 개 그림으로 정리한 학자는?",["이황","이이","조식","서경덕","이언적"],0,"이이는 성학집요를 지었습니다."],["k06","임진왜란 3대 대첩에 속하는 것은?",["행주 대첩","명량 해전","노량 해전","탄금대 전투","평양성 탈환"],0,"3대 대첩은 한산도(이순신)·진주(김시민)·행주(권율) 대첩입니다."],["k06","임진왜란 중 설치되어 포수·사수·살수를 기른 부대는?",["훈련도감","어영청","별기군","장용영","금위영"],0,"훈련도감은 삼수병으로 구성된 직업 군인 부대입니다."],["k06","행주산성에서 크게 승리한 장수는?",["권율","김시민","곽재우","신립","이순신"],0,"진주 대첩은 김시민, 행주 대첩은 권율입니다."],["k07","광해군이 명과 후금 사이에서 실리를 추구한 외교는?",["중립 외교","친명배금","북벌론","사대교린","척화론"],0,"강홍립에게 상황을 보아 대처하라고 했습니다."],["k07","병자호란 때 청과 화의하자고 주장한 인물은?",["최명길","김상헌","송시열","임경업","윤집"],0,"최명길은 주화론, 김상헌은 주전론입니다."],["k07","1637년 인조가 청 태종에게 항복한 곳은?",["삼전도","강화도","남한산성 행궁","의주","평양성"],0,"인조는 남한산성에서 버티다 삼전도에서 항복했습니다."],["k08","공납을 특산물 대신 쌀 등으로 내게 하여 공인이 등장하게 된 제도는?",["대동법","영정법","균역법","과전법","직전법"],0,"광해군 때 경기도에서 시작해 숙종 때 전국에 실시되었습니다."],["k08","영정법의 내용으로 옳은 것은?",["토지 1결당 쌀 4~6두로 고정","군포를 1필로 감축","특산물을 쌀로 납부","양반에게도 군포 징수","토지 1결당 쌀 12두 납부"],0,"영정법은 인조 때 실시된 전세 제도입니다."],["k08","왜란 이후 국정 전반을 총괄하는 최고 기구가 된 것은?",["비변사","의정부","승정원","규장각","의금부"],0,"비변사 강화로 의정부와 6조 기능이 약해졌습니다."],["k09","현종 때 상복 입는 기간을 두고 서인과 남인이 대립한 사건은?",["예송","환국","사화","반정","탕평"],0,"기해예송은 서인, 갑인예송은 남인이 이겼습니다."],["k09","영조의 정책으로 옳은 것은?",["탕평비 건립","규장각 설치","장용영 설치","수원 화성 축조","신해통공 실시"],0,"규장각·장용영·수원 화성은 정조의 정책입니다."],["k09","1791년 정조가 시전 상인의 금난전권을 폐지한 조치는?",["신해통공","균역법","대동법","호포제","영정법"],0,"신해통공으로 사상의 활동이 활발해졌습니다."],["k12","조선 후기 의주를 근거지로 청과 무역한 상인은?",["만상","송상","내상","경강상인","보부상"],0,"송상=개성, 만상=의주, 내상=동래, 경강상인=한강입니다."],["k12","숙종 때 전국적으로 유통된 화폐는?",["상평통보","당백전","건원중보","백동화","해동통보"],0,"화폐를 쌓아 두어 전황이 생기기도 했습니다."],["k12","1801년 순조 때 일어난 신분 변화는?",["공노비 6만여 명 해방","노비제 완전 폐지","서얼 허통 금지","양반 수 감소","중인 신분 소멸"],0,"노비제가 완전히 폐지된 것은 1894년 갑오개혁입니다."],["k13","세도 정치 시기 문란해진 '삼정'에 속하는 것은?",["환곡","과전","공음전","녹봉","직전"],0,"삼정은 전정·군정·환곡입니다."],["k13","1811년 서북 지역 차별에 반발해 일어난 봉기는?",["홍경래의 난","임술 농민 봉기","동학 농민 운동","이괄의 난","만적의 난"],0,"홍경래의 난은 정주성에서 진압되었습니다."],["k13","1860년 최제우가 창시하고 인내천을 내세운 종교는?",["동학","천주교","대종교","원불교","증산교"],0,"동학은 '사람이 곧 하늘'이라는 평등 사상을 담았습니다."],["k10","『열하일기』를 쓰고 수레와 화폐 사용을 주장한 북학파 학자는?",["박지원","유형원","이익","안정복","정약용"],0,"박지원은 양반전·허생전으로 양반을 풍자했습니다."],["k10","유득공이 『발해고』에서 처음 사용한 용어는?",["남북국 시대","삼국 시대","후삼국 시대","통일 신라","고려 시대"],0,"신라와 발해를 함께 남북국으로 불렀습니다."],["k10","10리마다 점을 찍고 22첩으로 접게 만든 김정호의 지도는?",["대동여지도","동국지도","혼일강리역대국도지도","천하도","곤여만국전도"],0,"정상기의 동국지도는 처음으로 백리척을 사용했습니다."],["k11","우리 산천을 직접 보고 그린 정선의 화풍은?",["진경산수화","풍속화","민화","문인화","사군자화"],0,"대표작은 인왕제색도·금강전도입니다."],["k11","'서당', '씨름' 등 서민의 일상을 그린 화가는?",["김홍도","신윤복","정선","김정희","장승업"],0,"신윤복은 단오풍정·미인도 등을 그렸습니다."],["k11","양반과 승려의 위선을 풍자하며 탈을 쓰고 공연한 것은?",["탈춤","판소리","사설시조","한글 소설","민화"],0,"탈춤과 판소리는 서민 문화의 대표입니다."],["k14","흥선 대원군의 정책으로 옳지 않은 것은?",["비변사 강화","서원 정리","호포제 실시","경복궁 중건","사창제 실시"],0,"대원군은 비변사를 축소하고 의정부·삼군부를 부활했습니다."],["k14","1871년 미국이 강화도를 침략한 사건은?",["신미양요","병인양요","운요호 사건","제너럴셔먼호 사건","오페르트 도굴 사건"],0,"어재연이 광성보에서 싸웠고 이후 척화비가 세워졌습니다."],["k14","강화도 조약(1876)의 내용으로 옳은 것은?",["부산 등 3개 항구 개항","최혜국 대우 인정","외교권 박탈","군대 해산","통감부 설치"],0,"치외 법권, 해안 측량권도 인정한 불평등 조약입니다."],["k15","1884년 김옥균 등 급진 개화파가 일으킨 정변은?",["갑신정변","임오군란","을미사변","아관파천","을사의병"],0,"우정총국 개국 축하연에서 일으켰으나 3일 만에 실패했습니다."],["k15","동학 농민군이 전주 화약 이후 전라도에 설치한 기구는?",["집강소","군국기무처","통리기무아문","교정청","도평의사사"],0,"집강소에서 농민군이 개혁을 추진했습니다."],["k15","대한 제국이 '구본신참'을 내세워 추진한 개혁은?",["광무개혁","갑오개혁","을미개혁","갑신정변","동학 농민 운동"],0,"양전 사업을 하고 지계를 발급했습니다."],["k16","1905년 일본이 외교권을 빼앗고 통감부를 둔 조약은?",["을사늑약","한일 의정서","한일 신협약","강화도 조약","한일 병합 조약"],0,"장지연은 시일야방성대곡을 발표했습니다."],["k16","1907년 대구에서 시작해 나라 빚을 갚자고 한 운동은?",["국채 보상 운동","물산 장려 운동","브나로드 운동","만민 공동회","신간회 운동"],0,"담배를 끊고 반지를 팔아 성금을 모았습니다."],["k16","1920년 청산리 대첩을 이끈 인물은?",["김좌진","홍범도","윤봉길","안중근","이봉창"],0,"봉오동 전투는 홍범도가 이끌었습니다."],["k17","1987년 대통령 직선제 개헌을 이끌어 낸 민주화 운동은?",["6월 민주 항쟁","4·19 혁명","5·18 민주화 운동","부마 민주 항쟁","6·3 시위"],0,"6·29 선언으로 대통령 직선제가 받아들여졌습니다."],["k17","3·15 부정 선거에 항의하여 일어난 민주 혁명은?",["4·19 혁명","6월 민주 항쟁","5·16 군사 정변","유신","12·12 사태"],0,"4·19 혁명으로 이승만 정부가 무너졌습니다."],["k17","1972년 자주·평화·민족적 대단결의 통일 원칙에 합의한 것은?",["7·4 남북 공동 성명","6·15 남북 공동 선언","남북 기본 합의서","판문점 선언","10·4 남북 정상 선언"],0,"분단 이후 남북이 처음 합의한 통일 원칙입니다."],["w01","크롬웰이 의회파를 이끌고 국왕을 처형한 뒤 공화정을 세운 혁명은?",["청교도 혁명","명예혁명","7월 혁명","2월 혁명","산업 혁명"],0,"청교도 혁명 뒤 크롬웰이 공화정을 세웠으나 독재를 하였습니다."],["w01","'대표 없이 과세 없다'는 구호가 나온 계기는?",["영국의 인지세법 등 과세","프랑스의 삼부회 소집","나폴레옹의 대륙 봉쇄령","빈 회의","곡물법 폐지"],0,"영국이 식민지에 세금을 매기자 식민지 주민들이 반발했습니다."],["w02","프랑스 혁명 이전 세금 부담을 대부분 짊어진 신분은?",["제3신분","제1신분","제2신분","성직자","귀족"],0,"제1신분(성직자)·제2신분(귀족)은 특권을 누리고 세금을 거의 내지 않았습니다."],["w02","나폴레옹이 마지막으로 패배한 전투는?",["워털루 전투","트라팔가르 해전","아우스터리츠 전투","보스턴 전투","세당 전투"],0,"1815년 워털루 전투에서 패배한 뒤 세인트헬레나섬으로 유배되었습니다."],["w03","증기 기관차를 실용화한 인물은?",["스티븐슨","와트","풀턴","아크라이트","카트라이트"],0,"스티븐슨의 증기 기관차로 철도 시대가 열렸습니다."],["w03","산업 혁명기 일자리를 잃은 노동자들이 기계를 부순 운동은?",["러다이트 운동","차티스트 운동","인클로저 운동","계몽 운동","종교 개혁"],0,"러다이트 운동은 기계가 일자리를 빼앗는다고 여긴 노동자들의 운동입니다."],["w04","1861년 러시아에서 알렉산드르 2세가 실시한 개혁은?",["농노 해방령","노예 해방 선언","곡물법 폐지","선거법 개정","대륙 봉쇄령"],0,"농노 해방령으로 근대화를 추진했으나 한계가 있었습니다."],["w04","1830년 프랑스에서 일어나 빈 체제를 흔든 혁명은?",["7월 혁명","2월 혁명","명예혁명","청교도 혁명","러시아 혁명"],0,"7월 혁명에 이어 1848년 2월 혁명으로 빈 체제가 무너졌습니다."],["k01","1391년 신진 사대부의 경제 기반을 마련한 토지 제도는?",["과전법","직전법","관수 관급제","전시과","영정법"],0,"과전법은 경기 지역 토지의 수조권을 관리에게 지급했습니다."],["k01","1394년 조선이 도읍을 옮긴 곳은?",["한양","개경","평양","공주","강화도"],0,"한양은 한강을 끼고 있어 교통이 편리하고 국토의 중앙에 있었습니다."],["k02","세조가 실시하여 현직 관리에게만 수조권을 준 토지 제도는?",["직전법","과전법","관수 관급제","대동법","영정법"],0,"직전법은 퇴직 관리와 유가족에게 주던 토지를 없앤 제도입니다."],["k02","조선의 지방 행정에서 수령을 돕고 향리를 감찰한 지방 양반 기구는?",["유향소","집현전","승정원","의금부","향교"],0,"유향소는 지방 양반들이 조직하여 수령을 보좌하고 향리를 감찰했습니다."],["k03","세종 때 장영실 등이 만든 물시계는?",["자격루","앙부일구","측우기","혼천의","간의"],0,"앙부일구는 해시계, 측우기는 강우량 측정 기구입니다."],["k03","우리 농민의 경험을 모아 만든 세종 때의 농서는?",["농사직설","농가집성","임원경제지","향약집성방","칠정산"],0,"농사직설은 우리 풍토에 맞는 농법을 정리한 책입니다."],["k04","세조의 집권을 도와 높은 관직과 넓은 토지를 차지한 세력은?",["훈구","사림","신진 사대부","권문세족","북인"],0,"훈구는 공신 세력, 사림은 지방에서 성리학을 연구한 세력입니다."],["k04","1506년 연산군을 몰아내고 중종을 왕으로 세운 사건은?",["중종반정","인조반정","계유정난","왕자의 난","위화도 회군"],0,"중종은 조광조를 등용해 개혁을 추진했습니다."],["k05","서원의 기능으로 옳은 것은?",["선현 제사와 양반 자제 교육","과거 시험 주관","지방 군대 지휘","세금 징수","외교 문서 작성"],0,"서원은 사림의 근거지로 제사와 교육을 담당했습니다."],["k05","『성학집요』, 『격몽요결』을 쓰고 수미법을 주장한 학자는?",["이이","이황","조식","서경덕","정도전"],0,"이황은 성학십도, 이이는 성학집요를 지었습니다."],["k06","한산도 대첩에서 이순신이 사용한 전법은?",["학익진","배수진","장사진","어린진","청야 전술"],0,"학 날개 모양으로 적을 에워싸는 학익진으로 크게 이겼습니다."],["k06","정유재란 때 이순신이 13척으로 일본 수군을 물리친 해전은?",["명량 해전","노량 해전","옥포 해전","사천 해전","칠천량 해전"],0,"울돌목의 거센 물살을 이용했습니다. 노량 해전에서 이순신이 전사했습니다."],["k07","1623년 서인이 광해군을 몰아내고 인조를 세운 사건은?",["인조반정","중종반정","계유정난","이괄의 난","갑술환국"],0,"인조반정 뒤 친명배금 정책을 폈습니다."],["k07","병자호란 이후 효종과 송시열이 추진한 것은?",["북벌론","북학론","중립 외교","친명배금","사대교린"],0,"청을 치자는 북벌을 준비했으나 실제로는 나선 정벌에 참여했습니다."],["k08","훈련도감·어영청·총융청·수어청·금위영을 묶어 부르는 말은?",["5군영","5위","속오군","별기군","장용영"],0,"5군영은 조선 후기 중앙 군사 제도입니다."],["k08","균역법 실시로 부족해진 재정을 보충한 방법이 아닌 것은?",["양반에게 군포 2필 징수","결작","선무군관포","어장세·염세","선박세"],0,"양반에게 군포를 걷은 것은 흥선 대원군의 호포제입니다."],["k09","숙종 때 집권 붕당이 급격히 바뀌며 상대 붕당을 몰아낸 일은?",["환국","예송","사화","탕평","반정"],0,"경신·기사·갑술환국으로 일당 전제화가 나타났습니다."],["k09","정조가 거중기를 이용해 쌓은 성은?",["수원 화성","남한산성","북한산성","행주산성","한양 도성"],0,"정약용이 고안한 거중기로 공사 기간을 줄였습니다."],["k10","토지를 신분에 따라 차등 분배하자는 균전론을 주장한 학자는?",["유형원","이익","정약용","박제가","홍대용"],0,"이익은 한전론, 정약용은 여전론을 주장했습니다."],["k10","『북학의』에서 소비를 우물에 비유하며 청과 통상을 주장한 학자는?",["박제가","박지원","홍대용","유수원","이익"],0,"우물은 퍼낼수록 맑아진다며 소비를 권장했습니다."],["k11","판소리 사설을 정리한 인물은?",["신재효","김홍도","허균","정선","김정희"],0,"신재효는 판소리 여섯 마당의 사설을 정리했습니다."],["k11","'세한도'를 그리고 추사체를 만든 인물은?",["김정희","정선","김홍도","신윤복","장승업"],0,"김정희는 금석학을 연구해 북한산 순수비를 고증하기도 했습니다."],["k12","모내기법 확대로 가능해진 농업 변화는?",["벼와 보리의 이모작","화전 농법 확대","휴경지 증가","노동력 증가","밭농사 축소"],0,"모내기법으로 잡초 제거 노동이 줄어 광작도 유행했습니다."],["k12","대동법 실시 이후 관청에 물품을 조달한 상인은?",["공인","보부상","만상","송상","객주"],0,"공인의 활동으로 상품 화폐 경제가 발달했습니다."],["k13","1862년 진주에서 시작되어 전국으로 퍼진 농민 봉기는?",["임술 농민 봉기","홍경래의 난","동학 농민 운동","만적의 난","망이·망소이의 난"],0,"정부는 삼정이정청을 설치했지만 개혁은 이루어지지 못했습니다."],["k13","죽은 사람에게 군포를 걷는 군정의 문란은?",["백골징포","황구첨정","족징","인징","도결"],0,"황구첨정은 어린아이에게 군포를 매기는 것입니다."],["k14","흥선 대원군이 서양과의 통상 거부 의지를 알리려 전국에 세운 비석은?",["척화비","탕평비","순수비","광개토 대왕릉비","독립문"],0,"신미양요 이후 전국 곳곳에 척화비를 세웠습니다."],["k14","병인양요 때 프랑스군이 약탈해 간 문화재는?",["외규장각 의궤","직지심체요절","팔만대장경","훈민정음 해례본","조선왕조실록"],0,"외규장각 의궤는 2011년 임대 형식으로 돌아왔습니다."],["k15","1882년 구식 군인들이 차별 대우에 반발해 일으킨 사건은?",["임오군란","갑신정변","을미사변","아관파천","동학 농민 운동"],0,"임오군란 이후 청의 내정 간섭이 심해졌습니다."],["k15","독립 협회가 관민 공동회에서 결의한 개혁안은?",["헌의 6조","14개조 정강","홍범 14조","폐정 개혁안","대한국 국제"],0,"헌의 6조는 고종의 재가를 받았으나 실현되지 못했습니다."],["k16","1909년 하얼빈역에서 이토 히로부미를 처단한 인물은?",["안중근","윤봉길","이봉창","김구","장인환"],0,"안중근은 뤼순 감옥에서 동양 평화론을 집필했습니다."],["k16","1919년 3·1 운동 이후 상하이에 세워진 정부는?",["대한민국 임시 정부","대한 제국","통감부","조선 총독부","신간회"],0,"임시 정부는 민주 공화제를 채택했습니다."],["k17","1948년 우리 역사상 처음으로 실시된 민주적 보통 선거는?",["5·10 총선거","3·15 선거","4·19 선거","6·29 선거","7·4 선거"],0,"5·10 총선거로 제헌 국회가 구성되었습니다."],["k17","1980년 신군부에 맞서 광주에서 일어난 민주화 운동은?",["5·18 민주화 운동","4·19 혁명","6월 민주 항쟁","부마 민주 항쟁","3·1 운동"],0,"기록물이 유네스코 세계 기록 유산으로 등재되었습니다."]]},"h":{"notes":[["01","광복과 분단의 위기","광복 → 38도선 분할 → 모스크바 3국 외상 회의 → 신탁 통치 찬반 대립 → 미·소 공동 위원회 결렬 → 좌우 합작 운동 → 유엔 이관",["1945.8.15 광복, 여운형·안재홍의 조선 건국 준비 위원회","38도선: 남 미군(미군정 직접 통치) · 북 소련군","1945.12 모스크바 3국 외상 회의: 임시 민주 정부, 미·소 공동 위원회, 최고 5년 신탁 통치","우익 반탁 / 좌익 반탁 → 총체적 지지","1946.6 이승만 정읍 발언(남한 단독 정부)","1946.7 좌우 합작 위원회(여운형·김규식), 10월 좌우 합작 7원칙","1947 여운형 암살, 제2차 미·소 공위 결렬 → 한국 문제 유엔 이관","북한: 1946.2 북조선 임시 인민 위원회, 1946.3 토지 개혁(무상 몰수·무상 분배)"],["정읍 발언 = 단독 정부 ↔ 좌우 합작 = 통일 정부","북 토지 개혁 = 무상 몰수·무상 분배"]],["02","대한민국 정부 수립","유엔 총회 결의 → 소련 거부 → 유엔 소총회 → 남북 협상 → 5·10 총선거 → 제헌 헌법 → 정부 수립 → 친일 청산·농지 개혁",["1947.11 유엔 총회: 인구 비례 남북 총선거 결의","소련이 위원단 입북 거부 → 1948.2 유엔 소총회: 선거 가능 지역 총선거","김구 ‘삼천만 동포에게 읍고함’, 1948.4 김구·김규식 남북 협상","1948 제주 4·3 사건, 여수·순천 10·19 사건","1948.5.10 총선거: 최초 보통 선거, 만 21세 이상, 김구·김규식 불참","1948.7.17 제헌 헌법(국회 간선, 임기 4년) → 대통령 이승만, 부통령 이시영","1948.8.15 정부 수립 → 12월 유엔 총회 승인","반민족 행위 처벌법 → 반민 특위(정부 비협조, 경찰 습격으로 좌절)","농지 개혁법(1949): 유상 매수·유상 분배, 3정보 상한, 지가 증권"],["5·10 총선거 = 최초 보통 선거 + 남북 협상파 불참","남 농지 개혁 = 유상 매수·유상 분배"]],["03","6·25 전쟁","애치슨 선언 → 남침 → 낙동강 방어 → 인천 상륙 → 서울 수복·북진 → 중국군 개입 → 흥남 철수 → 1·4 후퇴 → 정전 회담 → 정전 협정",["1950.1 애치슨 선언(미국 방위선에서 한국 제외)","1950.6.25 북한 남침 → 3일 만에 서울 함락 → 유엔 안보리 결의로 유엔군 참전","낙동강 방어선 → 9.15 인천 상륙 작전 → 9.28 서울 수복 → 압록강까지 북진","중국군 개입 → 흥남 철수(1950.12) → 1951 1·4 후퇴 → 38도선 부근 교착","1951.7 정전 회담 시작(포로 송환 문제로 지연)","1953.6 이승만 반공 포로 석방","1953.7.27 정전 협정(판문점, 한국 서명 안 함)","1953.10 한미 상호 방위 조약"],["순서: 인천 상륙 → 서울 수복 → 중국군 개입 → 흥남 철수 → 1·4 후퇴 → 정전","전쟁 결과: 이산가족·전쟁고아, 남북 독재 강화, 분단 고착"]],["04","이승만 정부와 4·19 혁명","발췌 개헌 → 사사오입 개헌 → 진보당 사건 → 3·15 부정 선거 → 4·19 혁명 → 장면 내각",["1952 발췌 개헌: 대통령 직선제","1954 사사오입 개헌: 초대 대통령 중임 제한 철폐","1956 대선 조봉암 선전 → 1958 진보당 사건, 조봉암 사형","1958 국가 보안법 개정, 1959 경향신문 폐간","1960 2·28 대구 학생 시위 → 3·15 부정 선거(이기붕 당선 목적)","마산 시위, 김주열 시신 발견 → 4·19 혁명 → 4·25 대학 교수단 시국 선언 → 4·26 이승만 하야","허정 과도 정부 → 3차 개헌(내각 책임제·양원제) → 윤보선 대통령, 장면 내각","장면 내각: 경제 개발 계획 수립, 통일 논의 활발, 부정 선거 처벌 소극적 → 5·16으로 붕괴"],["발췌 = 직선제 / 사사오입 = 중임 제한 철폐","4·19 다음 정부 = 내각 책임제(장면 내각)"]],["05","5·16 군사 정변과 박정희 정부","5·16 → 군정 → 박정희 정부 → 한일 협정·6·3 시위 → 베트남 파병 → 3선 개헌",["1961.5.16 군사 정변 → 국가 재건 최고 회의, 중앙정보부","1962 개헌: 대통령 중심제·직선제 → 1963 박정희 정부","1962~ 제1차 경제 개발 5개년 계획(경공업, 수출 주도)","김종필·오히라 메모(1962) → 1964 6·3 시위 → 1965 한일 기본 조약","베트남 파병(1964~) → 1966 브라운 각서 → 베트남 특수","1968 1·21 사태 → 향토 예비군, 주민 등록증","1967 재선 → 1969 3선 개헌 → 1971 대선(김대중과 접전)","1960년대 서독에 광부·간호사 파견"],["한일 협정 ↔ 6·3 시위 / 베트남 파병 ↔ 브라운 각서","1969 3선 개헌 → 1972 유신으로 이어짐"]],["06","유신 체제","냉전 완화·1971 대선 → 1972 유신 헌법 → 반유신 운동 → YH → 부·마 항쟁 → 10·26",["닉슨 독트린(1969), 1971 대선 근소한 승리","1972.10 비상계엄·국회 해산 → 유신 헌법","통일 주체 국민 회의 간선, 임기 6년·연임 제한 없음","국회의원 1/3 추천, 국회 해산권, 긴급 조치권 → 삼권 집중","1973 김대중 납치 사건, 개헌 청원 100만인 서명 운동","1974 민청학련 사건, 긴급 조치 1~9호","1976 3·1 민주 구국 선언","1979 YH 무역 사건 → 김영삼 제명 → 부·마 민주 항쟁 → 10·26 사태"],["통일 주체 국민 회의·6년·긴급 조치 = 유신 헌법","순서: YH → 김영삼 제명 → 부·마 → 10·26"]],["07","5·18 민주화 운동과 전두환 정부","10·26 → 12·12 → 서울의 봄 → 5·17 비상계엄 확대 → 5·18 → 국보위 → 전두환 정부",["1979.12.12 전두환·노태우 신군부 군권 장악","1980 서울의 봄: 유신 헌법 폐지, 계엄 해제 요구","5.17 비상계엄 전국 확대 → 5.18 광주 학생·시민 → 시민군 → 5.27 진압","5·18 기록물 2011 유네스코 세계 기록 유산","국가 보위 비상 대책 위원회 → 전두환 대통령","헌법: 대통령 선거인단 간선제, 7년 단임","강압: 삼청 교육대, 언론 통폐합 / 유화: 야간 통금 해제, 교복·두발 자율화, 프로 야구"],["12·12 = 신군부 군권 장악","전두환 = 7년 단임 간선제"]],["08","6월 민주 항쟁","직선제 개헌 요구 → 박종철 → 4·13 호헌 → 이한열 → 6·10 국민 대회 → 6·29 선언 → 9차 개헌",["1987.1 박종철 고문 치사 사건","4.13 호헌 조치(현행 헌법 유지)","6.9 이한열 최루탄 피격","6.10 국민 대회: 호헌 철폐, 독재 타도 / 넥타이 부대","6.26 국민 평화 대행진","6.29 민주화 선언 → 9차 개헌(현행 헌법)","대통령 직선제·5년 단임, 헌법 재판소 신설","노동자 대투쟁, 야권 분열로 노태우 당선"],["4·19 → 내각 책임제 / 6월 항쟁 → 직선제 5년 단임","순서: 박종철 → 4·13 → 이한열 → 6·10 → 6·29"]],["09","민주화 이후의 정부들","노태우 → 김영삼(문민) → 김대중(국민의 정부) → 노무현(참여 정부)",["노태우: 서울 올림픽, 북방 외교(소련·중국 수교), 1991 남북 유엔 동시 가입, 남북 기본 합의서, 3당 합당","김영삼: 금융 실명제, 공직자 재산 등록, 지방 자치제 전면 실시, 역사 바로 세우기, OECD 가입, 외환 위기","김대중: 최초 여야 정권 교체, 외환 위기 극복, 노사정 위원회, 국민 기초 생활 보장법, 햇볕 정책, 6·15, 노벨 평화상","노무현: 권위주의 청산, 행정 중심 복합 도시, 한·칠레 FTA 발효, 10·4 남북 정상 선언"],["외환 위기 발생 = 김영삼 / 극복 = 김대중","금융 실명제 = 김영삼, 6·15 = 김대중, 10·4 = 노무현"]],["10","경제 성장과 한강의 기적","1950s 원조·삼백 → 1960s 경공업 수출 → 1970s 중화학 → 석유 파동 → 성장의 그늘",["1950s: 미국 잉여 농산물 원조, 삼백 산업(밀가루·설탕·면직물)","1960s: 경제 개발 5개년 계획, 섬유·가발·신발 경공업 수출, 1962 울산 공업 단지","1970: 경부 고속 국도 개통, 새마을 운동(근면·자조·협동)","1970s: 1973 중화학 공업화 선언, 포항 제철, 1977 수출 100억 달러","1차 석유 파동(1973) → 중동 건설 붐으로 극복","2차 석유 파동(1979) + 과잉 투자 → 1980 마이너스 성장","그늘: 정경 유착, 빈부 격차, 이촌 향도, 저임금·장시간 노동","1970 전태일 분신(근로 기준법 준수 요구)"],["50년대 삼백 / 60년대 경공업 / 70년대 중화학","1차 석유 파동 = 극복 / 2차 = 마이너스 성장"]],["11","3저 호황과 외환 위기","3저 호황 → 시장 개방(UR·WTO) → OECD 가입 → 외환 위기 → 극복 → FTA 시대",["1980s 중반 3저 호황: 저달러·저유가·저금리 → 자동차·전자 수출, 무역 흑자","1993 우루과이 라운드 타결 → 1995 WTO 출범, 쌀 시장 개방 논란","1996 OECD 가입(김영삼)","1997 외환 위기: 한보·기아 부도, 외환 보유고 고갈 → IMF 구제 금융","극복: 금 모으기 운동, 노사정 위원회, 구조 조정 → 2001 지원금 상환","후유증: 정리 해고, 비정규직 증가, 양극화","최초 FTA 한·칠레(2004 발효), 한미 FTA(2007 타결, 2012 발효)"],["순서: 3저 → UR → WTO → OECD → 외환 위기 → 상환 → FTA","최초 FTA = 칠레"]],["12","독도와 역사 갈등","독도 = 역사적·국제법적으로 우리 땅 / 일본·중국과의 역사 갈등",["512 신라 이사부 우산국 정복(『삼국사기』)","『세종실록』 지리지: 우산·무릉 두 섬, 맑은 날 서로 보임","조선 숙종 때 안용복: 일본에 가서 울릉도·독도가 조선 땅임을 주장","1877 일본 태정관 지령: 울릉도 외 한 섬은 일본과 관계없음","1900 대한 제국 칙령 제41호: 울도군이 석도(독도) 관할","1905 시마네현 고시: 러일 전쟁 중 불법 편입","1946 SCAPIN 제677호: 독도를 일본 통치 범위에서 제외","일본: 교과서 왜곡, 야스쿠니 신사 참배, 일본군 위안부 문제 / 중국: 동북 공정 / 1909 간도 협약"],["우리 땅 근거(칙령 41호·태정관 지령·SCAPIN 677) ↔ 일본 주장(시마네현 고시)"]],["13","남북 관계 ① 1950~1990년대","이승만 북진 통일 → 7·4 남북 공동 성명 → 이산가족 방문 → 유엔 동시 가입·기본 합의서",["이승만: 북진 통일 / 4·19 이후: 중립화 통일론","박정희: 선 건설 후 통일, 1971 남북 적십자 회담","1972 7·4 남북 공동 성명: 자주·평화·민족적 대단결, 남북 조절 위원회 → 남 유신, 북 사회주의 헌법","전두환: 1985 최초 이산가족 고향 방문단·예술 공연단 교환","노태우: 1988 7·7 선언 → 1991.9 남북 유엔 동시 가입 → 1991.12 남북 기본 합의서 + 한반도 비핵화 공동 선언","김영삼: 민족 공동체 통일 방안, 1994 정상 회담 추진 → 김일성 사망으로 무산"],["7·4 = 박정희 / 이산가족 첫 방문 = 전두환 / 유엔 동시 가입·기본 합의서 = 노태우"]],["14","남북 관계 ② 햇볕 정책 이후","햇볕 정책 → 소 떼 방북·금강산 관광 → 6·15 → 개성 공단 → 10·4 → 시련 → 판문점 선언",["김대중 햇볕 정책: 1998 정주영 소 떼 방북, 11월 금강산 관광","2000.6 평양 첫 남북 정상 회담 → 6·15 남북 공동 선언(연합제·낮은 단계 연방제 공통성)","이산가족 상봉, 경의선 복구, 개성 공단","노무현: 2007 제2차 정상 회담 → 10·4 남북 정상 선언","시련: 2008 금강산 관광 중단, 2010 천안함 피격·연평도 포격, 2016 개성 공단 중단","문재인: 2018.4.27 판문점 선언, 9월 평양 공동 선언"],["순서: 7·4 → 기본 합의서 → 6·15 → 10·4 → 판문점 선언","6·15 = 김대중 / 10·4 = 노무현 / 판문점 = 문재인"]],["15","총정리 문답 30","시험 직전 1초 안에 답하기",["건국 준비 위원회 → 여운형 / 정읍 발언 → 이승만","최초 보통 선거 → 5·10 총선거 / 유상 매수 유상 분배 → 농지 개혁","1950.9.15 → 인천 상륙 / 1953.7.27 → 정전 협정","사사오입 → 중임 제한 철폐 / 3·15 → 4·19 / 4·19 다음 → 장면 내각","한일 협정 반대 → 6·3 / 베트남 파병 → 브라운 각서 / 통일 주체 국민 회의 → 유신","YH 다음 → 부·마 / 신군부 → 12·12 / 유네스코 → 5·18 / 7년 단임 → 전두환","호헌 철폐 → 6월 항쟁 / 5년 단임 직선제 → 9차 개헌","북방 외교 → 노태우 / 금융 실명제 → 김영삼 / 정권 교체 → 김대중 / 한·칠레 FTA → 노무현","3저 → 3저 호황 / 1997 → 외환 위기 / 칙령 41호 → 석도 관할 / 동북 공정","7·4 → 자주·평화·민족적 대단결 / 1991 → 유엔 동시 가입 / 6·15 / 2018 판문점"],[]]],"qs":[["광복 직후 여운형이 중심이 되어 조직한 단체로, 치안 유지와 새 나라 건설을 준비한 것은?",["조선 건국 준비 위원회","좌우 합작 위원회","대한 독립 촉성 국민회","반민족 행위 특별 조사 위원회","남조선 과도 입법 의원"],0,"광복 직후 여운형·안재홍 등은 조선 건국 준비 위원회를 조직해 치안을 유지하고 건국을 준비했다.",1],["1945년 12월 모스크바 3국 외상 회의의 결정 내용으로 옳은 것은?",["남한만의 단독 선거 실시","유엔 감시 아래 남북 총선거","미·소 공동 위원회 설치와 최고 5년간 신탁 통치","좌우 합작 7원칙 발표","38도선 철폐와 미·소 양군 즉시 철수"],2,"모스크바 3국 외상 회의는 임시 민주 정부 수립, 미·소 공동 위원회 설치, 최고 5년간 신탁 통치를 결정했다.",1],["다음 발언과 관련된 인물은? ‘남쪽만이라도 임시 정부 혹은 위원회 같은 것을 조직하여…’",["김구","여운형","김규식","이승만","안재홍"],3,"제1차 미·소 공동 위원회 결렬 뒤 이승만은 정읍에서 남한 단독 정부 수립을 주장했다(1946. 6.).",1],["좌우 합작 운동에 대한 설명으로 옳은 것은?",["이승만과 김구가 주도하였다.","좌우 합작 7원칙을 발표하였다.","유엔 소총회의 결정에 따라 시작되었다.","5·10 총선거에 적극 참여하였다.","무상 몰수·무상 분배의 토지 개혁을 실시하였다."],1,"여운형·김규식 등이 좌우 합작 위원회를 조직하고 좌우 합작 7원칙(1946. 10.)을 발표했다.",1],["좌우 합작 운동이 실패한 이유로 가장 적절한 것은?",["애치슨 선언 발표","여운형의 암살과 미국의 지지 철회","5·16 군사 정변","6·25 전쟁 발발","반민 특위 습격"],1,"1947년 여운형이 암살되고 미국도 지지를 거두면서 좌우 합작 운동은 힘을 잃었다.",1],["1946년 북한 지역에서 실시된 토지 개혁의 방식은?",["유상 매수·유상 분배","무상 몰수·무상 분배","유상 매수·무상 분배","국유화 후 임대","지가 증권 발행"],1,"북한은 1946년 북조선 임시 인민 위원회 주도로 무상 몰수·무상 분배 방식의 토지 개혁을 실시했다.",1],["제2차 미·소 공동 위원회가 결렬된 뒤 미국이 취한 조치는?",["남한 단독 정부 즉시 수립","한국 문제를 유엔에 넘김","신탁 통치 즉시 실시","좌우 합작 위원회 해체 명령","소련과 군사 협정 체결"],1,"1947년 제2차 미·소 공동 위원회가 결렬되자 미국은 한국 문제를 유엔에 넘겼다.",1],["신탁 통치 문제에 대한 좌익의 입장 변화로 옳은 것은?",["처음부터 끝까지 찬성","처음부터 끝까지 반대","처음엔 반대 → 모스크바 결정 총체적 지지","처음엔 찬성 → 반대","입장 없음"],2,"좌익은 처음에 반탁을 주장하다가 모스크바 3국 외상 회의 결정을 총체적으로 지지하는 쪽으로 바꾸었다.",1],["광복 직후 38도선을 경계로 남쪽에 들어온 군대와 통치 방식이 바르게 연결된 것은?",["소련군 – 간접 통치","미군 – 직접 통치(미군정)","소련군 – 직접 통치","미군 – 간접 통치","중국군 – 군정"],1,"남쪽은 미군이 미군정을 실시해 직접 통치했고, 북쪽은 소련군이 인민 위원회를 통한 간접 통치를 했다.",1],["다음 사건을 일어난 순서대로 바르게 나열한 것은?\n(가) 정읍 발언 (나) 모스크바 3국 외상 회의 (다) 좌우 합작 7원칙 (라) 한국 문제 유엔 이관",["(가)-(나)-(다)-(라)","(나)-(가)-(다)-(라)","(나)-(다)-(가)-(라)","(다)-(나)-(가)-(라)","(나)-(가)-(라)-(다)"],1,"모스크바 회의(1945.12) → 정읍 발언(1946.6) → 좌우 합작 7원칙(1946.10) → 유엔 이관(1947.9).",1],["1947년 유엔 총회의 결의 내용으로 옳은 것은?",["남한만의 총선거","유엔 감시 아래 인구 비례에 의한 남북한 총선거","신탁 통치 실시","미·소 공동 위원회 재개","좌우 합작 지원"],1,"1947년 유엔 총회는 유엔 한국 임시 위원단 감시 아래 남북한 총선거를 결의했다.",1],["1948년 유엔 소총회가 ‘선거가 가능한 지역에서만 총선거’를 결정하게 된 배경은?",["미국이 선거를 거부해서","소련이 유엔 한국 임시 위원단의 북한 방문을 거부해서","김구가 선거를 요청해서","6·25 전쟁이 일어나서","좌우 합작 위원회가 요청해서"],1,"소련이 위원단의 입북을 거부하자 유엔 소총회는 선거 가능한 지역에서의 총선거를 결정했다.",1],["남북 협상(1948. 4.)에 참여한 인물로 바르게 짝지은 것은?",["이승만·김구","김구·김규식","여운형·김규식","이승만·여운형","김구·여운형"],1,"김구와 김규식은 단독 정부 수립에 반대하며 평양에서 남북 협상을 벌였다.",1],["5·10 총선거에 대한 설명으로 옳지 않은 것은?",["우리나라 최초의 보통 선거였다.","만 21세 이상 남녀에게 선거권이 주어졌다.","제헌 국회의원을 뽑았다.","김구와 김규식도 참여하였다.","제주 일부 지역에서는 선거가 제대로 치러지지 못하였다."],3,"김구·김규식 등 남북 협상파는 단독 선거에 반대해 5·10 총선거에 불참했다.",1],["제헌 헌법에 따른 대통령 선출 방식은?",["국민 직선제","국회 간선제","통일 주체 국민 회의 간선제","대통령 선거인단 간선제","내각 책임제"],1,"제헌 헌법은 국회에서 대통령을 뽑는 간선제였고, 이승만이 대통령, 이시영이 부통령으로 선출되었다.",1],["반민족 행위 처벌법과 반민 특위에 대한 설명으로 옳은 것은?",["정부의 적극적 지원으로 성과를 거두었다.","친일파 청산을 목적으로 하였다.","6·25 전쟁 이후 제정되었다.","농지 개혁과 함께 북한에서 실시되었다.","미군정이 제정하였다."],1,"제헌 국회는 반민족 행위 처벌법을 제정해 반민 특위를 구성했지만, 정부의 비협조와 경찰의 습격으로 성과가 적었다.",1],["남한의 농지 개혁(1949 제정, 1950 시행)에 대한 설명으로 옳은 것은?",["무상 몰수·무상 분배","유상 매수·유상 분배, 가구당 3정보 상한","산림과 임야까지 모두 분배","북한보다 먼저 실시","지주에게 보상하지 않았다"],1,"남한 농지 개혁은 유상 매수·유상 분배 방식으로, 가구당 3정보를 상한으로 하고 지주에게 지가 증권을 발급했다.",1],["1948년 제주에서 단독 선거 반대 등을 내세운 무장봉기와 그 진압 과정에서 많은 주민이 희생된 사건은?",["여수·순천 10·19 사건","제주 4·3 사건","2·28 민주 운동","부·마 민주 항쟁","1·21 사태"],1,"제주 4·3 사건 진압 과정에서 많은 무고한 주민이 희생되었다.",1],["1948년 12월 유엔 총회가 대한민국 정부에 대해 결의한 내용은?",["신탁 통치 실시","유엔 감시 아래 선거가 실시된 지역의 유일한 합법 정부로 승인","남북 동시 가입","정부 수립 무효","즉시 남북 총선거"],1,"유엔 총회는 대한민국 정부를 유엔 감시 아래 선거가 치러진 지역의 유일한 합법 정부로 승인했다.",1],["다음을 일어난 순서대로 나열한 것은?\n(가) 5·10 총선거 (나) 남북 협상 (다) 제헌 헌법 공포 (라) 대한민국 정부 수립",["(나)-(가)-(다)-(라)","(가)-(나)-(다)-(라)","(나)-(다)-(가)-(라)","(가)-(다)-(나)-(라)","(다)-(가)-(나)-(라)"],0,"남북 협상(1948.4) → 5·10 총선거 → 제헌 헌법 공포(7.17) → 정부 수립(8.15).",1],["1950년 1월, 미국의 태평양 방위선에서 한국을 제외한다고 발표한 것은?",["닉슨 독트린","애치슨 선언","트루먼 독트린","브라운 각서","카이로 선언"],1,"애치슨 선언은 미국의 방위선에서 한국을 제외해 북한의 남침 판단에 영향을 주었다.",2],["6·25 전쟁의 전개 과정을 순서대로 나열한 것은?\n(가) 인천 상륙 작전 (나) 낙동강 방어선 (다) 중국군 개입 (라) 1·4 후퇴",["(나)-(가)-(다)-(라)","(가)-(나)-(다)-(라)","(나)-(다)-(가)-(라)","(다)-(나)-(가)-(라)","(나)-(가)-(라)-(다)"],0,"낙동강 방어선 → 인천 상륙(9.15) → 중국군 개입(10월) → 1·4 후퇴(1951).",2],["1950년 9월 15일 전세를 바꾼 작전은?",["흥남 철수","인천 상륙 작전","낙동강 방어","평양 탈환","노르망디 상륙"],1,"인천 상륙 작전으로 전세가 역전되어 9월 28일 서울을 되찾았다.",2],["중국군 개입 이후 국군과 유엔군이 바다로 철수하며 많은 피란민을 함께 실어 나른 일은?",["1·4 후퇴","흥남 철수","인천 상륙","낙동강 방어","반공 포로 석방"],1,"1950년 12월 흥남 철수 때 많은 피란민이 배를 타고 남쪽으로 내려왔다.",2],["정전 회담이 길어진 가장 큰 이유는?",["군사 분계선 위치만의 문제","포로 송환 방식을 둘러싼 대립","유엔군 철수 문제","북한의 회담 불참","한국의 회담 주도"],1,"포로를 자유 의사에 따라 송환할지, 자동 송환할지를 놓고 대립해 회담이 길어졌다.",2],["정전 협정 체결 직전 이승만 정부가 정전에 반대하며 단행한 조치는?",["한미 상호 방위 조약 파기","반공 포로 석방","북진 통일 포기","유엔군 철수 요구","휴전선 철폐"],1,"이승만 정부는 1953년 6월 반공 포로를 석방했다.",2],["1953년 7월 27일 정전 협정에 대한 설명으로 옳은 것은?",["한국 정부가 서명하였다.","판문점에서 체결되었다.","38도선이 군사 분계선이 되었다.","통일이 이루어졌다.","중국은 참여하지 않았다."],1,"정전 협정은 판문점에서 체결되었고, 한국 정부는 서명하지 않았다. 군사 분계선은 전선을 따라 그어졌다.",2],["정전 협정 이후 1953년 10월 한국과 미국이 맺은 조약은?",["한일 기본 조약","한미 상호 방위 조약","한미 FTA","브라운 각서","한미 행정 협정"],1,"한미 상호 방위 조약으로 한미 동맹의 기반이 마련되었다.",2],["6·25 전쟁의 결과로 옳지 않은 것은?",["이산가족과 전쟁고아가 생겼다.","남북 모두 독재 체제가 강화되었다.","분단이 고착되었다.","남북 간 상호 불신이 깊어졌다.","남북 통일 정부가 수립되었다."],4,"전쟁 결과 분단이 고착되었고 통일 정부는 수립되지 않았다.",2],["1951년 1·4 후퇴의 원인은?",["애치슨 선언","중국군의 개입","인천 상륙","유엔군 참전","정전 회담 시작"],1,"중국군이 개입하면서 국군과 유엔군은 다시 서울을 내주었다(1951. 1. 4.).",2],["1952년 대통령 직선제를 핵심으로 한 개헌은?",["사사오입 개헌","발췌 개헌","3선 개헌","유신 헌법","9차 개헌"],1,"부산 정치 파동 속에 대통령 직선제를 중심으로 한 발췌 개헌이 통과되었다.",2],["1954년 사사오입 개헌의 핵심 내용은?",["대통령 직선제","초대 대통령의 중임 제한 철폐","내각 책임제","대통령 임기 6년","국회 해산권"],1,"의결 정족수에 한 표 모자랐지만 반올림 논리로 통과시켜 초대 대통령의 중임 제한을 없앴다.",2],["1958년 진보당 사건으로 사형당한 인물은?",["장면","조봉암","김주열","윤보선","이기붕"],1,"1956년 대선에서 선전한 조봉암은 진보당 사건으로 처형되었다(1959).",2],["3·15 부정 선거의 목적으로 가장 적절한 것은?",["윤보선을 대통령으로","이기붕을 부통령으로 당선시키기 위해","장면을 국무총리로","조봉암을 당선시키기 위해","직선제 폐지"],1,"자유당은 이기붕을 부통령으로 당선시키려고 사전 투표, 3인조·5인조 공개 투표 등 부정 선거를 저질렀다.",2],["4·19 혁명의 전개를 순서대로 나열한 것은?\n(가) 2·28 대구 학생 시위 (나) 마산 시위·김주열 시신 발견 (다) 대학 교수단 시국 선언 (라) 이승만 하야",["(가)-(나)-(다)-(라)","(나)-(가)-(다)-(라)","(가)-(다)-(나)-(라)","(나)-(다)-(가)-(라)","(다)-(가)-(나)-(라)"],0,"2·28 대구 → 3·15 마산 시위(김주열) → 4·19 → 4·25 교수단 시국 선언 → 4·26 이승만 하야.",2],["4·19 혁명 이후 개헌으로 채택된 정부 형태는?",["대통령 중심제","내각 책임제·양원제","유신 체제","대통령 선거인단 간선제","군정"],1,"허정 과도 정부 아래 내각 책임제와 양원제 개헌이 이루어져 장면 내각이 출범했다.",2],["장면 내각 시기의 사실로 옳은 것은?",["유신 헌법 제정","경제 개발 계획 수립, 통일 논의 활발","금융 실명제 실시","새마을 운동 시작","한일 기본 조약 체결"],1,"장면 내각은 경제 개발 계획을 세우고 통일 논의가 활발했지만, 부정 선거 처벌에 소극적이었다.",2],["장면 내각이 무너진 직접적인 계기는?",["4·19 혁명","5·16 군사 정변","10·26 사태","12·12 사태","6월 민주 항쟁"],1,"1961년 5·16 군사 정변으로 장면 내각은 1년도 안 되어 무너졌다.",2],["이승만 정부의 독재 강화 사례로 옳지 않은 것은?",["사사오입 개헌","진보당 사건","국가 보안법 개정","경향신문 폐간","금융 실명제 실시"],4,"금융 실명제는 김영삼 정부(1993)의 정책이다.",2],["다음 중 대통령 직선제와 관련 없는 것은?",["발췌 개헌","9차 개헌","6·29 민주화 선언","장면 내각 출범 헌법","1963년 제3공화국 헌법"],3,"4·19 이후 헌법은 내각 책임제였다. 나머지는 모두 직선제와 관련된다.",2],["5·16 군사 정변 이후 군부가 설치한 최고 통치 기구는?",["국가 보위 비상 대책 위원회","국가 재건 최고 회의","통일 주체 국민 회의","중앙정보부","유신 정우회"],1,"5·16 이후 군부는 국가 재건 최고 회의를 구성해 입법·사법·행정을 장악했다.",3],["한일 국교 정상화 과정에서 일어난 학생·시민들의 반대 시위는?",["4·19 혁명","6·3 시위","부·마 민주 항쟁","6월 민주 항쟁","2·28 민주 운동"],1,"1964년 굴욕 외교 반대를 외친 6·3 시위가 일어났지만 1965년 한일 기본 조약이 체결되었다.",3],["한일 국교 정상화를 위해 1962년 비밀리에 합의한 문서는?",["브라운 각서","김종필·오히라 메모","카이로 선언","7·4 남북 공동 성명","애치슨 선언"],1,"김종필·오히라 메모로 청구권 자금 규모 등이 합의되었다.",3],["베트남 파병과 관련하여 미국이 국군 현대화와 경제 지원을 약속한 문서는?",["김종필·오히라 메모","브라운 각서","한미 상호 방위 조약","닉슨 독트린","애치슨 선언"],1,"1966년 브라운 각서로 미국은 군사·경제 지원을 약속했다.",3],["1968년 1·21 사태를 계기로 창설된 것은?",["새마을 운동","향토 예비군","중앙정보부","국가 재건 최고 회의","통일 주체 국민 회의"],1,"북한 무장 공비의 청와대 기습 시도(1·21 사태) 이후 향토 예비군이 창설되었고 주민 등록증이 발급되었다.",3],["1969년 3선 개헌의 내용으로 옳은 것은?",["대통령 간선제","대통령 3회 연임 허용","대통령 임기 6년","내각 책임제","국회 해산권 신설"],1,"3선 개헌으로 대통령이 세 번까지 연임할 수 있게 되었다.",3],["다음 짝 중 바르게 연결된 것은?",["한일 협정 – 브라운 각서","베트남 파병 – 6·3 시위","한일 협정 – 6·3 시위","3선 개헌 – 4·19 혁명","5·16 – 장면 내각 출범"],2,"한일 협정은 6·3 시위, 베트남 파병은 브라운 각서와 짝을 이룬다.",3],["박정희 정부의 제1차 경제 개발 5개년 계획(1962~)의 중심 산업은?",["중화학 공업","경공업","정보 통신","삼백 산업","금융업"],1,"1960년대에는 섬유·가발·신발 등 노동 집약적 경공업 중심의 수출 주도 성장이 이루어졌다.",3],["1960년대 서독에 파견되어 외화를 벌어 온 사람들로 옳은 것은?",["건설 노동자·군인","광부·간호사","교사·의사","유학생·외교관","어부·선원"],1,"1960년대 서독에 광부와 간호사가 파견되어 외화를 벌었다.",3],["1971년 대통령 선거에서 박정희와 겨룬 야당 후보는?",["김영삼","김대중","장면","윤보선","조봉암"],1,"1971년 대선에서 박정희는 김대중 후보를 근소한 차이로 이겼다.",3],["유신 헌법이 만들어진 배경으로 옳지 않은 것은?",["닉슨 독트린으로 냉전 완화","1971년 대선 근소한 승리","장기 집권 의도","1972년 비상계엄과 국회 해산","6월 민주 항쟁"],4,"6월 민주 항쟁은 1987년의 일이다.",3],["유신 헌법에서 대통령을 선출한 기구는?",["국회","국민 직접 선거","통일 주체 국민 회의","대통령 선거인단","국가 재건 최고 회의"],2,"유신 헌법에서는 통일 주체 국민 회의가 대통령을 간접 선거로 뽑았다.",3],["유신 헌법의 대통령 권한으로 옳지 않은 것은?",["긴급 조치권","국회 해산권","국회의원 3분의 1 추천권","임기 6년, 연임 제한 없음","임기 5년 단임"],4,"5년 단임은 1987년 9차 개헌(현행 헌법)의 내용이다.",3],["1973년 일본 도쿄에서 일어난 사건은?",["김대중 납치 사건","YH 무역 사건","민청학련 사건","3·1 민주 구국 선언","10·26 사태"],0,"1973년 김대중이 도쿄에서 납치되는 사건이 일어났다.",3],["유신 체제에 반대하여 1973년에 일어난 운동은?",["금 모으기 운동","개헌 청원 100만인 서명 운동","새마을 운동","국채 보상 운동","물산 장려 운동"],1,"장준하 등이 개헌 청원 100만인 서명 운동을 벌였다.",3],["1976년 재야 인사와 종교인들이 발표한 선언은?",["6·29 민주화 선언","3·1 민주 구국 선언","7·4 남북 공동 성명","4·13 호헌 조치","시국 선언"],1,"1976년 명동 성당에서 3·1 민주 구국 선언이 발표되었다.",3],["유신 체제가 무너지는 과정을 순서대로 나열한 것은?\n(가) 김영삼 의원직 제명 (나) YH 무역 사건 (다) 10·26 사태 (라) 부·마 민주 항쟁",["(나)-(가)-(라)-(다)","(가)-(나)-(라)-(다)","(나)-(라)-(가)-(다)","(라)-(나)-(가)-(다)","(나)-(가)-(다)-(라)"],0,"YH 무역 사건 → 김영삼 제명 → 부·마 민주 항쟁 → 10·26 사태.",3],["유신 체제에서 비판 세력을 처벌하는 근거로 1호부터 9호까지 내려진 것은?",["계엄령","긴급 조치","국가 보안법","반공법","호헌 조치"],1,"긴급 조치는 1974~1975년에 1호부터 9호까지 발동되었다.",3],["유신 헌법의 문제점으로 가장 적절한 것은?",["삼권 분립 강화","대통령에게 권력 집중, 견제와 균형 약화","국민의 직접 선거 확대","국회 권한 강화","지방 자치 확대"],1,"입법·행정·사법의 권한이 대통령에게 집중되어 견제와 균형이 무너졌다.",3],["다음 중 유신 체제 시기(1972~1979)의 사실이 아닌 것은?",["민청학련 사건","김대중 납치 사건","YH 무역 사건","6·3 시위","부·마 민주 항쟁"],3,"6·3 시위는 1964년 한일 협정 반대 시위다.",3],["1979년 12월 전두환·노태우 등 신군부가 군권을 장악한 사건은?",["5·16 군사 정변","12·12 사태","10·26 사태","5·17 비상계엄 확대","1·21 사태"],1,"12·12 사태로 신군부가 군부의 실권을 장악했다.",4],["1980년 ‘서울의 봄’ 당시 시민과 학생들의 요구로 옳은 것은?",["유신 헌법 폐지와 계엄 해제","대통령 3선 허용","한일 협정 반대","직선제 폐지","남북 정상 회담"],0,"서울의 봄 때 시민과 학생들은 유신 헌법 폐지, 계엄 해제를 요구했다.",4],["5·18 민주화 운동에 대한 설명으로 옳은 것은?",["유신 헌법 제정에 반대하였다.","비상계엄 전국 확대에 맞서 광주에서 일어났다.","4·13 호헌 조치에 반대하였다.","이승만 하야를 이끌었다.","직선제 개헌을 이끌어 냈다."],1,"1980년 5월 17일 비상계엄 전국 확대에 맞서 광주에서 학생과 시민이 일어났다.",4],["5·18 민주화 운동 기록물에 대한 설명으로 옳은 것은?",["1990년 유엔에 등록","2011년 유네스코 세계 기록 유산 등재","2000년 노벨 평화상","국가 무형 문화재 지정","등재되지 않았다"],1,"5·18 민주화 운동 기록물은 2011년 유네스코 세계 기록 유산에 등재되었다.",4],["전두환 정부의 대통령 선출 방식과 임기는?",["직선제·5년 단임","대통령 선거인단 간선제·7년 단임","통일 주체 국민 회의·6년","국회 간선·4년","직선제·4년 중임"],1,"전두환 정부 헌법은 대통령 선거인단 간선제, 7년 단임이었다.",4],["전두환 정부의 유화 정책으로 옳은 것은?",["삼청 교육대","언론 통폐합","야간 통행금지 해제와 교복·두발 자율화","긴급 조치","3선 개헌"],2,"야간 통행금지 해제, 교복·두발 자율화, 프로 야구 출범 등 유화 정책을 폈다.",4],["6월 민주 항쟁의 직접적 계기가 된 사건을 모두 고른 것은?\nㄱ. 박종철 고문 치사 ㄴ. 4·13 호헌 조치 ㄷ. 3·15 부정 선거 ㄹ. 이한열 피격",["ㄱ, ㄴ","ㄱ, ㄴ, ㄹ","ㄴ, ㄷ","ㄷ, ㄹ","ㄱ, ㄷ, ㄹ"],1,"3·15 부정 선거는 4·19 혁명의 원인이다.",4],["6월 민주 항쟁의 결과로 옳은 것은?",["내각 책임제 개헌","대통령 직선제 5년 단임 개헌","유신 헌법 제정","3선 개헌","대통령 선거인단 간선제"],1,"6·29 민주화 선언 이후 9차 개헌으로 대통령 직선제 5년 단임제가 마련되었다.",4],["4·19 혁명과 6월 민주 항쟁을 비교한 내용으로 옳은 것은?",["둘 다 직선제 개헌을 이끌었다.","4·19는 내각 책임제, 6월 항쟁은 직선제 개헌으로 이어졌다.","둘 다 유신 헌법에 반대했다.","4·19는 전두환 정부, 6월 항쟁은 이승만 정부 때 일어났다.","둘 다 군사 정변으로 끝났다."],1,"4·19 → 이승만 하야, 내각 책임제 / 6월 항쟁 → 직선제 5년 단임.",4],["9차 개헌(현행 헌법)에서 새로 설치된 기관은?",["중앙정보부","헌법 재판소","통일 주체 국민 회의","국가 보위 비상 대책 위원회","반민 특위"],1,"9차 개헌으로 헌법 재판소가 신설되었다.",4],["노태우 정부의 정책으로 옳은 것은?",["금융 실명제","북방 외교, 남북한 유엔 동시 가입","6·15 남북 공동 선언","한·칠레 FTA","새마을 운동"],1,"노태우 정부는 서울 올림픽 개최, 소련·중국과 수교(북방 외교), 남북한 유엔 동시 가입을 이루었다.",4],["1990년 여소야대 상황을 바꾸기 위해 이루어진 일은?",["3당 합당","3선 개헌","내각 책임제 개헌","국회 해산","정권 교체"],0,"1990년 3당 합당으로 여소야대 국면이 바뀌었다.",4],["김영삼 정부의 정책을 모두 고른 것은?\nㄱ. 금융 실명제 ㄴ. 지방 자치제 전면 실시 ㄷ. 국민 기초 생활 보장법 ㄹ. 조선 총독부 건물 철거",["ㄱ, ㄴ","ㄱ, ㄴ, ㄹ","ㄴ, ㄷ","ㄷ, ㄹ","ㄱ, ㄷ, ㄹ"],1,"국민 기초 생활 보장법은 김대중 정부 때 제정되었다.",4],["외환 위기가 일어난 시기의 정부는?",["노태우","김영삼","김대중","노무현","전두환"],1,"1997년 김영삼 정부 말기에 외환 위기가 일어났고, 김대중 정부가 극복했다.",4],["우리 역사상 최초로 선거를 통한 여야 간 평화적 정권 교체를 이룬 정부는?",["노태우","김영삼","김대중","노무현","이명박"],2,"1997년 대선으로 김대중 정부가 출범하며 최초의 여야 정권 교체가 이루어졌다.",4],["김대중 정부의 활동으로 옳지 않은 것은?",["금 모으기 운동과 외환 위기 극복","노사정 위원회","2000년 6·15 남북 공동 선언","노벨 평화상 수상","금융 실명제 실시"],4,"금융 실명제는 김영삼 정부의 정책이다.",4],["노무현 정부의 정책으로 옳은 것은?",["북방 외교","행정 중심 복합 도시 추진, 한·칠레 FTA 발효","금융 실명제","6·15 남북 공동 선언","서울 올림픽"],1,"노무현 정부는 행정 중심 복합 도시를 추진했고, 2004년 한·칠레 FTA가 발효되었다.",4],["2007년 10·4 남북 정상 선언을 발표한 대통령은?",["김대중","노무현","이명박","문재인","김영삼"],1,"노무현 대통령은 2007년 제2차 남북 정상 회담에서 10·4 남북 정상 선언을 발표했다.",4],["대통령과 업적의 연결이 옳지 않은 것은?",["노태우 – 북방 외교","김영삼 – 금융 실명제","김대중 – 6·15 남북 공동 선언","노무현 – 10·4 남북 정상 선언","김영삼 – 최초 여야 정권 교체"],4,"최초 여야 정권 교체는 김대중 정부다.",4],["김영삼 정부의 ‘역사 바로 세우기’에 해당하는 것은?",["반민 특위 구성","전두환·노태우 재판, 조선 총독부 건물 철거","5·18 기록물 유네스코 등재","농지 개혁","새마을 운동"],1,"김영삼 정부는 전두환·노태우를 재판에 넘기고 조선 총독부 건물을 철거했다.",4],["1950년대 미국의 원조 물자를 바탕으로 성장한 ‘삼백 산업’으로 옳게 묶은 것은?",["밀가루·설탕·면직물","철강·조선·자동차","섬유·가발·신발","반도체·컴퓨터·휴대폰","석유·화학·기계"],0,"삼백 산업은 밀가루·설탕·면직물 등 흰색 원료를 가공하는 산업이다. 철강은 1970년대 중화학 공업이다.",5],["1960년대 경제 성장의 특징으로 옳은 것은?",["중화학 공업 중심","노동 집약적 경공업 중심의 수출 주도","원조 경제","정보 통신 산업","농업 중심"],1,"1960년대에는 섬유·가발·신발 등 경공업 제품 수출이 성장을 이끌었다.",5],["1970년대의 경제 관련 사실로 옳지 않은 것은?",["경부 고속 국도 개통(1970)","새마을 운동 시작(1970)","포항 제철 준공","수출 100억 달러 달성(1977)","삼백 산업 성장"],4,"삼백 산업은 1950년대의 일이다.",5],["1차 석유 파동과 2차 석유 파동에 대한 설명으로 옳은 것은?",["1차·2차 모두 마이너스 성장","1차는 중동 건설 붐으로 극복, 2차 때 1980년 마이너스 성장","1차 때 외환 위기","2차는 중동 건설 붐으로 극복","둘 다 영향 없음"],1,"1차 석유 파동은 중동 건설 붐으로 극복했고, 2차 석유 파동과 중화학 과잉 투자로 1980년 마이너스 성장을 했다.",5],["1970년 근로 기준법 준수를 외치며 분신한 노동자는?",["김주열","전태일","박종철","이한열","장준하"],1,"전태일은 1970년 평화 시장에서 근로 기준법 준수를 요구하며 분신했다.",5],["새마을 운동의 3대 정신은?",["자주·평화·민족적 대단결","근면·자조·협동","자유·평등·박애","반공·근면·협동","통일·화합·번영"],1,"새마을 운동은 근면·자조·협동을 내세웠다.",5],["1980년대 중반 ‘3저 호황’의 3저로 옳게 묶은 것은?",["저달러·저유가·저금리","저임금·저금리·저유가","저달러·저임금·저물가","저유가·저물가·저임금","저금리·저세율·저달러"],0,"3저는 저달러·저유가·저금리다.",5],["1997년 외환 위기 극복 과정에 대한 설명으로 옳지 않은 것은?",["IMF 구제 금융을 받았다.","금 모으기 운동이 일어났다.","노사정 위원회가 구성되었다.","2001년 지원금을 모두 갚았다.","노태우 정부가 극복하였다."],4,"외환 위기는 김대중 정부가 극복했다.",5],["우리나라 최초의 자유 무역 협정(FTA) 상대국은?",["미국","칠레","일본","중국","유럽 연합"],1,"한·칠레 FTA가 최초로 2004년 발효되었다.",5],["다음을 시기 순으로 나열한 것은?\n(가) 우루과이 라운드 타결 (나) OECD 가입 (다) WTO 출범 (라) 외환 위기",["(가)-(다)-(나)-(라)","(다)-(가)-(나)-(라)","(가)-(나)-(다)-(라)","(나)-(가)-(다)-(라)","(가)-(다)-(라)-(나)"],0,"UR 타결(1993) → WTO 출범(1995) → OECD 가입(1996) → 외환 위기(1997).",5],["독도가 우리 영토임을 밝힌 근거 자료로 옳지 않은 것은?",["『세종실록』 지리지","대한 제국 칙령 제41호","태정관 지령","SCAPIN 제677호","시마네현 고시 제40호"],4,"시마네현 고시(1905)는 일본이 독도를 불법 편입한 근거로 내세운 것이다.",5],["1900년 대한 제국 칙령 제41호의 내용은?",["독도를 일본에 넘김","울릉도를 울도군으로 승격하고 석도(독도)를 관할하게 함","간도를 청에 넘김","독도를 무인도로 지정","우산국 정복"],1,"칙령 제41호로 울도군이 석도(독도)를 관할하게 했다.",5],["일본 메이지 정부가 ‘울릉도 외 한 섬(독도)은 일본과 관계없다’고 밝힌 1877년 문서는?",["시마네현 고시","태정관 지령","SCAPIN 제677호","샌프란시스코 조약","간도 협약"],1,"1877년 태정관 지령은 울릉도와 독도가 일본과 관계없음을 밝혔다.",5],["중국이 고구려와 발해의 역사를 자국사로 편입하려는 연구 사업은?",["동북 공정","교과서 왜곡","간도 협약","탐원 공정","서남 공정"],0,"동북 공정은 고구려·발해사를 중국사로 왜곡하려는 시도다.",5],["1972년 7·4 남북 공동 성명에서 밝힌 통일 3대 원칙은?",["근면·자조·협동","자주·평화·민족적 대단결","화해·불가침·교류","자유·민주·평화","연합·연방·협력"],1,"7·4 남북 공동 성명은 자주·평화·민족적 대단결을 통일 원칙으로 밝혔다.",5],["1985년 전두환 정부 때 처음으로 이루어진 남북 교류는?",["금강산 관광","이산가족 고향 방문단·예술 공연단 교환","개성 공단","남북 정상 회담","유엔 동시 가입"],1,"1985년 처음으로 이산가족 고향 방문단과 예술 공연단이 오갔다.",5],["1991년 노태우 정부 때의 남북 관계로 옳은 것은?",["6·15 남북 공동 선언","남북한 유엔 동시 가입, 남북 기본 합의서 채택","10·4 남북 정상 선언","판문점 선언","7·4 남북 공동 성명"],1,"1991년 남북한 유엔 동시 가입과 남북 기본 합의서, 한반도 비핵화 공동 선언이 이루어졌다.",5],["2000년 첫 남북 정상 회담의 결과로 발표된 것은?",["7·4 남북 공동 성명","남북 기본 합의서","6·15 남북 공동 선언","10·4 남북 정상 선언","판문점 선언"],2,"김대중 대통령은 평양에서 첫 남북 정상 회담을 열고 6·15 남북 공동 선언을 발표했다.",5],["김대중 정부의 대북 정책과 관련 없는 것은?",["햇볕 정책","1998 소 떼 방북","금강산 관광 시작","6·15 남북 공동 선언","7·4 남북 공동 성명"],4,"7·4 남북 공동 성명은 1972년 박정희 정부 때다.",5],["남북 관계의 주요 합의를 시기 순으로 나열한 것은?",["7·4 → 기본 합의서 → 6·15 → 10·4 → 판문점 선언","기본 합의서 → 7·4 → 6·15 → 10·4 → 판문점 선언","7·4 → 6·15 → 기본 합의서 → 10·4 → 판문점 선언","6·15 → 7·4 → 기본 합의서 → 판문점 선언 → 10·4","7·4 → 기본 합의서 → 10·4 → 6·15 → 판문점 선언"],0,"7·4(1972) → 기본 합의서(1991) → 6·15(2000) → 10·4(2007) → 판문점 선언(2018).",5],["광복 직후 미군정에 대한 설명으로 옳은 것은?",["인민 위원회를 통해 간접 통치하였다.","조선 총독부 관리를 상당수 다시 기용하였다.","무상 몰수·무상 분배 토지 개혁을 실시하였다.","대한민국 임시 정부를 정부로 인정하였다.","1950년까지 유지되었다."],1,"미군정은 직접 통치를 하며 일제 강점기 관리와 경찰을 상당수 다시 기용했다.",1],["좌우 합작 7원칙에 대한 설명으로 옳은 것은?",["이승만과 김구가 발표하였다.","통일 임시 정부 수립을 지향하였다.","남한 단독 정부 수립을 주장하였다.","신탁 통치를 전면 찬성하였다.","5·10 총선거 이후 발표되었다."],1,"좌우 합작 7원칙(1946)은 좌우 합작에 의한 통일 임시 정부 수립을 지향했다.",1],["김구가 ‘삼천만 동포에게 읍고함’을 발표한 목적은?",["신탁 통치 찬성","남한 단독 정부 수립 반대","반민 특위 지지","농지 개혁 촉구","6·25 전쟁 참전 호소"],1,"김구는 단독 정부 수립에 반대하며 통일 정부 수립을 호소했다.",1],["제헌 국회의 활동으로 옳은 것은?",["유신 헌법 제정","반민족 행위 처벌법 제정","3선 개헌","대통령 직선제 개헌","금융 실명제 실시"],1,"제헌 국회는 헌법을 만들고 반민족 행위 처벌법, 농지 개혁법 등을 제정했다.",1],["다음 중 북한 정권 수립 과정에 해당하는 것은?",["5·10 총선거","북조선 임시 인민 위원회 조직","제헌 헌법 공포","반민 특위 구성","유엔 소총회 결의"],1,"북한은 1946년 북조선 임시 인민 위원회를 조직하고 1948년 9월 정권을 수립했다.",1],["6·25 전쟁 중 유엔군 참전의 근거가 된 것은?",["애치슨 선언","유엔 안전 보장 이사회 결의","한미 상호 방위 조약","카이로 선언","정전 협정"],1,"유엔 안보리 결의에 따라 16개국 유엔군이 참전했다.",2],["정전 협정 체결 결과로 옳은 것은?",["38도선이 그대로 경계가 되었다.","군사 분계선과 비무장 지대가 설정되었다.","남북 통일 정부가 세워졌다.","주한 미군이 모두 철수하였다.","한국 정부가 서명하였다."],1,"정전 협정으로 전선을 따라 군사 분계선과 비무장 지대가 설정되었다.",2],["이승만 정부가 개헌 정족수 계산에 반올림 논리를 적용한 개헌은?",["발췌 개헌","사사오입 개헌","3선 개헌","9차 개헌","3차 개헌"],1,"사사오입 개헌(1954)은 135.33을 136으로 반올림해야 한다는 논리로 통과를 선언했다.",2],["4·19 혁명의 의의로 옳은 것은?",["군사 정권이 수립되었다.","학생과 시민의 힘으로 독재 정권을 무너뜨렸다.","대통령 직선제 5년 단임제를 만들었다.","유신 체제를 끝냈다.","남북 정상 회담을 이끌었다."],1,"4·19 혁명은 학생과 시민이 이승만 독재를 무너뜨린 민주 혁명이다.",2],["마산 시위 이후 시신으로 발견되어 국민의 분노를 키운 학생은?",["박종철","김주열","이한열","전태일","장준하"],1,"김주열 학생의 시신이 마산 앞바다에서 발견되며 시위가 전국으로 확산되었다.",2],["5·16 군사 정변 세력이 내세운 혁명 공약의 첫째 원칙은?",["민주주의 회복","반공을 국시로","남북 통일 우선","내각 책임제 유지","친일 청산"],1,"5·16 세력은 ‘반공을 국시로’ 한다는 공약을 내세웠다.",3],["1965년 체결된 한일 기본 조약의 문제점으로 지적된 것은?",["청구권 자금만 받고 식민 지배 사과와 배상 문제를 제대로 해결하지 못하였다.","독도를 일본에 넘겼다.","베트남 파병을 약속하였다.","북한과 동시에 체결하였다.","미국이 반대하였다."],0,"식민 지배에 대한 사과와 배상 없이 청구권 자금만으로 마무리해 ‘굴욕 외교’라는 비판을 받았다.",3],["베트남 파병의 결과로 옳지 않은 것은?",["베트남 특수로 경제가 성장하였다.","브라운 각서로 미국의 지원을 받았다.","많은 군인이 희생되었다.","국군의 현대화가 진행되었다.","한일 기본 조약이 체결되었다."],4,"한일 기본 조약은 베트남 파병의 결과가 아니라 한일 국교 정상화의 결과다.",3],["유신 체제 시기 대통령이 국회의원 3분의 1을 추천하여 구성한 단체는?",["국가 재건 최고 회의","유신 정우회","통일 주체 국민 회의","국가 보위 비상 대책 위원회","남북 조절 위원회"],1,"대통령이 추천한 국회의원 1/3은 유신 정우회(유정회)를 구성했다.",3],["부·마 민주 항쟁의 직접적 계기가 된 것은?",["4·13 호헌 조치","김영삼의 국회의원 제명","5·17 비상계엄 확대","3·15 부정 선거","박종철 고문 치사"],1,"YH 무역 사건 뒤 김영삼 신민당 총재가 의원직에서 제명되자 부산·마산에서 항쟁이 일어났다.",3],["1980년 5월 17일 신군부가 취한 조치는?",["유신 헌법 폐지","비상계엄 전국 확대","대통령 직선제 개헌","야간 통행금지 해제","프로 야구 출범"],1,"신군부는 5월 17일 비상계엄을 전국으로 확대하고 정치 활동을 금지했다.",4],["전두환 정부의 강압 정책으로 옳은 것은?",["교복 자율화","삼청 교육대 운영과 언론 통폐합","야간 통행금지 해제","프로 야구 출범","해외여행 자유화"],1,"삼청 교육대와 언론 통폐합은 강압 정책, 나머지는 유화 정책이다.",4],["6월 민주 항쟁 당시 시민들이 외친 구호로 옳은 것은?",["굴욕 외교 반대","호헌 철폐, 독재 타도","유신 철폐","계엄 해제, 신군부 퇴진만","북진 통일"],1,"6월 민주 항쟁의 대표 구호는 ‘호헌 철폐, 독재 타도’였다.",4],["1987년 대통령 선거에서 노태우가 당선된 배경으로 옳은 것은?",["간선제로 실시되어서","야권 후보가 단일화하지 못하고 분열해서","김대중이 출마하지 않아서","통일 주체 국민 회의가 뽑아서","선거가 실시되지 않아서"],1,"김영삼·김대중 등 야권 후보가 분열하며 노태우가 당선되었다.",4],["남북한 유엔 동시 가입이 이루어진 정부와 연도로 옳은 것은?",["박정희 · 1972","전두환 · 1985","노태우 · 1991","김대중 · 2000","노무현 · 2007"],2,"1991년 9월 노태우 정부 때 남북한이 유엔에 동시 가입했다.",4],["1993년 우루과이 라운드 타결 이후 나타난 변화로 옳은 것은?",["삼백 산업 성장","쌀 시장 개방 논란과 WTO 출범","중화학 공업화 선언","원조 경제 시작","새마을 운동 시작"],1,"우루과이 라운드 타결 후 1995년 WTO가 출범하고 쌀 시장 개방 논란이 일었다.",5],["외환 위기 이후 나타난 사회 변화로 옳지 않은 것은?",["정리 해고 증가","비정규직 증가","소득 양극화 심화","실업자 증가","삼백 산업 호황"],4,"삼백 산업은 1950년대의 일이다.",5],["『세종실록』 지리지의 독도 관련 기록 내용은?",["독도가 일본 땅이라고 기록","우산과 무릉 두 섬이 맑은 날 서로 바라볼 수 있다고 기록","칙령 제41호 내용","시마네현 고시 내용","SCAPIN 내용"],1,"『세종실록』 지리지는 우산(독도)과 무릉(울릉도)이 서로 멀지 않아 맑은 날 바라볼 수 있다고 기록했다.",5],["1909년 일본과 청이 맺어 간도를 청의 영토로 인정한 조약은?",["간도 협약","한일 기본 조약","을사늑약","시모노세키 조약","포츠머스 조약"],0,"일본은 남만주 철도 부설권 등을 얻는 대가로 간도 협약을 맺어 간도를 청에 넘겼다.",5],["2018년 남북 관계에 대한 설명으로 옳은 것은?",["7·4 남북 공동 성명 발표","판문점 선언과 평양 공동 선언","남북 기본 합의서 채택","금강산 관광 시작","개성 공단 가동 중단"],1,"2018년 4월 판문점 선언, 9월 평양 공동 선언이 발표되었다.",5]]}};
+const IMGBASE=(()=>{try{const m=getComputedStyle(document.querySelector('#amgi-home .slide')).backgroundImage.match(/url\("?(.*?)"?\)/);return m?m[1].replace(/[^\/]*$/,''):'./images/'}catch(e){return './images/'}})();
+const HU={'1':'광복 ~ 대한민국 정부 수립','2':'6·25 전쟁 ~ 4·19 혁명','3':'5·16 군사 정변 ~ 유신 체제','4':'5·18 ~ 민주화 이후의 정부들','5':'경제 성장 · 독도 · 남북 관계'};
+const HMAP={'01':'1','02':'1','03':'2','04':'2','05':'3','06':'3','07':'4','08':'4','09':'4','10':'5','11':'5','12':'5','13':'5','14':'5'};
+function study(c){if(c==='m')return{notes:SD.m.notes,qs:SD.m.qs.map(q=>({q:q[1],o:q[2],a:q[3],e:q[4],u:q[0]})),units:SD.m.notes.map(n=>[n[0],(n[0][0]==='w'?'세계사 ':'한국사 ')+n[0].slice(1)+' '+n[1]]),unitOf:k=>k};
+ if(c==='h')return{notes:SD.h.notes,qs:SD.h.qs.map(q=>({q:q[0],o:q[1],a:q[2],e:q[3],u:String(q[4])})),units:Object.entries(HU).map(([k,v])=>[k,k+'단원 '+v]),unitOf:k=>HMAP[k]||''};
+ return null}
+let mode=LS.get('amgi-mode','note');
+function setMode(m){mode=m;LS.set('amgi-mode',m);['note','quiz','lyric','song'].forEach(x=>{$('p'+x).hidden=x!==m});$('modes').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+$('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);const t=$('modes').getBoundingClientRect().top+scrollY-70;if(Math.abs(scrollY-t)>200)scrollTo({top:t,behavior:'smooth'})});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function epOf(key){const c=C[cur];return c&&c.eps.find(e=>e.n===key)}
+function hl(x){let t=esc(x);const k=t.indexOf(':');if(k>0&&k<26)t='<b>'+t.slice(0,k)+'<\/b>'+t.slice(k);return t.replace(/(\d{3,4}(?:\.\d{1,2}){0,2})(년)?/g,'<mark>$1$2<\/mark>')}
+function renderNotes(){const S=study(cur),p=$('pnote');if(!S){p.innerHTML='';return}
+ p.innerHTML=`<div class="ptop"><div><b>핵심요점정리<\/b><span>단원을 눌러 펼쳐 보세요 · 노래 듣기 전에 흐름부터!<\/span><\/div><button type="button" class="pr" data-pr="note">🖨 인쇄 · PDF 저장<\/button><\/div>`+
+ S.notes.map(n=>{const ep=epOf(n[0]);const lab=cur==='m'?n[0].slice(1):n[0];const sub=cur==='m'?(n[0][0]==='w'?'세계사':'한국사'):'고1 한국사';
+  return `<details class="nt"><summary><span class="nn">${esc(lab)}<\/span><span class="nh"><em>${sub}<\/em><b>${esc(n[1])}<\/b><small>${esc(n[2])}<\/small><\/span><\/summary>
+  <div class="nb"><ul>${n[3].map(x=>`<li>${hl(x)}<\/li>`).join('')}<\/ul>
+  <div class="tips"><i>★ 시험 포인트<\/i>${n[4].map(x=>`<span>${esc(x)}<\/span>`).join('')}<\/div>
+  <div class="nact">${ep?`<button type="button" data-play="${n[0]}">▶ 노래로 외우기<\/button>`:''}<button type="button" data-qu="${S.unitOf(n[0])}">✏️ 이 단원 문제 풀기<\/button><\/div><\/div><\/details>`}).join('');
+ p.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>open(epOf(b.dataset.play)));
+ p.querySelectorAll('[data-qu]').forEach(b=>b.onclick=()=>{setMode('quiz');startQuiz(b.dataset.qu)});
+ p.querySelector('[data-pr]').onclick=()=>printDoc('note')}
+/* quiz */
+let QZ=null;const QN=()=>20;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderQuizHome(){const S=study(cur),p=$('pquiz');if(!S){p.innerHTML='';return}QZ=null;
+ const best=LS.get('amgi-best-'+cur,null);
+ p.innerHTML=`<div class="ptop"><div><b>실전 문제풀이<\/b><span>전체 ${S.qs.length}문제 · 한 번에 ${QN()}문제씩${best!=null?` · 최고 점수 <em>${best}점<\/em>`:''}<\/span><\/div><button type="button" class="pr" data-pr="quiz">🖨 문제지 인쇄 · PDF<\/button><\/div>
+ <div class="qstart"><label>범위<\/label><select id="qunit"><option value="">전체 범위 (랜덤)<\/option>${S.units.map(u=>`<option value="${u[0]}">${esc(u[1])}<\/option>`).join('')}<\/select>
+ <button type="button" class="go" id="qgo">${QN()}문제 풀기 ▶<\/button><\/div><div id="wbox"><\/div>`;renderWrongBox();
+ $('qgo').onclick=()=>startQuiz($('qunit').value);p.querySelector('[data-pr]').onclick=()=>printDoc('quiz',$('qunit').value)}
+function startQuiz(u,list){const S=study(cur);let pool=list||S.qs.filter(q=>!u||q.u===u);if(!pool.length)pool=S.qs;
+ QZ={u,items:shuffle(pool).slice(0,QN()).map(q=>{const ord=shuffle(q.o.map((_,i)=>i));return{...q,ord}}),i:0,score:0,wrong:[]};
+ if(!list&&u){const t=$('modes').getBoundingClientRect().top+scrollY-70;scrollTo({top:t,behavior:'smooth'})}
+ showQ()}
+function showQ(){const p=$('pquiz'),it=QZ.items[QZ.i],n=QZ.items.length;
+ p.innerHTML=`<div class="qcard"><div class="qhd"><span>문제 ${QZ.i+1} / ${n}<\/span><span class="qbar"><i style="width:${QZ.i/n*100}%"><\/i><\/span><button type="button" class="qx">그만하기<\/button><\/div>
+ <h3>${esc(it.q)}<\/h3><div class="qopts">${it.ord.map((oi,k)=>`<button type="button" class="opt" data-oi="${oi}"><span>${'①②③④⑤'[k]}<\/span>${esc(it.o[oi])}<\/button>`).join('')}<\/div>
+ <div class="exp" id="qx2"><\/div><button type="button" class="go nx" id="qnext" hidden>${QZ.i+1<n?'다음 문제 ▶':'결과 보기 ▶'}<\/button><\/div>`;
+ p.querySelector('.qx').onclick=renderQuizHome;if(QZ.i>0){const qc=p.querySelector('.qcard');if(qc)scrollTo({top:qc.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}document.onkeydown=ev=>{const nb=$('qnext');if(nb&&!nb.hidden&&(ev.key==='Enter'||ev.key==='ArrowRight')){ev.preventDefault();nb.click()}};
+ p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(p.dataset.lock==='1')return;p.dataset.lock='1';const oi=+b.dataset.oi,ok=oi===it.a;
+  p.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.oi===it.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  if(ok)QZ.score++;else QZ.wrong.push(it);wrongSet(it.q,!ok);
+  const e=$('qx2');e.style.display='block';e.innerHTML=(ok?'<b>정답!<\/b> ':'<b>아쉬워요.<\/b> 정답: '+esc(it.o[it.a])+'. ')+esc(it.e);
+  const nx=$('qnext');nx.hidden=false;nx.onclick=()=>{p.dataset.lock='0';QZ.i++;QZ.i<n?showQ():showEnd()};nx.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ p.dataset.lock='0'}
+function showEnd(){const p=$('pquiz'),n=QZ.items.length,sc=Math.round(QZ.score/n*100);
+ const best=LS.get('amgi-best-'+cur,0);if(sc>best)LS.set('amgi-best-'+cur,sc);
+ const msg=sc===100?'완벽해요! 시험장에서도 이대로!':sc>=80?'아주 좋아요! 틀린 것만 다시 보면 끝!':sc>=50?'절반 넘었어요. 핵심요점정리 한 번 더 보고 다시 도전!':'괜찮아요. 노래 한 곡 듣고 다시 풀어 봐요!';
+ p.innerHTML=`<div class="qcard qend"><div class="lab">RESULT<\/div><div class="big">${sc}<small>점<\/small><\/div><p>${n}문제 중 ${QZ.score}개 정답 · ${msg}<\/p>${QZ.wrong.length?'<p class="wnote">📕 틀린 '+QZ.wrong.length+'문제는 오답노트에 저장됐어요<\/p>':''}
+ <div class="nact">${QZ.wrong.length?'<button type="button" id="qw">❌ 틀린 문제 다시 풀기<\/button>':''}<button type="button" id="qwn">📕 오답노트 보기<\/button><button type="button" id="qn">🔄 새로 ${QN()}문제<\/button><button type="button" id="qp">🖨 문제지 인쇄 · PDF<\/button><button type="button" id="qsh">📤 친구에게 공유하기<\/button><\/div><\/div>`;
+ if(QZ.wrong.length)$('qw').onclick=()=>startQuiz(QZ.u,QZ.wrong.map(({ord,...q})=>q));
+ $('qn').onclick=()=>startQuiz(QZ.u);$('qsh').onclick=()=>shareSite(`✏️ 암기쌤 ${C[cur].short} 실전 문제 ${sc}점 받았어! 너도 풀어 봐 😎`);$('qwn').onclick=()=>{renderQuizHome();setTimeout(()=>{const b=$('wls');if(b)b.click()},50)};$('qp').onclick=()=>printDoc('quiz',QZ.u);
+ setTimeout(()=>showInstall('quiz'),1200)}
+/* print / pdf */
+function printDoc(kind,u){const S=study(cur);if(!S)return;const c=C[cur];const title=`${sel.g} ${EXAMS.find(x=>x[0]===sel.e)[1]} ${sel.s}`;
+ let body='';
+ if(kind==='note'){body=S.notes.map(n=>`<section><h2>${esc(cur==='m'?(n[0][0]==='w'?'세계사 ':'한국사 ')+n[0].slice(1):n[0])} · ${esc(n[1])}<\/h2><p class="fl">${esc(n[2])}<\/p><ul>${n[3].map(x=>`<li>${esc(x)}<\/li>`).join('')}<\/ul><p class="tp">${n[4].map(x=>'★ '+esc(x)).join('<br>')}<\/p><\/section>`).join('')}
+ else{const qs=S.qs.filter(q=>!u||q.u===u);
+  body='<ol class="qs">'+qs.map(q=>`<li><p>${esc(q.q)}<\/p><div class="op">${q.o.map((o,k)=>`<span>${'①②③④⑤'[k]} ${esc(o)}<\/span>`).join('')}<\/div><\/li>`).join('')+'<\/ol>'+
+  '<section class="ans"><h2>정답과 해설<\/h2><ol>'+qs.map(q=>`<li><b>${'①②③④⑤'[q.a]}<\/b> ${esc(q.e)}<\/li>`).join('')+'<\/ol><\/section>'}
+ const w=window.open('','_blank');if(!w){alert('팝업이 막혀 있어요. 팝업 허용 후 다시 눌러 주세요.');return}
+ w.document.write(`<!\x64octype html><\x68tml><\x68ead><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>암기쌤 ${esc(title)} ${kind==='note'?'핵심요점정리':'실전 문제'}<\/title>
+ <style>body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#111;margin:0;padding:28px 34px;font-size:13.5px;line-height:1.65}
+ header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #b08d3c;padding-bottom:10px;margin-bottom:18px}
+ header h1{font-size:22px;margin:0}header small{color:#8a6d2a;font-weight:700;letter-spacing:.1em}header .s{font-size:12px;color:#666;text-align:right}
+ section{break-inside:avoid;border:1px solid #ddd;border-radius:10px;padding:12px 16px;margin-bottom:12px}h2{font-size:16px;margin:0 0 4px;color:#5a4519}
+ .fl{background:#f7f1e3;border-radius:6px;padding:6px 10px;margin:6px 0;font-weight:500}.tp{color:#a0461f;font-weight:700;margin:6px 0 0}ul{margin:4px 0;padding-left:20px}
+ ol.qs{padding-left:22px}ol.qs li{break-inside:avoid;margin-bottom:12px}ol.qs p{margin:0 0 4px;font-weight:600}.op{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+ .ans{break-before:page}.ans ol{padding-left:22px}.ans li{margin-bottom:4px}
+ .bar{position:sticky;top:0;background:#0b0f1c;color:#f1dca8;margin:-28px -34px 18px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+ .bar button{background:linear-gradient(135deg,#f1dca8,#d6b878);border:0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:14px}
+ footer{margin-top:20px;text-align:center;color:#888;font-size:11.5px}@media print{.bar{display:none}body{padding:0}}<\/style><\/head><\x62ody>
+ <div class="bar"><span>PDF로 저장하려면 인쇄 화면에서 'PDF로 저장'을 고르세요<\/span><button onclick="print()">🖨 인쇄 · PDF 저장<\/button><\/div>
+ <\x68eader><div><small>AMGISSAM · 암기쌤<\/small><h1>${esc(title)} ${kind==='note'?'핵심요점정리':'실전 문제'}<\/h1><\/div><div class="s">이름: ____________<br>노래로 외우는 암기과목 · amgissam.com<\/div><\/header>
+ ${body}<footer>암기쌤 · www.amgissam.com · 암기송은 유튜브 '암기쌤'에서<\/footer><\/body><\/html>`);
+ w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},700);
+ setTimeout(()=>showInstall('print'),1500)}
+/* install (add to home screen) */
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+(function(){try{const o=location.origin,ic=IMGBASE;
+ const man={name:'암기쌤 - 노래로 외우는 역사',short_name:'암기쌤',start_url:o+'/',scope:o+'/',display:'standalone',background_color:'#0b0f1c',theme_color:'#0b0f1c',lang:'ko',
+  icons:[{src:ic+'amgi-icon-192.png',sizes:'192x192',type:'image/png'},{src:ic+'amgi-icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ const add=(rel,href,extra)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(extra)Object.assign(l,extra);document.head.appendChild(l)};
+ add('manifest','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man)));
+ add('apple-touch-icon',ic+'amgi-icon-180.png');add('icon',ic+'amgi-icon-192.png',{sizes:'192x192'});
+ [['theme-color','#0b0f1c'],['apple-mobile-web-app-capable','yes'],['mobile-web-app-capable','yes'],['apple-mobile-web-app-title','암기쌤'],['apple-mobile-web-app-status-bar-style','black-translucent']].forEach(([n,c])=>{const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m)})}catch(e){}})();
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function showInstall(why,force){if(standalone())return;if(!force&&LS.get('amgi-inst-no',0)>Date.now())return;
+ const s=$('inst');const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ $('insth').innerHTML=why==='quiz'?'수고했어요! 다음엔 <b>아이콘 한 번<\/b>에 바로 풀어요':why==='print'?'문제지 저장 완료! 암기쌤을 <b>홈 화면에 추가<\/b>할까요?':'암기쌤을 <b>홈 화면에 추가<\/b>할까요?';
+ $('instb').innerHTML=deferredPrompt?'앱처럼 아이콘이 생겨서 다음부터 한 번에 열려요.':ios?'Safari 아래쪽 <b>공유 버튼 <span class="shr">⬆<\/span><\/b> → <b>홈 화면에 추가<\/b>를 눌러 주세요.':'브라우저 오른쪽 위 <b>메뉴(⋮)<\/b> → <b>홈 화면에 추가<\/b>(또는 앱 설치)를 눌러 주세요.';
+ $('insty').hidden=!deferredPrompt;s.classList.add('on')}
+$('insty').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;$('inst').classList.remove('on')};
+$('instn').onclick=()=>{LS.set('amgi-inst-no',Date.now()+3*864e5);$('inst').classList.remove('on')};
+document.querySelectorAll('.js-install').forEach(b=>b.onclick=e=>{e.preventDefault();showInstall('',true)});
+
+/* ---------- wrong-answer note ---------- */
+const WK=()=>'amgi-wrong-'+cur;
+function wrongList(){return LS.get(WK(),[])}
+function wrongSet(q,isWrong){let w=wrongList();const has=w.includes(q);if(isWrong&&!has)w.unshift(q);if(!isWrong&&has)w=w.filter(x=>x!==q);LS.set(WK(),w.slice(0,300))}
+function wrongQs(){const S=study(cur),w=wrongList();return w.map(t=>S.qs.find(q=>q.q===t)).filter(Boolean)}
+function renderWrongBox(){const box=$('wbox');if(!box)return;const ws=wrongQs();
+ box.innerHTML=ws.length?`<div class="wb"><div><b>📕 내 오답노트 <em>${ws.length}문제<\/em><\/b><span>틀린 문제가 자동으로 모여요. 맞히면 저절로 빠져요.<\/span><\/div>
+ <div class="wbb"><button type="button" class="go" id="wgo">오답만 풀기 ▶<\/button><button type="button" id="wls">목록 보기<\/button><\/div><\/div><div id="wlist" hidden><\/div>`
+ :`<div class="wb empty"><div><b>📕 내 오답노트<\/b><span>아직 틀린 문제가 없어요. 문제를 풀면 틀린 문제가 여기에 모여요.<\/span><\/div><\/div>`;
+ if(!ws.length)return;
+ $('wgo').onclick=()=>startQuiz('',wrongQs());
+ $('wls').onclick=()=>{const l=$('wlist');l.hidden=!l.hidden;$('wls').textContent=l.hidden?'목록 보기':'목록 닫기';if(!l.hidden)drawWrongList()}}
+function drawWrongList(){const l=$('wlist'),ws=wrongQs();
+ l.innerHTML=ws.map((q,i)=>`<div class="wi"><p><b>${i+1}.<\/b> ${esc(q.q)}<\/p><div class="wa">정답: <b>${esc(q.o[q.a])}<\/b> · ${esc(q.e)}<\/div><button type="button" data-del="${i}">✓ 이제 알아요 (빼기)<\/button><\/div>`).join('');
+ l.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{wrongSet(ws[+b.dataset.del].q,false);renderWrongBox();const nl=$('wlist');if(nl){nl.hidden=false;$('wls').textContent='목록 닫기';drawWrongList()}})}
+
+/* ---------- lyric blanks ---------- */
+const LY={"w01":["왕보다 의회! 시민 혁명 스타트!","17세기 {{영국}}, 왕은 말해 왕권신수설","찰스 1세 세금 마음대로, 의회는 화가 났어","{{1628}} {{권리 청원}}, 의회 동의 없인 세금 없다","왕은 서명하고 무시, 결국 터진 내전","왕당파 대 의회파, {{청교도}}가 앞장서","크롬웰이 이끄는 의회파가 승리했어","{{청교도 혁명}} 크롬웰, 찰스 1세 처형","{{공화정}} 세웠지만 독재로 흔들려","명예혁명 피 없이, {{권리 장전}} {{1689}}","왕은 군림하나 통치하지 않는다","크롬웰은 호국경, 엄격한 {{청교도}} 독재","죽고 나서 왕정 복고, 찰스 2세가 돌아와","제임스 2세 또 전제, 의회가 손을 잡고","{{1688}} {{명예혁명}}, 윌리엄과 메리 공동 왕","{{권리 장전}} 핵심 포인트 딱 두 개만 기억해","{{의회 동의 없이 법}}을 못 만들고 세금도 못 걷어","의회가 중심 되는 {{입헌 군주제}} {{완성}}","다수당이 내각 꾸려 책임지는 내각 책임제","로크는 사회 계약, 정부가 잘못하면 {{저항권}}","몽테스키외 {{삼권 분립}}, 루소는 인민 주권","계몽{{사상}} 불씨가 바다 건너 미국으로","북아메리카 13개 {{식민지}}, {{영국}}이 세금 폭탄","{{대표 없이 과세 없다}}, {{인지세법}} 반대","{{1773}} {{보스턴 차 사건}}, 차 상자를 바다로","렉싱턴 콩코드 총성, {{독립 전쟁}} 시작","{{1776}} {{독립 선언}}, 7월 4일 제퍼슨","{{대표 없이 과세 없다}}, {{미국 혁명}}","워싱턴이 총사령관, {{프랑스}}가 도와줘","요크타운에서 승리, {{1783}} 파리 조약","{{영국}}이 독립 인정, 새 나라가 태어나","{{1787}} 연방 헌법, 세계 최초 민주 {{공화국}}","연방제로 주마다 자치, {{대통령}}제 {{공화정}}","입법 행정 사법 나눠 서로 견제 {{삼권 분립}}","초대 {{대통령}} 조지 워싱턴, {{1789}} 취임","영국은 {{입헌 군주제}}, 미국은 민주 {{공화정}}","둘 다 시민이 주인 되는 시민 혁명","{{독립 선언}} 핵심 내용, 사람은 태어날 때 {{평등}}","생명 {{자유}} 행복 추구, 하늘이 준 천부 인권","정부가 권리를 해치면 바꿀 수 있는 {{저항권}}","로크의 생각 그대로, {{독립 선언}}에 담겼지","영국 혁명 {{미국 혁명}}, 프랑스 {{혁명의}} 불씨로","시민이 주인 되는 시대, 이제 막 시작돼","{{보스턴 차 사건}}, 차가 바다로 가서 차갑다!","크롬웰이 크게 롤 했네! 왕도 못 말려!","{{청교도 혁명}} 크롬웰, 명예혁명 {{권리 장전}}","{{입헌 군주제}} {{영국}}, 내각 책임제","{{보스턴 차 사건}} 1773, {{독립 선언}} 1776","연방 {{헌법}} {{삼권 분립}}, 시민이 주인!"],"w02":["{{자유}}! 평등! {{프랑스}} 혁명 간다!","{{구제도}} 앙시앵 레짐, 신분은 셋으로 나눠","제1신분 {{성직자}}, 제{{2신분}} 귀족은 세금 면제","{{제3신분}} 평민은 인구 98퍼센트","세금은 다 떠안고 권리는 하나 없어","계몽{{사상}} 퍼지고, 미국 독립 돕다 나라 빚더미","루이 16세 세금 걷으려 {{삼부회}} 소집 {{1789}}","{{테니스코트 서약}}, {{헌법}} 만들 때까지 해산은 없다","7월 14일 {{바스티유 습격}}, {{혁명의 시작}}","{{인권 선언}} 자유 평등, {{국민 주권}} 재산권","{{프랑스}} 혁명 {{1789}}!","신분별 표결 말고 머릿수 표결 하자","거절당한 {{제3신분}}, 따로 모여 {{국민 의회}}","1791 헌법, {{입헌 군주제}} {{입법 의회}}","오스트리아 {{프로이센}} 쳐들어와 혁명 전쟁","{{국민 공회}} 성립, {{1792}} 공화정 선포","{{1793}} {{루이 16세 처형}}, 왕 없는 나라","{{로베스피에르}} 자코뱅, 반대파 처형 공포 정치","테르미도르 반동으로 {{로베스피에르}}도 몰락","총재 다섯 명 {{총재 정부}}, 불안해 흔들흔들","{{1799}} 쿠데타, {{나폴레옹}} 통령 정부","{{1804}} 황제 즉위, {{나폴레옹}} 시대 개막","{{나폴레옹 법전}}, 민법전 법 앞에 {{평등}}","{{대륙 봉쇄령}}으로 {{영국}}을 고립시켜","{{러시아 원정 실패}}, {{워털루}}에서 패배","자유 평등 {{민족주의}}, {{유럽에}} 퍼졌다","{{빈 회의}} {{메테르니히}}, 혁명 전으로 돌려놔","정통주의 빈 체제, {{자유주의}} {{민족주의}} 탄압","{{1830}} {{7월 혁명}}, 샤를 10세 쫓아내","루이 필리프 왕 세워 {{입헌 군주제}}","{{1848}} {{2월 혁명}}, 다시 공화정 수립","남성 보통 선거 실시, {{빈 체제}} 무너져","불길은 오스트리아 {{프로이센}} 3월 혁명","{{영국}}은 피 없이 개혁, {{선거법}} 개정","{{노동자}}도 투표하자 인민헌장 {{차티스트 운동}}","{{곡물법 폐지}}까지, {{자유주의}} 쭉쭉","{{바스티유 습격}}, 바스타! 다 부숴!","{{나폴레옹}} 키 작다고? 나 폴래? 나 안 놀래!","{{나폴레옹 전쟁}}으로 신성 로마 제국 해체","스페인 민중 저항, 게릴라전 끈질겨","{{1812}} {{러시아}} 원정, 겨울 추위에 대패","{{1813}} 라이프치히, {{연합군}}에 패배","엘바섬 유배 갔다 탈출해 백일천하","{{1815}} 워털루, 영국 {{프로이센}}에 패배","세인트헬레나섬에서 쓸쓸히 생을 마감","하지만 법 앞의 {{평등}}, {{민족주의}}는 남아","유럽 곳곳 {{자유}} 외침, {{혁명의}} 씨앗 퍼져","삼부회 {{국민 의회}}, {{테니스코트 서약}}","바스티유 {{인권 선언}}, {{국민 공회}} 공화정","{{나폴레옹}} 민법전, {{대륙 봉쇄령}}","{{자유}} 평등 박애, {{프랑스}} 혁명!"],"w03":["칙칙폭폭! 산업 혁명 출발!","18세기 후반 {{영국}}, 산업 혁명 첫 무대","석탄 철 풍부하고 {{식민지}} {{시장}} 넓어","인클로저 운동으로 농민들은 도시로","자본 쌓이고 정치 안정, 준비 완료","손으로 하던 일을 {{기계}}가 대신해","가내 수{{공업에서}} {{공장제 기계 공업}}으로","{{면직물}} 공업부터, {{방적기}} 방직기","{{와트 증기 기관}}, 공장이 쿵쾅쿵쾅","{{스티븐슨}} {{기관차}}, 철도가 칙칙폭폭","산업 혁명 {{영국에서}} 세계로!","하그리브스 제니 {{방적기}}, 아크라이트 수력 {{방적기}}","카트라이트 역직기, 천을 빠르게 짜","{{와트가}} 개량한 {{증기 기관}}, 석탄 때서 기계 돌려","물가 아니어도 어디든, 공장이 세워져","{{1825}} 스티븐슨, {{증기 기관}}차 철도 시대","풀턴의 {{증기선}}, 바다와 강을 누벼","모스 전신 따따따, 소식이 번개처럼","벨기에 {{프랑스}} 독일 미국, {{러시아}} 일본까지 확산","기술이 바꾼 세상, 교통 통신 혁명","공장 주인 산업 {{자본가}}, 일하는 {{노동자}}","자본주의 확립, 도시로 사람들이 몰려","{{장시간 노동}} 저임금, 어린이까지 일해","도시 문제 주택 위생, 빈부 격차 커져","{{러다이트 운동}} {{기계 파괴}}, 노동조합 결성","공장법으로 노동 시간 줄여 가","다 같이 잘 살자, {{사회주의}} {{등장}}","오언은 이상적 공동체, 초기 {{사회주의}}","마르크스 엥겔스, 공산당 선언","{{노동자}}가 단결하라, 생산 수단 공동 소유","자본주의 장점은 생산력이 폭발","단점은 빈부 격차, {{노동 문제}} 터졌어","산업 {{자본가}}는 {{자유주의}}, 선거권 원해","{{노동자}}는 {{사회주의}}, 평등을 외쳐","산업 혁명이 만든 새로운 사회","{{증기 기관}} 만든 {{와트}}, 와! 트였다!","제니 {{방적기}} 이름이 제니? 제니가 니트 짜니?","{{영국에서 시작}}, 석탄 철 {{식민지}}","면직물 {{방적기}}, {{와트 증기 기관}}","{{스티븐슨}} 기관차, 자본주의 {{노동 문제}}","{{러다이트}} 노동조합, 마르크스 {{사회주의}}!","도시는 커지고 인구는 쑥쑥 늘어","런던 맨체스터, 공장 굴뚝 연기 가득","대량 생산 대량 소비, 물건 값이 싸져","기차 시간표 따라, 시간을 지키는 생활","중간 계급 성장, {{자본가}} 전문직 늘어","{{노동자}} 집은 좁고 더러워 전염병까지","상하수도 공원 짓고 도시 환경 개선","{{아동 노동}} 줄이려 공장법, 교육도 확대","산업 혁명이 바꾼 우리의 하루","{{영국에서 시작}}, 석탄 철 {{식민지}}","면직물 {{방적기}}, {{와트 증기 기관}}","{{스티븐슨}} 기관차, 자본주의 {{노동 문제}}","{{러다이트}} 노동조합, 마르크스 {{사회주의}}!"],"w04":["하나로 뭉쳐! 국민 국가 고고!","19세기 유럽, {{민족주의}} 불타올라","같은 말 같은 역사, 한 나라로 뭉치자","{{이탈리아}} 여러 나라로 쪼개져 있었지만","마치니 청년 {{이탈리아}}, {{통일}}의 불씨","{{사르데냐}} 왕국이 중심, 재상 {{카보우르}}","북쪽은 외교로 쭉, 남쪽은 {{가리발디}}","마치니 {{카보우르}} 가리발디, {{이탈리아 통일}}","{{붉은 셔츠단}} 남부 점령, {{사르데냐}} 왕에게 바쳐","{{1861}} 이탈리아 왕국, 로마까지 {{1870}}","하나 된 나라 국민 국가!","{{독일}}도 쪼개져 서른 개가 넘는 나라","{{프로이센}} 주도 {{관세 동맹}}, 경제 먼저 하나로","빌헬름 1세 재상 {{비스마르크}} {{등장}}","말로는 안 돼, 철과 피로 {{철혈 정책}}","군비 확장 밀어붙여 오스트리아 꺾고","북{{독일}} 연방 만들고 {{프랑스}}와 전쟁 승리","{{1871}} 베르사유 궁전, {{독일 제국}} 선포","빌헬름 1세 황제, {{독일 통일}} {{완성}}","이탈리아는 {{카보우르}}, 독일은 {{비스마르크}}","{{통일}} 재상 이름 딱 두 개 헷갈리지 마","대서양 건너 미국, {{서부 개척}} 영토 쭉쭉","{{북부}}는 공업 보호 무역, 남부는 면화 {{노예제}}","링컨 {{대통령}} 당선, {{남부}} 연합 떨어져 나가","{{1861}} 남북 전쟁, {{노예 해방 선언}} 1863","{{북부}}가 승리해 다시 하나로","{{대륙 횡단 철도}}까지, 미국은 공업 대국","{{러시아}}는 차르의 나라, 농노가 너무 많아","크림 전쟁 지고 나서 개혁 시작","알렉산드르 2세 {{농노 해방령}}","땅은 비싸 불만 가득, 개혁은 반쪽","지식인들 브나로드, 민중 속으로 가자","농촌 계몽 나섰지만 차르는 다시 탄압","{{이탈리아 통일}}, {{독일 통일}}, 남북 전쟁 미국","{{러시아}} 농노 해방, 다 같이 국민 국가","{{비스마르크}}는 철과 피! 철철 넘치는 피곤함!","{{가리발디}} 붉은 셔츠, 가리! 발디! 빨래는 따로!","마치니 {{카보우르}} 가리발디, {{1861}} 이탈리아","{{관세 동맹}} {{비스마르크}}, 1871 독일 제국","링컨 남북 전쟁 노예 해방, 알렉산드르 2세 농노 해방","뭉쳐야 산다 국민 국가!"],"k01":["({{위화도 회군}}! 칼을 돌려!)","{{조선 건국}}, 지금부터 시작!","고려 말 권문세족, 땅도 벼슬도 독차지","백성은 굶주리고 나라는 흔들흔들","북쪽엔 {{홍건적}}, 남쪽 바다엔 왜구","{{이성계}}는 싸울 때마다 이기는 신흥 무인 세력","{{신진 사대부}}는 {{성리학}} 공부한 개혁파","{{이성계}} 손잡고 새 나라를 꿈꿨지","명이 철령 이북 땅 내놓으라 하자","최영은 요동 정벌, 출정하라 명령해","{{1388}} {{위화도 회군}}! 이성계가 칼을 돌려","{{4불가론}} 외치고 개경으로 돌아와","{{1391}} 과전법! {{신진 사대부}} 경제 기반","{{1392}} {{조선 건국}}! 태조 이성계 시작이야","{{신진 사대부}} 둘로 갈라, 온건파 정몽주","고려 안에서 개혁하자, 끝까지 충신","혁명파 {{정도전}}은 새 나라를 세우자","선죽교의 정몽주, 결국 혁명파가 이겼지","국호는 조선, 고조선을 잇는다는 뜻","{{1394}} {{한양 천도}}, 한강 끼고 교통 중심","{{경복궁}}은 궁궐, {{종묘}}는 왕의 조상","{{사직}}은 땅과 곡식의 신, 좌묘우사 기억해","{{정도전}}은 설계자, {{조선경국전}} 썼고","{{불씨잡변}}으로 불교 비판, {{재상 중심 정치}}","{{1398}} {{왕자의 난}}, 정도전이 쓰러지고","이방원이 왕이 되니 바로 {{태종}}","{{사병 혁파}}! 군대는 이제 나라 것","{{6조 직계제}}! 장관이 왕에게 바로 보고","{{사간원 독립}}, 신하 견제도 꼼꼼히","{{호패법}}! {{16세}} 이상 남자는 신분증","{{신문고}} 둥둥, 억울하면 북 쳐","{{양전 사업}}, 땅 조사로 세금 확실히","{{주자소}} {{계미자}}, 금속 활자로 책 찍어","{{태종}}은 왕권 강화, {{세종의}} 길을 닦았지","(아재개그 타임!) 호패 안 차면? 호~패배!","요동 정벌 안 간 이유? 요동치는 마음 때문!","{{이성계}}! 태조! 이방원! {{태종}}!","{{1388}} {{위화도 회군}}! 1391 과전법","1392 {{조선 건국}}! 1394 {{한양 천도}}","태종은 {{6조 직계제}}, {{사병 혁파}} 호패법","조선의 첫 단추, 시험 문제 다 맞추"],"k02":["({{세종}} 세조 {{성종}}, 체제 정비 갑니다!)","{{세종}}은 {{의정부 서사제}}, 재상과 함께 나랏일","{{6조}}가 올린 일은 {{의정부}}가 먼저 심의","{{집현전}}엔 젊은 학자, 연구하고 토론해","{{경연}}에서 왕과 신하, 유교 경전 함께 공부","{{1443}} {{훈민정음 창제}}, 1446 반포","백성을 가르치는 바른 소리, 우리 글","용비어천가 한글로, {{조선 건국}} 노래했지","세종은 {{의정부 서사제}}, 세조는 {{6조 직계제}}","{{성종}}은 {{경국대전}}, 법으로 나라 완성","3사는 {{사헌부}} 사간원 {{홍문관}}","왕도 신하도 견제해, 권력 독점 막았지","{{세조}}는 조카 단종 밀어내고 왕이 돼","{{6조 직계제}}로 왕권을 꽉 잡았지","{{집현전}}과 경연 없애고, {{직전법}} 실시","현직 {{관리에게만}} 땅에서 세금 걷게 해","{{성종}}은 {{홍문관}}, 경연을 다시 살려","사림도 불러들여, {{1485}} {{경국대전 완성}}","{{중앙}}은 {{의정부}}, 그 아래 6조","이조 호조 예조 병조 형조 {{공조}}","승정원은 {{왕의 비서}}, 의금부는 {{큰 죄인}}","{{한성부}}는 서울 담당, 춘추관은 {{역사 기록}}","{{지방}}은 8도, {{관찰사}}가 도를 맡고","부 목 군 현엔 {{수령}}, 모두 나라가 보내","{{향리는}} {{수령}} 도와 실제 행정 맡고","{{유향소는}} {{지방}} 양반, 수령 돕고 향리 감시","세종은 {{의정부 서사제}}, 세조는 {{6조 직계제}}","{{성종}}은 {{경국대전}}, 법으로 나라 완성","3사는 {{사헌부}} 사간원 {{홍문관}}","왕도 신하도 견제해, 권력 독점 막았지","관리는 과거로, 문과 {{무과}} {{잡과}}","{{잡과}}는 기술관, 역관 의관 음양관","음서도 있었지만 {{고려보다}} 줄었고","군사는 {{양인 개병}}, {{중앙}}은 5위 체제","조운으로 세금 쌀 배로 서울에 날라","역참은 교통 통신, 말 타고 소식 전해","(아재개그 타임!) {{경국대전}}, 경국이가 대전 갔대?","아니 아니 나라 다스리는 큰 법전!","{{직전법}}은 직장인 전용? 현직 관리 전용!","세종은 {{의정부 서사제}}, 세조는 {{6조 직계제}}","성종은 {{경국대전}}, 홍문관 {{경연 부활}}","{{의정부}} 6조 3사, 8도에 {{수령}} 파견","조선의 통치 체제, 이걸로 끝장내자"],"k03":["외교부터! {{과학}}까지! {{세종}} 시대 출발!","명나라엔 {{사대}}, 조공 바치고 {{책봉}} 받아","큰 나라 섬기면서 {{평화}}와 실리 챙겨","정기적으로 사신 보내, 문화 교류 활발해","선진 문물 받아들이고 왕권 안정 시켰지","이웃 나라엔 {{교린}}, 사이좋게 지내자","{{여진}} 일본 류큐까지, 강온 양면 정책","{{사대}}는 명, 교린은 {{여진}} 일본","따르면 {{무역 허락}}, 침략하면 {{토벌}}","{{4군 6진}} 국경 완성, {{압록강}} 두만강","{{쓰시마 정벌}} {{3포 개항}}, 계해약조 기억해","{{여진}}에겐 {{회유책}}, 관직 주고 귀순 장려","국경엔 무역소, 필요한 물건 바꿔 줘","세종 때 {{최윤덕}}은 {{압록강}}에 4군","{{김종서}}는 {{두만강}}에 6진 설치했지","남쪽 백성 북쪽으로, {{사민 정책}} 펼치고","{{토관 제도}}로 그 지역 사람 관리로 써","일본은 왜구 때문에 골치가 아팠지","{{1419}} 이종무, {{쓰시마섬}} 정벌해","{{1426}} {{3포 개항}}, 부산포 제포 염포","{{1443}} {{계해약조}}, 배와 쌀 수 제한해","류큐 시암 자와까지, 동남아와도 교류","불경 유교 경전 주고 향료 물소 뿔 받았지","{{사대}}는 명, 교린은 {{여진}} 일본","따르면 {{무역 허락}}, 침략하면 {{토벌}}","{{4군 6진}} 국경 완성, {{압록강}} 두만강","{{쓰시마 정벌}} {{3포 개항}}, 계해약조 기억해","이제 {{과학}} 타임, {{세종의}} 발명 리스트","{{측우기}}는 비의 양, 전국 강우량 측정","{{자격루}}는 물시계, {{장영실}}의 자동 종","{{앙부일구}} 해시계, {{혼천의}}로 별을 봐","{{칠정산}}은 우리 달력, {{한양}} 기준 계산","{{농사직설}} {{우리 농법}}, 농민 경험 모았지","{{향약집성방}} 우리 약재, 의방유취 의학 백과","{{갑인자}}로 책 찍고, 박연은 아악 정리","(아재개그 타임!) 비 오면 {{측우기}}, 비 안 오면?","측은~기! 하늘 보고 불쌍하게 쳐다봐!","{{앙부일구}}는 왜 솥 모양? 시간도 푹 끓여서!","측우기 자격루 {{앙부일구}} {{혼천의}}","칠정산 {{농사직설}} {{향약집성방}}","우리 하늘 우리 땅에 맞춘 {{세종의}} {{과학}}","{{사대}}교린 {{4군 6진}}, 세종 시대 완성!"],"k04":["{{훈구}}냐 {{사림}}이냐, 조선 정치 대격돌!","{{세조}}를 도운 공신들, 그들이 바로 {{훈구}}","높은 벼슬 넓은 땅, 대대로 권력 누려","{{길재}} {{김종직}} 잇는 선비, 그들이 바로 사림","{{지방에서}} {{성리학}} 공부, 왕도 정치 꿈꿨지","{{성종}}이 사림을 불러, {{3사}}에 자리 줬어","{{언론}} 맡은 사림들이 {{훈구}} 비리 콕콕 찔러","무오 갑자 {{기묘}} 을사, {{4대 사화}}","{{1498}} 무오, {{1504}} 갑자, 연산군 때 두 번","{{1519}} {{기묘사화}}, 조광조가 쓰러지고","{{1545}} 을사사화, {{외척 다툼}}에 또 한 번","{{무오사화}}는 김종직의 {{조의제문}}","{{세조}}를 비판한 글이라며 {{사림}}을 몰아내","{{갑자사화}}는 {{폐비 윤씨}}, 연산군 어머니 사건","{{1506}} {{중종반정}}, 폭군 연산군 쫓겨나","중종은 {{조광조}}를 불러 개혁을 맡겼지","{{현량과}}로 추천받은 인재들을 뽑았어","{{소격서}} 없애고, 소학과 {{향약 보급}}해","{{위훈 삭제}}! 가짜 공신 이름을 지웠지","{{훈구}}가 깜짝 놀라 반격을 시작해","{{기묘사화}}로 {{조광조}}, 개혁은 멈췄어","무오 갑자 {{기묘}} 을사, {{4대 사화}}","{{1498}} 무오, {{1504}} 갑자, 연산군 때 두 번","{{1519}} {{기묘사화}}, 조광조가 쓰러지고","{{1545}} 을사사화, {{외척 다툼}}에 또 한 번","(아재개그 타임!) 나뭇잎에 꿀로 쓴 글자, 주초위왕!","벌레가 갉아 먹어 글자가 떡! 벌레가 역사를 바꿨다?","그래도 {{사림}}은 {{서원과 향약}}으로","{{지방에서}} 힘을 키워 선조 때 정권 잡아","{{1575}} 이조 전랑 자리를 두고 갈라져","{{김효원}}은 동인, {{심의겸}}은 서인","{{동인}}은 {{이황}} 조식 서경덕의 제자들","{{서인}}은 {{이이}} 성혼, 학문 따라 모였지","정여립 사건 지나 {{동인}}은 둘로 나뉘어","온건한 {{남인}}, 강경한 {{북인}} 갈라졌지","{{광해군}} 때는 북인, {{인조반정}} 뒤엔 서인","{{붕당}}은 학{{문과}} 지역, 정치 생각 따라 모여","{{동인}}은 다시 남인 북인, {{붕당 정치}} 시작","서로 비판 견제하며 공론을 중시했지","{{훈구}} 사림 사화 {{붕당}}, 이 흐름만 기억해","시험에 나와도 걱정 없어, 정답은 내 거야"],"k05":["{{서원}} 가자! 향약 지키자! {{성리학}} 마을로 출발!","{{1543}} {{주세붕}}, 풍기 군수였지","안향을 모시려고 {{백운동 서원}} 세워","{{이황}}이 왕께 건의해 {{소수 서원}} 이름 받아","왕이 이름 내린 {{서원}}, 첫 사액 {{서원}}이야","사액 {{서원}}은 나라가 땅과 노비 책도 줘","{{선현 제사}} 지내고 {{양반}} 자제 가르쳐","{{서원}}은 학교 더하기 사당, {{사림의 근거지}}","{{향약은}} 마을 약속, {{성리학}}이 생활로","{{덕업상권}} 좋은 일은 서로 권하고","{{과실상규}} 잘못은 서로 바로잡아","{{예속상교}} 예의 바른 풍속으로 사귀고","{{환난상휼}} 어려울 땐 서로 도와줘","중종 때 {{조광조가}} 처음 {{향약 보급}}","{{이황 예안 향약}}, {{이이 해주 향약}}","{{향약은}} 마을 질서, 농민을 이끌었지만","{{양반}} 중심 지배도 더 단단해졌어","{{이황}}은 동방의 주자, {{도산 서원}} 선생님","{{성학십도}} 열 그림으로 왕의 공부 정리해","일본 {{성리학에}}도 큰 {{영향}}을 줬지","이이는 {{성학집요}}, {{동호문답}} 격몽요결","현실 개혁 강조하고 {{수미법}}도 주장했어","조식은 실천 강조, 경의 칼 차고 다녔대","{{서원}}은 학교 더하기 사당, {{사림의 근거지}}","{{향약은}} 마을 약속, {{성리학}}이 생활로","덕업상권 과실상규, {{예속상교}} {{환난상휼}}","네 가지 덕목 외우면 시험 문제 끝","(아재개그 타임!) {{소수 서원}}, 학생이 소수라서 소수?","아니야! 무너진 학문을 이어 닦는다는 뜻!","{{격몽요결}}은 격하게 몽롱할 때 읽는 책? 어리석음을 깨우치는 책!","주자가례 따라서 관혼상제 지키고","집집마다 사당, 조상님께 제사","{{소학}} 삼강행실도, 효와 충을 그림으로","족보 만들고 가문 중시, {{양반}} 질서 퍼졌지","{{서원}}은 학교 더하기 사당, {{사림의 근거지}}","{{향약은}} 마을 약속, {{성리학}}이 생활로","이황 {{성학십도}}, 이이 {{성학집요}}","{{16세}}기 조선은 {{성리학의}} 나라"],"k06":["{{1592}}, 바다를 지켜라!","일본은 도요토미 히데요시가 전국 {{통일}}","남는 힘을 밖으로, 대륙 침략 꿈꿨지","조선은 오랜 {{평화}}로 국방이 약해져","통신사 황윤길 김성일, 의견마저 갈라졌어","{{1592}} 4월, 부산진 정발 동래성 {{송상현}}","신립은 충주 {{탄금대}}, 배수진 치고 패배","바다엔 {{이순신}}, 옥포에서 첫 승리","사천에서 {{거북선}}, {{한산도}}엔 학익진","육지엔 의병, {{곽재우}} {{고경명}} 조헌","휴정 {{유정}} 승병까지, 온 나라가 일어섰다","선조는 {{의주}}로 피란, {{명에 원군 요청}}","{{한산도 대첩}} 승리로 남해 바다 지켜","일본군의 보급로 꽉 막아 버렸지","{{전라도}} 곡창 지대, 덕분에 지켜 냈어","{{의병}}은 고향 지리 잘 알아 기습 작전","{{함경도}}엔 {{정문부}}, 북관에서 승리했지","{{1592}} 진주 대첩, {{김시민}}이 성을 지켜","{{1593}} {{평양성}} 탈환, 조명 연합군","{{1593}} {{행주 대첩}}, 권율이 크게 이겨","한산도 진주 행주, {{임진왜란}} {{3대 대첩}}","{{훈련도감}} 만들어 {{포수}} 사수 살수","{{삼수병}} 길러 내고 {{속오군}}도 조직해","휴전 협상 길어지고 결국 깨져 버려","{{1597}} {{정유재란}}, 다시 쳐들어와","{{칠천량}} 원균 패배, 수군이 무너졌지만","돌아온 {{이순신}}, 명량에서 단 {{13척}}","울돌목 거센 물살, {{133}}척을 물리쳐","{{1598}} {{노량 해전}}, 마지막 전투","나의 죽음을 알리지 마라, {{이순신 전사}}","일본군 물러가고 7년 전쟁 끝났어","(아재개그 타임!) {{행주 대첩}} 이긴 비결?","{{행주}}치마로 돌 날랐다는 이야기, 그래서 일본군 싹 닦아냈지!","{{곽재우}}는 왜 빨간 옷? 눈에 확 띄는 홍의장군!","조선은 인구 줄고 농토는 황폐해져","{{공명첩}} 팔아 재정 채우니 {{신분제}}가 흔들","{{경복궁}} 불국사 불타고 사고는 전주만 남아","일본은 도자기 기술자, 활자 {{성리학}} 가져가","명나라는 힘이 빠지고 {{여진}}이 성장해","누르하치 {{1616}} 후금을 세웠지","{{한산도}} 진주 행주, 명량 노량 {{이순신}}","{{임진왜란}} 7년 전쟁, 이 노래로 끝장내"],"k07":["명이냐 후금이냐, 선택의 시간!","{{1608}} {{광해군}} 즉위, 전쟁 뒤 무너진 나라","{{양안}} 사업 {{호적 정리}}, 땅과 사람 다시 조사","{{대동법}} {{경기도}}부터, 공납 부담 줄여 주고","{{허준}}의 {{동의보감}}, 백성 건강 책임졌지","북쪽에선 누르하치, {{1616}} {{후금 건국}}","명나라가 도와 달라, 군대 보내라 압박해","{{광해군}}은 {{중립 외교}}, 명과 후금 사이 줄타기","{{강홍립}}을 보내면서 상황 봐서 판단하라","실리를 챙긴 외교, 전쟁을 피했지만","{{서인}}들은 반발했어, 은혜 잊은 배신이라","{{영창 대군 죽음}}, {{인목 대비 유폐}}","{{서인}}들은 이것을 핑계로 들고일어나","{{1623}} {{인조반정}}, 광해군은 쫓겨나고","인조와 {{서인 정권}}, {{친명배금}} 외쳤지","{{1624}} {{이괄의 난}}, 한양까지 점령당해","후금은 이 틈을 노려 {{압록강}}을 건넜어","{{1627}} {{정묘호란}}, 인조는 강화도로","{{정봉수}} {{이립 의병}}, 용골산성에서 싸워","후금과 {{형제 관계}}, 화의 맺고 돌아갔지","하지만 진짜 위기는 아직 오지 않았어","{{1636}} 후금은 청으로 이름 바꿔","형제 말고 {{군신 관계}}, 신하가 되라 요구해","조정은 둘로 갈라져, {{최명길}}은 {{주화론}}","일단 화해하고 나라부터 살리자","{{김상헌}}은 {{주전론}}, 오랑캐에 굴복 못 해","청 {{태종}} 직접 쳐들어와, {{병자호란}} 시작","{{인조}}는 {{남한산성}}, 47일 버텼지만","추위와 굶주림 속, 결국 성문을 열어","(아재개그 타임!) {{병자호란}}, 아픈 사람 병자 아니야!","병자년에 일어나서 {{병자호란}}, 헷갈리면 병 난다!","{{1637}} {{삼전도}}, 인조는 청 태종에게 항복","{{군신 관계}} 맺고, 소현세자 {{봉림대군 볼모}}","수많은 백성들도 청으로 끌려갔지","돌아온 {{봉림대군}}, 효종 되어 {{북벌론}}","{{효종}}과 {{송시열}}, 청을 치자 북벌 준비","{{어영청}} 강화하고 성곽을 쌓았지만","{{실제로는 나선 정벌}}, {{러시아}}와 싸웠지","{{중립 외교}} {{인조반정}}, 정묘 병자 북벌론"],"k08":["{{전세}} 공납 {{군역}}! 세금 정리 들어간다!","{{비변사}}는 원래 국방 회의, 왜란 뒤엔 최고 기구","{{의정부}} 6조 힘이 빠지고 {{비변사}}가 다 결정해","{{양반}} 관리 다 모여서 나랏일 몽땅 처리","왕권은 약해지고 {{비변사}}만 커졌지","군대도 다시 만들었어, {{5군영}} 체제","{{훈련도감}} 어영청 {{총융청}} 수어청 금위영","{{훈련도감}}은 {{삼수병}}, 포수 사수 살수","월급 받는 직업 군인, {{상비군}}의 시작","지방엔 속오군, {{양반부터}} {{노비까지}}","{{5군영}} {{속오군}}, 조선 군대 새 출발","전쟁 뒤 농민들은 땅도 잃고 굶주려","세금 제도 바꿔야 해, 하나씩 정리해 보자","첫째 전세 {{영정법}}, 인조 때 {{1635}}","풍년 흉년 상관없이 1결에 4두에서 {{6두}}","{{전세}}는 줄었지만 다른 세금 덧붙어","농민 부담 여전했지, 그래서 다음 개혁","둘째 공납 {{대동법}}, {{특산물 대신 쌀}}로 내","{{1608}} 광해군, {{경기도}}에서 시작해","김육이 애써서 충청 전라 넓혀 가고","{{숙종 때 전국}} 실시, 1결당 쌀 {{12두}}","{{대동법}} 덕분에 생겨난 사람 {{공인}}","나라 대신 물건 사서 관청에 납품해","{{수공업}} 상업 발달, {{장시}}가 북적북적","셋째 군역 {{균역법}}, 영조 때 {{1750}}","{{군포 2필}} 너무 무거워, {{1필}}로 반 뚝","모자란 돈은 어떻게? 결작으로 땅에서","{{선무군관포}}로 부자 양인에게","{{어장세}} 염세 {{선박세}}까지 나라가 챙겨","(아재개그 타임!) {{대동법}} 내는 날엔? 다 같이 대동단결!","{{균역법}}은 군포를 균형 있게, 반으로 뚝!","{{영정법}}은 영원히 정해진 법? 풍흉 상관없이 정해진 액수!","영정 대동 균역, {{전세}} 공납 {{군역}}","4두 {{6두}}, 쌀 {{12두}}, 군포 1필","{{비변사}} 5군영, 공인 결작 {{선무군관포}}","조선 후기 세금 정리, 시험 문제 다 맞춰"],"k09":["싸우지 말고 탕평채 먹자! 탕평 정치 출발!","{{붕당 정치}}는 원래 서로 견제하는 정치","공론 중시하고 상대 의견 존중했지","그런데 {{현종 때 예송}}이 일어나","상복 입는 기간 두고 {{서인}} {{남인}} 맞붙어","기해예송 {{서인 승리}}, 갑인예송 {{남인 승리}}","{{효종}}과 {{효종}}비 상복, 1년이냐 3년이냐","숙종 때는 {{환국}}, 집권 {{붕당}} 확 바꿔","{{경신}} {{기사}} 갑술 환국, 판이 계속 뒤집혀","한 {{붕당이}} 독차지, 상대는 몰아내","{{서인}}은 노론 소론, 다시 둘로 갈라졌지","{{붕당}} 싸움 너무 심해, 왕권도 흔들려","{{숙종}}은 탕평 말했지만 편당적 조치로 끝","{{영조}}는 본격적인 탕평, {{탕평파}} 키우고","성균관에 {{탕평비}}, 탕평채 이름 유래","이조 전랑 권한 줄이고 {{서원}}을 정리해","{{붕당}}의 {{근거지}} 없애 왕권을 세웠지","영조는 {{균역법}}, {{군포 2필}}을 1필로","{{청계천 준설}}하고 {{신문고}} 다시 울려","{{속대전 편찬}}하고 가혹한 형벌 금지","52년 왕의 자리, 탕평 정치 이어 갔지","{{정조}}는 {{준론 탕평}}, 옳고 그름 확실히","{{규장각}}은 왕의 도서관 겸 정책 연구","{{초계문신제}}로 젊은 관리 다시 교육","{{장용영}}은 왕의 친위대, {{군사}}력도 왕에게","{{수원 화성}} 쌓아 정치 경제 새 중심","{{정약용}} {{거중기}}로 공사 기간 쑥 줄여","신해통공 {{1791}}, {{금난전권 폐지}}","{{박제가}} 이덕무 유득공, 서얼도 {{검서관}}","(아재개그 타임!) {{수원 화성}} 가자, 우주선 필요해?","아니 아니 지하철 타고 가는 화성이야!","탕평채는 왜 이름이 탕평채? 여러 재료 골고루, 골고루 인재 등용!","예송 {{환국}} 지나서 {{영조}} 정조 탕평","탕평비 {{균역법}}, {{규장각}} 장용영","{{수원 화성}} {{신해통공}}, 대전통편까지","{{붕당}} 싸움 멈추고 왕권 다시 세웠지"],"k10":["실학자 출동! 실제로 쓸모 있는 학문!","{{성리학}}만으론 백성 삶이 안 바뀌어","실제 생활에 도움 되는 학문, 실학 {{등장}}","{{농업 중심 실학}}자, {{토지 개혁}} 주장해","농민에게 땅을 주자, {{자영농}}을 키우자","{{유형원}}은 {{반계수록}}, 균전론 신분 따라 땅 나눠","이익은 {{성호사설}}, {{한전론}} 영업전 팔지 마","{{정약용}}은 {{여전론}}, 마을 단위 공동 농사","{{목민심서}} {{경세유표}}, 거중기에 배다리","{{농업 중심}} {{유형원}} 이익 정약용","땅을 농민에게, 이 세 사람 기억해","{{상공업 중심 실학}}자, 청의 문물 배우자 {{북학파}}","{{유수원}}은 우서, {{상공업 진흥}} 전문화","홍대용은 {{의산문답}}, 지구가 돈다 {{지전설}}","중국이 세상 중심 아냐, {{무한 우주론}}","{{박지원}}은 {{열하일기}}, 청나라 여행기","{{수레}}와 배 쓰자, 화폐 유통 늘리자","{{양반전}} {{허생전}}, 양반의 위선 풍자","{{박제가}}는 {{북학의}}, 우물은 퍼야 맑아져","소비를 해야 생산이 늘어, 절약만 하면 망해","{{청과 통상}}하고 수레 {{선박}} 이용하자","{{유수원}} 홍대용 {{박지원}} 박제가","{{상공업 중심}} {{북학파}}, 이 네 명 기억해","우리 역사 우리 땅, {{국학 연구}} 활발해","우리 것을 알자, 민족의 자부심","{{안정복 동사강목}}, 고조선부터 고려까지","{{유득공 발해고}}, {{남북국 시대}}라 불렀지","{{이중환 택리지}}, 살기 좋은 곳 찾아","{{정상기 동국지도}}, 처음으로 백 리 척","{{김정호 대동여지도}}, {{1861}} 목판 지도","22첩 접어서 들고 다니는 휴대용","10리마다 점 찍어 거리까지 알 수 있지","{{이수광 지봉유설}}, 서양 문물 소개해","(아재개그 타임!) {{정약용}}은 약을 잘 써서 {{정약용}}?","아니야, 백성 생각하는 실학자! 약은 약사에게, 실학은 {{정약용}}에게!","{{유형원}} 이익 정약용, {{농업 중심}} 개혁","{{유수원}} 홍대용 {{박지원}} 박제가 북학","{{동사강목}} 발해고, 택리지 {{대동여지도}}","{{실학과 국학}}, 이 노래로 끝장내"],"k11":["얼쑤! 서민 문화 축제다!","농업 상업 발달하고 {{서당}}이 늘어나","글 아는 서민 늘어, 문화의 주인공 돼","돈 좀 번 서민들이 문화를 즐기기 시작","{{양반}}만의 문화에서 모두의 문화로","{{한글 소설}} 인기 폭발, 허균의 {{홍길동전}}","춘향전 {{심청전}} {{흥부전}}, 전기수가 읽어 줘","{{한글 소설}} {{사설시조}}, 판소리 탈춤","서민 마음 솔직하게, {{양반}} 사회 풍자","{{판소리}}는 소리꾼 고수, 북 장단에 이야기","{{탈춤}}은 탈 쓰고 {{양반}} 승려 놀려 주지","{{사설시조}} 길어지고 감정은 솔직하게","{{판소리}} 열두 마당, 지금은 {{다섯 마당}}","춘향가 심청가 흥보가 수궁가 적벽가","{{신재효가}} {{판소리}} 사설을 정리했지","그림도 바뀌었어, 우리 산천 우리 삶","정선은 {{진경산수화}}, {{인왕제색도}} 금강전도","{{김홍도}}는 {{풍속화}}, 서당 씨름 무동","서민들의 일상, 웃음 가득 담았지","{{신윤복}}은 {{단오풍정}} 월하정인 미인도","{{양반}}과 부녀자, 도시 풍경 섬세하게","{{민화}}엔 {{까치 호랑이}}, 복을 비는 그림","{{문자도}} {{책가도}}, 집집마다 걸었지","글씨는 {{김정희}}, 독특한 {{추사체}}","{{세한도}} 그리고 금석학도 연구했어","도자기는 {{청화 백자}}, 푸른 무늬 생활 그릇","건축은 {{수원 화성}}, {{법주사 팔상전}}","{{금산사 미륵전}}, {{화엄사 각황전}}","{{양반}} 서민 함께 만든 조선 후기 문화","(아재개그 타임!) {{판소리}}는 왜 {{판소리}}?","판 깔고 소리하니까! 판 접으면 판 끝!","얼쑤! 좋다! 잘한다!","{{홍길동전}} 춘향전, {{사설시조}} 판소리","탈춤 풍자, {{진경산수화}} {{풍속화}}","김홍도 {{신윤복}}, {{김정희 추사체}}","서민 문화 활짝, 조선 후기 축제"],"k12":["장 보러 가자! 조선 후기 경제 오픈!","{{모내기법 전국 확대}}, 잡초 덜 뽑고 일손 절약","벼 베고 보리 심어, 일 년에 두 번 {{이모작}}","한 집이 넓은 땅을 짓는 {{광작}}도 유행","부자 농민 늘어나고 땅 잃은 농민도 늘어","인삼 담배 면화 {{채소}}, {{상품 작물}} 팔아 돈 벌어","지대는 {{도조법}}도 {{등장}}, 정해진 액수만 내","{{모내기법}} 이모작, 광작 {{상품 작물}}","{{민영 수공업}} 선대제, {{광산은}} 덕대가 운영","사상 {{보부상}} 장시, {{상평통보}} 짤랑짤랑","돈이 도는 조선 후기, 경제가 바뀌었지","{{대동법}} 덕분에 {{공인}}, 관청에 물건 납품","{{수공업}}자 직접 팔고 {{선대제}}로 미리 돈 받아","{{광산은 덕대가 경영}}, 광부 고용해 은 캐고","{{장시}}는 전국 천여 개, 오일장 북적북적","송상은 {{개성}} {{인삼}}, 전국에 송방 세워","{{만상}}은 의주 청 무역, 내상은 {{동래}} 일본 무역","{{경강상인}} {{한강}} 배로 쌀과 소금 실어 날라","객주 여각 {{물건 보관}}, {{숙박}}에 돈 빌려주기","{{보부상}}은 {{장시}} 돌며 봇짐 등짐 팔러 다녀","{{숙종}} 때 {{상평통보}}, 전국으로 유통돼","돈 모아 두기만 해서 전황 문제 생겼지","돈 많은 농민 상민, {{양반}} 신분 사들여","{{공명첩}} {{납속}} 족보 위조, 양반 수가 늘어나","{{양반}}은 늘고 상민 노비 줄어들어","서얼은 허통 요구, 중인은 소청 운동","{{1801}} 순조 때, {{공노비 6만여 명 해방}}","{{신분제}}가 흔들리는 조선 후기","(아재개그 타임!) 모내기 하면 모~든 게 내 거?","{{이모작}} 하면 이모가 좋아해! 일 년에 두 번 수확!","{{모내기법}} 이모작, {{상품 작물}} 장시","송상 만상 내상 {{경강상인}}, {{상평통보}}","공명첩 납속 족보, {{1801}} {{공노비 해방}}","돈이 돌고 신분 흔들, 조선 후기 끝장내"],"k13":["{{세도 정치}}, 너무 세다!","{{정조}}가 죽은 뒤 어린 왕 {{순조}}","왕의 외척 가문이 권력을 꽉 쥐었지","순조 헌종 {{철종}}, 60여 년 {{세도 정치}}","{{안동 김씨}} 풍양 조씨, {{비변사}}를 장악해","{{과거}} 시험 엉망이고 벼슬은 돈으로 사","{{매관매직}} {{수령}}들은 본전 뽑으려 수탈해","전정 {{군정}} 환곡, {{삼정의 문란}}","{{전정}}은 땅에 엉터리 세금 덧붙여","{{군정}}은 죽은 사람 아기에게도 군포","{{환곡}}은 빌려준 쌀에 모래 섞어 비싸게","{{군정 문란}} {{백골징포}}, 죽은 사람도 군포","{{황구첨정}}, 어린아이도 군적에 올려","{{인징}} {{족징}}, 이웃 친척에게 대신 걷어","백성들은 도망치고 마을은 텅 비어","{{1811}} 평안도, 홍경래가 일어나","{{서북 지역 차별}}에 {{영세 농민}} 광산 노동자","청천강 북쪽 휩쓸고 {{정주성}}에서 버텼지","결국 진압됐지만 저항의 불씨 남아","{{1862}} {{임술 농민 봉기}}, 진주에서 시작","경상 우병사 {{백낙신}}의 수탈 때문","{{유계춘}} 앞장서고 전국으로 퍼져 나가","{{삼정이정청 설치}}, 그래도 금방 원래대로","새 세상 바라는 마음, 새로운 {{사상}} 퍼졌지","정감록 예언 믿고, 미륵 신앙도 유행","{{1860}} {{최제우}}, 동학을 창시해","사람이 곧 하늘이다, {{인내천}} {{평등 사상}}","{{서학}}에 맞서 {{동학}}, 유불선 민간 신앙","{{최제우}}는 처형돼도 {{동학}}은 더 퍼졌지","{{천주교}}는 {{서학}}으로 들어와 신앙이 돼","{{평등 사상}} 퍼졌지만 {{제사 거부로 탄압}}","{{1801}} {{신유박해}}, 이승훈 정약종 순교","{{정약용}}은 유배 가서 {{목민심서}} 썼어","(아재개그 타임!) {{세도 정치}} 왜 이름이 세도야?","세력이 세~도 너무 세서! 백성들은 세상 힘들어","{{세도 정치}} 삼정 문란, {{홍경래의 난}}","{{임술 농민 봉기}}, {{진주}}에서 전국으로","동학 {{인내천}}, 천주교 {{신유박해}}","백성들이 일어선 19세기 기억해"],"k14":["나라 문을 열까 말까? 결정의 시간!","{{1863}} {{고종 즉위}}, 열두 살 어린 왕","아버지 흥선 {{대원군}}, 실제 권력 잡았지","세도 가문 몰아내고 인재 고루 뽑아","{{비변사}}는 축소하고 {{의정부 삼군부 부활}}","{{대전회통}} 법전 정리, 왕권을 다시 세워","{{서원}}은 47곳만 남기고 싹 정리했지","{{호포제}}로 {{양반도 군포}}, 사창제로 환곡 개혁","경복궁 다시 짓고 {{원납전}} {{당백전}}","{{당백전}} 때문에 {{물가 폭등}}, 백성들 원망","{{양반}}은 {{서원}} 철폐에, 백성은 공사에 불만","서양 배들 몰려와 통상하자 요구해","{{대원군}}은 통상 거부, 문을 굳게 닫았지","{{1866}} {{병인박해}}, 천주교 크게 탄압","같은 해 {{제너럴셔먼호}}, 평양 대동강에서 불타","{{1866}} {{병인양요}}, 프랑스가 강화도 침략","{{한성근}}은 문수산성, {{양헌수}}는 정족산성","{{프랑스}}군 물러가며 {{외규장각 의궤 약탈}}","{{1868}} 오페르트, 남연군 묘 도굴 시도","{{1871}} {{신미양요}}, 미국이 강화도 공격","{{어재연}}은 {{광성보}}, 끝까지 싸웠지","전국에 {{척화비}}, 서양과 화친은 없다","{{통상 수교 거부}} 정책, 쇄국의 상징","{{1873}} {{대원군}} 물러나고 고종 직접 정치","일본은 기회를 노려 군함을 보냈지","{{1875}} {{운요호 사건}}, 강화도 초지진 공격","1876 {{강화도 조약}}, {{최초의 근대적}} 조약","부산 원산 {{인천 개항}}, 치외 법권 {{해안 측량권}}","{{불평등 조약}}으로 나라 문이 열렸어","{{1882}} {{조미 수호 통상 조약}}, 서양 첫 조약","{{최혜국 대우}} 넣어 줘, 이것도 {{불평등}}","영국 독일 {{러시아}} {{프랑스}}와도 조약 맺고","조선은 세계 속으로 한 걸음 들어갔지","(아재개그 타임!) {{척화비}} 앞에서 서양 배가 척!","척 보면 척, 화친은 안 해! {{척화비}}!","흥선 {{대원군 개혁}}, {{병인양요}} 신미양요","{{척화비}} 통상 거부, {{운요호 사건}}","{{1876}} {{강화도 조약}}, 부산 원산 인천","1882 {{조미 조약}}, {{최혜국 대우}} 기억해"],"k15":["개화냐 척사냐, 근대로 달려!","개항 뒤 {{개화 정책}}, {{통리기무아문}} 설치","신식 군대 {{별기군}}, 일본엔 {{수신사}}","청엔 {{영선사}}, 무기 공장 배우러 가고","일본엔 {{조사 시찰단}}, 근대 문물 둘러봐","{{양반}} 유생들은 {{위정척사}}, 서양 문물 반대","{{이항로}} {{최익현}}, 바른 것 지키고 사악한 것 물리쳐","{{1882}} 임오군란, {{구식 군인 차별}}에 분노","월급 쌀에 모래 섞여, 참다 참다 폭발해","청나라가 군대 보내 간섭이 심해졌지","{{제물포 조약}} 맺고 일본 군대도 주둔","{{1884}} {{갑신정변}}, 김옥균 급진 개화파","{{우정총국}} 개국 축하연에서 정변 일으켜","{{14개조 정강}}, 청 간섭 끝내고 신분 {{평등}}","일본 도움 기대했지만 청군 개입 {{3일 천하}}","{{1894}} {{동학 농민 운동}}, 고부 군수 조병갑","만석보 물세 수탈, 전봉준이 앞장서","황토현 황룡촌 이기고 {{전주성 점령}}","정부와 {{전주 화약}}, {{집강소}} 설치해","청일 군대 들어오자 다시 일어선 농민","{{우금치}} 전투 패배, 전봉준은 붙잡혀","그래도 반봉건 반외세, 그 외침은 남아","{{갑오개혁}} 내용 속에 농민 요구 담겼지","{{군국기무처}} 갑오개혁, 과거제 {{신분제 폐지}}","{{과부 재가 허용}}하고 조혼도 금지해","{{1895}} {{을미사변}}, 명성 황후 시해","{{단발령}} 내려지고 {{을미의병}} 일어나","{{1896}} {{아관파천}}, 고종은 러시아 공사관","{{서재필}}의 독립협회, {{독립신문}} 독립문","{{만민 공동회}} 열고 {{관민 공동회}} 헌의 6조","{{러시아}} 이권 반대, {{자주}} 국권 외쳤지","{{1897}} 대한제국, 환구단에서 황제 즉위","{{광무개혁}} {{구본신참}}, 양전 지계 발급","(아재개그 타임!) 녹두장군 전봉준, 힘의 비결은?","녹두전! 아니고 키가 작아서 녹두! 작지만 강하다!","임오군란 {{갑신정변}}, {{동학 농민 운동}}","{{갑오개혁}} {{을미사변}}, 아관파천 독립협회","{{1897}} 대한제국, 황제 고종 {{광무개혁}}","옛것 바탕 새것 더해, {{구본신참}} 기억해"],"k16":["나라를 되찾자, 대한 독립 만세!","{{1904}} {{러일 전쟁}}, 일본은 한반도 노려","{{한일 의정서}} 강요하고 고문 정치 시작","{{1905}} {{을사늑약}}, 외교권 빼앗기고","{{통감부}} 설치, 이토 히로부미 초대 통감","{{장지연}} {{시일야방성대곡}}, 오늘 목 놓아 우노라","{{민영환 자결}}하고 전국에서 {{의병}} 봉기","{{1907}} {{헤이그 특사}}, 이준 이상설 이위종","만국 {{평화}} 회의 갔지만 회의장에 못 들어가","{{고종 강제 퇴위}}, 한일 신협약 {{군대 해산}}","{{1910}} {{국권 피탈}}, 나라를 빼앗겼지","{{을미의병}} 유생 중심, 을사의병 {{신돌석 평민 의병장}}","정미{{의병}} {{해산 군인}} 합류, 13도 창의군 서울 진공 작전","{{1909}} 안중근, {{하얼빈}}역 이토 처단","{{동양 평화론}} 남기고 뤼순 감옥에서 순국","{{애국 계몽 운동}}, 실력을 키우자","{{보안회}}는 황무지 개간권 요구 막아 내고","{{신민회}}는 {{안창호}} 양기탁 비밀 결사","대성 학교 {{오산 학교}}, 만주에 {{신흥 강습소}}","{{1907}} {{국채 보상 운동}}, 대구에서 시작","{{담배}} 끊고 반지 팔아 나라 빚 갚자","{{1900}} 대한제국 칙령 제41호","{{울릉도}} {{독도 관할}}, 독도는 우리 땅","일제는 무단 통치, 헌병 경찰 태형","{{1919}} 고종 장례, 온 민족이 일어섰지","{{1919}} 3·{{1 운동}}, 대한 독립 만세","상하이 {{대한민국 임시 정부}} 수립","{{1920}} 봉오동 {{홍범도}}, 청산리 김좌진","{{1932}} 윤봉길 의거, 1940 {{한국광복군}}","문화 통치 속 {{신간회}}, {{1927}} 민족 협동","민족 말살 통치, 창씨개명 신사 참배","징용 징병 일본군 위안부, 아픈 역사 잊지 말자","{{1945}} 8월 15일, 드디어 {{광복}}이야","(퀴즈 타임!) {{을사늑약}} ‘늑’ 자는 무슨 뜻?","억지로 맺은 조약! 그래서 조약 아니고 늑약!","{{1919}} 3·{{1 운동}}, 대한 독립 만세","상하이 {{대한민국 임시 정부}} 수립","{{봉오동}} {{청산리}}, 한인 애국단 광복군","{{1945}} 8월 15일, 우리는 {{광복}} 맞았지"],"k17":["민주주의, 우리가 지켰다!","{{1945}} {{광복}} 뒤 38도선, 미군 소련군","{{1948}} 5·{{10 총선거}}, 우리 역사 첫 보통 선거","{{제헌 국회}} 제헌 헌법, {{대통령}}은 이승만","8월 15일 {{대한민국 정부 수립}}","{{1950}} 6·{{25 전쟁}}, 북한의 남침","{{1953}} {{정전 협정}}, 휴전선 남고 분단 굳어졌지","{{1960}} 3·{{15 부정 선거}}, 학생과 시민 분노","4·{{19 혁명}}, 이승만 정부 무너지고","{{1961}} 5·{{16 군사 정변}}, 박정희 정부","{{1972}} {{유신 헌법}}, 독재가 길어졌지","{{1979}} {{부마 민주 항쟁}}, 유신 체제 끝나고","12·{{12 사태}}, 신군부가 권력 잡아","{{1980}} 5·{{18 민주화 운동}}, 광주 시민의 외침","그 기록은 유네스코 {{세계 기록 유산}}","{{1987}} 박종철 고문 치사, 이한열 최루탄","호헌 철폐 독재 타도, {{6월 민주 항쟁}}","6·29 {{민주화}} 선언, {{대통령 직선제}} 개헌","{{지방}} 자치 다시 시작, {{평화}}적 정권 교체","경제 개발 {{5개년}}, {{경부 고속 국도}} 새마을","1997 {{외환 위기}}, IMF {{금 모으기}}","{{2016}} 촛불 집회, 시민의 힘으로","민주주의는 지금도 우리가 만들어 가","분단을 넘어 {{평화}}로, {{통일}}의 꿈을 꾸자","남과 북이 손잡은 그 약속들 기억해","1972 7·{{4 남북 공동 성명}}, 자주 평화 {{민족 대단결}}","{{1991}} {{남북 기본 합의서}}, 남북한 유엔 동시 가입","{{2000}} 6·{{15 남북 공동 선언}}, 첫 정상 회담","{{2018}} 판문점 선언, {{평화}}를 향해 가","인권 존중 다문화, 함께 사는 사회","기후 위기 환경 보호, 지속 가능한 미래","동북공정 독도 문제, 역사 갈등 바로 알기","우리가 지킬 대한민국, 다음 장은 우리가","(아재개그 타임!) {{금 모으기}} 운동, 얼마나 빨랐냐면?","금~방 모았지! 다 같이 힘 모아!","4·19 5·18 {{6월 민주 항쟁}}","시민의 힘으로 지켜 낸 민주주의","7·4 6·15 판문점 선언","{{평화}} {{통일}} 지속 가능, 우리의 대한민국"],"h01":["📌 광복과 분단의 위기 · 요점정리","{{1945.8.15}} {{광복}}, 여운형·안재홍의 조선 건국 준비 위원회","{{38도선}}: {{남 미군}}(미군정 직접 통치) · 북 소련군","{{1945.12}} {{모스크바 3국 외상 회의}}: 임시 민주 정부, 미·소 공동 위원회, 최고 5년 신탁 통치","우익 반탁 / 좌익 반탁 → {{총체적 지지}}","{{1946.6}} {{이승만 정읍 발언}}(남한 단독 정부)","{{1946.7}} {{좌우 합작 위원회}}(여운형·김규식), 10월 좌우 합작 7원칙","{{1947}} {{여운형 암살}}, 제2차 미·소 공위 결렬 → 한국 문제 유엔 이관","북한: {{1946.2 북조선 임시 인민}} 위원회, 1946.3 토지 개혁(무상 몰수·무상 분배)","💡 정읍 발언 = {{단독 정부}} ↔ 좌우 합작 = {{통일 정부}}","💡 북 토지 개혁 = {{무상 몰수·무상 분배}}"],"h02":["📌 대한민국 정부 수립 · 요점정리","{{1947.11}} {{유엔 총회}}: 인구 비례 남북 총선거 결의","소련이 위원단 입북 거부 → {{1948.2}} 유엔 소총회: 선거 가능 지역 총선거","김구 ‘삼천만 동포에게 읍고함’, {{1948.4}} 김구·김규식 남북 협상","{{1948}} {{제주 4·3 사건}}, 여수·순천 10·19 사건","{{1948.5.10}} {{총선거}}: 최초 보통 선거, 만 21세 이상, 김구·김규식 불참","{{1948.7.17}} {{제헌 헌법}}(국회 간선, 임기 4년) → 대통령 이승만, 부통령 이시영","{{1948.8.15}} {{정부 수립}} → 12월 유엔 총회 승인","반민족 행위 처벌법 → 반민 특위(정부 비협조, 경찰 습격으로 좌절)","{{농지 개혁법(1949)}}: 유상 매수·유상 분배, 3정보 상한, 지가 증권","💡 5·10 총선거 = {{최초 보통 선거 + 남북 협상파 불참}}","💡 남 농지 개혁 = {{유상 매수·유상 분배}}"],"h03":["📌 6·25 전쟁 · 요점정리","{{1950.1}} {{애치슨 선언}}(미국 방위선에서 한국 제외)","{{1950.6.25}} {{북한 남침}} → 3일 만에 서울 함락 → 유엔 안보리 결의로 유엔군 참전","낙동강 방어선 → 9.15 인천 상륙 작전 → 9.28 서울 수복 → {{압록강까지 북진}}","중국군 개입 → 흥남 철수({{1950.12}}) → 1951 1·4 후퇴 → {{38도선 부근 교착}}","{{1951.7}} {{정전 회담 시작}}(포로 송환 문제로 지연)","{{1953.6}} {{이승만 반공 포로 석방}}","{{1953.7.27}} {{정전 협정}}(판문점, 한국 서명 안 함)","{{1953.10}} {{한미 상호 방위 조약}}","💡 순서: 인천 상륙 → {{서울 수복}} → 중국군 개입 → {{흥남 철수}} → 1·4 후퇴 → 정전","💡 전쟁 결과: {{이산가족}}·전쟁고아, 남북 독재 강화, 분단 고착"],"h04":["📌 이승만 정부와 4·19 혁명 · 요점정리","{{1952}} {{발췌 개헌}}: 대통령 직선제","{{1954}} {{사사오입 개헌}}: 초대 대통령 중임 제한 철폐","{{1956}} {{대선 조봉암 선전}} → 1958 진보당 사건, 조봉암 사형","{{1958}} {{국가 보안법 개정}}, 1959 경향신문 폐간","{{1960}} {{2·28 대구 학생 시위}} → 3·15 부정 선거(이기붕 당선 목적)","마산 시위, 김주열 시신 발견 → 4·19 혁명 → 4·25 대학 교수단 시국 선언 → {{4·26 이승만 하야}}","허정 과도 정부 → 3차 개헌(내각 책임제·양원제) → 윤보선 대통령, 장면 내각","{{장면 내각}}: {{경제 개발 계획 수립}}, 통일 논의 활발, 부정 선거 처벌 소극적 → 5·16으로 붕괴","💡 발췌 = {{직선제}} / 사사오입 = {{중임 제한 철폐}}","💡 4·19 다음 정부 = {{내각 책임제}}(장면 내각)"],"h05":["📌 5·16 군사 정변과 박정희 정부 · 요점정리","{{1961.5.16}} {{군사 정변}} → 국가 재건 최고 회의, 중앙정보부","{{1962}} {{개헌}}: 대통령 중심제·직선제 → 1963 박정희 정부","{{1962}}~ {{제1차 경제 개발 5개년 계획}}(경공업, 수출 주도)","김종필·오히라 메모({{1962}}) → 1964 6·3 시위 → {{1965 한일 기본 조약}}","베트남 파병({{1964}}~) → 1966 브라운 각서 → {{베트남 특수}}","{{1968}} {{1·21 사태}} → 향토 예비군, 주민 등록증","{{1967}} {{재선}} → 1969 3선 개헌 → 1971 대선(김대중과 접전)","{{1960년대}} {{서독에 광부·간호사 파견}}","💡 한일 협정 ↔ 6·3 시위 / 베트남 파병 ↔ 브라운 각서","💡 {{1969}} {{3선 개헌}} → 1972 유신으로 이어짐"],"h06":["📌 유신 체제 · 요점정리","닉슨 독트린({{1969}}), 1971 대선 근소한 승리","{{1972.10}} {{비상계엄·국회 해산}} → 유신 헌법","통일 주체 국민 회의 간선, 임기 6년·연임 제한 없음","국회의원 1/3 추천, 국회 해산권, 긴급 조치권 → {{삼권 집중}}","{{1973}} {{김대중 납치 사건}}, 개헌 청원 100만인 서명 운동","{{1974}} {{민청학련 사건}}, 긴급 조치 1~9호","{{1976}} {{3·1 민주 구국 선언}}","{{1979}} {{YH 무역 사건}} → 김영삼 제명 → 부·마 민주 항쟁 → 10·26 사태","💡 통일 주체 국민 회의·6년·긴급 조치 = {{유신 헌법}}","💡 순서: YH → {{김영삼 제명}} → 부·마 → {{10·26}}"],"h07":["📌 5·18 민주화 운동과 전두환 정부 · 요점정리","{{1979.12.12}} {{전두환·노태우 신군부 군권 장악}}","{{1980}} {{서울의 봄}}: 유신 헌법 폐지, 계엄 해제 요구","5.17 비상계엄 전국 확대 → 5.18 광주 학생·시민 → 시민군 → {{5.27 진압}}","5·18 기록물 {{2011}} 유네스코 세계 기록 유산","국가 보위 비상 대책 위원회 → {{전두환 대통령}}","헌법: {{대통령 선거인단 간선제}}, 7년 단임","강압: {{삼청 교육대}}, 언론 통폐합 / 유화: 야간 통금 해제, 교복·두발 자율화, 프로 야구","💡 12·12 = {{신군부 군권 장악}}","💡 전두환 = {{7년 단임 간선제}}"],"h08":["📌 6월 민주 항쟁 · 요점정리","{{1987.1}} {{박종철 고문 치사 사건}}","4.13 호헌 조치(현행 헌법 유지)","6.9 이한열 최루탄 피격","{{6.10 국민 대회}}: {{호헌 철폐}}, 독재 타도 / 넥타이 부대","6.26 국민 평화 대행진","6.29 민주화 선언 → 9차 개헌(현행 헌법)","대통령 직선제·5년 단임, 헌법 재판소 신설","노동자 대투쟁, 야권 분열로 노태우 당선","💡 4·19 → 내각 책임제 / 6월 항쟁 → {{직선제 5년 단임}}","💡 순서: 박종철 → {{4·13}} → 이한열 → {{6·10}} → 6·29"],"h09":["📌 민주화 이후의 정부들 · 요점정리","{{노태우}}: 서울 올림픽, 북방 외교(소련·중국 수교), {{1991}} 남북 유엔 동시 가입, 남북 기본 합의서, 3당 합당","{{김영삼}}: {{금융 실명제}}, 공직자 재산 등록, 지방 자치제 전면 실시, 역사 바로 세우기, OECD 가입, 외환 위기","{{김대중}}: {{최초 여야 정권 교체}}, 외환 위기 극복, 노사정 위원회, 국민 기초 생활 보장법, 햇볕 정책, 6·15, 노벨 평화상","{{노무현}}: {{권위주의 청산}}, 행정 중심 복합 도시, 한·칠레 FTA 발효, 10·4 남북 정상 선언","💡 외환 위기 발생 = {{김영삼}} / 극복 = {{김대중}}","💡 금융 실명제 = {{김영삼}}, 6·15 = {{김대중}}, 10·4 = {{노무현}}"],"h10":["📌 경제 성장과 한강의 기적 · 요점정리","{{1950s}}: 미국 잉여 농산물 원조, 삼백 산업(밀가루·설탕·면직물)","{{1960s}}: 경제 개발 5개년 계획, 섬유·가발·신발 경공업 수출, 1962 울산 공업 단지","{{1970}}: 경부 고속 국도 개통, 새마을 운동(근면·자조·협동)","{{1970s}}: 1973 중화학 공업화 선언, 포항 제철, 1977 수출 100억 달러","1차 석유 파동({{1973}}) → {{중동 건설 붐으로 극복}}","2차 석유 파동({{1979}}) + 과잉 투자 → {{1980 마이너스 성장}}","그늘: {{정경 유착}}, 빈부 격차, 이촌 향도, 저임금·장시간 노동","{{1970}} {{전태일 분신}}(근로 기준법 준수 요구)","💡 50년대 삼백 / 60년대 경공업 / 70년대 중화학","💡 1차 석유 파동 = {{극복}} / 2차 = {{마이너스 성장}}"],"h15":["📌 총정리 문답 30 · 요점정리","건국 준비 위원회 → {{여운형}} / 정읍 발언 → {{이승만}}","최초 보통 선거 → {{5·10 총선거}} / 유상 매수 유상 분배 → {{농지 개혁}}","1950.9.15 → {{인천 상륙}} / 1953.7.27 → {{정전 협정}}","사사오입 → {{중임 제한 철폐}} / 3·15 → {{4·19}} / 4·19 다음 → {{장면 내각}}","한일 협정 반대 → {{6·3}} / 베트남 파병 → {{브라운 각서}} / 통일 주체 국민 회의 → {{유신}}","YH 다음 → {{부·마}} / 신군부 → {{12·12}} / 유네스코 → {{5·18}} / 7년 단임 → {{전두환}}","호헌 철폐 → {{6월 항쟁}} / 5년 단임 직선제 → {{9차 개헌}}","북방 외교 → {{노태우}} / 금융 실명제 → {{김영삼}} / 정권 교체 → {{김대중}} / 한·칠레 FTA → {{노무현}}","3저 → {{3저 호황}} / 1997 → {{외환 위기}} / 칙령 41호 → {{석도 관할}} / 동북 공정","7·4 → {{자주·평화·민족적 대단결}} / 1991 → {{유엔 동시 가입}} / 6·15 / 2018 판문점"],"h11":["📌 3저 호황과 외환 위기 · 요점정리","{{1980s}} {{중반 3저 호황}}: 저달러·저유가·저금리 → 자동차·전자 수출, 무역 흑자","{{1993}} {{우루과이 라운드 타결}} → 1995 WTO 출범, 쌀 시장 개방 논란","{{1996}} {{OECD 가입}}(김영삼)","{{1997}} {{외환 위기}}: 한보·기아 부도, 외환 보유고 고갈 → IMF 구제 금융","극복: {{금 모으기 운동}}, 노사정 위원회, 구조 조정 → 2001 지원금 상환","후유증: {{정리 해고}}, 비정규직 증가, 양극화","최초 FTA 한·칠레({{2004}} 발효), 한미 FTA(2007 타결, 2012 발효)","💡 순서: 3저 → {{UR}} → WTO → {{OECD}} → 외환 위기 → 상환 → FTA","💡 최초 FTA = {{칠레}}"],"h12":["📌 독도와 역사 갈등 · 요점정리","512 신라 이사부 우산국 정복(『삼국사기』)","{{『세종실록』 지리지}}: {{우산}}·무릉 두 섬, 맑은 날 서로 보임","{{조선 숙종 때 안용복}}: {{일본에 가서 울릉도}}·독도가 조선 땅임을 주장","{{1877}} {{일본 태정관 지령}}: 울릉도 외 한 섬은 일본과 관계없음","{{1900}} {{대한 제국 칙령 제41호}}: 울도군이 석도(독도) 관할","{{1905}} {{시마네현 고시}}: 러일 전쟁 중 불법 편입","{{1946}} {{SCAPIN 제677호}}: 독도를 일본 통치 범위에서 제외","일본: {{교과서 왜곡}}, 야스쿠니 신사 참배, 일본군 위안부 문제 / 중국: 동북 공정 / 1909 간도 협약","💡 우리 땅 근거(칙령 41호·태정관 지령·SCAPIN 677) ↔ 일본 주장(시마네현 고시)"],"h13":["📌 남북 관계 ① 1950~1990년대 · 요점정리","{{이승만}}: {{북진 통일}} / 4·19 이후: 중립화 통일론","{{박정희}}: 선 건설 후 통일, {{1971}} 남북 적십자 회담","{{1972}} {{7·4 남북 공동 성명}}: 자주·평화·민족적 대단결, 남북 조절 위원회 → 남 유신, 북 사회주의 헌법","{{전두환}}: {{1985}} 최초 이산가족 고향 방문단·예술 공연단 교환","{{노태우}}: {{1988}} 7·7 선언 → 1991.9 남북 유엔 동시 가입 → 1991.12 남북 기본 합의서 + 한반도 비핵화 공동 선언","{{김영삼}}: 민족 공동체 통일 방안, {{1994}} 정상 회담 추진 → 김일성 사망으로 무산","💡 7·4 = {{박정희}} / 이산가족 첫 방문 = {{전두환}} / 유엔 동시 가입·기본 합의서 = {{노태우}}"],"h14":["📌 남북 관계 ② 햇볕 정책 이후 · 요점정리","{{김대중 햇볕 정책}}: {{1998}} 정주영 소 떼 방북, 11월 금강산 관광","{{2000.6}} {{평양 첫 남북 정상 회담}} → 6·15 남북 공동 선언(연합제·낮은 단계 연방제 공통성)","이산가족 상봉, 경의선 복구, 개성 공단","{{노무현}}: {{2007}} 제2차 정상 회담 → 10·4 남북 정상 선언","시련: {{2008 금강산 관광 중단}}, 2010 천안함 피격·연평도 포격, 2016 개성 공단 중단","{{문재인}}: {{2018.4.27}} 판문점 선언, 9월 평양 공동 선언","💡 순서: 7·4 → {{기본 합의서}} → 6·15 → {{10·4}} → 판문점 선언","💡 6·15 = {{김대중}} / 10·4 = {{노무현}} / 판문점 = {{문재인}}"]};
+function lyKey(n){return cur==='h'?'h'+n:n}
+let lyIdx=0;
+function renderLyric(){const c=C[cur],p=$('plyric');{const mb=document.querySelector('#modes [data-m="lyric"]');if(mb)mb.innerHTML='<i>3<\/i>'+(cur==='h'?'📝 빈칸 채우기':'🎤 가사 빈칸')}if(!c){p.innerHTML='';return}
+ const eps=c.eps.filter(e=>LY[lyKey(e.n)]);if(!eps.length){p.innerHTML='<div class="empty"><b>준비 중이에요<\/b><\/div>';return}
+ const last=LS.get('amgi-ly-'+cur,null);if(last){const i=eps.findIndex(e=>e.n===last);if(i>=0)lyIdx=i}if(lyIdx>=eps.length)lyIdx=0;
+ const e=eps[lyIdx],lines=LY[lyKey(e.n)];let k=0;
+ const html=lines.map(l=>'<div class="ll">'+esc(l).replace(/\{\{(.*?)\}\}/g,(_,a)=>{k++;return `<button type="button" class="blk" data-a="${a}" style="min-width:${Math.max(2.6,Math.min(a.length,10)*1.05)}em"><span>${a}<\/span><\/button>`})+'<\/div>').join('');
+ p.innerHTML=`<div class="ptop"><div><b>${cur==='h'?'핵심요점정리 빈칸 채우기':'가사 빈칸 채우기'}<\/b><span>${cur==='h'?'요점정리를 떠올리며':'노래를 떠올리며'} 빈칸을 맞혀 보세요. <em>빈칸을 누르면 정답<\/em>이 나와요.<\/span><\/div><\/div>
+ <div class="lysel"><button type="button" class="nav" id="lyp" ${lyIdx?'':'disabled'}>◀<\/button><select id="lys">${eps.map((x,i)=>`<option value="${i}" ${i===lyIdx?'selected':''}>${esc((x.u||'').split(' ')[0]==='세계사'||(x.u||'').split(' ')[0]==='한국사'?x.u.split(' ')[0]+' ':'')}${esc(x.lab||x.n)} · ${esc(x.t)}<\/option>`).join('')}<\/select><button type="button" class="nav" id="lyn" ${lyIdx<eps.length-1?'':'disabled'}>▶<\/button><\/div>
+ <div class="lybar"><span id="lycnt">빈칸 ${k}개 · 확인 0개<\/span><button type="button" id="lyall">정답 모두 보기<\/button><button type="button" id="lyhide">다시 가리기<\/button>${e.url?'<button type="button" id="lyplay">▶ 노래 듣기<\/button>':''}<\/div>
+ <div class="lyr">${html}<\/div>
+ <div class="lyend"><button type="button" class="go" id="lynx">${lyIdx<eps.length-1?'다음 곡 빈칸 채우기 ▶':'처음 곡으로 ↺'}<\/button><\/div>`;
+ const cnt=()=>{const o=p.querySelectorAll('.blk.open').length;$('lycnt').textContent=`빈칸 ${k}개 · 확인 ${o}개`};
+ p.querySelectorAll('.blk').forEach(b=>b.onclick=()=>{b.classList.toggle('open');cnt()});
+ $('lyall').onclick=()=>{p.querySelectorAll('.blk').forEach(b=>b.classList.add('open'));cnt()};
+ $('lyhide').onclick=()=>{p.querySelectorAll('.blk').forEach(b=>b.classList.remove('open'));cnt()};
+ if(e.url)$('lyplay').onclick=()=>open(e);
+ const go=i=>{lyIdx=i;LS.set('amgi-ly-'+cur,eps[i].n);renderLyric();const t=$('modes').getBoundingClientRect().top+scrollY-70;scrollTo({top:t,behavior:'smooth'})};
+ $('lys').onchange=ev=>go(+ev.target.value);
+ $('lyp').onclick=()=>lyIdx&&go(lyIdx-1);$('lyn').onclick=()=>lyIdx<eps.length-1&&go(lyIdx+1);
+ $('lynx').onclick=()=>go(lyIdx<eps.length-1?lyIdx+1:0)}
+
+/* ---------- share (카톡 등) ---------- */
+function toast(t){let el=$('amgiToast');if(!el){el=document.createElement('div');el.id='amgiToast';$('amgi-home').appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+async function shareSite(extra){const url='https://www.amgissam.com/';
+ const text=(extra?extra+'\n\n':'')+'🎵 노래로 외우는 암기과목\n📒 핵심요점정리 + ✏️ 단원별 기출문제 + 📕 오답노트 (무료)\n👉 홈페이지 바로가기: '+url;
+ if(navigator.share){try{await navigator.share({title:'암기쌤 - 노래로 외우는 역사',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('복사했어요! 카톡 대화창에 붙여 넣어 보내 주세요 📋')}catch(e){prompt('아래 내용을 복사해서 카톡에 붙여 넣어 주세요',text)}}
+document.querySelectorAll('.js-share').forEach(b=>b.onclick=e=>{e.preventDefault();shareSite()});
+
+/* ---------- start ---------- */
+if(!cur||!C[cur])cur='w';render();
+})();</script>
+<!-- AMGISSAM HOME END --></body></html>

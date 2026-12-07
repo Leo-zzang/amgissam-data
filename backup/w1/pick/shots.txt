@@ -1,0 +1,3 @@
+09 0 /tmp/claude-tool-results/1e36225f-a932-584b-906d-728ffbf850b9/mcp-claude-in-chrome-blob-1796098595313-rfx4v9-6153271c.jpg [[0,16,32,1200,164],[1,16,230,1200,164],[2,16,429,1200,164],[3,16,627,1200,164]]
+09 4 /tmp/claude-tool-results/1e36225f-a932-584b-906d-728ffbf850b9/mcp-claude-in-chrome-blob-1796098631908-9yncmg-4d8e9027.jpg [[4,16,32,1200,164],[5,16,230,1200,164],[6,16,429,1200,164],[7,16,627,1200,164]]
+09 8 /tmp/claude-tool-results/1e36225f-a932-584b-906d-728ffbf850b9/mcp-claude-in-chrome-blob-1796098641152-snbadd-02950f0b.jpg

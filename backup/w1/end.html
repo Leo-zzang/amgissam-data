@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden;background:#000;font-family:"Noto Sans CJK KR",sans-serif}
+#w{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+#sh{position:absolute;inset:0;background:linear-gradient(rgba(0,20,40,.05),rgba(0,20,40,.55))}
+#tx{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;-webkit-text-stroke:var(--st) #062033;paint-order:stroke fill;text-shadow:0 6px 0 #062033,0 12px 28px rgba(0,0,0,.5)}
+#t1{font-size:var(--f1);color:#FFD84D;line-height:1.15}
+#t2{font-size:var(--f2);margin-top:14px;line-height:1.3}
+#bt{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:var(--gap)}
+.b{display:flex;align-items:center;gap:14px;font-size:var(--fb);font-weight:900;border-radius:999px;padding:16px 44px;box-shadow:0 10px 0 rgba(0,0,0,.35),0 16px 30px rgba(0,0,0,.35);transform-origin:50% 50%}
+#sub{background:#E62117;color:#fff}
+#sub.on{background:#ECECEC;color:#333}
+#like{background:#fff;color:#222}
+#like.on{background:#065FD4;color:#fff}
+#cur{position:absolute;width:var(--cw);height:var(--cw);z-index:9;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.p{position:absolute;font-size:var(--fp);opacity:0}
+</style></head><body><div id="w"><img id="bg"><div id="sh"></div>
+<div id="tx"><div id="t1">시험 때마다 암기쌤!</div><div id="t2">구독하고 다음 시험도 노래로 공부해요</div></div>
+<div id="bt"><div class="b" id="sub"><span id="si">▶</span><span id="sl">구독</span></div><div class="b" id="like"><span>👍</span><span id="ll">좋아요</span></div></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5 4 8-3 1.5-4-8L4 18z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>
+<div class="p" id="p1">❤️</div><div class="p" id="p2">💛</div><div class="p" id="p3">💙</div><div class="p" id="p4">✨</div></div>
+<script>
+const V=window.CFG.V;const W=V?1080:1920,H=V?1920:1080;document.body.style.width=W+'px';document.body.style.height=H+'px';
+const r=document.documentElement.style;
+if(V){r.setProperty('--f1','104px');r.setProperty('--f2','54px');r.setProperty('--fb','60px');r.setProperty('--st','10px');r.setProperty('--gap','30px');r.setProperty('--cw','90px');r.setProperty('--fp','90px')}
+else{r.setProperty('--f1','110px');r.setProperty('--f2','56px');r.setProperty('--fb','56px');r.setProperty('--st','10px');r.setProperty('--gap','50px');r.setProperty('--cw','80px');r.setProperty('--fp','80px')}
+document.getElementById('bg').src=window.CFG.img;
+const tx=document.getElementById('tx'),bt=document.getElementById('bt');
+if(V){tx.style.top='330px';bt.style.top='1380px';bt.style.flexDirection='column';bt.style.alignItems='center'}else{tx.style.top='150px';bt.style.top='720px'}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=2.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+window.render=function(t){
+ document.getElementById('bg').style.transform='scale('+(1.04+0.05*t/8)+')';
+ document.getElementById('w').style.opacity=cl(t/0.6);
+ tx.style.opacity=cl((t-0.3)/0.4);tx.style.transform='translateY('+(1-back(cl((t-0.3)/0.6)))*-60+'px)';
+ const sub=document.getElementById('sub'),lk=document.getElementById('like');
+ sub.style.opacity=cl((t-0.9)/0.3);lk.style.opacity=cl((t-1.1)/0.3);
+ sub.style.transform='scale('+back(cl((t-0.9)/0.5))*(t>2.6&&t<2.8?0.9:1)+')';
+ lk.style.transform='scale('+back(cl((t-1.1)/0.5))*(t>4.4&&t<4.6?0.9:1)+')';
+ const son=t>=2.7,lon=t>=4.5;sub.className='b'+(son?' on':'');document.getElementById('sl').textContent=son?'구독중 ✓':'구독';document.getElementById('si').textContent=son?'🔔':'▶';
+ lk.className='b'+(lon?' on':'');
+ const sr=sub.getBoundingClientRect(),lr=lk.getBoundingClientRect();
+ const p0=[W*0.8,H*1.05],p1=[sr.left+sr.width*0.6,sr.top+sr.height*0.55],p2=[lr.left+lr.width*0.6,lr.top+lr.height*0.55];
+ let x,y;if(t<2.6){const k=ez(cl((t-1.4)/1.2));x=p0[0]+(p1[0]-p0[0])*k;y=p0[1]+(p1[1]-p0[1])*k}else if(t<4.4){const k=ez(cl((t-3.1)/1.2));x=p1[0]+(p2[0]-p1[0])*k;y=p1[1]+(p2[1]-p1[1])*k}else{const k=ez(cl((t-5)/1.2));x=p2[0]+(W*0.95-p2[0])*k;y=p2[1]+(H*1.1-p2[1])*k}
+ const cu=document.getElementById('cur');cu.style.left=x+'px';cu.style.top=y+'px';cu.style.opacity=t>1.4?1:0;
+ cu.style.transform='scale('+((t>2.6&&t<2.8)||(t>4.4&&t<4.6)?0.85:1)+')';
+ ['p1','p2','p3','p4'].forEach((id,i)=>{const e=document.getElementById(id);const u=t-4.5-i*0.08;const a=-1.2+i*0.8;e.style.left=(p2[0]-40+Math.cos(a)*u*260)+'px';e.style.top=(p2[1]-60-u*320+u*u*120)+'px';e.style.opacity=u>0&&u<1.4?1-u/1.4:0});
+ document.getElementById('w').style.filter='brightness('+(1-cl((t-7.3)/0.7))+')';
+};render(0);
+</script></body></html>

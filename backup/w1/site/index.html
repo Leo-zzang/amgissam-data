@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>암기쌤 홈페이지 시안</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 귀엽고 밝은 학원 게시판, 중고등학생이 놀러 오는 곳
+   IDEA: 두 캐릭터가 안내하는 동화책 같은 공부방 입구
+   PICTURE: 첫 화면 큰 장면 그림(두 캐릭터 교실) + 둥근 스티커 카드
+   COLOUR and TYPE: 크림빛 흰 바탕, 베레모 빨강, 고글 황동색, 형광 노랑 / Jua + Noto Sans KR
+   LAYOUT: 머리 메뉴 → 큰 그림 → 학년 스티커 → 이번 시험 → 공부법 3단계 → 최신 암기송 → 바닥글 */
+:root{color-scheme:light;--bg:#fffdf6;--ink:#2a2420;--mute:#6f655c;--red:#e2413b;--brass:#c8963e;--hl:#ffe45c;--card:#fff;--line:#f0e6d4;--green:#2f6b4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.15}
+header{position:sticky;top:0;z-index:5;background:rgb(255 253 246/.92);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.badge{width:46px;height:46px;border-radius:50%;background:var(--green);color:#ffe9a8;display:grid;place-items:center;font-family:Jua;font-size:15px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--brass)}
+.logo b{font-family:Jua;font-size:28px;font-weight:400}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;font-family:Jua;font-size:17px}
+nav a:hover{background:var(--hl)}
+nav a.yt{background:var(--red);color:#fff}
+.hero{position:relative;margin:22px 0 10px;border-radius:28px;overflow:hidden;box-shadow:0 14px 30px rgb(80 50 20/.18)}
+.hero img{display:block;width:100%;height:clamp(300px,48vw,520px);object-fit:cover}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,4vw,40px);background:linear-gradient(transparent,rgb(20 12 6/.78));color:#fff}
+.hero h1{font-size:clamp(32px,5.6vw,58px);text-shadow:0 3px 0 rgb(0 0 0/.35)}
+.hero h1 mark{background:var(--hl);color:var(--ink);padding:0 10px;border-radius:12px}
+.hero p{margin:10px 0 16px;font-size:clamp(15px,2vw,19px);max-width:640px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:Jua;font-size:19px;background:var(--hl);color:var(--ink);box-shadow:0 4px 0 #c9a800}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #a52722}
+.grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:26px 0}
+.grade{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 12px;text-align:center;transition:transform .15s}
+.grade:hover{transform:translateY(-4px) rotate(-1.5deg);border-color:var(--hl)}
+.grade .n{font-family:Jua;font-size:26px}.grade small{display:block;color:var(--mute);font-size:13px}
+.grade:nth-child(odd){background:#fff7ef}
+section{margin:44px 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sh h2{font-size:clamp(26px,3.6vw,34px)}
+.sh h2 span{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.sh a{color:var(--red);font-family:Jua;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:2px solid var(--line);box-shadow:0 6px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-5px)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .b{padding:12px 14px 16px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:2px 10px}
+.card h3{font-size:20px;margin-top:6px}
+.card p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:#fff;border-radius:24px;padding:22px;border:3px dashed var(--line);position:relative}
+.step .num{position:absolute;top:-16px;left:20px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:Jua;font-size:22px;display:grid;place-items:center;box-shadow:0 3px 0 #a52722}
+.step h3{font-size:22px;margin:8px 0 6px}.step p{margin:0;color:var(--mute)}
+.quiz{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;background:#fff3c4;border-radius:28px;padding:clamp(18px,3vw,32px)}
+.quiz img{width:100%;border-radius:20px;display:block}
+.quiz h2{font-size:clamp(26px,3.6vw,36px)}.quiz p{color:#5b4d2e}
+footer{margin-top:50px;background:var(--green);color:#e9f3ea;padding:30px 0;font-size:14px}
+footer b{font-family:Jua;font-size:22px;color:#ffe9a8;font-weight:400}
+.note{font-size:12px;color:var(--mute);text-align:center;margin:16px 0 0}
+@media(max-width:820px){.grades{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.quiz{grid-template-columns:1fr}nav a:not(.yt){display:none}}
+@media(max-width:600px){.hero img{height:230px}.hero .copy{position:static;background:var(--green)}.hero h1{font-size:30px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.grade,.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#"><span class="badge">암기</span><b>암기쌤</b></a>
+  <nav><a href="#grades">학년별</a><a href="#now">이번 시험</a><a href="#quiz">문제 풀이</a><a class="yt" href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A">▶ 유튜브</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <img src="img/w1_04_19.jpg" alt="두 캐릭터가 눈 내리는 교실에서 공부하는 장면">
+    <div class="copy">
+      <h1>노래로 외우면<br><mark>시험이 쉬워진다!</mark></h1>
+      <p>교과서 단원 순서대로 만든 암기송 · 핵심 암기 노트 · 문제 풀이까지. 암기쌤 친구들과 함께 신나게 외워요 🎵</p>
+      <div class="btns"><a class="btn red" href="#now">이번 시험 암기송 보기</a><a class="btn" href="#quiz">문제 풀러 가기</a></div>
+    </div>
+  </div>
+
+  <div class="grades" id="grades">
+    <a class="grade" href="#"><div class="n">중1</div><small>사회·역사</small></a>
+    <a class="grade" href="#"><div class="n">중2</div><small>역사① 세계사 · 역사② 한국사</small></a>
+    <a class="grade" href="#"><div class="n">중3</div><small>역사·사회</small></a>
+    <a class="grade" href="#"><div class="n">고1</div><small>한국사 1·2</small></a>
+    <a class="grade" href="#"><div class="n">고2</div><small>세계사·동아시아사</small></a>
+  </div>
+
+  <section id="now">
+    <div class="sh"><h2><span>이번 시험 · 중2 세계사 2학기</span></h2><a href="https://www.youtube.com/channel/UC4mAzED9DfkNf0IiysvZK6A">전체 보기 →</a></div>
+    <div class="cards">
+      <a class="card" href="https://youtu.be/E7xNVl2VyZo"><img src="img/w1_01_05.jpg" alt=""><div class="b"><span class="tag">Ⅴ-1 · 01</span><h3>영국 혁명과 미국 혁명</h3><p>권리 장전부터 독립 선언까지</p></div></a>
+      <a class="card" href="https://youtu.be/Pit-D2CcVu4"><img src="img/w1_02_03.jpg" alt=""><div class="b"><span class="tag">Ⅴ-1 · 02</span><h3>프랑스 혁명과 나폴레옹</h3><p>바스티유부터 워털루까지</p></div></a>
+      <a class="card" href="https://youtu.be/1Pz5JOGx_6w"><img src="img/w1_03_08.jpg" alt=""><div class="b"><span class="tag">Ⅴ-2 · 03</span><h3>산업 혁명과 사회 변화</h3><p>와트 증기 기관과 노동 문제</p></div></a>
+      <a class="card" href="https://youtu.be/qHH29FhrRek"><img src="img/w1_04_05.jpg" alt=""><div class="b"><span class="tag">Ⅴ-2 · 04</span><h3>국민 국가의 발전</h3><p>이탈리아·독일 통일, 남북 전쟁</p></div></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2><span>암기쌤 공부법 3단계</span></h2></div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>🎵 노래로 듣기</h3><p>단원 노래를 3번만 따라 부르면 연도와 인물이 저절로 입에 붙어요.</p></div>
+      <div class="step"><span class="num">2</span><h3>📒 암기 노트 읽기</h3><p>노래에 못 담은 내용까지 공책처럼 정리한 핵심 노트로 빈틈을 채워요.</p></div>
+      <div class="step"><span class="num">3</span><h3>✏️ 문제 풀기</h3><p>한 문제씩 풀고, 틀린 문제는 오답 노트에 모아 다시 풀어요.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="quiz">
+      <img src="img/w1_03_17.jpg" alt="마르크스와 주인공 캐릭터가 책상에서 공부하는 장면">
+      <div><h2>휴대폰으로 바로<br>문제 풀이!</h2><p>단원별 20문제와 실전 모의고사 25문항. 끝나면 점수가 나오고, 틀린 문제는 오답 노트에 쏙 모여요.</p>
+      <div class="btns"><a class="btn red" href="#">고1 한국사 2 풀기</a><a class="btn" href="#">중2 세계사 풀기</a></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2><span>최신 암기송</span></h2></div>
+    <div class="cards">
+      <a class="card" href="#"><img src="img/w1_02_12.jpg" alt=""><div class="b"><span class="tag">중2 세계사</span><h3>나폴레옹 황제 즉위</h3></div></a>
+      <a class="card" href="#"><img src="img/w1_04_12.jpg" alt=""><div class="b"><span class="tag">중2 세계사</span><h3>1871 독일 제국 선포</h3></div></a>
+      <a class="card" href="#"><img src="img/w1_03_00.jpg" alt=""><div class="b"><span class="tag">중2 세계사</span><h3>칙칙폭폭 산업 혁명</h3></div></a>
+      <a class="card" href="#"><img src="img/w1_01_00.jpg" alt=""><div class="b"><span class="tag">중2 세계사</span><h3>왕권신수설과 의회</h3></div></a>
+    </div>
+  </section>
+  <p class="note">※ 홈페이지 디자인 시안입니다. 확정되면 amgissam.com(티스토리)에 그대로 적용합니다.</p>
+</main>
+
+<footer><div class="wrap"><b>암기쌤</b><br>즐겁게 외우는 암기송 · 학년별·과목별로 단원 순서대로 정리해요<br>유튜브 암기쌤 · www.amgissam.com</div></footer>
+</body>
+</html>
