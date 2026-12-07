@@ -89,3 +89,4 @@
 
 - 2026-12-07 중2 수학 2회고사 공식·개념 정리에 그림 29개(M01~M06 소제목 23곳). mnfig.js(@8bf85c9b), plus_block.js mnf()(@e997445b) → 스킨 plus_block 해시 52b84bd7→e997445b 교체·적용, 실제 사이트 그림 29개 표시 확인. 되돌리려면 스킨 해시를 52b84bd78f4ee990d4cc3257e4efaa751629f922로.
 - 2026-12-07 수학 그림 글자 키우기: plus_block btx()(#ptq·#pnote·#amd10 svg text 확대, 분수 data-f는 1.15배), mnfig @7daee3cc. 한문 스레드 plus_block(@08296905)과 병합 → 스킨 plus_block @ecfd3685 적용, 실제 사이트 개념 그림 29·문제 그림 확대 확인.
+- 2026-12-07 수학 그림 작게·글씨 크게: 그림 58%(최대 230px, #ptq·#amd10·#pnote), 개념 그림 설명은 HTML 캡션 16px, btx 배율 상향(2글자 1.75·한글 1.5). mnfig @73564299, 스킨 plus_block @ee98659d 적용·확인.
