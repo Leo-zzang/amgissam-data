@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숏폼 세로 장면 고르기 (09·10·14·15·16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업 도구, 차분하고 빠르게
+   IDEA: 사진 현상소의 밀착 인화지 — 장면마다 4컷 중 하나에 체크
+   PICTURE: 4컷 그림 자체가 화면의 주인공
+   COLOUR/TYPE: 짙은 남색 바탕 + 금색 체크 / Noto Sans KR
+   LAYOUT: 곡 탭 → 장면 줄(4컷 그리드) → 하단 고정 결과 바 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0e1424);--card:light-dark(#fff,#18213a);--ink:light-dark(#1b2233,#e9edf5);--sub:light-dark(#5b6478,#a5afc5);--gold:#c9a227;--line:light-dark(#ddd6c6,#2b3757)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:20px max(4vw,14px) 8px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+header p{margin:0;color:var(--sub);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:10px max(4vw,14px);position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{font:700 15px "Noto Sans KR";padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1407}
+</style>
+<header><h1>숏폼 세로 장면 고르기 · 09·10·14·15·16</h1><p>장면마다 4장 중 영상에 쓸 1장을 눌러 체크하세요. 금색 체크가 지금 선택이에요(처음엔 1번). 다 고르면 맨 아래 <b>선택 결과 복사</b>를 눌러 대화창에 붙여 주세요.</p></header>
+<nav class="tabs" id="tabs"></nav>
+<style>
+main{padding:8px max(4vw,14px) 20px;max-width:1500px;margin:0 auto}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px}
+.sc h3{margin:0 0 8px;font-size:17px}.sc h3 small{color:var(--sub);font-weight:400;margin-left:6px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pic{position:relative;border:3px solid transparent;border-radius:9px;padding:0;background:none;cursor:pointer;overflow:hidden;display:block}
+.pic img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#0003}
+.pic .n{position:absolute;left:6px;top:6px;background:#000a;color:#fff;font:700 13px "Noto Sans KR";padding:2px 8px;border-radius:999px}
+.pic .ck{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#0006;display:grid;place-items:center;color:#1a1407;font-weight:900}
+.pic.on{border-color:var(--gold)}.pic.on .ck{background:var(--gold);border-color:var(--gold)}.pic.on .ck::after{content:"✓"}
+.pic:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px}.zoom.on{display:grid}.zoom img{max-width:100%;max-height:90vh;border-radius:8px}
+</style>
+<main id="list"><p>그림을 불러오는 중…</p></main>
+<div class="zoom" id="zoom"><img id="zimg" alt=""></div>
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--gold);padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:6}
+.bar button{font:800 15px "Noto Sans KR";padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1407;cursor:pointer;min-height:44px}
+.bar button.alt{background:var(--card);color:var(--ink)}
+.bar span{color:var(--sub);font-size:14px}
+#out{width:100%;font:13px/1.4 monospace;display:none;min-height:60px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+</style>
+<div class="bar"><button id="copy">선택 결과 복사</button><button class="alt" id="reset">처음 선택으로</button><span id="msg">사진을 길게 누르거나 더블클릭하면 크게 보여요.</span><textarea id="out" readonly></textarea></div>
+<script>
+{
+let D=[{"s": "09", "name": "09 금융 자산과 투자 (숏폼)", "sc": [["05", "", 1, ["9323a5ea-10af-424c-898d-b42af921e65d"]], ["06", "", 1, ["672df350-44d4-4c9a-9bd4-c9ce7d37afee"]], ["07", "", 1, ["819d194c-74ab-47e4-9ddc-d982ff106bb7"]], ["08", "", 1, ["74c8a2da-eda4-486b-8175-c946530b805d"]], ["09", "", 1, ["d31ddf2c-3ca1-4603-a6e1-51bf8408188e"]], ["11", "", 1, ["1abeef83-5ed4-48ce-9f3a-70d247ab84f6"]], ["10", "", 1, ["d8f7cb0d-589d-483c-b588-a7108652fda2"]]]}, {"s": "10", "name": "10 국제 분업과 무역 (숏폼)", "sc": [["05", "", 1, ["72357666-8bf1-440e-9fb4-c9411c583b27", "1227464d-ab76-440b-82c7-a2d612118c39"]], ["06", "", 1, ["219100f7-1a57-4303-a4b6-6e58fa7eadac", "0ae2e81a-51aa-4a2a-b235-f1fd4e7027af"]], ["04", "", 1, ["7c9e2d27-732b-4a57-a739-5b83f38624f7"]], ["07", "", 1, ["5b285d4e-5aec-4be5-85d9-098452612455", "e7735368-3453-473b-9508-be578db6718b"]], ["08", "", 1, ["a213d7bb-9bb5-4cea-bddc-737740d2adaa", "c38eafb1-9d27-4e62-85ca-c35ddfc77760"]], ["09", "", 1, ["b5dc3b01-eaab-4e0f-9923-adb288a380cc"]], ["10", "", 1, ["019ac4f5-d922-4fef-9baa-a47606337c6a"]], ["11", "", 1, ["bcddafd3-b4d4-4f3b-a03e-eb0c38c2edef"]], ["12", "", 1, ["d551d556-1497-4313-9dc8-0e7655824627"]]]}, {"s": "14", "name": "14 세계의 인구 (숏폼)", "sc": [["05", "", 1, ["18fd87fa-9d1e-4bcc-803b-cd21d43baf6f"]], ["06", "", 1, ["0b8b7710-ffda-4c97-ac44-38968ee21c35"]], ["07", "", 1, ["63b9a717-1598-4690-a887-b54b65d73fc8"]], ["08", "", 1, ["3baebf27-6af1-49dd-aebb-df898ed83352"]], ["09", "", 1, ["5b692700-1963-4528-b253-6852a1da985c"]], ["10", "", 1, ["f8f830f2-93b0-49af-999a-422dc449e506"]], ["11", "", 1, ["df267a7c-c0f4-4c40-976d-a2e61abbe6c3"]], ["12", "", 1, ["e4628bac-64d0-4dd2-8aee-6cef7b694777"]], ["13", "", 1, ["884ca7ae-250f-4b88-b8d3-54df172040e2"]], ["14", "", 1, ["d750d999-ebd6-4469-add8-ff5c44eadac2"]]]}, {"s": "15", "name": "15 자원의 분포와 소비 (숏폼)", "sc": [["03", "", 1, ["5e302aeb-6b8b-4cf8-9b11-95a816dd2158"]], ["04", "", 1, ["8e9903e5-0b4e-4d7e-9744-e8ab2b4e4578"]], ["05", "", 1, ["58084d02-0161-4ec9-ba3d-fbc759740d18"]], ["10", "", 1, ["fa0fb6cd-f222-4c3c-a808-5f82a480df24"]], ["07", "", 1, ["80c65109-9478-434b-b2aa-6ee51abf14b4"]], ["08", "", 1, ["19a366d9-c4cd-4fe9-a82e-b095c53dc413"]], ["09", "", 1, ["1aab9578-7a9d-41d2-85f7-04243e5b528c"]]]}, {"s": "16", "name": "16 지속가능한 발전과 미래 사회 (숏폼)", "sc": [["04", "", 1, ["aa460226-aa62-44cd-9f1e-a41dcdf40292"]], ["05", "", 1, ["9e2be770-7235-4dd9-8910-1dd1b883d3d8"]], ["06", "", 1, ["046f641a-63a8-4f2f-b2e8-e957fbb2b89d"]], ["07", "", 1, ["c6e96e7f-420c-406c-9eff-ac471eaf18e8"]], ["08", "", 1, ["45dda6e8-9e54-4d6e-89a1-431a89c3af4f"]], ["09", "", 1, ["c3f95462-7964-4c22-bd23-aa4b03512664"]], ["10", "", 1, ["fd1e3324-727a-46c3-8147-6016a064620d"]], ["11", "", 1, ["a3955625-fe8a-4305-a2f4-8a6ce22b059a"]], ["12", "", 1, ["19626f88-33b9-4d16-9dd5-60d1f5d319e8"]], ["13", "", 1, ["3d7a08d7-cd59-4582-b948-5f14a96e70e2"]]]}],cur='09',sel={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{return JSON.parse(localStorage.getItem('amgiPickV2')||'{}')}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem('amgiPickV2',JSON.stringify(sel))}catch(e){}};
+function defaults(){D.forEach(s=>s.sc.forEach(([k,,v])=>{const key=s.s+'-'+k;if(!(key in sel))sel[key]=v}))}
+function tabs(){$('tabs').innerHTML=D.map(s=>`<button data-t="${esc(s.s)}" aria-pressed="${s.s===cur}">${esc(s.name)}</button>`).join('')}
+function list(){const s=D.find(x=>x.s===cur);$('list').innerHTML=s.sc.map(([k,l,,U])=>{const key=s.s+'-'+k;const ims=U.flatMap(u=>[0,1,2,3].map(i=>'https://cdn.midjourney.com/'+u+'/0_'+i+'_640_N.webp'));return `<section class="sc"><h3>${esc(k)}<small>${ims.length>4?'두 번 그려서 8장':''}</small></h3><div class="g">${ims.map((src,j)=>{const m=j+1;return `<button class="pic${sel[key]===m?' on':''}" data-k="${esc(key)}" data-m="${m}" aria-label="${esc(k)} ${m}번"><img loading="lazy" src="${src}" alt=""><span class="n">${m}</span><span class="ck"></span></button>`}).join('')}</div></section>`}).join('')}
+function render(){tabs();list()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){cur=t.dataset.t;render();scrollTo({top:0});return}
+ if(t.dataset.k){sel[t.dataset.k]=+t.dataset.m;save();t.parentElement.querySelectorAll('.pic').forEach(b=>b.classList.toggle('on',b===t));return}
+});
+document.addEventListener('dblclick',e=>{const t=e.target.closest('.pic');if(!t)return;$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')});
+let lp;document.addEventListener('pointerdown',e=>{const t=e.target.closest('.pic');if(!t)return;lp=setTimeout(()=>{$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')},550)});
+['pointerup','pointercancel','pointermove'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lp)));
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+$('copy').onclick=async()=>{const txt='숏폼 세로 선택: '+D.map(s=>s.s+'번 곡 '+s.sc.map(([k])=>k+'='+sel[s.s+'-'+k]).join(', ')).join(' / ');
+ $('out').value=txt;$('out').style.display='block';
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent='복사됐어요. 대화창에 붙여 넣어 주세요.'}catch(err){$('out').select();$('msg').textContent='아래 글을 길게 눌러 복사해 주세요.'}};
+$('reset').onclick=()=>{sel={};defaults();save();list();$('msg').textContent='처음 선택으로 돌렸어요.'};
+sel=load();defaults();render();
+}
+</script></body></html>
