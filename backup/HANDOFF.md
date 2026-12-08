@@ -4,6 +4,7 @@
 
 - 호칭: 형님이 저(Claude)를 **"암돌"**이라고 부르신다(2026-12-08). "암돌아"는 저를 부르는 말.
 - 화면 오른쪽 아래 표기(2026-12-08 형님 지시, 다음 작업부터): 두 줄. 1줄 "www.amgissam.com 암기쌤", 2줄 "고1 통합사회2 14"처럼 과목·번호. 글씨 24→30px, 오른쪽 정렬. render_w1/w1v2/w1v3.html #tg가 tag "암기쌤 · ..."를 자동으로 두 줄로 바꾼다.
+- 고르기 페이지 기본 규칙(2026-12-08 형님 지시): 그림마다 체크(처음엔 모두 체크 안 됨, 다시 누르면 해제), 장면마다 "다시 만들기" 체크박스 + 어떻게 다시 그릴지 적는 메시지 칸. "선택 결과 복사"에 장면별 선택 번호·다시 만들기·메시지가 모두 담긴다. 예: backup/w1/ts2/vpicker2/index.html
 
 ## 바로 할 일
 1. **티스토리 반영**(형님 로그인 필요): 편집 탭(amgissam.tistory.com/manage/design/skin/edit#/source/html)에서 `backup/w1/tskin/apply_pending.js` 실행 → 결과 카운트 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → alert/confirm 덮어쓰고 '적용' 클릭 → 실제 사이트 확인.

@@ -21,7 +21,7 @@ header p{margin:0;color:var(--sub);font-size:15px}
 .tabs button{font:700 15px "Noto Sans KR";padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#1a1407}
 </style>
-<header><h1>숏폼 세로 장면 고르기 · 09·10·14·15·16</h1><p>장면마다 4장 중 영상에 쓸 1장을 눌러 체크하세요. 금색 체크가 지금 선택이에요(처음엔 1번). 다 고르면 맨 아래 <b>선택 결과 복사</b>를 눌러 대화창에 붙여 주세요.</p></header>
+<header><h1>숏폼 세로 장면 고르기 · 09·10·14·15·16</h1><p>장면마다 영상에 쓸 1장을 눌러 체크하세요(다시 누르면 해제). 처음엔 아무것도 체크되어 있지 않아요. 마음에 드는 그림이 없으면 '다시 만들기'를 체크하고 어떻게 그릴지 적어 주세요. 다 고르면 맨 아래 <b>선택 결과 복사</b>를 눌러 대화창에 붙여 주세요.</p></header>
 <nav class="tabs" id="tabs"></nav>
 <style>
 main{padding:8px max(4vw,14px) 20px;max-width:1500px;margin:0 auto}
@@ -36,6 +36,7 @@ main{padding:8px max(4vw,14px) 20px;max-width:1500px;margin:0 auto}
 .pic.on{border-color:var(--gold)}.pic.on .ck{background:var(--gold);border-color:var(--gold)}.pic.on .ck::after{content:"✓"}
 .pic:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px}.zoom.on{display:grid}.zoom img{max-width:100%;max-height:90vh;border-radius:8px}
+.redo{margin-top:10px;display:grid;gap:8px}.redo label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:40px}.redo input{width:22px;height:22px;accent-color:#d9534f}.redo textarea{width:100%;min-height:64px;font:15px/1.4 "Noto Sans KR";border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
 </style>
 <main id="list"><p>그림을 불러오는 중…</p></main>
 <div class="zoom" id="zoom"><img id="zimg" alt=""></div>
@@ -52,23 +53,25 @@ main{padding:8px max(4vw,14px) 20px;max-width:1500px;margin:0 auto}
 let D=[{"s": "09", "name": "09 금융 자산과 투자", "sc": [["05", "", 1, ["09-05"]], ["06", "", 1, ["09-06"]], ["07", "", 1, ["09-07"]], ["08", "", 1, ["09-08"]], ["09", "", 1, ["09-09"]], ["11", "", 1, ["09-11"]], ["10", "", 1, ["09-10"]]]}, {"s": "10", "name": "10 국제 분업과 무역", "sc": [["05", "", 1, ["10-05", "10-05b"]], ["06", "", 1, ["10-06", "10-06b"]], ["04", "", 1, ["10-04"]], ["07", "", 1, ["10-07", "10-07b"]], ["08", "", 1, ["10-08", "10-08b"]], ["09", "", 1, ["10-09"]], ["10", "", 1, ["10-10"]], ["11", "", 1, ["10-11"]], ["12", "", 1, ["10-12"]]]}, {"s": "14", "name": "14 세계의 인구", "sc": [["05", "", 1, ["14-05"]], ["06", "", 1, ["14-06"]], ["07", "", 1, ["14-07"]], ["08", "", 1, ["14-08"]], ["09", "", 1, ["14-09"]], ["10", "", 1, ["14-10"]], ["11", "", 1, ["14-11"]], ["12", "", 1, ["14-12"]], ["13", "", 1, ["14-13"]], ["14", "", 1, ["14-14"]]]}, {"s": "15", "name": "15 자원의 분포와 소비", "sc": [["03", "", 1, ["15-03"]], ["04", "", 1, ["15-04"]], ["05", "", 1, ["15-05"]], ["10", "", 1, ["15-10"]], ["07", "", 1, ["15-07"]], ["08", "", 1, ["15-08"]], ["09", "", 1, ["15-09"]]]}, {"s": "16", "name": "16 지속가능한 발전과 미래 사회", "sc": [["04", "", 1, ["16-04"]], ["05", "", 1, ["16-05"]], ["06", "", 1, ["16-06"]], ["07", "", 1, ["16-07"]], ["08", "", 1, ["16-08"]], ["09", "", 1, ["16-09"]], ["10", "", 1, ["16-10"]], ["11", "", 1, ["16-11"]], ["12", "", 1, ["16-12"]], ["13", "", 1, ["16-13"]]]}],cur='09',sel={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const load=()=>{try{return JSON.parse(localStorage.getItem('amgiPickV2')||'{}')}catch(e){return {}}};
-const save=()=>{try{localStorage.setItem('amgiPickV2',JSON.stringify(sel))}catch(e){}};
-function defaults(){D.forEach(s=>s.sc.forEach(([k,,v])=>{const key=s.s+'-'+k;if(!(key in sel))sel[key]=v}))}
+const load=()=>{try{return JSON.parse(localStorage.getItem('amgiPickV3')||'{}')}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem('amgiPickV3',JSON.stringify(sel))}catch(e){}};
+function defaults(){}
 function tabs(){$('tabs').innerHTML=D.map(s=>`<button data-t="${esc(s.s)}" aria-pressed="${s.s===cur}">${esc(s.name)}</button>`).join('')}
-function list(){const s=D.find(x=>x.s===cur);$('list').innerHTML=s.sc.map(([k,l,,U])=>{const key=s.s+'-'+k;const ims=U.flatMap(u=>[1,2,3,4].map(i=>'img/'+u+'_'+i+'.jpg'));return `<section class="sc"><h3>${esc(k)}<small>${ims.length>4?'두 번 그려져서 8장 중 고르기':''}</small></h3><div class="g">${ims.map((src,j)=>{const m=j+1;return `<button class="pic${sel[key]===m?' on':''}" data-k="${esc(key)}" data-m="${m}" aria-label="${esc(k)} ${m}번"><img loading="lazy" src="${src}" alt=""><span class="n">${m}</span><span class="ck"></span></button>`}).join('')}</div></section>`}).join('')}
+function list(){const s=D.find(x=>x.s===cur);$('list').innerHTML=s.sc.map(([k,l,,U])=>{const key=s.s+'-'+k;const ims=U.flatMap(u=>[1,2,3,4].map(i=>'img/'+u+'_'+i+'.jpg'));return `<section class="sc"><h3>${esc(k)}<small>${ims.length>4?'두 번 그려져서 8장 중 고르기':''}</small></h3><div class="g">${ims.map((src,j)=>{const m=j+1;return `<button class="pic${sel[key]===m?' on':''}" data-k="${esc(key)}" data-m="${m}" aria-label="${esc(k)} ${m}번"><img loading="lazy" src="${src}" alt=""><span class="n">${m}</span><span class="ck"></span></button>`}).join('')}</div><div class="redo"><label><input type="checkbox" data-r="${esc(key)}"${sel['R:'+key]?' checked':''}> 다시 만들기</label><textarea data-m2="${esc(key)}" placeholder="어떻게 다시 그릴지 적어 주세요 (예: 주인공을 더 작게, 밤 장면으로)"${sel['R:'+key]?'':' hidden'}>${esc(sel['M:'+key]||'')}</textarea></div></section>`}).join('')}
 function render(){tabs();list()}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  if(t.dataset.t){cur=t.dataset.t;render();scrollTo({top:0});return}
- if(t.dataset.k){sel[t.dataset.k]=+t.dataset.m;save();t.parentElement.querySelectorAll('.pic').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.dataset.k){const v=+t.dataset.m;sel[t.dataset.k]=sel[t.dataset.k]===v?0:v;save();t.parentElement.querySelectorAll('.pic').forEach(b=>b.classList.toggle('on',sel[t.dataset.k]===+b.dataset.m));return}
 });
+document.addEventListener('change',e=>{const r=e.target.dataset&&e.target.dataset.r;if(!r)return;sel['R:'+r]=e.target.checked;const ta=e.target.closest('.redo').querySelector('textarea');ta.hidden=!e.target.checked;if(e.target.checked)ta.focus();save()});
+document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.m2;if(!m)return;sel['M:'+m]=e.target.value;save()});
 document.addEventListener('dblclick',e=>{const t=e.target.closest('.pic');if(!t)return;$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')});
 let lp;document.addEventListener('pointerdown',e=>{const t=e.target.closest('.pic');if(!t)return;lp=setTimeout(()=>{$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')},550)});
 ['pointerup','pointercancel','pointermove'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lp)));
 $('zoom').onclick=()=>$('zoom').classList.remove('on');
-$('copy').onclick=async()=>{const txt='숏폼 세로 선택: '+D.map(s=>s.s+'번 곡 '+s.sc.map(([k])=>k+'='+sel[s.s+'-'+k]).join(', ')).join(' / ');
+$('copy').onclick=async()=>{const L=[];let miss=0;D.forEach(s=>s.sc.forEach(([k])=>{const key=s.s+'-'+k;const p=sel[key]||0,r=sel['R:'+key];if(!p&&!r)miss++;L.push(key+' = '+(p?p+'번':'-')+(r?' | 다시 만들기: '+(sel['M:'+key]||'(설명 없음)'):''))}));const txt='숏폼 세로 선택\n'+L.join('\n');
  $('out').value=txt;$('out').style.display='block';
- try{await navigator.clipboard.writeText(txt);$('msg').textContent='복사됐어요. 대화창에 붙여 넣어 주세요.'}catch(err){$('out').select();$('msg').textContent='아래 글을 길게 눌러 복사해 주세요.'}};
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent=(miss?'아직 안 고른 장면 '+miss+'개. ':'')+'복사됐어요. 대화창에 붙여 넣어 주세요.'}catch(err){$('out').select();$('msg').textContent='아래 글을 길게 눌러 복사해 주세요.'}};
 $('reset').onclick=()=>{sel={};defaults();save();list();$('msg').textContent='처음 선택으로 돌렸어요.'};
 sel=load();defaults();render();
 }
