@@ -9,7 +9,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;fo
 #ly .box{display:inline-block;max-width:1700px;font-size:58px;font-weight:700;background:#FFFDF5;color:#2B2B2B;border:7px solid #2B2B2B;border-radius:50px;box-shadow:0 10px 0 #2B2B2B;padding:6px 46px 10px;line-height:1.3}
 #ly b{color:#FF6B2C;font-weight:900}
 #ly i{font-style:normal;display:inline-block}
-#tg{position:absolute;bottom:20px;right:36px;font-size:24px;font-weight:700;color:#F7F1E3;opacity:.9;z-index:5;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#tg{position:absolute;bottom:20px;right:36px;font-size:30px;line-height:1.25;text-align:right;font-weight:700;color:#F7F1E3;opacity:.9;z-index:5;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 #bar{position:absolute;left:0;bottom:0;height:9px;background:#FFD84D;z-index:6}
 .note{position:absolute;top:56px;right:56px;max-width:640px;background:#FFFDF5;border:7px solid #2B2B2B;box-shadow:0 10px 0 #2B2B2B;border-radius:30px;padding:20px 34px;font-size:40px;font-weight:700;color:#2B2B2B;line-height:1.6;rotate:2deg;transform-origin:center;opacity:0;z-index:4}
 .note .nt{font-weight:900;color:#1F6E5A;border-bottom:5px dashed #FF6B2C;margin-bottom:8px}
@@ -66,7 +66,7 @@ const back=x=>{const c1=1.70158*1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.
 function hl(t){return t.replace(/(\d[\d·.]*(?:년대|년|월|일|호|차|도선|만인|억|저|국|대|개년)?|[A-Z]{2,}[ A-Z]*)/g,'<b>$1</b>')}
 function chars(html){let n=0;const t=document.createElement('div');t.innerHTML=html;const walk=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const i=document.createElement('i');i.textContent=ch===' '?' ':ch;i.dataset.n=n++;f.appendChild(i)});c.replaceWith(f)}else walk(c)})};walk(t);return t.innerHTML}
 document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc" id="s'+i+'"><div class="bgb" style="background-image:url('+s.img+')"></div><img src="'+s.img+'">'+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+'</div>').join('')+
- '<div id="yr"></div><div id="ly"><span class="box" style="display:none"></span></div><div id="tg">'+C.tag+'</div><div id="bar"></div><div id="intro"><div class="k">'+C.kicker+'</div><div class="t">'+C.title+'</div></div>';
+ '<div id="yr"></div><div id="ly"><span class="box" style="display:none"></span></div><div id="tg">'+(t=>{const m=t.match(/^암기쌤\s*·\s*(.*)$/);return m?'<div>amgissam.com 암기쌤</div><div>'+m[1]+'</div>':t})(C.tag)+'</div><div id="bar"></div><div id="intro"><div class="k">'+C.kicker+'</div><div class="t">'+C.title+'</div></div>';
 C.lines.forEach(l=>l.h=chars(hl(l.text)));
 let lastL=-2,lastS=-1;const F=0.8;
 function wrapW(root){const els=[root,...root.querySelectorAll('b,span:not(.w)')];els.forEach(par=>{let run=[];const flush=()=>{if(run.length>1){const w=document.createElement('span');w.className='w';w.style.whiteSpace='nowrap';run[0].before(w);run.forEach(x=>w.appendChild(x))}run=[]};[...par.childNodes].forEach(c=>{if(c.nodeName==='I'&&c.textContent.trim())run.push(c);else flush()});flush()})}
