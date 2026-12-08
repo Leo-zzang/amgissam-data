@@ -3,7 +3,7 @@
 새 대화에서는 이 저장소를 받아(`git clone https://github.com/Leo-zzang/amgissam-data`) `backup/w1/`을 작업 폴더로 복원해서 쓴다. 규칙은 '암기쌤' 스킬(amgissam-roadmap, amgissam-history-song-video)을 따른다.
 
 - 호칭: 형님이 저(Claude)를 **"암돌"**이라고 부르신다(2026-12-08). "암돌아"는 저를 부르는 말.
-- 화면 오른쪽 아래 표기(2026-12-08 형님 지시, 다음 작업부터): 두 줄. 1줄 "amgissam.com 암기쌤", 2줄 "고1 통합사회2 14"처럼 과목·번호. 글씨 24→30px, 오른쪽 정렬. render_w1/w1v2/w1v3.html #tg가 tag "암기쌤 · ..."를 자동으로 두 줄로 바꾼다.
+- 화면 오른쪽 아래 표기(2026-12-08 형님 지시, 다음 작업부터): 두 줄. 1줄 "www.amgissam.com 암기쌤", 2줄 "고1 통합사회2 14"처럼 과목·번호. 글씨 24→30px, 오른쪽 정렬. render_w1/w1v2/w1v3.html #tg가 tag "암기쌤 · ..."를 자동으로 두 줄로 바꾼다.
 
 ## 바로 할 일
 1. **티스토리 반영**(형님 로그인 필요): 편집 탭(amgissam.tistory.com/manage/design/skin/edit#/source/html)에서 `backup/w1/tskin/apply_pending.js` 실행 → 결과 카운트 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → alert/confirm 덮어쓰고 '적용' 클릭 → 실제 사이트 확인.
