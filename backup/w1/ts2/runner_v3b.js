@@ -7,7 +7,7 @@ const L=m=>{const a=JSON.parse(localStorage[P+'log']);a.push(new Date().toTimeSt
 const uu=()=>[...document.querySelectorAll('img')].map(i=>(i.src.match(/cdn\.midjourney\.com\/([0-9a-f-]{36})\//)||[])[1]).filter(Boolean);
 window.__seenV=window.__seenV||new Set(uu());
 const warn=()=>/banned|금지된|차단|위반|warning|경고|community guidelines|가이드라인|captcha|verify you are human/i.test(document.body.innerText);
-const busy=()=>/\b\d{1,3}%/.test((document.querySelector('main')||document.body).innerText.slice(0,4000));
+const busy=()=>/\b\d{1,3}%|시작 중|대기 중/.test((document.querySelector('main')||document.body).innerText.slice(0,4000));
 function submit(p){const t=document.querySelector('#desktop_input_bar');t.focus();
  Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(t,p);
  t.dispatchEvent(new Event('input',{bubbles:true}));
