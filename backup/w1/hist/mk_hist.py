@@ -88,7 +88,7 @@ for u in UNITS:
         D.append(q)
     # SDX qs (빈칸·오늘의 문제용): 예상기출 앞 5개
     for q in [q for q in Q if q['t'] == 'e'][:5]:
-        SQ.append([key, re.sub(r'<[^>]+>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
+        SQ.append([key, re.sub(r'</?[a-zA-Z][^>]*>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
 dist = collections.Counter((q['t'], q['a']) for q in D if q.get('o'))
 print('총', len(D), '오류', bad); print('정답 분포', sorted(dist.items()))
 js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D': D}, ensure_ascii=False) + ';'
