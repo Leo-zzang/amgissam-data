@@ -41,12 +41,14 @@ for r in range(ROWS):
         d+= (f'A{rad},{rad} 0 0 1 {R:.0f},{ny} ' if r%2==0 else f'A{rad},{rad} 0 0 0 {L:.0f},{ny} ')
 d+=f'L{(R+30) if (ROWS-1)%2==0 else L-30},{TOP+(ROWS-1)*RH+RY}'
 nodes=[]; prev=None
+from scenes import SC
 for i,(e,y,ic,t) in enumerate(EV):
+    ic=SC[i]
     x,yy=pts[i]; nm,c,bg=ERA[e]; s=lv(t+' '+y)
     st=f'<span class="st s{s}">{"★"*s}</span>' if s else ''
     chip=f'<div class="chip" style="background:{c}">{nm}</div>' if e!=prev else ''
     prev=e
-    nodes.append(f'<div class="nd{" hot" if s==3 else ""}" style="left:{x-step/2:.1f}px;top:{yy-30:.1f}px;width:{step:.1f}px">{chip}<div class="yr" style="color:{c}">{y}</div><div class="bb" style="border-color:{c};background:{bg}">{ic}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
+    nodes.append(f'<div class="nd{" hot" if s==3 else ""}" style="left:{x-step/2:.1f}px;top:{yy-35:.1f}px;width:{step:.1f}px">{chip}<div class="yr" style="color:{c}">{y}</div><div class="bb" style="border-color:{c};background:{bg}">{ic}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
 deco=''.join(f'<div class="dc" style="left:{x}px;top:{y}px;font-size:{f}px;opacity:{o}">{e}</div>' for x,y,f,o,e in [(14,120,18,.55,'☁️'),(752,232,16,.5,'✨'),(12,560,16,.5,'🌸'),(756,450,18,.5,'☁️'),(10,880,16,.5,'✨'),(758,760,16,.5,'🌸'),(760,980,18,.5,'☁️')])
 html=f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>
 @font-face{{font-family:Jua;src:url(file:///tmp/font/Jua-Regular.ttf)}}
@@ -60,13 +62,13 @@ h1{{font-family:Jua;font-size:25px;margin:0;color:#3b3355}} h1 small{{font-size:
 svg.road{{position:absolute;left:0;top:0}}
 .nd{{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}}
 .yr{{font-family:Jua;font-size:11px;height:13px;line-height:13px;margin-bottom:1px;background:#fffdf7;padding:0 4px;border-radius:6px}}
-.bb{{width:34px;height:34px;border-radius:50%;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:1.5px 2px 0 rgba(0,0,0,.12)}}
+.bb{{width:46px;height:46px;border-radius:50%;border:2.5px solid;overflow:hidden;padding:0;box-shadow:1.5px 2px 0 rgba(0,0,0,.12)}}
 .hot .bb{{box-shadow:0 0 0 3px #ffe37a,1.5px 2px 0 rgba(0,0,0,.12)}}
 .tx{{font-size:9.6px;line-height:1.28;margin-top:2px;padding:0 3px;word-break:keep-all}}
 .hot .tx{{font-weight:700}}.hot .hl{{background:linear-gradient(transparent 58%,#ffe37a 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .st{{font-size:8.5px;margin-left:2px;white-space:nowrap}}.s3{{color:#e0453a}}.s2{{color:#f08a24}}.s1{{color:#c9a227}}
 .chip{{position:absolute;top:-17px;left:4px;color:#fff;font-family:Jua;font-size:10px;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:1px 1px 0 rgba(0,0,0,.15)}}
-.dc{{position:absolute}}
+.dc{{position:absolute}}.bb svg{{width:100%;height:100%;display:block}}
 .flag{{position:absolute;font-family:Jua;font-size:12px;color:#fff;padding:2px 8px;border-radius:10px}}
 footer{{position:absolute;bottom:10px;left:28px;right:28px;font-size:9.5px;color:#998;display:flex;justify-content:space-between}}
 </style><body><div class="page">
