@@ -1,12 +1,20 @@
 """역사 단원 데이터(hist/W??.py) → TQD 파일 + SDX notes/qs + LYX + 확인 리포트
 사용: python3 mk_hist.py W W09 W10 ...  (첫 인자 = 과목 키)"""
-import sys, json, re, zlib, importlib.util, collections
+import os, sys, json, re, zlib, importlib.util, collections
 sys.path.insert(0, '/home/claude/w1/tq')
 from sfix import arrange
 CIR = '①②③④⑤'
 KEY = sys.argv[1]; UNITS = sys.argv[2:]
 def load(u):
-    spec = importlib.util.spec_from_file_location(u, f'/home/claude/w1/hist/{u}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+    spec = importlib.util.spec_from_file_location(u, f'/home/claude/w1/hist/{u}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    xf = f'/home/claude/w1/hist/exp/{u}.py'
+    if os.path.exists(xf):  # 자세한 해설 덮어쓰기: EXP = {번호: (문제 앞부분, ex 목록, wr 사전)}
+        sp = importlib.util.spec_from_file_location(u + 'x', xf); x = importlib.util.module_from_spec(sp); sp.loader.exec_module(x)
+        for i, (pre, ex, wr) in x.EXP.items():
+            q = m.Q[i]; assert q['q'].startswith(pre), (u, i, pre, q['q'][:30])
+            q['ex'] = ex
+            if wr: assert set(wr) == set(q.get('wr', {})), (u, i, 'wr 번호 불일치'); q['wr'] = wr
+    return m
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i, s in enumerate(l))
 def sort_fix(ex):
     L = ex.split('\n'); out = []; buf = []
