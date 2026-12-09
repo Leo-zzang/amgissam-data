@@ -42,6 +42,7 @@
 
 ## 업로드 파일 넣기 (2026-12-09 확인)
 - 컴퓨터 사용은 크롬이 '보기만'이라 파일 선택 창을 못 누름. 대신 Claude in Chrome만으로: 업로드 탭에 message 리스너 → window.open(jsdelivr로 저장소 upload/ 파일) → 새 탭 fetch→blob→opener.postMessage → 업로드 탭 input[type=file]에 DataTransfer+change. 인스타는 자르기 '원본' 선택, 캡션은 줄마다 insertText + shift-Enter keydown + insertParagraph.
+- 틱톡 스튜디오(2026-12-09): COOP 때문에 opener 끊김 → 도우미 탭에서 window.open('https://www.tiktok.com/robots.txt')로 중계 탭을 열고, 중계 탭 message → BroadcastChannel('amgi') → 업로드 탭. 캡션은 편집기 전체 선택 + ClipboardEvent paste(text/plain). execCommand·Enter 키는 편집기 멈춤.
 
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
