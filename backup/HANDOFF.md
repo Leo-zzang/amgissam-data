@@ -23,3 +23,9 @@
   - 핑크·빨강·초록은 주인공 색이라 악역에 쓰지 않는다.
   - 경고 방지: 무기·폭력·담배·문신·gang/mafia/bully/chain 단어 금지, 손은 주머니·팔짱('empty hands'). 그래도 MJ가 칼을 넣는 경우가 있어 결과에서 걸러 낸다.
 - 프롬프트·결과: 프로젝트 파일 real_duo/ (villain3_armor_prompts.json 등).
+- **악역 확정 (2026-12-09 형님 선택)**: 원본 그림
+  - 일진 대장 K1-1: https://cdn.midjourney.com/463a8b87-d01a-4566-ac45-8cb589d94948/0_0.png
+  - 일진 언니 K2-1: https://cdn.midjourney.com/042c3391-81fd-4eef-b6cd-b1042297e5d2/0_0.png
+  - 덩치 행동대장 K3-3: https://cdn.midjourney.com/ae8d56d3-7ba8-4cf7-933e-5858730a1f47/0_2.png
+  - 동네 보스 K4-2: https://cdn.midjourney.com/2b0201c3-dd56-4aa2-840d-d33c50d305b3/0_1.png
+  - 이후 악역이 나오는 그림은 각자 위 그림을 --oref로 넣어 얼굴을 고정한다. 미리보기: 프로젝트 파일 real_duo/final/
