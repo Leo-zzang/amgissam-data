@@ -33,7 +33,7 @@ for u in UNITS:
     _HN = {_nz(k): v for k, v in HOT.items()}
     def lvl(t):
         t = _nz(re.sub(r'<[^>]+>', '', t)); c = max([v for k, v in _HN.items() if k in t] or [0])
-        return 3 if c >= 8 else 2 if c >= 4 else 1 if c >= 1 else 0
+        return 5 if c >= 9 else 4 if c >= 7 else 3 if c >= 5 else 2 if c >= 3 else 1 if c >= 1 else 0
     m.NOTE = [(('★' * lvl(l) + ' ') if (not l.startswith(('▶', '★', '[헷갈림]')) and lvl(l)) else '') + l for l in m.NOTE]
     for q in m.Q:
         o0 = q['o'][0] if q.get('o') and not (q.get('wr') and 1 in q['wr']) else ' '.join(q.get('o', []))

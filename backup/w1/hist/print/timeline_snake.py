@@ -2,7 +2,7 @@ import json,re
 H=json.load(open('/home/user/amgissam-data/backup/w1/hist/hot.json'))['kw']; nz=lambda t: re.sub(r'[\s·ㆍ]','',t)
 HN={nz(k):v for k,v in H.items()}
 def lv(t):
-    c=max([v for k,v in HN.items() if k in nz(t)] or [0]); return 3 if c>=8 else 2 if c>=4 else 1 if c>=1 else 0
+    c=max([v for k,v in HN.items() if k in nz(t)] or [0]); return 5 if c>=9 else 4 if c>=7 else 3 if c>=5 else 2 if c>=3 else 1 if c>=1 else 0
 ERA={'p':('선사·고조선','#e08a3c','#fde2c8'),'s':('삼국','#3d7fc4','#d9ecff'),'n':('남북국','#7b56c2','#e6dcf7'),'g':('고려','#3c9a56','#d8f0dc'),
      'j':('조선 전기','#c99a06','#fff3bf'),'h':('조선 후기','#d0506e','#ffe0e6'),'k':('개항','#2a9d8f','#d6f3f1')}
 EV=[('p','70만 년 전','🪨','구석기 뗀석기·이동 생활'),('p','BC 8000','🏺','신석기 빗살무늬 토기·농경'),('p','BC 2000','⛰️','청동기 고인돌·계급 등장'),
@@ -48,7 +48,7 @@ for i,(e,y,ic,t) in enumerate(EV):
     st=f'<span class="st s{s}">{"★"*s}</span>' if s else ''
     chip=f'<div class="chip" style="background:{c}">{nm}</div>' if e!=prev else ''
     prev=e
-    nodes.append(f'<div class="nd{" hot" if s==3 else ""}" style="left:{x-step/2:.1f}px;top:{yy-35:.1f}px;width:{step:.1f}px">{chip}<div class="yr" style="color:{c}">{y}</div><div class="bb" style="border-color:{c};background:{bg}">{ic}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
+    nodes.append(f'<div class="nd{" hot" if s>=4 else ""}" style="left:{x-step/2:.1f}px;top:{yy-35:.1f}px;width:{step:.1f}px">{chip}<div class="yr" style="color:{c}">{y}</div><div class="bb" style="border-color:{c};background:{bg}">{ic}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
 deco=''.join(f'<div class="dc" style="left:{x}px;top:{y}px;font-size:{f}px;opacity:{o}">{e}</div>' for x,y,f,o,e in [(14,120,18,.55,'☁️'),(752,232,16,.5,'✨'),(12,560,16,.5,'🌸'),(756,450,18,.5,'☁️'),(10,880,16,.5,'✨'),(758,760,16,.5,'🌸'),(760,980,18,.5,'☁️')])
 html=f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>
 @font-face{{font-family:Jua;src:url(file:///tmp/font/Jua-Regular.ttf)}}
@@ -57,8 +57,8 @@ html=f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>
 body{{margin:0;font-family:Gowun,sans-serif;color:#333}}
 .page{{width:{W}px;height:{HH}px;position:relative;overflow:hidden;background:#fffdf7;background-image:radial-gradient(#f3e9d2 1px,transparent 1px);background-size:18px 18px}}
 header{{position:absolute;left:28px;right:28px;top:16px;display:flex;justify-content:space-between;align-items:center}}
-h1{{font-family:Jua;font-size:25px;margin:0;color:#3b3355}} h1 small{{font-size:13px;color:#8a7f9e;margin-left:6px}}
-.legend{{font-size:10px;background:#fff;border:1.5px dashed #e0b84a;border-radius:10px;padding:5px 10px;line-height:1.5}}
+h1{{font-family:Jua;font-size:22px;margin:0;color:#3b3355;white-space:nowrap}} h1 small{{font-size:12px;color:#8a7f9e;margin-left:6px}}
+.legend{{font-size:9.5px;white-space:nowrap;background:#fff;border:1.5px dashed #e0b84a;border-radius:10px;padding:5px 10px;line-height:1.5}}
 svg.road{{position:absolute;left:0;top:0}}
 .nd{{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}}
 .yr{{font-family:Jua;font-size:11px;height:13px;line-height:13px;margin-bottom:1px;background:#fffdf7;padding:0 4px;border-radius:6px}}
@@ -66,14 +66,14 @@ svg.road{{position:absolute;left:0;top:0}}
 .hot .bb{{box-shadow:0 0 0 3px #ffe37a,1.5px 2px 0 rgba(0,0,0,.12)}}
 .tx{{font-size:9.6px;line-height:1.28;margin-top:2px;padding:0 3px;word-break:keep-all}}
 .hot .tx{{font-weight:700}}.hot .hl{{background:linear-gradient(transparent 58%,#ffe37a 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}}
-.st{{font-size:8.5px;margin-left:2px;white-space:nowrap}}.s3{{color:#e0453a}}.s2{{color:#f08a24}}.s1{{color:#c9a227}}
+.st{{font-size:8.5px;margin-left:2px;white-space:nowrap}}.st{{color:#F5A623;text-shadow:0 1px 0 #b36b00}}
 .chip{{position:absolute;top:-17px;left:4px;color:#fff;font-family:Jua;font-size:10px;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:1px 1px 0 rgba(0,0,0,.15)}}
 .dc{{position:absolute}}.bb svg{{width:100%;height:100%;display:block}}
 .flag{{position:absolute;font-family:Jua;font-size:12px;color:#fff;padding:2px 8px;border-radius:10px}}
 footer{{position:absolute;bottom:10px;left:28px;right:28px;font-size:9.5px;color:#998;display:flex;justify-content:space-between}}
 </style><body><div class="page">
 <header><h1>🐾 한국사1 1회고사 연대표 산책길<small>선사 ~ 갑신정변</small></h1>
-<div class="legend"><b>빈출</b>(학교 기출 13개교) <span class="st s3">★★★</span> 8곳↑ · <span class="st s2">★★</span> 4~7곳 · <span class="st s1">★</span> 1~3곳<br>노란 테두리·형광펜 = 꼭 외우기 · 길을 따라 → ← 지그재그로!</div></header>
+<div class="legend"><b>별 = 기출 학교 수</b>(13개교 중) <span class="st">★★★★★</span>9↑ <span class="st">★★★★</span>7~8 <span class="st">★★★</span>5~6 <span class="st">★★</span>3~4 <span class="st">★</span>1~2<br>노란 테두리·형광펜 = 꼭 외우기 · 길 따라 → ← 지그재그!</div></header>
 <svg class="road" width="{W}" height="{HH}"><path d="{d}" fill="none" stroke="#e9dcc0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/></svg>
 <div class="flag" style="left:20px;top:{TOP+RY-34}px;background:#e08a3c">출발!</div>
 <div class="flag" style="left:{R+6}px;top:{TOP+(ROWS-1)*RH+RY-34}px;background:#2a9d8f">도착! 🎉</div>

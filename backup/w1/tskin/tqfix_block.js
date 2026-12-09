@@ -34,7 +34,7 @@ function res(c){const no=c.querySelector('.op button.no'),ok=c.querySelector('.o
 function fix(){const P=document.getElementById('ptq');if(!P)return;
  const u=P.querySelector('.t3u');if(u&&!P.querySelector('.t3ut')){const h=document.createElement('div');h.className='t3ut';h.textContent='📚 공부할 단원을 골라요';u.before(h)}
  P.querySelectorAll('.qt').forEach(q=>{if(q.dataset.sf)return;q.dataset.sf=1;const m=q.textContent.match(/^\s*(★+)\s*/);if(!m)return;
-  q.innerHTML=q.innerHTML.replace(/^\s*★+\s*/,'');const s=document.createElement('span');s.className='qstar';const n=m[1].length;s.innerHTML=m[1]+'<small>'+(n>=3?'자주 나와요':n==2?'잘 나와요':'나와요')+'</small>';
+  q.innerHTML=q.innerHTML.replace(/^\s*★+\s*/,'');const s=document.createElement('span');s.className='qstar';const n=m[1].length;s.textContent=m[1];
   q.parentNode.before(s)});
  P.querySelectorAll('.qc').forEach(res)}
 const ob=new MutationObserver(fix);const go=()=>{const P=document.getElementById('ptq');if(P){ob.observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()}else setTimeout(go,500)};go();
