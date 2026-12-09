@@ -40,6 +40,9 @@
 2. aistudio.google.com → Get API key → 결제 켜기 → 키를 작업 환경 변수 GEMINI_API_KEY로 등록 → 숏츠 세로 그림 3장 시험(Gemini 이미지, 가로 그림 넣고 위아래 확장 9:16) → 비교본 → 43장(ts2/vert_q0916.json).
 3. 18 나머지·19: 12/23 Fast 충전 후 묶음 입력(Standard는 한 줄 10장) 또는 Gemini. MJ 자동 입력 금지.
 
+## 업로드 파일 넣기 (2026-12-09 확인)
+- 컴퓨터 사용은 크롬이 '보기만'이라 파일 선택 창을 못 누름. 대신 Claude in Chrome만으로: 업로드 탭에 message 리스너 → window.open(jsdelivr로 저장소 upload/ 파일) → 새 탭 fetch→blob→opener.postMessage → 업로드 탭 input[type=file]에 DataTransfer+change. 인스타는 자르기 '원본' 선택, 캡션은 줄마다 insertText + shift-Enter keydown + insertParagraph.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
