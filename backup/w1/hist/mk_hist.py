@@ -20,6 +20,19 @@ D = []; UN = []; NOTES = []; LYX = {}; SQ = []
 bad = []
 for u in UNITS:
     m = load(u); key, lab, title, flow = m.U
+    HOT = json.load(open('/home/claude/w1/hist/hot.json'))['kw'] if __import__('os').path.exists('/home/claude/w1/hist/hot.json') else {}
+    _nz = lambda t: re.sub(r'[\s·ㆍ]', '', t)
+    _HN = {_nz(k): v for k, v in HOT.items()}
+    def lvl(t):
+        t = _nz(re.sub(r'<[^>]+>', '', t)); c = max([v for k, v in _HN.items() if k in t] or [0])
+        return 3 if c >= 8 else 2 if c >= 4 else 1 if c >= 1 else 0
+    m.NOTE = [(('★' * lvl(l) + ' ') if (not l.startswith(('▶', '★', '[헷갈림]')) and lvl(l)) else '') + l for l in m.NOTE]
+    for q in m.Q:
+        o0 = q['o'][0] if q.get('o') and not (q.get('wr') and 1 in q['wr']) else ' '.join(q.get('o', []))
+        txt = q['q'] + ' ' + re.sub(r'<svg.*?</svg>', '', q.get('box') or '') + ' ' + o0 + ' ' + ' '.join(q.get('ex', []) or q.get('ans', []))
+        q['_hot'] = lvl(txt)
+        if q['_hot'] and not q['q'].startswith('★'): q['q'] = '★' * q['_hot'] + ' ' + q['q']
+    m.Q = sorted(m.Q, key=lambda q: ('beh'.index(q['t']), -q['_hot']))
     UN.append((key, f'{key[1:]} {title}'))
     clean = [re.sub(r'\{\{(.*?)\}\}', r'\1', l) for l in m.NOTE]
     NOTES.append([key, title, flow, [l for l in clean], m.MEMO])
