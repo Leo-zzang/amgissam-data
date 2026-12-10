@@ -58,3 +58,6 @@
 - 추천안으로 진행(형님 답 없을 때 기본): 13곡, 주인공은 먼 배경에 아주 작게(--ow 3), 지도·제도 도식은 MJ 대신 SVG(kmap.py)로 직접.
 - 가사: lyrics_hs1_01_04.md, lyrics_hs1_05_08.md, lyrics_hs1_09_13.md (요점정리 A01~A09와 같은 용어).
 - MJ 프롬프트: mj_hs1_a.py·mj_hs1_b.py → build_mj_hs1.py → mj_hs1.json (221장, 금지어 검사 0건; warm·firewood·burner처럼 단어 속 war/fire/burn도 걸리니 주의).
+- Suno 13곡 생성 완료(2026-12-10 17:2x, v6, 곡마다 2개). ID·길이(초): 01 46cbb15f 180 / 5d0423d3 173 · 02 2f7f0fb8 186 / b6865e55 195 · 03 1ff701a7 179 / ba49abce 174 · 04 53d7bed2 152 / 8c3e1e35 172 · 05 2d576cee 177 / c9156a6d 162 · 06 099411e7 181 / 21126a8d 160 · 07 ca34433a 180 / f4a7a84c 168 · 08 1d7badfe 170 / ac1fc849 194 · 09 2bf85ff1 150 / af43eb5b 182 · 10 57ed6320 159 / 9553a66d 160 · 11 20c7928c 186 / 5b6daa89 184 · 12 6be5ba4c 192 / e9d83cac 210 · 13 11cf60d1 202 / fdfeae60 199. 모두 3:30 미만 → 형님 좋아요 후 짧으면 Extend 제안.
+- Suno 입력 방법: 가사 칸은 contenteditable(.lyrics-editor-content). 가사 칸 휴지통으로 비우고 → ClipboardEvent paste로 넣기, 스타일·제목은 value setter. suno_hs1.json을 raw.githubusercontent에서 fetch. UI가 영어로 바뀌면 제목 placeholder가 'Song Title (Optional)'.
+- MJ 1일차: 01~03곡 60장(q_hs1_d1.json) 러너(runner_hs1.js, localStorage amgi_hs1_*) 17:27 시작, 150초 간격 한 장씩, 경고 시 자동 정지. 04~13은 다음 날부터 하루 3곡.
