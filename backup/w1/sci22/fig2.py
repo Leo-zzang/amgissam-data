@@ -308,8 +308,9 @@ def star_photos(spec=(('(가)', 'A', 0.4), ('(나)', 'B', 0.1))):
             b += C(ox + x, 20 + y, 1.6, '#fff', '#fff', 0.5)
         sh = 60 * d
         b += C(ox + 80 - sh / 2, 75, 4, '#ffd34d', '#ffd34d', 1) + C(ox + 80 + sh / 2, 75, 4, 'none', '#ffd34d', 1.2) + T(ox + 80, 100, s, 12, '#fff')
-    b += T(180, 146, '● 1월 위치  ○ 7월 위치', 10, GRY)
-    return svg(370, 155, b, 360)
+    W = 20 + 180 * len(spec)
+    b += T(W / 2, 146, '● 1월 위치  ○ 7월 위치', 10, GRY)
+    return svg(W, 155, b, min(W, 520))
 
 
 def photo_abc():
@@ -440,3 +441,70 @@ def mag_line(pts):
         b += C(x, 44, 6, GOLD, '#c99100', 1) + T(x, 26, l, 11)
     b += T(380, 96, '겉보기 등급', 10, GRY, 'end')
     return svg(400, 104, b, 380)
+
+
+def tubes2(items, bath=None, gap=95, colors=None):
+    n = len(items); W = gap * n + 20
+    b = ''
+    if bath:
+        b += R(10, 70, W - 20, 70, '#e3f1fb', BLU, 1.2, 6) + T(W - 16, 80, bath, 11, BLU, 'end')
+    for i, (lab, txt) in enumerate(items):
+        x = 10 + gap / 2 + i * gap
+        col = colors[i] if colors else '#f6f0c8'
+        b += P(f'M{x-12},20 L{x-12},110 A12,12 0 0 0 {x+12},110 L{x+12},20', INK, 2, '#ffffff') + P(f'M{x-12},70 L{x-12},110 A12,12 0 0 0 {x+12},110 L{x+12},70 Z', 'none', 0, col)
+        b += T(x, 10, lab, 13)
+        for k, t in enumerate(txt.split('/')):
+            b += T(x, 146 + k * 15, t, 10.5)
+    mx = max(len(t.split('/')) for _, t in items)
+    return svg(W, 152 + 15 * mx, b, min(W, 420))
+
+
+def split_test():
+    b = P('M40,20 L40,110 A12,12 0 0 0 64,110 L64,20', INK, 2, '#fff') + P('M40,70 L40,110 A12,12 0 0 0 64,110 L64,70 Z', 'none', 0, '#f6f0c8')
+    b += T(52, 146, '녹말 용액 + 침', 10.5) + T(52, 161, '(35 ℃, 10분)', 10)
+    b += L(80, 70, 150, 40, INK, 1.6, 'k') + L(80, 90, 150, 120, INK, 1.6, 'k')
+    for y, t in ((10, '아이오딘 용액'), (90, '베네딕트 용액 + 가열')):
+        b += P(f'M170,{y+10} L170,{y+50} A10,10 0 0 0 190,{y+50} L190,{y+10}', INK, 1.8, '#fff') + T(200, y + 40, '← ' + t, 10.5, INK, 'start') + T(180, y + 2, '(가)' if y == 10 else '(나)', 11)
+    return svg(330, 170, b, 320)
+
+
+def thumb():
+    b = R(10, 10, 300, 24, '#eef1f6', GRY, 1, 4) + T(160, 22, '먼 배경', 11, GRY)
+    b += C(140, 190, 7, '#fff', INK, 1.4) + C(180, 190, 7, '#fff', INK, 1.4) + T(160, 210, '왼눈 · 오른눈', 10)
+    b += R(154, 60, 12, 22, '#e7c2a0', INK, 1.2, 5) + T(176, 72, '(가) 팔을 뻗었을 때', 10.5, INK, 'start')
+    b += R(154, 130, 12, 22, '#e7c2a0', INK, 1.2, 5) + T(176, 142, '(나) 눈 가까이', 10.5, INK, 'start')
+    return svg(320, 218, b, 300)
+
+
+def model_exp():
+    b = R(20, 10, 300, 22, '#fff', INK, 1.2, 2)
+    for k in range(16):
+        b += L(30 + k * 18, 32, 30 + k * 18, 24, INK, 1)
+    b += T(170, 44, '배경(눈금자)', 10, GRY) + R(164, 90, 12, 34, '#f3c66b', INK, 1.2, 2) + T(186, 108, '물체(연필)', 10.5, INK, 'start')
+    b += C(110, 190, 6, INK, INK, 1) + C(230, 190, 6, INK, INK, 1) + T(110, 208, '관측 지점 1', 10) + T(230, 208, '관측 지점 2', 10)
+    b += L(110, 190, 170, 100, GRY, 1, '', '4 3') + L(230, 190, 170, 100, GRY, 1, '', '4 3')
+    return svg(340, 216, b, 320)
+
+
+def orbits(name='화성', k=1.5):
+    b = C(180, 170, 9, '#ffd34d', '#e0a800', 1.4) + f"<ellipse cx='180' cy='170' rx='60' ry='16' fill='none' stroke='{GRY}'/>" + f"<ellipse cx='180' cy='170' rx='{60*k if k<3 else 150}' ry='{16*k if k<3 else 30}' fill='none' stroke='{GRY}' stroke-dasharray='4 3'/>"
+    b += C(120, 170, 5, '#5aa0e0', INK, 1) + T(120, 156, '지구', 10) + C(180 + (60 * k if k < 3 else 150), 170, 6, '#e0905a', INK, 1) + T(180 + (60 * k if k < 3 else 150), 154, name, 10)
+    b += f"<polygon points='180,20 176,28 168,28 174,34 172,42 180,37 188,42 186,34 192,28 184,28' fill='{GOLD}'/>" + T(200, 30, '별', 11, INK, 'start')
+    return svg(360, 210, b, 330)
+
+
+def dist_move(d1, d2, l1, l2, unit='pc'):
+    mx = max(d1, d2); sx = lambda d: 50 + 300 * d / mx
+    b = C(30, 60, 8, '#5aa0e0', INK, 1.2) + T(30, 82, '지구', 10)
+    b += L(38, 60, 360, 60, GRY, 1, '', '4 3')
+    b += C(sx(d1), 60, 6, GOLD, '#c99100', 1) + T(sx(d1), 40, l1, 10.5)
+    b += C(sx(d2), 60, 6, 'none', '#c99100', 1.6) + T(sx(d2), 86, l2, 10.5)
+    b += P(f'M{sx(d1)},{50} Q{(sx(d1)+sx(d2))/2},{20} {sx(d2)},{50}', RED, 1.4, 'none', 'r')
+    return svg(380, 100, b, 370)
+
+
+def two_dist(d1, d2, l1, l2):
+    mx = max(d1, d2); sx = lambda d: 50 + 300 * d / mx
+    b = C(30, 60, 8, '#5aa0e0', INK, 1.2) + T(30, 82, '지구', 10) + L(38, 60, 360, 60, GRY, 1, '', '4 3')
+    b += C(sx(d1), 60, 6, GOLD, '#c99100', 1) + T(sx(d1), 40, l1, 10.5) + C(sx(d2), 60, 6, GOLD, '#c99100', 1) + T(sx(d2), 40, l2, 10.5)
+    return svg(380, 96, b, 370)

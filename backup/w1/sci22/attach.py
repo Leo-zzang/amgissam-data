@@ -8,7 +8,7 @@ def F(s, cap=''):
 
 T30 = None
 ATT = {
- 'S61': {13: (F(tubes([('A', '녹말 용액/+ 침'), ('B', '녹말 용액/+ 증류수')])), 'pre'),
+ 'S61': {12: (F(tubes2([('아이오딘', '적갈색'), ('베네딕트', '(가열)/황적색'), ('뷰렛', '보라색'), ('수단 Ⅲ', '선홍색')], colors=['#c98a4a', '#e2732b', '#8e5bb0', '#e74c3c'], gap=80)), 'pre'), 14: (F(tubes2([('A', '녹말 용액/+ 침')], '0 ℃ 얼음물', gap=150)), 'pre'), 30: (F(tubes2([('A', '녹말+침/35 ℃'), ('B', '녹말+증류수/35 ℃'), ('C', '녹말+끓여 식힌 침/35 ℃'), ('D', '녹말+침/0 ℃')])), 'pre'), 38: (F(split_test()), 'pre'), 22: (F(digestive()), 'pre'), 32: (F(digestive(), 'E: 이자'), 'pre'), 35: (F(digestive()), 'pre'), 13: (F(tubes([('A', '녹말 용액/+ 침'), ('B', '녹말 용액/+ 증류수')])), 'pre'),
          16: (F(enzyme_abc()), 'rbx'),
          17: (F(villus_ab()), 'rbx'),
          26: (F(villus_ab()), 'pre'),
@@ -30,9 +30,9 @@ ATT = {
          30: (F(parallel(('6 Ω', '12 Ω'), '12 V')), 'pre'), 31: (F(series('4 Ω', 'R', '18 V')), 'pre'), 35: (F(wires_len()), 'pre')},
  'S73': {12: (F(wire_over_compass()), 'pre'), 30: (F(two_wires_compass()), 'pre'), 35: (F(two_em()), 'pre'), 19: (F(xy_field()), 'pre'),
          33: (F(angles()), 'pre'), 23: (F(em_magnet('N')), 'pre'), 29: (F(em_magnet('S')), 'pre')},
- 'S81': {14: (F(star_photos()), 'rbx'), 30: (F(photo_abc()), 'pre'), 38: (F(two_star_parallax()), 'pre'),
+ 'S81': {15: (F(thumb()), 'pre'), 16: (F(model_exp()), 'pre'), 21: (F(orbits('화성', 1.5)), 'pre'), 31: (F(orbits('목성', 5)), 'pre'), 11: (F(parallax('0.25″', 'A')), 'pre'), 22: (F(star_photos((('A', 'A', 0.04), ('B', 'B', 0.2), ('C', 'C', 0.5)))), 'pre'), 18: (F(star_photos((('A', 'A', 0.3), ('B', 'B', 0.1)))), 'pre'), 14: (F(star_photos()), 'rbx'), 30: (F(photo_abc()), 'pre'), 38: (F(two_star_parallax()), 'pre'),
          13: (F(parallax('', '별')), 'pre'), 19: (F(parallax('', '별')), 'pre'), 26: (F(two_star_parallax()), 'pre')},
- 'S82': {10: (F(mag_line(((0.1, '리겔'), (2.1, '북극성')))), 'pre'), 24: (F(mag_line(((3, 'A'), (-2, 'B')))), 'pre'), 29: (F(lamp_screens()), 'pre'), 18: (F(dist_d()), 'pre'), 33: (F(orion()), 'pre'), 39: (F(orion()), 'pre')},
+ 'S82': {11: (F(dist_move(1, 10, '지금(2등급)', '10배 먼 곳')), 'pre'), 30: (F(dist_move(1, 2.5, '지금(1등급)', '2.5배 먼 곳')), 'pre'), 22: (F(dist_move(2, 1, '지금', '2배 가까운 곳')), 'pre'), 25: (F(two_dist(10, 100, '10 pc', '100 pc')), 'pre'), 38: (F(dist_move(5, 20, '5 pc (1등급)', '20 pc')), 'pre'), 36: (F(dist_move(5, 1, '지금', '⅕ 거리')), 'pre'), 19: (F(mag_line(((1, 'A'), (6, 'B')))), 'pre'), 12: (F(mag_line(((0.1, 'A'), (1.3, 'B'), (0.8, 'C'), (-1.5, 'D'), (-0.1, 'E')))), 'pre'), 10: (F(mag_line(((0.1, '리겔'), (2.1, '북극성')))), 'pre'), 24: (F(mag_line(((3, 'A'), (-2, 'B')))), 'pre'), 29: (F(lamp_screens()), 'pre'), 18: (F(dist_d()), 'pre'), 33: (F(orion()), 'pre'), 39: (F(orion()), 'pre')},
  'S83': {22: (F(nebulae()), 'pre'), 12: (F(clusters(), '(가)와 (나)는 두 종류의 성단 사진을 나타낸 것이다.'), 'pre'), 32: (F(clusters()), 'pre'),
          24: (F(galaxy_types()), 'pre'), 31: (F(line_abc()), 'pre'), 25: (F(expand()), 'pre'), 16: (F(expand()), 'pre')},
 }
