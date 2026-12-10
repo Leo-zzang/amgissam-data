@@ -106,7 +106,7 @@ def ship(x,y,s=1,hull='#8b5a2b',sail='#fff',flag='#e63946',flip=False,smoke=Fals
             f'<path d="M2,-28 Q18,-16 2,-4Z" fill="{sail}" stroke="#ccc" stroke-width=".8"/><path d="M-2,-26 Q-16,-16 -2,-6Z" fill="{sail}" stroke="#ccc" stroke-width=".8"/><path d="M0,-30 L10,-33 L0,-36Z" fill="{flag}"/>'
             f'<circle cx="-14" cy="5" r="1.8" fill="#ffd166"/><circle cx="-6" cy="5" r="1.8" fill="#ffd166"/><circle cx="2" cy="5" r="1.8" fill="#ffd166"/><circle cx="10" cy="5" r="1.8" fill="#ffd166"/></g>')
 def waves(y=86,col='#74c0fc'):
-    return f'<path d="M0,{y} q6,-5 12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 t12,0 V100 H0Z" fill="{col}" opacity=".85"/>'
+    return f'<path d="M6,{y} q6,-5 11,0 t11,0 t11,0 t11,0 t11,0 t11,0 t11,0 t11,0 Q94,{y+8} 88,96 Q50,102 12,96 Q6,{y+8} 6,{y}Z" fill="{col}" opacity=".85"/>'
 def ground(col='#b7e4a5'): return f'<ellipse cx="50" cy="92" rx="48" ry="9" fill="{col}"/>'
 def castle(x,y,s=1,col='#e9d8a6',roof='#bc4749'):
     return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-18" y="-6" width="36" height="20" fill="{col}" stroke="#a68a64" stroke-width="1"/>'
@@ -147,5 +147,6 @@ def island(x,y,s=1): return f'<g transform="translate({x},{y}) scale({s})"><elli
 def swirl(x,y,s=1): return f'<g transform="translate({x},{y}) scale({s})"><path d="M0,0 m-12,0 a12,12 0 1,0 24,0 a9,9 0 1,0 -18,0 a6,6 0 1,0 12,0" stroke="#74c0fc" stroke-width="3" fill="none"/></g>'
 def sun(x,y,s=1,t='天'): return f'<g transform="translate({x},{y}) scale({s})"><g stroke="#ffb703" stroke-width="2.4">'+''.join(f'<path d="M0,0 L0,-16" transform="rotate({a})"/>' for a in range(0,360,45))+f'</g><circle r="10" fill="#ffd166"/><text y="4" font-size="10" text-anchor="middle" fill="#9c6644" font-weight="700">{t}</text></g>'
 def star(x,y,s=1,c='#ffd166'): return f'<path transform="translate({x},{y}) scale({s})" d="M0,-6 L1.8,-1.8 L6,-1.8 L2.6,1 L3.8,5.6 L0,3 L-3.8,5.6 L-2.6,1 L-6,-1.8 L-1.8,-1.8Z" fill="{c}"/>'
-def svg(inner,bg='#fff'):
-    return f'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#cc)"><rect width="100" height="100" fill="{bg}"/>{inner}</g></svg>'
+def svg(inner,bg='#fff',circle=False):
+    if circle: return f'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#cc)"><rect width="100" height="100" fill="{bg}"/>{inner}</g></svg>'
+    return f'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" overflow="visible"><defs><clipPath id="cr"><rect x="0" y="0" width="100" height="100" rx="14"/></clipPath></defs><g clip-path="url(#cr)">{inner}</g></svg>'

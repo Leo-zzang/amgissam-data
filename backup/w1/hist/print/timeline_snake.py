@@ -48,7 +48,7 @@ for i,(e,y,ic,t) in enumerate(EV):
     st=f'<span class="st s{s}">{"★"*s}</span>' if s else ''
     chip=f'<div class="chip" style="background:{c}">{nm}</div>' if e!=prev else ''
     prev=e
-    nodes.append(f'<div class="nd{" hot" if s>=4 else ""}" style="left:{x-step/2:.1f}px;top:{yy-35:.1f}px;width:{step:.1f}px">{chip}<div class="yr" style="color:{c}">{y}</div><div class="bb" style="border-color:{c};background:{bg}">{ic}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
+    nodes.append(f'<div class="nd{" hot" if s>=4 else ""}" style="left:{x-step/2:.1f}px;top:{yy:.1f}px;width:{step:.1f}px">{chip}<div class="pic">{ic}</div><div class="yr" style="background:{c}">{y}</div><div class="tx"><span class="hl">{t}</span>{st}</div></div>')
 deco=''.join(f'<div class="dc" style="left:{x}px;top:{y}px;font-size:{f}px;opacity:{o}">{e}</div>' for x,y,f,o,e in [(14,120,18,.55,'☁️'),(752,232,16,.5,'✨'),(12,560,16,.5,'🌸'),(756,450,18,.5,'☁️'),(10,880,16,.5,'✨'),(758,760,16,.5,'🌸'),(760,980,18,.5,'☁️')])
 html=f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>
 @font-face{{font-family:Jua;src:url(file:///tmp/font/Jua-Regular.ttf)}}
@@ -60,14 +60,14 @@ header{{position:absolute;left:28px;right:28px;top:16px;display:flex;justify-con
 h1{{font-family:Jua;font-size:22px;margin:0;color:#3b3355;white-space:nowrap}} h1 small{{font-size:12px;color:#8a7f9e;margin-left:6px}}
 .legend{{font-size:9.5px;white-space:nowrap;background:#fff;border:1.5px dashed #e0b84a;border-radius:10px;padding:5px 10px;line-height:1.5}}
 svg.road{{position:absolute;left:0;top:0}}
-.nd{{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}}
-.yr{{font-family:Jua;font-size:11px;height:13px;line-height:13px;margin-bottom:1px;background:#fffdf7;padding:0 4px;border-radius:6px}}
-.bb{{width:46px;height:46px;border-radius:50%;border:2.5px solid;overflow:hidden;padding:0;box-shadow:1.5px 2px 0 rgba(0,0,0,.12)}}
-.hot .bb{{box-shadow:0 0 0 3px #ffe37a,1.5px 2px 0 rgba(0,0,0,.12)}}
-.tx{{font-size:9.6px;line-height:1.28;margin-top:2px;padding:0 3px;word-break:keep-all}}
+.nd{{position:absolute;height:0}}
+.pic{{position:absolute;left:50%;top:-60px;width:54px;height:54px;margin-left:-27px;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.10))}}.pic svg{{width:100%;height:100%;display:block}}
+.hot .pic{{filter:drop-shadow(0 0 4px #ffd23f) drop-shadow(1px 2px 0 rgba(0,0,0,.10))}}
+.yr{{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-family:Jua;font-size:10.5px;height:16px;line-height:16px;color:#fff;padding:0 7px;border-radius:8px;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.18)}}
+.tx{{position:absolute;left:0;right:0;top:11px;text-align:center;font-size:9.6px;line-height:1.28;padding:0 3px;word-break:keep-all}}
 .hot .tx{{font-weight:700}}.hot .hl{{background:linear-gradient(transparent 58%,#ffe37a 58%);-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .st{{font-size:8.5px;margin-left:2px;white-space:nowrap}}.st{{color:#F5A623;text-shadow:0 1px 0 #b36b00}}
-.chip{{position:absolute;top:-17px;left:4px;color:#fff;font-family:Jua;font-size:10px;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:1px 1px 0 rgba(0,0,0,.15)}}
+.chip{{position:absolute;top:-70px;left:2px;color:#fff;font-family:Jua;font-size:10px;padding:1px 7px;border-radius:9px;white-space:nowrap;box-shadow:1px 1px 0 rgba(0,0,0,.15)}}
 .dc{{position:absolute}}.bb svg{{width:100%;height:100%;display:block}}
 .flag{{position:absolute;font-family:Jua;font-size:12px;color:#fff;padding:2px 8px;border-radius:10px}}
 footer{{position:absolute;bottom:10px;left:28px;right:28px;font-size:9.5px;color:#998;display:flex;justify-content:space-between}}

@@ -30,7 +30,7 @@ SC=[
  # 고려
  S(P(40,42,1.05,ht='ikseon',bt='robe',bc='#c1121f',pr='scroll'),P(80,58,.55,hr='top',bt='hanbok',bc='#adb5bd',mood='smile',flip=True),bg='#e9f5ff'),
  S(P(40,42,1.05,ht='gat',bd='long',bt='hanbok',bc='#f1faee',pr='scroll'),P(80,52,.6,ht='ikseon',bt='robe',bc='#c1121f',flip=True),bg='#f6f8ea'),
- S(P(30,44,.85,ht='gat',bd='long',bt='hanbok',bc='#a8dadc',mood='open'),P(72,44,.85,ht='helmet',bt='armor',bc='#6c757d',mood='sad',flip=True),prop('speech').replace('translate','translate') if False else '<g transform="translate(-10,8)">'+prop('speech').replace('고구려!','강동6주')+'</g>',bg='#eef9ff'),
+ S(P(30,44,.85,ht='gat',bd='long',bt='hanbok',bc='#a8dadc',mood='open'),P(72,44,.85,ht='helmet',bt='armor',bc='#6c757d',mood='sad',flip=True),prop('speech').replace('translate','translate') if False else '<g transform="translate(-12,28) scale(.9)">'+prop('speech').replace('고구려!','강동6주')+'</g>',bg='#eef9ff'),
  S(ground('#d8e2dc'),P(40,40,1.05,hr='white',bd='white',ht='helmet',bt='armor',bc='#e9c46a',pr='sword'),star(82,28,1.2),bg='#fff3e0'),
  S(ground('#e9e5d0'),rider(42,52,1.05,ht='helmet',bd='mus',bt='armor',bc='#386641',pr='spear'),castle(86,40,.5),bg='#eef8e0'),
  S(palace(70,60,.75),P(32,42,.95,hr='bald',bt='monk',pr='',mood='open'),'<text x="74" y="34" font-size="12" text-anchor="middle" fill="#2b4c7e" font-weight="700">西京</text>',bg='#f0f4ff'),
