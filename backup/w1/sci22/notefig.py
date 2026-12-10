@@ -314,6 +314,13 @@ FIG = {
     'S83': [('▶ 우리은하', f_galaxy(), '우리은하의 모습'), ('▶ 외부 은하와 팽창하는 우주', f_expand(), '팽창하는 우주(풍선 모형)')],
 }
 
+from fig5 import leaf_process, foil_steps, env_graph, day_night, ps_cycle, stem_tubes, storage
+FIG5 = {
+    'S51': [('▶ 광합성', leaf_process(('물', '이산화 탄소', '포도당', '녹말(저장)', '산소')), '잎에서 일어나는 광합성'), ('▶ 광합성 확인 실험', foil_steps(), '빛을 받은 부분만 청람색(녹말)'), ('▶ 광합성에 영향을 미치는 환경 요인', env_graph('ab', ('빛의 세기 · 이산화 탄소의 농도', '온도')), '환경 요인과 광합성량')],
+    'S52': [('▶ 광합성과 호흡의 비교', ps_cycle(('산소', '이산화 탄소', '에너지')), '광합성과 호흡의 관계'), ('▶ 식물의 기체 교환', day_night(('산소', '이산화 탄소')), '낮과 밤의 기체 교환'), ('▶ 광합성 산물의 이동과 저장', stem_tubes(('물관(물↑)', '체관(양분)')), '물관과 체관'), ('▶ 광합성 산물의 이동과 저장', storage(), '양분 저장: 녹말 · 포도당 · 단백질 · 지방 · 설탕')],
+}
+FIG = {**FIG5, **FIG}
+
 if __name__ == '__main__':
     out = {u: [[a, s, c] for a, s, c in v] for u, v in FIG.items()}
     js = 'window.SFIG=' + json.dumps(out, ensure_ascii=False).replace('</', '<\\/') + ';'
