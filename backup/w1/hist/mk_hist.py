@@ -106,4 +106,6 @@ js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D'
 open(f'/home/claude/w1/hist/tqd_{KEY}.js', 'w').write(js.replace('</', '<\\/'))
 json.dump({'notes': NOTES, 'qs': SQ, 'lyx': LYX, 'units': UN}, open(f'/home/claude/w1/hist/sdx_{KEY}.json', 'w'), ensure_ascii=False)
 print('size', len(js.encode()))
-if NFIG: open(f'/home/claude/w1/hist/nfig_{KEY}.js','w').write(('window.NFIG=window.NFIG||{};Object.assign(NFIG,'+json.dumps(NFIG,ensure_ascii=False)+');').replace('</','<\\/')); print('note figs', {k: len(v) for k, v in NFIG.items()}, 'q figs', sum(1 for q in D if 'qfig' in (q.get('box') or '') or '<svg' in (q.get('box') or '')))
+import sys as _s
+_BM = getattr(_s.modules.get('wfig'), 'BM', {})
+if NFIG: open(f'/home/claude/w1/hist/nfig_{KEY}.js','w').write(('window.NFIG=window.NFIG||{};Object.assign(NFIG,'+json.dumps(NFIG,ensure_ascii=False)+');window.WBM=window.WBM||{};Object.assign(WBM,'+json.dumps(_BM,ensure_ascii=False)+');').replace('</','<\\/')); print('note figs', {k: len(v) for k, v in NFIG.items()}, 'q figs', sum(1 for q in D if 'qfig' in (q.get('box') or '') or '<svg' in (q.get('box') or '')))

@@ -52,6 +52,7 @@ def _paths(name, W):
 
 PAL = {'영': '#f4a6a6', '프': '#9cc3f0', '독': '#c9b3e6', '이': '#a8d8a0', '벨': '#f6d27a', '포': '#f2b880', '에': '#e8c4a0', '네': '#ffb3d1', '미': '#9ee0d8', '러': '#d9b38c', '일': '#ffd0a0', '청': '#f7e39c', '오': '#b8e0f0', '독립': '#ffffff', '기타': '#e9e4d8'}
 
+BM = {}
 def wmap(name, groups=None, labels=(), arrows=(), dots=(), lines=(), W=420, title='', legend=None, base='#eee8da', sea='#dcecf7'):
     """groups: {색 또는 PAL키: [ADM0_A3,...]}, labels: [(lon,lat,글자,크기,굵게)], arrows: [((lon,lat),(lon,lat),색)], dots: [(lon,lat,글자)]"""
     bb = BBOX[name]; P, H = _proj(bb, W); paths = _paths(name, W)
@@ -60,8 +61,11 @@ def wmap(name, groups=None, labels=(), arrows=(), dots=(), lines=(), W=420, titl
         for a in lst: col[a] = PAL.get(g, g)
     s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px;display:block;margin:6px auto;background:{sea};border-radius:8px;{FONT}" xmlns="http://www.w3.org/2000/svg">']
     s.append('<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>')
+    key = f'{name}_{W}'
+    if key not in BM: BM[key] = ''.join(f'<path d="{d}" fill="{base}" stroke="#8a8270" stroke-width="0.5"/>' for d in paths.values())
+    s.append(f'<g class="bm" data-k="{key}"></g>')
     for a3, d in paths.items():
-        s.append(f'<path d="{d}" fill="{col.get(a3, base)}" stroke="#8a8270" stroke-width="0.5"/>')
+        if a3 in col: s.append(f'<path d="{d}" fill="{col[a3]}" stroke="#8a8270" stroke-width="0.5"/>')
     for (x0, y0), (x1, y1), *c in lines:
         p0 = P(x0, y0); p1 = P(x1, y1); cc = c[0] if c else '#555'
         s.append(f'<line x1="{p0[0]:.0f}" y1="{p0[1]:.0f}" x2="{p1[0]:.0f}" y2="{p1[1]:.0f}" stroke="{cc}" stroke-width="2" stroke-dasharray="5 3"/>')
@@ -225,5 +229,9 @@ def chart(series, xs, W=440, H=220, ymax=None, unit='', title='', kind='line'):
         if nb > 1: s.append(f'<rect x="{W-R-90}" y="{T+4+si*15}" width="10" height="10" fill="{c}"/><text x="{W-R-76}" y="{T+13+si*15}" font-size="11" fill="#333">{E(nm)}</text>')
     s.append('</svg>'); return ''.join(s)
 
+def fillbm(x):
+    import re
+    return re.sub(r'<g class="bm" data-k="([^"]+)"></g>', lambda m: '<g class="bm">' + BM.get(m.group(1), '') + '</g>', x)
 def page(svgs):
+    svgs = [fillbm(x) for x in svgs]
     return '<html><meta charset="utf-8"><body style="font-family:WenQuanYi Zen Hei">' + ''.join(f'<div style="width:480px;display:inline-block;vertical-align:top;margin:6px;border:1px solid #ccc">{x}</div>' for x in svgs) + '</body></html>'
