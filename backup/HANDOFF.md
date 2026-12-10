@@ -77,3 +77,4 @@
 - **의상은 장면 시대·내용에 맞게 변경**(구석기 털옷, 부여 털모자 등), **재미 요소를 군데군데** 넣는다.
 - 01곡 20장면 전부 다시 만든다(기존 01곡 그림 폐기, NG 2장은 유지). 프롬프트: mj_hs1_s01_duo.py → q_hs1_s01b.json (oref 79291c40…/0_2.png --ow 25, 다른 사람은 실사).
 - 02곡 이후도 같은 방식으로 프롬프트를 다시 짠다(mj_hs1_real.json의 '아주 작게 배경' 방식 폐기).
+- 12-10 19:45 스타일 테스트: ow25(주인공 기준 그대로, 사람도 치비) / ow10(비슷) / oref 없음(얼굴 매번 달라짐). 추천 ow25로 진행 중, 형님 결정 카드 대기. 비교 이미지 /mnt/project-files/hanguksa1/songs/hs1_duo_test_01.jpg. runner_hs1d.js(API로 3장 완성 확인 후 다음 3장), 잡 ID는 MJ 탭 localStorage amgi_hs1d_jobs.
