@@ -1,5 +1,5 @@
 /*AMGI-TQFIX*/(function(){try{
-const st=document.createElement('style');st.textContent=`
+const st=document.createElement('style');const CSS=`
 #ptq .tag{display:none!important}
 #ptq .t3u{flex-wrap:wrap!important;overflow:visible!important}
 #ptq .t3u button{box-shadow:0 3px 0 #c9a227,0 4px 8px rgba(0,0,0,.08);transition:transform .08s}
@@ -25,17 +25,19 @@ const st=document.createElement('style');st.textContent=`
 @keyframes tqshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 @keyframes tqflash{0%{box-shadow:0 0 0 8px rgba(214,40,40,.45)}100%{box-shadow:0 2px 0 #e6dfcc,0 6px 16px rgba(0,0,0,.07)}}
 @keyframes tqpop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
-`;document.head.appendChild(st);
+`;st.textContent=CSS+CSS.replace(/#ptq/g,'#amd10');document.head.appendChild(st);
 function res(c){const no=c.querySelector('.op button.no'),ok=c.querySelector('.op button.ok');if(!ok&&!no)return;if(c.querySelector('.tqres'))return;
  const d=document.createElement('div');const n=ok?(ok.textContent.trim()[0]):'';
  if(no){c.classList.add('wrong');d.className='tqres no';d.innerHTML='❌ 틀렸어요! 정답은 '+n+' 이에요. 해설을 꼭 읽어 보세요.'}
  else{c.classList.add('right');d.className='tqres ok';d.innerHTML='⭕ 정답이에요! 잘했어요.'}
  const op=c.querySelector('.op');op.after(d)}
-function fix(){const P=document.getElementById('ptq');if(!P)return;
+function stars(R){R.querySelectorAll('.qt').forEach(q=>{if(q.dataset.sf)return;q.dataset.sf=1;const m=q.textContent.match(/^\s*(★+)\s*/);if(!m)return;
+  q.innerHTML=q.innerHTML.replace(/^\s*★+\s*/,'');const s=document.createElement('span');s.className='qstar';s.textContent=m[1];
+  q.parentNode.before(s)});R.querySelectorAll('.qc').forEach(res)}
+function fix(){const P=document.getElementById('ptq');if(P){
  const u=P.querySelector('.t3u');if(u&&!P.querySelector('.t3ut')){const h=document.createElement('div');h.className='t3ut';h.textContent='📚 공부할 단원을 골라요';u.before(h)}
- P.querySelectorAll('.qt').forEach(q=>{if(q.dataset.sf)return;q.dataset.sf=1;const m=q.textContent.match(/^\s*(★+)\s*/);if(!m)return;
-  q.innerHTML=q.innerHTML.replace(/^\s*★+\s*/,'');const s=document.createElement('span');s.className='qstar';const n=m[1].length;s.textContent=m[1];
-  q.parentNode.before(s)});
- P.querySelectorAll('.qc').forEach(res)}
-const ob=new MutationObserver(fix);const go=()=>{const P=document.getElementById('ptq');if(P){ob.observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()}else setTimeout(go,500)};go();
+ stars(P)}
+ const M=document.getElementById('amd10');if(M)stars(M)}
+let pend=0;const ob=new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;fix()})});
+(function g(){if(!document.body)return setTimeout(g,200);ob.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix()})();
 }catch(e){console.log('amgi tqfix',e)}})();

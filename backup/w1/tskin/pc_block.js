@@ -1,5 +1,8 @@
 /*AMGI-PC*/(function(){try{
 var st=document.createElement('style');st.textContent=`
+#amfb{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;overflow:hidden;opacity:.55;left:10px!important;bottom:12px!important;display:flex!important;align-items:center;justify-content:center;transition:opacity .2s}
+#amfb::before{content:'💬';font-size:17px}
+#amfb:hover{opacity:1}
 @media(min-width:1024px){
 #pnote.panel:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 420px;column-gap:22px;align-items:start}
 #pnote>*{grid-column:1}
