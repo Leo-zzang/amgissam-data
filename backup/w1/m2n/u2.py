@@ -106,3 +106,36 @@ a('h','△ABC에서 AB의 삼등분점을 A에 가까운 쪽부터 E, F라 하�
 a('h','점 G는 △ABC의 무게중심이다. △GBC의 넓이가 16 cm²일 때 △ABC의 넓이를 구하시오.',None,
   ['무게중심과 세 꼭짓점을 이으면 △GAB = △GBC = △GCA','△ABC = 3 × △GBC','△ABC = 3 × 16 = 48 (cm²)'],
   lambda s:cen(s,'',lab={'GA':'','GB':'','GC':''},shade=('GBC',True)),ans='48 cm²')
+# ── 기출 유형 추가 (2026-12-10) ──
+import sys; sys.path.insert(0,'/home/claude/w1/m2x')
+import fx0 as _f
+DROP=['∠C = 90°인 직각삼각형 ABC에서 AB = 10이고 점 G는 무게중심이다. CG의']
+def _P(t,q,o,st,fig=None,wr=None,ans=None,k=None):
+    a(t,q,o,st,fig,wr,ans)
+    if k: P[-1]['k']=k
+def _cg(*p): return (sum(x for x,_ in p)/len(p),sum(y for _,y in p)/len(p))
+def _rect(s):
+    A,Bp,C,D=(0,6),(0,0),(12,0),(12,6);M=_f.L2(Bp,C,.5);N=_f.L2(C,D,.5);Pp=_cg(A,Bp,C);Q=_cg(A,C,D)
+    return _f.fig(s,{'A':A,'B':Bp,'C':C,'D':D,'M':M,'N':N,'P':Pp,'Q':Q},poly=['ABCD'],seg=[('A','M'),('A','N'),('B','D'),('A','C')],shade=[['A','P','C','Q']],tick=[('B','M'),('M','C'),('C','N',2),('N','D',2)],lab=[('A','B','6'),('A','D','12')],off={'P':(-4,14),'Q':(4,-12),'M':(0,16)},h=200)
+_P('e','그림의 직사각형 ABCD에서 점 M, N은 각각 BC, CD의 중점이고 P, Q는 AM, AN이 대각선 BD와 만나는 점이다. AB = 6, BC = 12일 때, 색칠한 □APCQ의 넓이는?',['24','12','18','27','36'],
+  ['대각선 AC를 그으면 BO, AM은 △ABC의 중선 → P는 △ABC의 무게중심','같은 방법으로 Q는 △ACD의 무게중심','△APC = △ABC × 1/3 = 36 × 1/3 = 12, △AQC = 12','□APCQ = 12 + 12 = 24'],_rect,{2:'△APC 하나만 구했다.',4:'△AMN의 넓이(72 × 3/8)를 구했다.'},k='평행사변형무게중심')
+def _gg(s):
+    A,Bp,C=(3,10),(0,0),(12,0);G=_cg(A,Bp,C);G2=_cg(G,Bp,C)
+    return _f.fig(s,{'A':A,'B':Bp,'C':C,'G':G,"G'":G2},poly=['ABC'],seg=[('G','B'),('G','C'),('B',"G'")],dash=[('A','G'),('G',"G'")],shade=[['G','B',"G'"]],dots=['G',"G'"],off={'G':(10,-4),"G'":(12,4)},h=210)
+_P('e',"그림에서 점 G는 △ABC의 무게중심이고, 점 G'은 △GBC의 무게중심이다. △ABC의 넓이가 54 cm²일 때, 색칠한 △GBG'의 넓이는?",['6 cm²','3 cm²','9 cm²','12 cm²','18 cm²'],
+  ['△GBC = △ABC × 1/3 = 18','G\'은 △GBC의 무게중심 → △GBG\' = △GBC × 1/3 = 6','즉 △GBG\' = △ABC × 1/9'],_gg,{3:'△GBC × 1/2로 계산했다.',5:'△GBC를 답으로 했다.'},k='무게중심넓이')
+def _pg(s):
+    A,Bp,C=(4,10),(0,0),(12,0);D=_f.L2(Bp,C,.5);E=_f.L2(A,Bp,.5);F=_f.L2(A,C,.5);G=_cg(A,Bp,C);Pp=_f.L2(A,D,.5)
+    return _f.fig(s,{'A':A,'B':Bp,'C':C,'D':D,'E':E,'F':F,'G':G,'P':Pp},poly=['ABC'],seg=[('A','D'),('E','F')],tick=[('B','D'),('D','C'),('A','E',2),('E','B',2),('A','F',3),('F','C',3)],dots=['G','P'],lab=[('P','G',['2','C'])],off={'G':(12,4),'P':(-11,-4)},h=210)
+_P('e','그림의 △ABC에서 점 D, E, F는 각각 BC, AB, AC의 중점이고 AD와 EF의 교점을 P, △ABC의 무게중심을 G라 하자. PG = 2일 때, AP의 길이는?',['6','4','5','8','12'],
+  ['EF // BC (중점연결) → P는 AD의 중점: AP = AD × 1/2','G는 AD를 2 : 1로 나눔: AG = AD × 2/3','PG = AG − AP = AD × (2/3 − 1/2) = AD × 1/6 = 2 → AD = 12','AP = 12 × 1/2 = 6'],_pg,{4:'AG(= 8)를 구했다.',5:'AD(= 12)를 구했다.'},k='무게중심길이')
+def _pm(s):
+    A,Bp,C=(3,10),(0,0),(12,0);D=_f.L2(Bp,C,.5);G=_cg(A,Bp,C);Pp=_f.L2(A,G,.5)
+    return _f.fig(s,{'A':A,'B':Bp,'C':C,'D':D,'G':G,'P':Pp},poly=['ABC'],seg=[('A','D'),('P','C'),('G','C')],shade=[['P','G','C']],dots=['G','P'],tick=[('A','P',2),('P','G',2)],off={'G':(-12,2),'P':(-11,0)},h=210)
+_P('e','그림에서 점 G는 △ABC의 무게중심이고 점 P는 AG의 중점이다. △PGC의 넓이가 8 cm²일 때, △ABC의 넓이는?',['48 cm²','24 cm²','32 cm²','36 cm²','64 cm²'],
+  ['△AGC = △ABC × 1/3','P는 AG의 중점 → △PGC = △AGC × 1/2 = △ABC × 1/6','△ABC = 8 × 6 = 48 (cm²)'],_pm,{2:'△PGC = △ABC × 1/3로 보았다.'},k='무게중심넓이')
+def _two(s):
+    Bp,C=(0,0),(12,0);A=(2,11);D=(10,8);M=_f.L2(Bp,C,.5);G=_cg(A,Bp,C);G2=_cg(D,Bp,C)
+    return _f.fig(s,{'A':A,'B':Bp,'C':C,'D':D,'M':M,'G':G,"G'":G2},poly=['ABC','DBC'],seg=[('A','M'),('D','M'),('G',"G'"),('A','D')],dots=['G',"G'"],lab=[('A','D','9'),('G',"G'",('x','3'))],off={'G':(-12,2),"G'":(12,2)},h=220)
+_P('e',"그림에서 두 점 G, G'은 각각 △ABC, △DBC의 무게중심이다. AD = 9일 때, GG'의 길이는?",['3','2','4','4.5','6'],
+  ["BC의 중점을 M이라 하면 MG : MA = MG' : MD = 1 : 3","△MAD ∽ △MGG' (SAS 닮음, 닮음비 3 : 1) → GG' // AD","GG' = AD × 1/3 = 3"],_two,{4:'AD × 1/2로 계산했다.',5:'AD × 2/3로 계산했다.'},k='무게중심길이')

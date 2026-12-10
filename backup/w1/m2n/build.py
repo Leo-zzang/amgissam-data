@@ -4,8 +4,10 @@
 import sys, json, re, zlib, importlib, collections
 sys.path.insert(0,'/home/claude/w1/m2'); sys.path.insert(0,'/home/claude/w1/tq'); sys.path.insert(0,'/home/claude/w1/m2n')
 CIR='①②③④⑤'
-MODS=['u1','u2','u3','u4','u5','u6']
+MODS=['u0','u1','u2','u3','u4','u5','u6']
 from add_figs import FIG
+sys.path.insert(0,'/home/claude/w1/m2x'); from fig_attach import FIG2; FIG.update(FIG2)
+from stars import stars as _stars
 
 UNIT=r'(\s*(?:cm²|cm³|km²|cm|km|m|가지|개|명|번|배|분|원|°|점|π cm³|π))?$'
 def split_num(x):
@@ -49,13 +51,14 @@ D=[];UN=[];bad=[]
 for mn in MODS:
     m=importlib.import_module(mn); uk,uname,tip,trap=m.U; UN.append((uk,uname)); Q=[]
     for p in m.P:
+        if any((p['q'].startswith(d) if isinstance(d,str) else (p['t']==d[0] and p['q'].startswith(d[1]))) for d in getattr(m,'DROP',[])): continue
         t=p['t']; fig=p.get('fig') or next((f for k,f in FIG.items() if p['q'].startswith(k)),None)
         if 'ans' in p:   # 서술형
             st=p['st']; n=len(st); c1=max(1,round(n*.4)); c2=max(c1+1,n-1) if n>2 else n
             rub=[f'1단계 (40%): {"; ".join(st[:c1])}',f'2단계 (40%): {"; ".join(st[c1:c2]) or "식을 세워 계산하기"}',f'3단계 (20%): 답 {p["ans"]} 쓰기']
             q=dict(t=t,q=p['q']+' (풀이 과정을 쓰고 답을 구하시오.) [서술형]',ex='[예시 답안]\n'+steps(st)+f'\n답: {p["ans"]}\n[채점 기준]\n'+'\n'.join(rub)+f'\n[핵심] {tip}')
             if fig: q['extra']=fig(False); q['ex']+=solfig(fig(True))
-            Q.append(q); continue
+            q['_hot']=_stars(uk,p['q'],p.get('k')); Q.append(q); continue
         o,wr0=rebal(p['o'],p.get('wr'),uk+t,zlib.crc32(p['q'].encode()))
         p=dict(p,wr=wr0)
         if len(o)!=5 or len(set(o))!=5: bad.append((uk,p['q'][:30],'opts'))
@@ -64,7 +67,10 @@ for mn in MODS:
         ex+=f'\n[핵심] {tip}'+(f'\n[함정 주의] {trap}' if t!='b' else '')
         q=dict(t=t,q=p['q'],o=o[:],a=1,ex=ex)
         if fig: q['extra']=fig(False); q['ex']+=solfig(fig(True))
-        Q.append(q)
+        q['_hot']=_stars(uk,p['q'],p.get('k')); Q.append(q)
+    # 빈출 별표(★ 1~5) 붙이고 단계 안에서 별 많은 순으로
+    Q.sort(key=lambda q:('beh'.index(q['t']),-q['_hot']))
+    for q in Q: q['q']='★'*q.pop('_hot')+' '+q['q']
     # 정답 위치 분산 (숫자 보기는 오름차순 유지)
     cnt={i:0 for i in range(1,6)}
     def num(x):

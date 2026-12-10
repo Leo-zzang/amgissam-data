@@ -73,6 +73,61 @@ def WR(f):
     return '<div class="amfg">'+svg+''.join(f'<div class="amcap">{esc(t)}</div>' for t in caps)+'</div>'
 
 
+
+# ───────── M00 ─────────
+
+
+def m00_sim():
+    f = F(330, 210); A, Bp, C = P(60, 70), P(25, 160), P(120, 160)
+    D, E, Fp = P(220, 25), P(167.5, 160), P(310, 160)
+    f.shade([A, Bp, C], B, .1); f.shade([D, E, Fp], R, .1)
+    f.poly([A, Bp, C]); f.poly([D, E, Fp])
+    ang_mark(f, Bp, C, A, r=14, c=B); ang_mark(f, E, Fp, D, r=14, c=B)
+    for p, n, o in ((A, 'A', (0, -14)), (Bp, 'B', (-12, 6)), (C, 'C', (12, 6)), (D, 'D', (0, -14)), (E, 'E', (-12, 6)), (Fp, 'F', (12, 6))): f.pt(p, n, o)
+    f.lab(Bp, C, '2', c=B); f.lab(E, Fp, '3', c=R)
+    cap(f, '△ABC ∽ △DEF, 닮음비 2 : 3', y=200, size=14)
+    return WR(f)
+
+
+def m00_cond():
+    f = F(360, 150)
+    def tri(x0, sc):
+        return P(x0+25*sc, 105-62*sc), P(x0, 105), P(x0+62*sc, 105)
+    for i, (nm, kind) in enumerate((('SSS', 'sss'), ('SAS', 'sas'), ('AA', 'aa'))):
+        x0 = 8+i*120; A, Bp, C = tri(x0, .6); A2, B2, C2 = tri(x0+46, 1.0)
+        f.poly([A, Bp, C]); f.poly([A2, B2, C2])
+        if kind in ('sss', 'sas'):
+            for (a, b), (a2, b2) in (((A, Bp), (A2, B2)), ((Bp, C), (B2, C2))): f.L(a, b, c=R, w=2.4); f.L(a2, b2, c=R, w=2.4)
+        if kind == 'sss': f.L(C, A, c=R, w=2.4); f.L(C2, A2, c=R, w=2.4)
+        if kind in ('sas', 'aa'): ang_mark(f, Bp, C, A, r=9, c=B); ang_mark(f, B2, C2, A2, r=12, c=B)
+        if kind == 'aa': ang_mark(f, C, A, Bp, r=9, n=2, c=G2); ang_mark(f, C2, A2, B2, r=12, n=2, c=G2)
+        f.T((x0+54, 128), nm, size=15, bold=True, c=R if kind != 'aa' else B)
+    cap(f, '빨간 변: 길이의 비가 같다 · 호: 크기가 같은 각', y=148, size=13)
+    return WR(f)
+
+
+def m00_rt():
+    f = F(330, 205); Bp, C = P(30, 160), P(300, 160); D = P(105, 160); A = P(105, 160-math.sqrt((105-30)*(300-105))); f.center(A, Bp, C)
+    f.shade([A, Bp, D], R, .14); f.shade([A, D, C], B, .12)
+    f.poly([A, Bp, C]); f.L(A, D, c=R, w=2); f.ra(A, Bp, C); f.ra(D, A, C, sz=8)
+    ang_mark(f, Bp, C, A, r=16, c=G2); ang_mark(f, A, D, C, r=18, c=G2)
+    for p, n in ((A, 'A'), (Bp, 'B'), (C, 'C')): f.pt(p, n)
+    f.pt(D, 'D', (0, 15))
+    cap(f, '△ABC ∽ △DBA ∽ △DAC', y=195, size=14)
+    return WR(f)
+
+
+def m00_fold():
+    f = F(260, 200); A, Bp, C, D = P(40, 20), P(40, 164), P(220, 164), P(220, 20)
+    Fp, E = P(148, 164), P(220, 110)
+    f.shade([A, Bp, Fp], B, .12); f.shade([Fp, C, E], R, .14)
+    f.poly([A, Bp, C, D]); f.L(A, E, c=K, w=1.6, dash=True); f.L(A, Fp, c=R, w=2); f.L(Fp, E, c=R, w=2)
+    f.ra(Bp, A, C); f.ra(C, Bp, D); f.ra(Fp, A, E, sz=8)
+    for p, n, o in ((A, 'A', (-12, -6)), (Bp, 'B', (-12, 8)), (C, 'C', (12, 8)), (D, 'D', (12, -6)), (E, 'E', (14, 0)), (Fp, 'F', (0, 15))): f.pt(p, n, o)
+    cap(f, 'AE를 접는 선 → △ABF ∽ △FCE (AA 닮음)', y=195, size=13)
+    return WR(f)
+
+
 # ───────── M01 ─────────
 
 
@@ -443,6 +498,7 @@ def m06_dice():
 
 
 MNFIG = {
+    'M00': [['닮음의 뜻', [m00_sim()]], ['삼각형의 닮음 조건', [m00_cond()]], ['직각삼각형의 닮음', [m00_rt()]], ['접기와 닮음', [m00_fold()]]],
     'M01': [['삼각형과 평행선', [m01_tri(), m01_ext()]], ['각의 이등분선', [m01_bis(), m01_exbis()]], ['평행선 사이', [m01_par3()]], ['사다리꼴', [m01_trap()]], ['두 기둥', [m01_poles()]]],
     'M02': [['두 변의 중점', [m02_mid(), m02_quad()]], ['사다리꼴', [m02_trap()]], ['무게중심', [m02_cen(), m02_six()]]],
     'M03': [['닮음비가', [m03_ratio()]], ['원뿔 자르기', [m03_cone()]], ['직각삼각형 속', [m03_rt()]], ['닮음의 활용', [m03_shadow()]]],
