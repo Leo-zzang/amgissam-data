@@ -74,6 +74,10 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 #ly{left:40px!important;right:170px!important;bottom:480px!important}
 #ly .box{max-width:870px!important;font-size:62px!important;padding:10px 20px 14px!important}
 #scta,#bar{display:none!important}
+#tg{font-size:40px!important;top:250px!important;font-weight:800!important}
+#tl{top:320px!important}
+.note{top:330px!important;background:rgba(20,24,40,.16)!important;backdrop-filter:blur(5px) saturate(1.2)!important;-webkit-backdrop-filter:blur(5px) saturate(1.2)!important}
+#stitle{white-space:nowrap}
 </style></head><body>
 <div id="st"></div>
 <script>
@@ -115,4 +119,5 @@ window.render=function(t){
  tlRender(t);document.getElementById('bar').style.width=(cl(t/C.dur)*100)+'%';
 };
 document.body.insertAdjacentHTML('beforeend','<div id="stitle">'+C.kicker+'<br>'+C.title+'</div><div id="scta">전체 곡은 설명란 링크 ▼</div>');render(0);
+;(function(){const e=document.getElementById('stitle');if(e)e.textContent=C.kicker.replace(/\s*[·・]\s*\d+\s*$/,'')+' '+C.title;let f=50;while(e.scrollWidth>1020&&f>34){f-=2;e.style.setProperty('font-size',f+'px','important')}})();
 </script></body></html>
