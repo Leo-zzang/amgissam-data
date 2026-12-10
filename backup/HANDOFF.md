@@ -57,3 +57,4 @@
 - 컨테이너에서 amgissam.com·jsDelivr 접속 막힘, 기기 브라우저도 이 스레드에선 안 열려 로컬 재현 페이지(tq3+tqfix+pc 블록)로 미리보기함.
 - 17:25 티스토리 반영 완료: apply_S3.js 실행 + 범례 클래스 amstar3로 교체(@18b1fb1 s3_block, A1 블록의 .amstar 제거 간섭 방지). 실제 사이트 확인: 중2 2학기 2회고사 과학 = 10단원, SDX.S 10/50, LYX S61~S83, 예상기출 20문항·그림·별·범례 정상. 이전 스킨은 localStorage 용량 초과로 백업 못 함(되돌리기: s2_block.js, TQ S:'tqd_S2.js?v=1', sdx8 @0572cbe).
 - 다음: 블로그 글 3개 초안 posts/batch3.json(Ⅵ·Ⅶ·Ⅷ, 2022 개정) — 형님 OK 후 mkpost2.py 방식으로 발행. 과학 암기송(가사) 아직.
+- 17:50 형님 요청 "요점정리에 그림" 반영: 개념 그림 24개(backup/w1/sci22/notefig.py → 루트 sfig_S.js @4de5e33), 스킨 /*AMGI-SFIG*/ 블록(tskin/sfig_block.js)을 /*AMGI-S2*/ 바로 뒤에 추가. cur==='S'일 때 요점정리 각 ▶ 소제목 끝에 그림+캡션 삽입, 글꼴 고정. 실제 사이트 24개 표시 확인. 다른 과목도 같은 방식(SFIG 키만 추가)으로 확장 가능.
