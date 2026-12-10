@@ -28,7 +28,8 @@ D = []; UN = []; NOTES = []; LYX = {}; SQ = []
 bad = []
 for u in UNITS:
     m = load(u); key, lab, title, flow = m.U
-    HOT = json.load(open('/home/claude/w1/hist/hot.json'))['kw'] if __import__('os').path.exists('/home/claude/w1/hist/hot.json') else {}
+    _hp = f'/home/claude/w1/hist/hot_{KEY}.json' if os.path.exists(f'/home/claude/w1/hist/hot_{KEY}.json') else ('/home/claude/w1/hist/hot.json' if KEY in 'AB' else '')
+    HOT = json.load(open(_hp))['kw'] if _hp else {}
     _nz = lambda t: re.sub(r'[\s·ㆍ]', '', t)
     _HN = {_nz(k): v for k, v in HOT.items()}
     def lvl(t):
