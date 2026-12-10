@@ -18,7 +18,9 @@ var st=document.createElement('style');st.textContent=`
 #ptq .t3main .op{grid-template-columns:1fr!important}
 #ptq .t3main .qc.wide{grid-column:1/-1}
 #ptq .t3main .qc svg{max-width:100%!important;height:auto}
-}`;document.head.appendChild(st);
+}
+@media(min-width:1280px){#amgi-home .wrap{max-width:min(1640px,94vw)!important}}
+@media(min-width:1500px){#ptq .t3main{grid-template-columns:repeat(3,minmax(0,1fr))}}`;document.head.appendChild(st);
 var wide=function(){return matchMedia('(min-width:1024px)').matches};
 function lay(){var P=document.getElementById('ptq');if(!P)return;
  if(!wide()){var s=P.querySelector(':scope>.t3side'),m=P.querySelector(':scope>.t3main');if(s){while(s.firstChild)P.insertBefore(s.firstChild,s);s.remove()}if(m){while(m.firstChild)P.insertBefore(m.firstChild,m);m.remove()}return}
