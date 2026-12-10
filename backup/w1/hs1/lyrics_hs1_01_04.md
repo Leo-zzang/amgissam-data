@@ -44,7 +44,7 @@ K-pop girl group bright synth dance-pop with bouncy bass and handclaps, cheerful
 단군왕검 이름 속에 제정일치
 
 [Verse 4]
-8조법은 셋만 기억해
+팔조법은 셋만 기억해
 사람 죽이면 사형 생명 중시
 다치게 하면 곡식으로 노동력 중시
 도둑질은 노비로 사유 재산 중시
