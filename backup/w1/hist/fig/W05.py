@@ -1,5 +1,5 @@
 import wfig as F
-COL = {'영': ['EGY', 'SDN', 'SSD', 'UGA', 'KEN', 'ZMB', 'ZWE', 'BWA', 'ZAF', 'NGA', 'GHA', 'SLE', 'MWI'],
+COL = {'영': ['EGY', 'SDN', 'SDS', 'UGA', 'KEN', 'ZMB', 'ZWE', 'BWA', 'ZAF', 'NGA', 'GHA', 'SLE', 'MWI'],
        '프': ['DZA', 'TUN', 'MAR', 'MRT', 'MLI', 'NER', 'TCD', 'SEN', 'GIN', 'CIV', 'BFA', 'BEN', 'GAB', 'COG', 'CAF', 'MDG', 'DJI'],
        '독': ['NAM', 'TZA', 'CMR', 'TGO'], '이': ['LBY', 'ERI', 'SOM'], '벨': ['COD'], '포': ['AGO', 'MOZ', 'GNB'], '독립': ['ETH', 'LBR']}
 def africa(hide=None, lab=True, arrows=True, extra=()):
