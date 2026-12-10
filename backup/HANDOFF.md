@@ -72,3 +72,10 @@
 - 요점정리 그림 15개 → nfig_W.js. w_block.js가 cur==='W'일 때 nfig_W.js를 불러 details.nt의 .nb 맨 위에 .wfig로 넣음.
 - 해시: 데이터 tqd_W·nfig_W @8e545a3, plus_block @9336631. 스킨 적용·라이브 확인(요점 그림 6단원 15개, 문제 그림 표시) 완료. 스킨 백업 localStorage amgiSkinBackupW3.
 - 다음: W09~W17도 같은 방식으로 그림 추가 가능. 이수중형 범위(송·명·청·절대왕정·프랑스 혁명) 대비 W01·W02 추가는 형님 확인 필요.
+
+## 2026-12-10 중2 역사① 2회고사 W09~W17 그림 추가 + 용량 정리
+- W09~W17 그림 문제 129개 추가 → W03~W17 전체 그림 문제 223개, 요점 그림 34개(15단원 모두).
+- 지도 바탕(나라 경계)은 nfig_W.js의 WBM으로 한 번만 받고, 문제 SVG 안에는 <g class="bm" data-k=...> 자리만 둠. w_block의 fb()가 채움(MutationObserver+interval). 미리보기는 wfig.page()가 fillbm으로 채움.
+- 주의: jsDelivr gh 패키지 한도 50MB. 저장소가 61MB 되자 새 커밋 파일이 403. hist/tqd_W.js·nfig_W.js·wmap_cache를 저장소에서 빼고 .gitignore에 넣어 56.9MB로 줄임. 앞으로 큰 파일 중복 커밋 금지(빌드 후 루트에만 복사). wmap_cache는 /tmp/geo Natural Earth(raw.githubusercontent nvkelso/natural-earth-vector geojson)로 재생성.
+- 해시: 데이터 tqd_W·nfig_W @7ed2cdd, plus·w_block @7b9569c. 스킨 적용·라이브 확인(바탕 지도 채움 21/21, 요점 그림 34개).
+- 보류: 01·02단원(송·명·청·절대 왕정·프랑스 혁명) 추가는 형님이 "나중에 다시 확인"하기로 함.
