@@ -86,3 +86,12 @@
 
 - 21:40 형님 "가로로 여러개", "핸드폰은 바꾸지말고": 카드 열을 auto-fill(최소 290px)로, 단원 목록 210px, 본문 폭 min(1840px,96vw) — 모두 1024px 이상에서만. 1920px 화면 5열 확인.
 - 21:45 형님 "4개가 좋을듯": PC(1280px↑) 문제 카드 가로 4열 고정, 1024~1279px는 3열. 1920px에서 370px×4 확인.
+
+## 2026-12-10 중2 수학 2학기 기말(M) 다양화·별표 (스레드 a7l9z9)
+- 형님: "그림 비슷하게", "별표 그전과 같은 방법", "비슷한 문제 너무 많아 다양한 문제로", "문제수 맞추지 말고 다양하게". 자료: 학교 기출 6(삼각산·신반포·휘문·내정·도곡·사대부중), 모의고사 5(hwp), 지학사 실전4, 평가지 5~8단원, 기출문제집. 유형 정리 `backup/w1/m2x/exams_notes.md`.
+- 새 단원 M00 '닮은 도형과 삼각형의 닮음 조건' 40문제(m2n/u0.py, 그림 36). M01~M04 비슷한 문제 DROP + 기출 유형 19개, M05·M06 기출 유형 29개 + 기존 문제에 그림(m2x/fig_attach.py). 총 240 → 314.
+- 그림 도구: m2x/fx0.py(수학 좌표 → 그림), m2x/pfig.py(길·주사위표·원판·윷·쌓기나무·피타고라스 나무 등). 미리보기 `python3 m2x/pv.py u3 40,41`.
+- 별: m2x/stars.py(유형 k별 출처 수 HOT + 정규식 RULE), build.py가 '★'×n 붙이고 단계 안 정렬. METHOD 3·5절에 원칙 저장.
+- 공식·개념 정리 M00(formula.py) + 그림 4개(nfig.py → mnfig.js). sdx8.js = @45acd1c 위에 SDX.M.notes·LYX.M00만 교체(m2x 밖 /tmp 스크립트, 방식: node로 읽어 M만 바꿔 다시 씀).
+- 데이터 커밋 eb459df(tqd_M2·sdx8·mnfig), plus_block(@8f218f4 + M·mnfig 해시) ded175f.
+- 스킨 반영: 편집 탭에서 `backup/w1/tskin/apply_M3.js` 실행 → /*AMGI-M3*/(m3_block.js: C.M 7단원 M00~M06, 제목, 별 범례 .amstarM)를 /*AMGI-HOOK*/ 앞에, TQ tqd_M2 해시, sdx8(실제가 45acd1c일 때만), plus_block(실제가 8f218f4일 때만) 교체 → 결과 확인 → setValue(window.__ok) → 적용.
