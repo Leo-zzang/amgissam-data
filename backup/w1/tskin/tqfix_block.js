@@ -22,6 +22,8 @@ const st=document.createElement('style');const CSS=`
 #ptq .tqres.no{background:#d62828;color:#fff!important;box-shadow:0 3px 0 #8d0f12}
 #ptq .tqres.ok{background:#2a9d55;color:#fff!important;box-shadow:0 3px 0 #17653a}
 #ptq .tqres *{color:#fff!important}
+#ptq .exbt{display:block;margin:8px 0 0 auto;border:1px solid #c9a227;background:linear-gradient(#fff,#f7f1de);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;color:#5a4a10!important;cursor:pointer;box-shadow:0 2px 0 #c9a227}
+#ptq .exbt:active{transform:translateY(2px);box-shadow:none}
 @keyframes tqshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 @keyframes tqflash{0%{box-shadow:0 0 0 8px rgba(214,40,40,.45)}100%{box-shadow:0 2px 0 #e6dfcc,0 6px 16px rgba(0,0,0,.07)}}
 @keyframes tqpop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -30,7 +32,8 @@ function res(c){const no=c.querySelector('.op button.no'),ok=c.querySelector('.o
  const d=document.createElement('div');const n=ok?(ok.textContent.trim()[0]):'';
  if(no){c.classList.add('wrong');d.className='tqres no';d.innerHTML='❌ 틀렸어요! 정답은 '+n+' 이에요. 해설을 꼭 읽어 보세요.'}
  else{c.classList.add('right');d.className='tqres ok';d.innerHTML='⭕ 정답이에요! 잘했어요.'}
- const op=c.querySelector('.op');op.after(d)}
+ const op=c.querySelector('.op');op.after(d);exb(c)}
+function exb(c){const ex=c.querySelector('.ex');if(!ex||c.querySelector('.exbt'))return;const b=document.createElement('button');b.type='button';b.className='exbt';const lab=()=>{b.textContent=ex.classList.contains('show')?'▲ 해설 닫기':'▼ 해설 보기'};lab();b.onclick=function(){ex.classList.toggle('show');lab()};ex.after(b)}
 function stars(R){R.querySelectorAll('.qt').forEach(q=>{if(q.dataset.sf)return;q.dataset.sf=1;const m=q.textContent.match(/^\s*(★+)\s*/);if(!m)return;
   q.innerHTML=q.innerHTML.replace(/^\s*★+\s*/,'');const s=document.createElement('span');s.className='qstar';s.textContent=m[1];
   q.parentNode.before(s)});R.querySelectorAll('.qc').forEach(res)}
