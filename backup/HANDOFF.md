@@ -49,3 +49,9 @@
 ## 2026-12-10 13:20 휴대폰 인쇄 수정 (형님 "핸드폰에서 안돼")
 - /*AMGI-PRFIX*/ 블록(backup/w1/tskin/prfix_block.js, 적용 스크립트 apply_A4.js)을 /*AMGI-MFIG*/ 앞에 추가.
 - 휴대폰에서 '인쇄 · PDF 저장'을 누르면 빈 팝업(about:blank) 대신 실제 페이지(blob)로 인쇄용 화면을 새 탭에 연다. 카카오톡·네이버 앱 안 브라우저면 크롬·사파리로 열라고 안내. PC는 그대로.
+
+## 2026-12-10 15:20 중2 과학 2학기 2회고사 22개정 6~8단원 (형님 "6-8단원까지, 2회고사에 넣어줘") — 미리보기 대기
+- 원본 backup/w1/sci22/S61~S64(Ⅵ 소화·순환·호흡·배설+세포호흡), S71~S73(Ⅶ), S81~S83(Ⅷ), 각 40문항(총 400). 그림 scifig.py, 빌드 `python3 mk_sci.py S S61 ... S83`, 별 hot_S.json(기출·모의·예상 12종 출제 비율, /tmp/tools/hot2.py).
+- 데이터 @7d912cc: tqd_S3.js(TQD["S"]), sdx8.js(SDX.S 10단원·LYX S61~S83, 옛 S06~S12 LYX 삭제, 0572cbe 기준 병합).
+- 반영(형님 OK + 로그인 후): 편집 탭에서 backup/w1/tskin/apply_S3.js 실행 → /*AMGI-S2*/를 s3_block.js로 교체(C.S 10단원·범례), TQ 맵 S → tqd_S3.js@7d912cc, sdx8 해시 → 7d912cc → setValue(window.__ok) → 적용.
+- 컨테이너에서 amgissam.com·jsDelivr 접속 막힘, 기기 브라우저도 이 스레드에선 안 열려 로컬 재현 페이지(tq3+tqfix+pc 블록)로 미리보기함.
