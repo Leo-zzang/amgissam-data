@@ -45,3 +45,7 @@
 ## 2026-12-10 13:00 반영 완료 (형님 "오키") — 아래 내용 적용됨, 스크립트 backup/w1/tskin/apply_A3.js
 - 데이터 @0572cbe: 별 5단계 tqd_A/B·sdx8(SDX.A·B, LYX), 지그재그 연대표 새 그림 img/hanguksa1_1hoe_timeline.jpg/pdf.
 - 스킨에 할 일: a1_block.js(LEG 5단계, TL 이미지 해시 → 0572cbe)로 /*AMGI-A1*/ 교체, tqfix_block.js를 /*AMGI-TQ3*/ 블록 뒤에 추가, TQ 맵 A·B와 sdx8 해시 → 0572cbe.
+
+## 2026-12-10 13:20 휴대폰 인쇄 수정 (형님 "핸드폰에서 안돼")
+- /*AMGI-PRFIX*/ 블록(backup/w1/tskin/prfix_block.js, 적용 스크립트 apply_A4.js)을 /*AMGI-MFIG*/ 앞에 추가.
+- 휴대폰에서 '인쇄 · PDF 저장'을 누르면 빈 팝업(about:blank) 대신 실제 페이지(blob)로 인쇄용 화면을 새 탭에 연다. 카카오톡·네이버 앱 안 브라우저면 크롬·사파리로 열라고 안내. PC는 그대로.
