@@ -14,7 +14,17 @@ def load(u):
             q = m.Q[i]; assert q['q'].startswith(pre), (u, i, pre, q['q'][:30])
             q['ex'] = ex
             if wr: assert set(wr) == set(q.get('wr', {})), (u, i, 'wr 번호 불일치'); q['wr'] = wr
+    ff = f'/home/claude/w1/hist/fig/{u}.py'
+    if os.path.exists(ff):  # 그림: FIG = {원래 번호: svg 또는 ('replace', svg)}, NOTEFIG = [svg,...]
+        sys.path.insert(0, '/home/claude/w1/hist')
+        sp = importlib.util.spec_from_file_location(u + 'f', ff); fm = importlib.util.module_from_spec(sp); sp.loader.exec_module(fm)
+        for i, f in fm.FIG.items():
+            q = m.Q[i]
+            if isinstance(f, tuple): q['box'] = f[1]
+            else: q['box'] = '<div class="qfig">' + f + '</div>' + (q.get('box') or '')
+        NFIG[u] = getattr(fm, 'NOTEFIG', [])
     return m
+NFIG = {}
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i, s in enumerate(l))
 def sort_fix(ex):
     L = ex.split('\n'); out = []; buf = []
@@ -96,3 +106,4 @@ js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D'
 open(f'/home/claude/w1/hist/tqd_{KEY}.js', 'w').write(js.replace('</', '<\\/'))
 json.dump({'notes': NOTES, 'qs': SQ, 'lyx': LYX, 'units': UN}, open(f'/home/claude/w1/hist/sdx_{KEY}.json', 'w'), ensure_ascii=False)
 print('size', len(js.encode()))
+if NFIG: open(f'/home/claude/w1/hist/nfig_{KEY}.js','w').write(('window.NFIG=window.NFIG||{};Object.assign(NFIG,'+json.dumps(NFIG,ensure_ascii=False)+');').replace('</','<\\/')); print('note figs', {k: len(v) for k, v in NFIG.items()}, 'q figs', sum(1 for q in D if 'qfig' in (q.get('box') or '') or '<svg' in (q.get('box') or '')))
