@@ -66,3 +66,8 @@
 - MJ 1일차: 01~03곡 60장(q_hs1_d1.json) 러너(runner_hs1.js, localStorage amgi_hs1_*) 17:27 시작, 150초 간격 한 장씩, 경고 시 자동 정지. 04~13은 다음 날부터 하루 3곡.
 - 12-10 18:1x MJ 스타일 시험(01-01): ① sref+oref+듀오 → 전부 치비 피규어(학습용 X) ② sref만 → 만화풍 ③ sref·oref·듀오 모두 뺌 + 'realistic documentary photo style like a museum reconstruction, natural light' → 사실적 학습 자료형. ③ 기본으로 진행(mj_hs1_real.json). 형님 12-10: 주인공을 다 빼라는 게 아니라 내용 위주, 주인공은 필수 아님 → 곡마다 05·10·15·20 장면에만 듀오를 아주 작게(oref ow 3), NG 2장은 살림(예전 방식). 비교 그림 project-files hanguksa1/songs/mj_style_test_01.jpg. 1일차 큐 q_hs1_d1b.json(01-02~03-14 53장 + NG 6장), 러너 로그 키 amgi_hs1b_*.
 - **MJ 제출 방식 (2026-12-10 형님 지시 "저장")**: 한 곡씩 만든다(첫 곡 완성 후 다음 곡). 이미지는 한 번에 3개씩 넣고(장 사이 약 25초), 3개가 모두 완성되면 다음 3개를 넣는다. 경고·캡차가 보이면 즉시 정지. 러너 runner_hs1c.js(localStorage amgi_hs1c_*), 01곡 큐 q_hs1_s01.json(01-02~01-20 + NG 2장, 01-01은 시험 때 완성).
+
+### hs1 01곡 그림 고르기 (2026-12-10)
+- 고르기 페이지: https://claude.ai/artifact/31MTSpQ9cJZeSnBRP2cTFv (slug 103ee23d-440b-4eb8-8551-96bf5a766f51), 결과는 db 문서 picks/s01 (state JSON: {장면번호:{p:[1..4],re,msg}}) → db_get으로 읽기
+- 소스: backup/w1/hs1/picker_s01/ (img/01-NN_k.webp 88장, MJ 640px 썸네일)
+- 다음: 형님 선택 확인 → 다시 만들기 장면 재제출 → 02곡 그림(3장씩)
