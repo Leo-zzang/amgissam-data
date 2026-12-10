@@ -169,3 +169,6 @@ dict(t='h', q='베텔게우스는 붉은색, 리겔은 청백색으로 보인다
 for _q in Q:
     if '먼 별' in _q['q']+' '.join(_q.get('ex',[])):
         _q.setdefault('ex',[]).append('개념 요약: 겉보기 등급 - 절대 등급 값이 클수록 먼 별이다.'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)

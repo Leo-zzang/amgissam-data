@@ -171,3 +171,6 @@ for _q in Q:
 for _q in Q:
     if '허파꽈리 → 모세혈관: 산소' in _q['q']+' '.join(_q.get('ex',[])):
         _q.setdefault('ex',[]).append('개념 요약: 폐에서의 기체 교환(허파꽈리 ⇄ 모세혈관)과 조직에서의 기체 교환(모세혈관 ⇄ 조직 세포)은 모두 확산으로 일어난다.'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)

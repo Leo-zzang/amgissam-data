@@ -168,3 +168,6 @@ dict(t='h', q='인공위성을 이용한 통신·위치 정보 서비스나 기�
 for _q in Q:
     if _q['q'].startswith('팽창하는 우주에 대한'):
         _q.setdefault('ex',[]).append('개념 요약: 대폭발 우주론(빅뱅) - 우주는 약 138억 년 전 한 점에서 대폭발로 시작되어 지금도 팽창하고 있다.'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)

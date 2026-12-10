@@ -167,3 +167,6 @@ dict(t='h', q='어떤 별까지의 거리가 지금보다 2배 멀어진다면, 
 for _q in Q:
     if _q['q'].startswith('연주 시차가 나타나는 까닭'):
         _q.setdefault('ex',[]).append('참고: 화성처럼 공전 궤도가 지구보다 큰 행성에서 관측하면 같은 별의 연주 시차가 더 크게 측정된다.'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)

@@ -170,3 +170,6 @@ dict(t='h', q='정맥에 판막이 있는 까닭을 혈압과 관련지어 서�
 for _q in Q:
     if '근육벽이 가장 두꺼운' in _q['q']+' '.join(_q.get('ex',[])):
         _q.setdefault('ex',[]).append('개념 요약: 심장은 2심방 2심실(우심방·좌심방·우심실·좌심실)로 이루어져 있다.'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)

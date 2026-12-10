@@ -170,3 +170,6 @@ dict(t='h', q='운동을 하면 호흡과 심장 박동이 빨라진다. 그 까
 for _q in Q:
     if '요소의 농도가 여과액보다' in _q['q']+' '.join(_q.get('ex',[])):
         _q.setdefault('ex',[]).append('개념 요약: 물이 재흡수되어 요소는 오줌에서 농도가 크게 높아짐(약 67배).'); break
+
+from attach import apply as _ap
+_ap(U[0], Q)
