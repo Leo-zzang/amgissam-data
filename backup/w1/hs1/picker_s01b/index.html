@@ -31,15 +31,15 @@ h1{font-size:20px;margin:14px;color:#f3c24b}
 <div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
 <script>
 const SC=[["01", "구석기 뗀석기 주먹도끼"], ["02", "신석기 간석기 빗살무늬 토기"], ["03", "가락바퀴 뼈바늘"], ["04", "청동기 벼농사 반달 돌칼"], ["05", "고인돌은 지배층 무덤"], ["06", "군장 제정일치"], ["07", "환웅 풍백 우사 운사"], ["08", "곰과 호랑이 토테미즘"], ["09", "8조법 곡식으로 배상"], ["10", "위만 중계 무역"], ["11", "부여 영고"], ["12", "고구려 서옥제"], ["13", "고구려 제가 회의"], ["14", "옥저 가족 공동묘"], ["15", "동예 책화 단궁 과하마"], ["16", "삼한 소도 천군"], ["17", "삼한 저수지 벼농사"], ["18", "변한 철 수출"], ["19", "선사부터 여러 나라까지"], ["20", "시험 전에 한 번 더"], ["NG1", "NG · 호랑이 지각"], ["NG2", "NG · 폭설로 촬영 중단"]];
-const state={};let db=null,ready=false,tmr=null;
+const SHOW=["02","NG2"];const state={};let db=null,ready=false,tmr=null;
 const $=id=>document.getElementById(id);
 function render(){const L=$('list');L.textContent='';
-for(const [n,l] of SC){const s=state[n]||(state[n]={p:[],re:false,msg:''});
+for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
 const d=document.createElement('div');d.className='sc';
 const h=document.createElement('h2');h.textContent='01-'+n+' · '+l;d.appendChild(h);
 const g=document.createElement('div');g.className='grid';
 for(let i=0;i<4;i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
-const im=document.createElement('img');im.loading='lazy';im.src='img/01-'+n+'_'+i+'.webp?v=3';im.alt='';
+const im=document.createElement('img');im.loading='lazy';im.src='img/01-'+n+'_'+i+'.webp?v=4';im.alt='';
 const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
 lb.append(cb,' '+(i+1));
 const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
