@@ -49,14 +49,14 @@ def _qbox(x, y, w, s, fs=13):
     return b, h
 
 
-def ytree(node, W=560, fs=13, qw=None):
+def ytree(node, W=400, fs=15.5, qw=None):
     """예/아니요 분류 그림. node = ('질문', 예쪽, 아니요쪽), 잎 = 문자열('A' 등).
     위에서 아래로 내려가며, 왼쪽 가지 = 예, 오른쪽 가지 = 아니요."""
     def leaves(n): return 1 if isinstance(n, str) else leaves(n[1]) + leaves(n[2])
     def depth(n): return 0 if isinstance(n, str) else 1 + max(depth(n[1]), depth(n[2]))
     nl = leaves(node); D = depth(node)
     qw = qw or min(250, (W - 20) / max(1, nl - 0.6))
-    step = 92
+    step = 104
     H = 16 + D * step + 46
     body = R(4, 3, W - 8, H - 6, '#fffdf6', '#c9b98a', 1.2, 12)
     pos = [0]
@@ -84,7 +84,7 @@ def ytree(node, W=560, fs=13, qw=None):
             x2 = cx[k]; y2 = 14 + (d + 1) * step
             body += L(x, y + h, x2, y2 - 3, INK, 1.8, 'k')
             mx, my = (x + x2) / 2, (y + h + y2) / 2
-            body += R(mx - 24, my - 11, 48, 22, '#fff', 'none', 0, 6) + T(mx, my, '예' if k == 0 else '아니요', 12.5, BLU if k == 0 else RED, w='800')
+            body += R(mx - 30, my - 12, 60, 24, '#fff', 'none', 0, 6) + T(mx, my, '예' if k == 0 else '아니요', 15, BLU if k == 0 else RED, w='800')
             draw(ch, d + 1, x2)
     _cx = {}
     def calc(n):
@@ -315,3 +315,5 @@ def acc3(W=560, labels=('문화 동화', '문화 공존(병존)', '문화 융합
             b += C(cx, 132, 24, '#a070d0', '#6b3fa0') + T(cx, 137, 'C', 14, '#fff', w='800')
         b += T(cx, 180, notes[i], 11.5, '#444', w='600')
     return svg(W, H, b)
+
+from htmlfig import dtable, survey, experiment, bars, hbars  # 글자 그림은 HTML(폰에서 16px)

@@ -746,3 +746,5 @@ def critic3(a='갑', b='을', c='병', W=520):
     body += T(428, 80, '→ : 비판의 방향', 11.5, INK) + T(428, 100, 'A~F : 비판의 내용', 11.5, INK)
     body += T(428, 126, '예) ㉮ ─A→ ㉯', 11.5, INK) + T(428, 144, 'A는 ㉮가 ㉯에게 제기', 11, '#5a6b85') + T(428, 158, '할 수 있는 비판임.', 11, '#5a6b85')
     return svg(W, H, body)
+
+from htmlfig import dtable, compare, boxes, news, note, sheet, dialog, lecture, panel2, interview, classroom, comic, letter, qtable, flow, concept  # 글자 그림은 HTML(폰에서 16px)
