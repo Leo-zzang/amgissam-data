@@ -18,6 +18,13 @@
 - 2026-12-11 자이스토리 현대사회와 윤리(수경) e북 보고 전 단원 비슷한 문제 보강: `backup/w1/eth/xi/x_*.py`(ins.py로 `# XI-태그` 붙여 삽입, 중복 건너뜀). 1회(E1, Ⅰ~Ⅲ) 435→544, 2회(E2, Ⅳ~Ⅵ) 352→429. ethfig 새 그림: tree2(순서도), news(신문 칼럼), cube(3차원 위치), track(말 이동 게임판), critic3(3인 상호 비판). 데이터 @d65c6b8, apply_eth @3498a1d 스킨 반영·사이트 확인 완료. 남은 것: 오늘의 10문제 E1/E2 미추가, E2 고난도 정답 ④ 쏠림(33).
 - 남은 일: plus_block PM(오늘의 10문제)에 E1/E2.
 
+## 고1 통합과학1 (2026-12-11, 브랜치 claude/project-thread-wh6xip)
+- 자이스토리 통합과학1(수경) e북 전 단원 보고 새로 만듦. 원본 `backup/w1/isc/N01..N14.py`(단원당 40문항: 기본 10·예상기출 20·고난도 10, 그림 문제 단원당 19~25개), 읽기 노트 `xi_notes.md`, 그림 도우미 `sfig.py`(ethfig 확장: graph·cell·membrane·rbc·utube·energy·tubes·lockkey·central·dna·ptable 등).
+- 범위(학교 기준): N1 = 1학기 1회 Ⅰ~Ⅱ(N01~N08, 320문항, 요점그림 40) / N2 = 1학기 2회 Ⅲ(N09~N14, 240문항, 요점그림 30).
+- 빌드: `python3 mk_isc.py N1 N01 … N08`, `python3 mk_isc.py N2 N09 … N14` → `python3 mk_skin.py data` → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/apply_isc.js 를 스킨 편집 탭에서 실행 → c 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakISC.
+- 2026-12-11 스킨 반영 완료(c={sdx:1,tq:1,blk:1}, lab은 수동 패치, 데이터 @b4db516). 실제 사이트 확인: 고1 1학기 1회/2회 통합과학 요점·그림·★·예상기출·16px 표 정상. DATA['고1']['1-1'/'1-2']['통합과학'] = ['N1']/['N2'].
+- 남은 것: 통합과학2(2학기 c1/c2, c01~c16)는 그림 문제 없음 → 자이스토리 통합과학2 e북(자료실 #7)으로 보강 필요. 오늘의 10문제에 N1/N2 미추가.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.

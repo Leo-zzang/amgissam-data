@@ -7,7 +7,7 @@ ROOT = os.path.abspath(E + '../../../') + '/'
 TS = ROOT + 'backup/w1/tskin/'
 KEYS = ['N1', 'N2']
 TT = {'N1': '고1 통합과학1 1학기 1회고사 (Ⅰ 과학의 기초 · Ⅱ 물질과 규칙성 · 물질의 성질)',
-      'N2': '고1 통합과학1 1학기 2회고사 (Ⅱ 지구시스템 · 역학 시스템 · Ⅲ 생명 시스템)'}
+      'N2': '고1 통합과학1 1학기 2회고사 (Ⅲ 시스템과 상호작용: 지구시스템 · 역학 시스템 · 생명 시스템)'}
 EX = {'N1': '1-1', 'N2': '1-2'}
 RX = '^N[12]$'
 
@@ -42,7 +42,7 @@ const has=s=>v.indexOf(s)>=0;
 c.sdx=0;if(!has('/sdx_isc.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx8\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx8\\.js(\\?[^"']*)?/,'@%s/sdx_isc.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_isc\\.js/,'amgissam-data@%s/sdx_isc.js');c.sdx=2}
 c.tq=0;if(!has('/tqd_N1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-ISC*/')){v=v.replace(/\\/\\*AMGI-ISC\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;if(!has("/%s/.test(cur)")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
+c.lab=0;if(!/\\|\\|\\/\\^N\\[12\\]\\$\\/\\.test\\(cur\\)\\)\\?n\\[0\\]/.test(v)&&!has("||/%s/.test(cur))?")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), H, H, TQRE, RX, RX)
 open(TS + 'apply_isc.js', 'w').write(apply)
