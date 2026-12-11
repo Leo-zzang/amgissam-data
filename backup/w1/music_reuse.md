@@ -50,3 +50,7 @@
 9. 끝났어요 (Kkeutnasseoyo) by Scarlett Relic (ba420cf1, 2:48, 12-11 형님 참고곡 suno.com/s/x2SmdmzEiMMKM1Ay)
 - 원곡 스타일: up-tempo electronic dance music for nightclubs, with strong beats, easy, uncomplicated verse-chorus–style hooks, and influences from dubstep/post-trap and synth-wave. Electropop + industrial fusion of electronic and dark trap styles using synthesizers and drum machines, and combines industrial electronic instrumentation that is radio-friendly and hook-heavy. smooth female vocals.
 - 암기송 스타일: up-tempo electropop with industrial and dark trap fusion, synth-wave pads, dubstep/post-trap drops, strong drum-machine beats, simple catchy verse-chorus hooks, smooth clear Korean female vocals louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
+
+10. I'm alive… by ST★RLIT WHISKERS (f963094c, 4:15, 12-11 형님 참고곡 suno.com/s/pqJfjZyaTgu14Dyb)
+- 원곡 스타일: gospel Eurodance, Eurodance world music, cold feeling, dance pop, russian pop, 1998, house, Japanese traditional music, eurodance / Electropop, Japanese disco, floating atmosphere, space ambient, Tempo: fast: A minor, dynamic instrumentation, rhythm-driven, violoncello, lo-fi, kawaii future bass, afrobeats, southern hip-hop, tarantella
+- 암기송 스타일: fast A minor late-90s Eurodance with gospel choir lift, electropop and Japanese disco touches, floating space-ambient synth pads, cello line, kawaii future bass drops, rhythm-driven house beat, clear bright Korean female vocals louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
