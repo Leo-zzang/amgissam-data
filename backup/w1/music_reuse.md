@@ -30,3 +30,9 @@
 - https://suno.com/song/8fe69145-7650-4563-b9ad-c92eaae0c533 (2:16, 형님 링크는 훅 영상)
 - 원 스타일: "alt pop, trap, alternative pop"
 - 암기송용 문구(초안): "alternative pop with trap beat, deep 808 bass and crisp hi-hat rolls, moody catchy melody, confident clear lead vocal mixing singing and rap, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
+
+## 참고 스타일: Diamonus (Diamonus) — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
+- https://suno.com/song/9c18dfc5-b947-48fa-a893-55d9cda7e739 (4:15, 형님 링크는 훅 영상)
+- 원 스타일: "Deep house, melodic house, 124 BPM, dark atmospheric club track, driving sub-bass, crisp four-on-the-floor kick, sidechain compressed pads, evolving synth arpeggios, filtered hi-hats, modern electronic production, wide stereo imaging, hypnotic groove, ethereal breathy female vocals, distant and processed, vocal chops, heavy reverb and delay, underground club vibe"
+- 암기송용 주의: 원곡은 보컬이 멀고 리버브가 많아 가사가 잘 안 들림 → 암기송에는 "clear upfront female vocals, light reverb, vocals louder than the beat"로 바꿔 쓴다.
+- 암기송용 문구(초안): "deep melodic house, 124 BPM, dark atmospheric club groove, driving sub-bass, four-on-the-floor kick, sidechained pads, evolving synth arpeggios, hypnotic groove, clear upfront airy female vocals with light reverb, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
