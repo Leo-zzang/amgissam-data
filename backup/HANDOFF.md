@@ -106,4 +106,5 @@
 - 참고곡 4: Dentist (실험적 랩·인더스트리얼) → music_reuse.md
 - 참고곡 5: 카케구루이 (얼터너티브 팝·트랩) → music_reuse.md
 - 참고곡 6: Diamonus (딥·멜로딕 하우스 124BPM, 몽환 여성 보컬) → music_reuse.md
+- 참고곡 7: Smoooth (K-pop·글리치·일렉트로닉) → music_reuse.md
 - (12-11 형님) 지금 곡은 다시 만들지 않는다. 다음번 새 곡 만들 때 참고(곡 길이 3:45 필수, 간주 3초 이내 규칙 유지).
