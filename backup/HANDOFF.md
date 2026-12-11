@@ -9,6 +9,13 @@
 3. **그림**: 09·10·14·15·16 Midjourney 완료(작업 ID `backup/w1/ts2/jobs_t*.txt`, 다운로드 `getmj2.sh`). 선택: `picks_t1416.json`, `picks_t0910R.json`, 고르기 페이지 https://claude.ai/artifact/DFAwStT3LuoaF6SxNmJBWB. 17·18·19 그림 아직(4분 간격, 금지어 검사).
 4. 영상: render_w1.html/render_w1v3.html, recv_ts4.py, asm_v.py, rend_cred.py(크레딧), 연대표 자막 포함. 업로드 기록 `night_1130.md`.
 
+## 고2 현대사회와 윤리 (2026-12-11, 브랜치 claude/project-thread-fr5o4m)
+- 문제 원본 `backup/w1/eth/{E01..V19}.py` → `python3 hot.py {키} 단원...`(★ 빈도: 1등급만들기 현대사회와 윤리 OCR + 760제 + TalkFile 3단원, 원본은 src/ 로컬만) → `python3 mk_eth.py {키} 단원...` → tqd_{키}.js·sdx_{키}.json·efig_{키}.js.
+- 시험 구분: 1-1 E(Ⅰ, 3단원 125), 1-2 F(Ⅱ, 4단원 156), 2-1 U(Ⅲ+Ⅳ, 6단원 240), 2-2 V(Ⅴ+Ⅵ, 6단원 232) = 753문항, 그림 문제 단원마다 15~21, 요점 그림 단원마다 4~6.
+- 저장소 루트: tqd_E/F/U/V.js, sdx_eth.js(SDX.E/F/U/V + LYX E01~V19 + EFIG 요점 그림) @8e53cf0d.
+- 스킨 반영(형님 로그인 필요): 편집 탭에서 `backup/w1/tskin/apply_eth.js` 실행 → c 값 확인(btn 고2 버튼 열기, sdx sdx_eth 스크립트 태그, tq TQ 맵, blk /*AMGI-ETH*/ 블록, lab 라벨) → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakETH. 다시 실행해도 중복 없이 해시만 갱신.
+- 남은 일: plus_block PM(오늘의 10문제)에 E/F/U/V 추가, 실제 사이트 확인.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
