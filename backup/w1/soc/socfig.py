@@ -264,3 +264,29 @@ def dialog(items, kinds=None, **kw):
                 else: seen[lab] = ('m' if n % 2 == 0 else 'f', n)
             kinds.append(seen[lab])
     return _dialog0(items, kinds, **kw)
+
+
+def potbowl(W=540):
+    """용광로(동화주의) vs 샐러드 볼(다문화주의) 그림."""
+    H = 230; b = R(3, 3, W - 6, H - 6, '#fffdf6', '#c9b98a', 1.2, 10)
+    cx = W * 0.27
+    # 용광로: 쇳물 솥 + 불꽃 + 녹아드는 여러 색 조각
+    b += P(f'M{cx-70},70 L{cx+70},70 L{cx+55},150 Q{cx},168 {cx-55},150 Z', '#5a4a3a', 2.5, '#7b6a58')
+    b += f"<ellipse cx='{cx}' cy='72' rx='70' ry='12' fill='#ff8a1e' stroke='#c85a00' stroke-width='2'/>"
+    for i, col in enumerate(['#5b8def', '#4dbb8a', '#ef7b6b', '#b07ce0']):
+        x = cx - 45 + i * 30
+        b += R(x - 8, 34 + (i % 2) * 8, 16, 16, col, '#333', 1.2, 3) + L(x, 52 + (i % 2) * 8, x, 64, '#999', 1.2, 'k')
+    for i in range(5):
+        x = cx - 40 + i * 20
+        b += P(f'M{x},185 Q{x-8},170 {x},160 Q{x+8},170 {x},185 Z', '#e25a1c', 1, '#ffb020')
+    b += T(cx, 210, '용광로 → 동화주의', 15, NAVY, w='800')
+    b += T(cx, 112, '하나의 쇳물', 12, '#fff', w='700')
+    # 샐러드 볼
+    cx2 = W * 0.73
+    b += P(f'M{cx2-80},100 Q{cx2},200 {cx2+80},100 Z', '#2f6f9f', 2.5, '#cfe6f5')
+    items = [('#e74c3c', -45, 88), ('#27ae60', -15, 80), ('#f1c40f', 15, 86), ('#8e44ad', 45, 90), ('#e67e22', -30, 100), ('#2ecc71', 30, 100), ('#c0392b', 0, 96)]
+    for col, dx, y in items:
+        b += C(cx2 + dx, y, 12, col, '#333', 1.2)
+    b += T(cx2, 140, '각자의 맛 유지', 12, NAVY, w='700')
+    b += T(cx2, 210, '샐러드 볼 → 다문화주의', 15, NAVY, w='800')
+    return svg(W, H, b)
