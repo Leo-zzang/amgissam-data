@@ -41,3 +41,8 @@
 - https://suno.com/song/2294d968-4cd6-4750-a0ee-7239cc39cda6 (3:02, 형님 링크는 훅 영상)
 - 원 스타일: "K-pop, glitch, electronic"
 - 암기송용 문구(초안): "K-pop with glitch electronic production, stuttering glitchy synth chops, punchy dance beat, bright catchy idol-style group vocals with rap parts, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
+
+## 참고 스타일: Qué Hartura, Madre Mía (asiswell3) — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
+- https://suno.com/song/271139df-353d-48a4-87a6-53df2f7d65d9 (1:38)
+- 원 스타일: "trap latino, flamenco-pop, techno"
+- 암기송용 문구(초안): "trap latino with flamenco-pop flavor and techno drive, flamenco guitar riffs and handclaps, heavy 808 bass, punchy techno kick, passionate clear lead vocal, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
