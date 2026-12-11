@@ -43,7 +43,7 @@ const b0=v.match(/<button type="button" class="soon" disabled><i>High 2<\\/i><b>
 c.sdx=0;if(!has('/sdx_soc.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx_eth\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx_eth\\.js(\\?[^"']*)?/,'@%s/sdx_soc.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_soc\\.js/,'amgissam-data@%s/sdx_soc.js');c.sdx=2}
 c.tq=0;if(!has('/tqd_Y1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-SOC*/')){v=v.replace(/\\/\\*AMGI-SOC\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;if(has("cur==='W'||cur==='H'||")&&!has("/%s/.test(cur)")){v=v.split("cur==='W'||cur==='H'||").join("cur==='W'||cur==='H'||/%s/.test(cur)||");c.lab=1}
+c.lab=0;if(has("cur==='W'||cur==='H'||")&&!has("cur==='H'||/%s/.test(cur)")){v=v.split("cur==='W'||cur==='H'||").join("cur==='W'||cur==='H'||/%s/.test(cur)||");c.lab=1}
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), H, H, TQRE, RX, RX)
 open(TS + 'apply_soc.js', 'w').write(apply)

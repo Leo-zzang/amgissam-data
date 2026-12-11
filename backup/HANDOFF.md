@@ -18,6 +18,15 @@
 - 2026-12-11 자이스토리 현대사회와 윤리(수경) e북 보고 전 단원 비슷한 문제 보강: `backup/w1/eth/xi/x_*.py`(ins.py로 `# XI-태그` 붙여 삽입, 중복 건너뜀). 1회(E1, Ⅰ~Ⅲ) 435→544, 2회(E2, Ⅳ~Ⅵ) 352→429. ethfig 새 그림: tree2(순서도), news(신문 칼럼), cube(3차원 위치), track(말 이동 게임판), critic3(3인 상호 비판). 데이터 @d65c6b8, apply_eth @3498a1d 스킨 반영·사이트 확인 완료. 남은 것: 오늘의 10문제 E1/E2 미추가, E2 고난도 정답 ④ 쏠림(33).
 - 남은 일: plus_block PM(오늘의 10문제)에 E1/E2.
 
+## 고2 사회와 문화 (2026-12-11, 브랜치 claude/project-thread-3oheeh)
+- 출처: 자이스토리 사회와 문화(2022 개정) e북(book-sk.co.kr, 형님 PC 로그인). 단원 A~N = Y01~Y14 (Ⅰ-1~Ⅳ-3). 단원 40문항(기본10·예상기출20·고난도10, 서술형 포함), 그림 문제 단원당 16~22, 요점 그림 4~5.
+- 문제 원본 `backup/w1/soc/Y01..Y14.py`, 그림 도우미 socfig.py(ethfig 확장: dtable, ytree, bars, hbars, strata, popyr, survey, venn2, potbowl, acc3, 교사 같은 얼굴 dialog).
+- 빈출 ★: e북 단원 쪽 범위에서 요점 {{핵심어}} 횟수를 브라우저에서 세어 `hot_counts.json` → `python3 hot.py Y1 Y01..Y07`, `python3 hot.py Y2 Y08..Y14`(거의 모든 문제에 나오는 단원 제목어는 낮춤).
+- 빌드: `python3 mk_soc.py Y1 Y01..Y07`(1학기 1회, 276문항), `python3 mk_soc.py Y2 Y08..Y14`(1학기 2회, 278문항) → `python3 mk_skin.py data` → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/soc_block.js, apply_soc.js.
+- 스킨 반영: apply_soc.js 실행(c: sdx 태그는 sdx_eth.js 다음에, tq, blk /*AMGI-SOC*/, lab) → setValue(window.__ok) → 적용. 백업 window.__bakSOC.
+- 2026-12-11 스킨 반영 완료(데이터 @57e49b2). 사이트 확인: 고2 1학기 1회·2회 → 사회와 문화 요점 7단원씩, 2회 요점 그림 29, 예상기출 금색 별·틀림 빨간 표시·오답노트 정상. 고2 2학기 2회의 예전 '사회와 문화'(p)는 그대로 둠.
+- 남은 일: 오늘의 10문제에 Y1/Y2 추가.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
