@@ -46,3 +46,7 @@
 - https://suno.com/song/271139df-353d-48a4-87a6-53df2f7d65d9 (1:38)
 - 원 스타일: "trap latino, flamenco-pop, techno"
 - 암기송용 문구(초안): "trap latino with flamenco-pop flavor and techno drive, flamenco guitar riffs and handclaps, heavy 808 bass, punchy techno kick, passionate clear lead vocal, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
+
+9. 끝났어요 (Kkeutnasseoyo) by Scarlett Relic (ba420cf1, 2:48, 12-11 형님 참고곡 suno.com/s/x2SmdmzEiMMKM1Ay)
+- 원곡 스타일: up-tempo electronic dance music for nightclubs, with strong beats, easy, uncomplicated verse-chorus–style hooks, and influences from dubstep/post-trap and synth-wave. Electropop + industrial fusion of electronic and dark trap styles using synthesizers and drum machines, and combines industrial electronic instrumentation that is radio-friendly and hook-heavy. smooth female vocals.
+- 암기송 스타일: up-tempo electropop with industrial and dark trap fusion, synth-wave pads, dubstep/post-trap drops, strong drum-machine beats, simple catchy verse-chorus hooks, smooth clear Korean female vocals louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
