@@ -54,3 +54,8 @@
 10. I'm alive… by ST★RLIT WHISKERS (f963094c, 4:15, 12-11 형님 참고곡 suno.com/s/pqJfjZyaTgu14Dyb)
 - 원곡 스타일: gospel Eurodance, Eurodance world music, cold feeling, dance pop, russian pop, 1998, house, Japanese traditional music, eurodance / Electropop, Japanese disco, floating atmosphere, space ambient, Tempo: fast: A minor, dynamic instrumentation, rhythm-driven, violoncello, lo-fi, kawaii future bass, afrobeats, southern hip-hop, tarantella
 - 암기송 스타일: fast A minor late-90s Eurodance with gospel choir lift, electropop and Japanese disco touches, floating space-ambient synth pads, cello line, kawaii future bass drops, rhythm-driven house beat, clear bright Korean female vocals louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
+
+11. Dcéra Rusalky by DIVÁ BÁRA (c37dc142, 4:20, 12-11 형님 참고곡 suno.com/s/UG5OqBGJ8bCgh8Qc)
+- 원곡 스타일: Hyptnotické šamanské bubnovanie, dark ambient, spoken word (슬로바키아어: 최면 같은 샤먼 북 연주, 다크 앰비언트, 낭독)
+- 암기송 스타일: hypnotic shamanic tribal drumming with a steady driving pulse, dark ambient drones, rhythmic spoken-word chant verses and a sung catchy chorus, clear upfront Korean female voice louder than the drums, 1-bar intro under 3 seconds, decisive ending, no fade out
+- 메모: 낭독(스포큰 워드)은 용어 또박또박 외우기에 좋지만, 후렴은 노래로 해야 귀에 남는다. 선사·고대 단원과 분위기가 맞는다.
