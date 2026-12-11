@@ -94,8 +94,8 @@ for u in UNITS:
     for q in [q for q in Q if q['t'] == 'e'][:5]:
         SQ.append([key, re.sub(r'</?[a-zA-Z][^>]*>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
 dist = collections.Counter((q['t'], q['a']) for q in D if q.get('o'))
-bad += [f"그림 없음: {d.get('q','')[:30]}" for d in D if "그림" in d.get("q","") and "<svg" not in (d.get("box") or "")]
-import collections as _c; print('그림 문제', dict(_c.Counter(d['u'] for d in D if '<svg' in (d.get('box') or ''))))
+bad += [f"그림 없음: {d.get('q','')[:30]}" for d in D if "그림" in d.get("q","") and not re.search('<svg|etb', d.get('box') or '')]
+import collections as _c; print('그림 문제', dict(_c.Counter(d['u'] for d in D if re.search('<svg|etb', d.get('box') or ''))))
 print('총', len(D), '오류', bad); print('정답 분포', sorted(dist.items()))
 js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D': D}, ensure_ascii=False) + ';'
 open(f'{BASE}/tqd_{KEY}.js', 'w').write(js.replace('</', '<\\/'))

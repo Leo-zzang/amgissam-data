@@ -347,7 +347,7 @@ def venn(names, letters=None, W=520, title=None):
     return svg(W, H, body)
 
 
-def qtable(rows, cols, marks=None, W=560, fs=13.5, head='질문'):
+def qtable_svg(rows, cols, marks=None, W=560, fs=13.5, head='질문'):
     """질문표: rows=질문 목록, cols=['갑','을'], marks[i][j] = '예'/'아니요'/㉠ 등."""
     cw0 = W - 10 - 70 * len(cols)
     hts = [max(len(wrap(r, cw0 - 20, fs)) * fs * 1.45 + 14, 34) for r in rows]
@@ -466,7 +466,7 @@ def concept(center, branches, W=520, fs=13):
     return svg(W, H, body)
 
 
-def compare(cols, rows, W=520, fs=12.5, title=None):
+def compare_svg(cols, rows, W=520, fs=12.5, title=None):
     """비교표: cols=['구분','A','B'], rows=[[...],...]."""
     n = len(cols); w0 = 86; wc = (W - 10 - w0) / (n - 1)
     hts = []
@@ -746,3 +746,36 @@ def critic3(a='갑', b='을', c='병', W=520):
     body += T(428, 80, '→ : 비판의 방향', 11.5, INK) + T(428, 100, 'A~F : 비판의 내용', 11.5, INK)
     body += T(428, 126, '예) ㉮ ─A→ ㉯', 11.5, INK) + T(428, 144, 'A는 ㉮가 ㉯에게 제기', 11, '#5a6b85') + T(428, 158, '할 수 있는 비판임.', 11, '#5a6b85')
     return svg(W, H, body)
+
+
+# ── 표는 SVG 대신 HTML 표로(폰에서도 글씨가 작아지지 않게) ──
+TBS = "border-collapse:collapse;width:100%;margin:6px 0;font-size:16px;line-height:1.5;background:#fff;table-layout:auto;word-break:keep-all"
+TDS = "border:1px solid #9aa8c0;padding:7px 8px;vertical-align:middle;color:#24324a"
+
+
+def qtable(rows, cols, marks=None, W=560, fs=None, head='질문'):
+    """질문표(HTML): rows=질문 목록, cols=['갑','을'], marks[i][j]."""
+    h = f"<table class='etb' style='{TBS}'><tr><th style='{TDS};background:#eef2fa;color:#2b3a67;font-weight:800;text-align:center'>{esc(head)}</th>"
+    h += ''.join(f"<th style='{TDS};background:#eef2fa;color:#2b3a67;font-weight:800;text-align:center;width:3.6em;white-space:nowrap'>{esc(c)}</th>" for c in cols) + '</tr>'
+    for i, r in enumerate(rows):
+        h += f"<tr><td style='{TDS};text-align:left'>{esc(r)}</td>"
+        for j in range(len(cols)):
+            m = marks[i][j] if marks else ''
+            col = RED if m in ('예', '○') else INK
+            h += f"<td style='{TDS};text-align:center;font-weight:700;color:{col};white-space:nowrap'>{esc(m)}</td>"
+        h += '</tr>'
+    return h + '</table>'
+
+
+def compare(cols, rows, W=520, fs=None, title=None):
+    """비교표(HTML): cols=['구분','A','B'], rows=[[...],...]."""
+    cl = ['#2b3a67', '#2f6fd1', '#d64545', '#2e9d5b', '#b07be0']
+    h = f"<div style='text-align:center;font-weight:800;color:#2b3a67;font-size:16px;margin:4px 0'>{esc(title)}</div>" if title else ''
+    h += f"<table class='etb' style='{TBS}'><tr>"
+    for j, c in enumerate(cols):
+        bg = cl[j % 5] if j else '#eef2fa'; fc = '#fff' if j else '#2b3a67'
+        h += f"<th style='{TDS};background:{bg};color:{fc};font-weight:800;text-align:center'>{esc(c)}</th>"
+    h += '</tr>'
+    for r in rows:
+        h += '<tr>' + ''.join(f"<td style='{TDS};text-align:center;font-weight:800;color:#2b3a67;background:#f7f9fc;white-space:nowrap'>{esc(c)}</td>" if j == 0 else f"<td style='{TDS};text-align:left'>{esc(c)}</td>" for j, c in enumerate(r)) + '</tr>'
+    return h + '</table>'
