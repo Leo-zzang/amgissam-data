@@ -11,7 +11,7 @@ def _num(s):
     return v
 def _isfixed(q):
     o=q['o'][0]
-    return q.get('fix') or o[:1] in 'ㄱ㉠갑을(' or re.match(r'^[\d.,/²⁰¹²³⁴⁵⁶⁷⁸⁹⁻ ]+[^\s]{0,4}$', o)
+    return q.get('fix') or o[:1] in 'ㄱ㉠㉡㉢㉣㉤갑을병정무(' or re.match(r'^[\d.,/²⁰¹²³⁴⁵⁶⁷⁸⁹⁻ ]+[^\s]{0,4}$', o)
 ORD='갑을병정무㉠㉡㉢㉣㉤ABCDE'
 def ordered(o):
     return all(re.fullmatch(r'[갑을병정무㉠㉡㉢㉣㉤ABCDE](, [갑을병정무㉠㉡㉢㉣㉤ABCDE])*', x) for x in o)

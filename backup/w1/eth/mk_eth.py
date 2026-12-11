@@ -70,6 +70,7 @@ for u in UNITS:
             ex += '\n[오답 바로잡기]\n' + '\n'.join(f'{CIR[k-1]} {o[k-1]} → {v}' for k, v in sorted(q['wr'].items()))
         d = dict(t=q['t'], q=q['q'], o=o[:], a=1, ex=ex)
         if q.get('box'): d['box'] = q['box']
+        if q.get('fix'): d['fix'] = True
         Q.append(d)
     Q = arrange(Q)
     for tier in 'beh':
