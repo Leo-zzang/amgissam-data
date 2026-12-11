@@ -238,3 +238,12 @@ def hbars(items, title=None, unit='%', W=540, fs=12.5, vmax=None):
         y += h
     body += L(lw, top, lw, H - 10, INK, 1.4)
     return svg(W, H, body)
+
+
+def venn2(names, letters=('㉠', '㉡', '㉢'), title=None, W=520):
+    """사회·문화용 2집합 벤다이어그램: 아래 '입장' 설명 문구를 소속 설명으로 바꿈."""
+    s = venn(list(names), list(letters), W=W, title=title)
+    a, b = esc(names[0]), esc(names[1])
+    old = f'※ A는 {a}만의 입장, B는 {a}·{b}의 공통 입장, C는 {b}만의 입장임.'
+    new = f'※ {letters[0]}은 {a}에만, {letters[1]}은 둘 다에, {letters[2]}은 {b}에만 해당함.'
+    return s.replace(old, new)
