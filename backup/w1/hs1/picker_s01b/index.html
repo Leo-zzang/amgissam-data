@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>한국사1 01곡 장면 고르기</title>
+<title>한국사1 01곡 숏츠 세로 그림 고르기</title>
 <style>
 body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#0f1a2e;color:#eee;padding-bottom:90px}
 h1{font-size:20px;margin:14px;color:#f3c24b}
 .note{margin:0 14px 10px;font-size:13px;color:#aab}
 .sc{background:#17243d;margin:12px;border-radius:12px;padding:10px}
 .sc h2{font-size:16px;margin:4px 4px 8px;color:#f3c24b}
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
 #list{max-width:1400px;margin:0 auto}
 .pic{position:relative;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
 .pic.on{border-color:#f3c24b}
@@ -24,14 +24,14 @@ h1{font-size:20px;margin:14px;color:#f3c24b}
 #zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
 .zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
 </style></head><body>
-<h1>고1 한국사1 1회고사 01곡 · 장면 고르기 (주인공 버전)</h1>
+<h1>고1 한국사1 01곡 · 숏츠 세로 그림 고르기</h1>
 <div class="note">쓸 그림을 체크하세요(장면당 여러 장 가능). 🔍 누르면 크게 보기. 마음에 안 들면 '다시 만들기' 체크 후 메모. 자동 저장됩니다.</div>
 <div id="list"></div>
 <div id="zoom"><img id="zi" alt=""></div>
 <div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
 <script>
-const SC=[["01", "구석기 뗀석기 주먹도끼"], ["02", "토기로 물 붓고 끓이기"], ["02b", "토기 세워 나르기"], ["03", "가락바퀴 뼈바늘"], ["04", "청동기 벼농사 반달 돌칼"], ["05", "고인돌은 지배층 무덤"], ["06", "군장 제정일치"], ["07", "환웅 풍백 우사 운사"], ["08", "곰과 호랑이 토테미즘"], ["09", "8조법 곡식으로 배상"], ["10", "위만 중계 무역"], ["11", "부여 영고"], ["12", "고구려 서옥제"], ["13", "고구려 제가 회의"], ["14", "옥저 가족 공동묘"], ["15", "동예 책화 단궁 과하마"], ["16", "삼한 소도 천군"], ["17", "삼한 저수지 벼농사"], ["18", "변한 철 수출"], ["19", "선사부터 여러 나라까지"], ["20", "시험 전에 한 번 더"], ["NG1", "NG · 호랑이 지각"], ["NG2", "NG · 폭설로 촬영 중단"]];
-const SHOW=["02","02b"];const state={};let db=null,ready=false,tmr=null;
+const SC=[["19_3","처음 · 선사 마을 풍경"],["01_4","구석기 뗀석기 주먹도끼"],["02_1","신석기 빗살무늬 토기"],["03_3","가락바퀴 뼈바늘"],["04_4","청동기 벼농사"],["05_1","고인돌은 지배층 무덤"],["06_3","군장 제정일치"],["07_1","단군왕검 고조선"],["07_4","환웅 선민사상"],["08_3","곰과 호랑이"]];
+const SHOW=[];const state={};let db=null,ready=false,tmr=null;
 const $=id=>document.getElementById(id);
 function render(){const L=$('list');L.textContent='';
 for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
@@ -39,7 +39,7 @@ const d=document.createElement('div');d.className='sc';
 const h=document.createElement('h2');h.textContent='01-'+n+' · '+l;d.appendChild(h);
 const g=document.createElement('div');g.className='grid';
 for(let i=0;i<4;i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
-const im=document.createElement('img');im.loading='lazy';im.src='img/01-'+n+'_'+i+'.webp?v=6';im.alt='';
+const im=document.createElement('img');im.loading='lazy';im.src='vimg/01-'+n+'_'+i+'.webp?v=1';im.alt='';
 const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
 lb.append(cb,' '+(i+1));
 const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
@@ -58,11 +58,11 @@ $('zoom').onclick=()=>$('zoom').classList.remove('on');
 function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='01-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
 function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
-clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s01b').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
+clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s01v').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
 render();
 const to=setTimeout(()=>{$('st').textContent='저장 기능 없음(복사 버튼 사용)'},10000);
 (async()=>{db=await claude.use('db');if(!db){clearTimeout(to);$('st').textContent='저장 기능 없음(복사 버튼 사용)';return}
-try{const snap=await db.doc('picks/s01b').get();clearTimeout(to);
+try{const snap=await db.doc('picks/s01v').get();clearTimeout(to);
 if(snap.exists){const v=JSON.parse(snap.data().state||'{}');for(const k in v){if(SC.some(x=>x[0]===k))state[k]={p:(v[k].p||[]).filter(x=>[1,2,3,4].includes(x)),re:!!v[k].re,msg:String(v[k].msg||'')}}render()}
 ready=true;$('st').textContent='불러옴 · 자동 저장'}catch(e){clearTimeout(to);$('st').textContent='불러오기 실패(복사 버튼 사용)'}})();
 </script></body></html>

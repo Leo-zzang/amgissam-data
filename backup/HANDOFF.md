@@ -122,3 +122,4 @@
 - 12-11 형님: 실제 유물 카드가 기울어 보임 → render_hs1.html .rel 회전(1.5deg) 제거. 카드는 반듯하게.
 - 12-11 18:32 형님: 참고곡 2번(Obviously)·9번(끝났어요)을 다음 새 암기송 만들 때 **먼저** 쓸 스타일로 지정.
 - 12-11 23:55 형님: MJ 하루 60장 한도 없앰. 3장씩 넣고 3장이 완성되면 바로 다음 3장(경고·캡차 시 즉시 정지는 그대로).
+- 12-12 00:07 숏츠 세로 그림 10장면(01곡 2.6~60.6초 구간) MJ 프레임 재구성(9:16, 이미지 폭 약 134%로 키워 가운데, 프롬프트 'a tall vertical … :' + 배경 설명) 완료, 경고 0. 잡ID hs1/vert_s01.json vjobs, 원본 project-files hanguksa1/songs/s01_vert/. 고르기 페이지 = 같은 아티팩트(31MTSpQ9cJZeSnBRP2cTFv) index.html 교체(가로 고르기는 index_h.html), db picks/s01v.
