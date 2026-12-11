@@ -27,7 +27,7 @@ for u in UN:
     for l in m.NOTE:
         for t in re.findall(r'\{\{(.*?)\}\}', l):
             t0 = re.sub(r'\(.*?\)|\s', '', t)
-            if len(t0) < 3 and t0 not in ('인', '예', '효', '덕', '공', '무위', '해탈', '연기', '자비'): continue
+            if len(t0) < 3 and t0 not in ('인', '효', '덕', '공', '무위', '해탈', '연기', '자비'): continue
             c = src_of(u).count(t0)
             raw.setdefault(u, {})[t] = c
 for u, d in raw.items():  # 단원 안 최다 핵심어 = 9(★5), 나머지는 비례
