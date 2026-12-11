@@ -32,3 +32,9 @@
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
 - 저장소 루트 파일은 jsDelivr `@커밋해시`로 서비스.
+
+## 2026-12-11 중2 세계사 그림 폰용 다시 그리기 (형님 "작은 글씨 너무 많아", 전 과목 적용)
+- wfig.py(이 브랜치 backup/w1/hist/wfig.py, 원본 브랜치 5s4nw0): 지도 글자를 폰 폭 360px 기준 15~16px로 키우고 지도 밖으로 안 나가게 맞춤, 제목·범례는 HTML. 흐름도·연표·인물 말풍선은 HTML 16px 명조 실제 글자(사건 6개 이상 연표는 세로). 그래프 360폭·글자 13~15, 삼각 무역 글자 16~17.
+- 빌드: /home/claude/w1 → 5s4nw0 작업본 backup/w1 링크, Natural Earth를 /tmp/geo/countries50.geojson에 받은 뒤 `python3 mk_hist.py W W03 … W17` (600문항). 결과 tqd_W.js·nfig_W.js를 루트에 복사.
+- 데이터 @e02fe9f. 스킨: tqd_W·nfig_W 주소 해시만 7ed2cdd → e02fe9f로 바꿔 적용. 폰 폭 확인(연표 실제 글자, 지도 바탕 21/21).
+- 다음: 과학(S3)·수학(M2) 도표도 같은 방식.
