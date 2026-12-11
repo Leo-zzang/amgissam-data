@@ -123,3 +123,4 @@
 - 12-11 18:32 형님: 참고곡 2번(Obviously)·9번(끝났어요)을 다음 새 암기송 만들 때 **먼저** 쓸 스타일로 지정.
 - 12-11 23:55 형님: MJ 하루 60장 한도 없앰. 3장씩 넣고 3장이 완성되면 바로 다음 3장(경고·캡차 시 즉시 정지는 그대로).
 - 12-12 00:07 숏츠 세로 그림 10장면(01곡 2.6~60.6초 구간) MJ 프레임 재구성(9:16, 이미지 폭 약 134%로 키워 가운데, 프롬프트 'a tall vertical … :' + 배경 설명) 완료, 경고 0. 잡ID hs1/vert_s01.json vjobs, 원본 project-files hanguksa1/songs/s01_vert/. 고르기 페이지 = 같은 아티팩트(31MTSpQ9cJZeSnBRP2cTFv) index.html 교체(가로 고르기는 index_h.html), db picks/s01v.
+- 12-12 00:55 한국사1 01곡 숏츠(v4 레이아웃, 58초 = 2.6~50.6초 48초 + 세로 크레딧 10초, 소리는 원곡 2.6초부터) 완성: project-files hanguksa1/songs/video/hs1_01_shorts.mp4, 표지 cover_hs1_01.jpg. 세로 그림 선택은 형님이 '다 똑같다'고 하셔서 제가 고름(02는 k1, 07_4 대신 07_1 k2, 05는 위쪽 지붕 틀을 '선택' 영역 편집으로 바꾼 cbb320e6 0_1). 렌더 파일 hs1/shorts/(rend.js, vcfg.json, render_w1v4.html=btp1o7 브랜치 것). 틱톡·인스타 예약은 [틱톡 숏츠 하단 자막 정리하기] 스레드가 담당.
