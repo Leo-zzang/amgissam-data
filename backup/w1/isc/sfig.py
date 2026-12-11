@@ -269,18 +269,22 @@ def evo(steps, W=560, H=150, title=None):
 
 
 def pie(parts, W=280, H=230, title=None):
-    """원그래프: parts=[(이름, %, 색)]."""
+    """원그래프: parts=[(이름, %, 색)]. 작은 조각(<8%)은 아래 범례로."""
+    small = [p_ for p_ in parts if p_[1] < 8]
     b = frame(W, H) + (cap(W, 16, title) if title else '')
-    cx, cy, r = W / 2, (H + (20 if title else 0)) / 2 + 2, min(W, H) / 2 - 34
+    cx, cy, r = W / 2, (H + (20 if title else 0) - (18 if small else 0)) / 2 + 2, min(W, H) / 2 - (40 if small else 34)
     a = -math.pi / 2; tot = sum(p for _, p, _ in parts)
     for nm, p, c in parts:
         da = 2 * math.pi * p / tot; a2 = a + da
         big = 1 if da > math.pi else 0
         b += P(f'M{cx},{cy} L{cx+r*math.cos(a):.1f},{cy+r*math.sin(a):.1f} A{r},{r} 0 {big} 1 {cx+r*math.cos(a2):.1f},{cy+r*math.sin(a2):.1f} Z', '#fff', 1.5, c)
-        m = a + da / 2; rr = r * (0.62 if p >= 8 else 1.25 + 0.12 * (len([1 for _ in range(0)])))
-        tx, ty = cx + rr * math.cos(m), cy + rr * math.sin(m)
-        b += T(tx, ty - 7, esc(nm), 11.5, INK if p < 8 else '#fff', w='800') + T(tx, ty + 7, f'{p:g}%', 11, INK if p < 8 else '#fff', w='700')
+        m = a + da / 2; tx, ty = cx + r * 0.62 * math.cos(m), cy + r * 0.62 * math.sin(m)
+        if p >= 8: b += T(tx, ty - 7, esc(nm), 11.5, '#fff', w='800') + T(tx, ty + 7, f'{p:g}%', 11, '#fff', w='700')
         a = a2
+    if small:
+        x = W / 2 - 56 * len(small) + 8
+        for nm, p, c in small:
+            b += R(x, H - 22, 10, 10, c, 'none', 0, 2) + T(x + 14, H - 17, esc(f'{nm} {p:g}%'), 11, INK, 'start', '700'); x += 112
     return svg(W, H, b, W)
 
 
@@ -288,14 +292,16 @@ def pies(items, W=560, H=240):
     """여러 원그래프 나란히: items=[(제목, parts)]."""
     n = len(items); cw = W / n; b = frame(W, H)
     for i, (tt, parts) in enumerate(items):
-        cx, cy, r = cw * i + cw / 2, H / 2 + 6, min(cw, H) / 2 - 30
-        b += T(cx, 16, esc(tt), 13, NAVY, w='800')
+        cx, cy, r = cw * i + cw / 2, H / 2 + 6, min(cw, H) / 2 - 34
+        b += T(cx, 16, esc(tt), 13, NAVY, w='800'); sm = [q for q in parts if q[1] < 10]
+        cy -= 8 if sm else 0
+        for k, (nm, p, c) in enumerate(sm): b += R(cx - cw / 2 + 12 + (k % 2) * (cw / 2 - 6), H - 30 + (k // 2) * 14, 9, 9, c, 'none', 0, 2) + T(cx - cw / 2 + 25 + (k % 2) * (cw / 2 - 6), H - 25 + (k // 2) * 14, esc(f'{nm} {p:g}'), 10.5, INK, 'start', '700')
         a = -math.pi / 2; tot = sum(p for _, p, _ in parts)
         for nm, p, c in parts:
             da = 2 * math.pi * p / tot; a2 = a + da; big = 1 if da > math.pi else 0
             b += P(f'M{cx},{cy} L{cx+r*math.cos(a):.1f},{cy+r*math.sin(a):.1f} A{r},{r} 0 {big} 1 {cx+r*math.cos(a2):.1f},{cy+r*math.sin(a2):.1f} Z', '#fff', 1.5, c)
             m = a + da / 2; rr = r * (0.6 if p >= 10 else 1.18)
-            if p >= 4: b += T(cx + rr * math.cos(m), cy + rr * math.sin(m) - 6, esc(nm), 11, INK if p < 10 else '#fff', w='800') + T(cx + rr * math.cos(m), cy + rr * math.sin(m) + 7, f'{p:g}', 10.5, INK if p < 10 else '#fff', w='700')
+            if p >= 10: b += T(cx + rr * math.cos(m), cy + rr * math.sin(m) - 6, esc(nm), 11, INK if p < 10 else '#fff', w='800') + T(cx + rr * math.cos(m), cy + rr * math.sin(m) + 7, f'{p:g}', 10.5, INK if p < 10 else '#fff', w='700')
             a = a2
     return svg(W, H, b)
 
@@ -496,21 +502,21 @@ def tetra(cx, cy, s=1.0, c='#4aa8c9'):
 
 def silicates(kinds=('독립형', '단사슬', '복사슬', '판상', '망상'), W=560, H=170, names=None):
     """규산염 광물 결합 구조 모식도."""
-    n = len(kinds); cw = W / n; b = frame(W, H)
+    n = len(kinds); cw = W / n; b = frame(W, H); f = min(1.0, cw / 148)
     for i, k in enumerate(kinds):
         cx = cw * i + cw / 2; cy = 70
-        if k == '독립형': b += tetra(cx, cy, 1.0)
+        if k == '독립형': b += tetra(cx, cy, 1.0 * f)
         elif k == '단사슬':
-            for j in range(3): b += tetra(cx - 40 + 40 * j, cy, 0.8)
+            for j in range(3): b += tetra(cx + (-40 + 40 * j) * f, cy, 0.8 * f)
         elif k == '복사슬':
-            for j in range(3): b += tetra(cx - 40 + 40 * j, cy - 18, 0.7) + tetra(cx - 40 + 40 * j, cy + 22, 0.7)
+            for j in range(3): b += tetra(cx + (-40 + 40 * j) * f, cy - 18, 0.7 * f) + tetra(cx + (-40 + 40 * j) * f, cy + 22, 0.7 * f)
         elif k == '판상':
             for r_ in range(3):
-                for j in range(3): b += tetra(cx - 38 + 38 * j + (r_ % 2) * 12, cy - 30 + 30 * r_, 0.6)
+                for j in range(3): b += tetra(cx + (-38 + 38 * j + (r_ % 2) * 12 - 6) * f, cy + (-30 + 30 * r_) * f, 0.6 * f)
         else:
             for r_ in range(3):
-                for j in range(3): b += tetra(cx - 38 + 38 * j, cy - 30 + 30 * r_, 0.6)
-            b += R(cx - 52, cy - 52, 104, 104, 'none', '#3a6b80', 1.2, 6, '3 3')
+                for j in range(3): b += tetra(cx + (-38 + 38 * j) * f, cy + (-30 + 30 * r_) * f, 0.6 * f)
+            b += R(cx - 52 * f, cy - 52 * f, 104 * f, 104 * f, 'none', '#3a6b80', 1.2, 6, '3 3')
         b += T(cx, H - 36, esc(k), 13, NAVY, w='800')
         if names: b += T(cx, H - 18, esc(names[i]), 12, INK, w='600')
     return svg(W, H, b)
@@ -524,12 +530,12 @@ def carbon(kind='chain', W=260, H=150, label=None, n=5):
         cs = [(cx + r * math.cos(math.pi / 6 + k * math.pi / 3), cy + r * math.sin(math.pi / 6 + k * math.pi / 3)) for k in range(6)]
         for k in range(6): b += L(*cs[k], *cs[(k + 1) % 6], INK, 3)
     else:
-        x0 = W / 2 - (n - 1) * 22; cs = [(x0 + 44 * k, H / 2 - 6 + (10 if k % 2 else -10)) for k in range(n)]
+        sp = min(44 if n > 2 else 70, (W - 44) / (n - 1)); x0 = W / 2 - (n - 1) * sp / 2; cs = [(x0 + sp * k, H / 2 - 6 + ((10 if k % 2 else -10) if n > 2 else 0)) for k in range(n)]
         for k in range(n - 1):
             b += L(*cs[k], *cs[k + 1], INK, 3)
-            if kind == 'double' and k == 1:
+            if kind == 'double' and k == min(1, n - 2):
                 dx, dy = 0, 6; b += L(cs[k][0] + dx, cs[k][1] + dy, cs[k + 1][0] + dx, cs[k + 1][1] + dy, INK, 3)
-            if kind == 'triple' and k == 1:
+            if kind == 'triple' and k == min(1, n - 2):
                 b += L(cs[k][0], cs[k][1] + 6, cs[k + 1][0], cs[k + 1][1] + 6, INK, 3) + L(cs[k][0], cs[k][1] - 6, cs[k + 1][0], cs[k + 1][1] - 6, INK, 3)
         if kind == 'branch':
             x, y = cs[2]; cs.append((x, y + 40)); b += L(x, y, x, y + 40, INK, 3)
@@ -545,7 +551,7 @@ def chain(units, W=560, H=110, shapes=None, title=None, water=False):
     cols = {'●': '#ef7b6b', '▲': '#5b8def', '■': '#4dbb8a', '◆': '#f0a83a', '★': '#b07be0', '⬟': '#4aa8c9'}
     for i, u in enumerate(units):
         x = x0 + s * i
-        if i < n - 1: b += L(x, y, x + s, y, INK, 2.4)
+        if i < n - 1: b += L(x, y, x + s, y, INK, 2.4) + (T(x + s / 2, y + 26, 'H₂O', 10.5, BLU, w='700') + L(x + s / 2, y + 4, x + s / 2, y + 17, BLU, 1.2, 'k') if water else '')
         c = cols.get(u, '#aaa')
         if u == '●': b += C(x, y, 14, c, '#555', 1.2)
         elif u == '▲': b += P(f'M{x},{y-15} L{x-15},{y+12} L{x+15},{y+12} Z', '#555', 1.2, c)
