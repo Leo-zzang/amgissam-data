@@ -814,9 +814,9 @@ def strobe(series, W=360, H=300, ground=True, grid=True, nx=8, ny=8, labels=True
         for i in range(nx + 1): b += L(ox + g * i, oy, ox + g * i, oy + g * ny, '#dde3ee', 1)
         for j in range(ny + 1): b += L(ox, oy + g * j, ox + g * nx, oy + g * j, '#dde3ee', 1)
     if ground: b += L(ox - 6, oy + g * ny, ox + g * nx + 6, oy + g * ny, INK, 3) + T(ox + g * nx, oy + g * ny + 12, '지면', 11, INK, 'end', '700')
-    for nm, c, pts in series:
+    for si, (nm, c, pts) in enumerate(series):
         for k, (x, y) in enumerate(pts): b += C(ox + g * x, oy + g * y, 6.5, c, '#333', 1)
-        if labels and nm: b += T(ox + g * pts[0][0] - 2, oy + g * pts[0][1] - 13, esc(nm), 13, c, w='800')
+        if labels and nm: b += T(ox + g * pts[0][0] - 8 + si * 16, oy + g * pts[0][1] - 13, esc(nm), 13, c, w='800')
     return svg(W, H, b, W)
 
 
