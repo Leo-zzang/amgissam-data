@@ -130,7 +130,7 @@ def panel2(items, W=560, fs=None, kinds=None):
     for i, (lab, s) in enumerate(items):
         k, ci = E._kind(lab, i, kinds)
         cells += f'<div style="display:flex;flex-direction:column;gap:12px">{_bub(s, "b").replace("flex:1;", "flex:1;")}{_av(k, ci, lab)}</div>'
-    return _frame(f'<div style="display:grid;grid-template-columns:repeat({n},minmax(0,1fr));gap:10px">{cells}</div>', W=W)
+    return _frame(f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({140 if n > 2 else 120}px,1fr));gap:10px">{cells}</div>', W=W)
 
 
 def interview(qas, W=560, fs=None, host='기자', guest='사상가', gk='w'):
@@ -151,7 +151,7 @@ def classroom(question, students, board_title=None, board_lines=None, W=560, fs=
     h += _row(_av('t', 0, '교사'), _bub(question, 'r'), False)
     n = len(students)
     cells = ''.join(f'<div style="display:flex;flex-direction:column;gap:12px">{_bub(s, "b")}{_av(*E._kind(lab, i, None), lab, w=50)}</div>' for i, (lab, s) in enumerate(students))
-    h += f'<div style="display:grid;grid-template-columns:repeat({n},minmax(0,1fr));gap:8px;margin-top:8px">{cells}</div>'
+    h += f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({140 if n > 3 else 96}px,1fr));gap:8px;margin-top:8px">{cells}</div>'
     return _frame(h, '#f6f9fc', '#cfd8e6', W)
 
 
