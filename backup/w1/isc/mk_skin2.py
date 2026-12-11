@@ -42,7 +42,7 @@ const has=s=>v.indexOf(s)>=0;
 c.sdx=0;if(!has('/sdx_isc2.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx8\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx8\\.js(\\?[^"']*)?/,'@%s/sdx_isc2.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_isc2\\.js/,'amgissam-data@%s/sdx_isc2.js');c.sdx=2}
 c.tq=0;if(!has('/tqd_P1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-ISC2*/')){v=v.replace(/\\/\\*AMGI-ISC2\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;if(!has("/%s/.test(cur)")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
+c.lab=0;if(!has("||/%s/.test(cur))")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), H, H, TQRE, RX, RX)
 open(TS + 'apply_isc2.js', 'w').write(apply)

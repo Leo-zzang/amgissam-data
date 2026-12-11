@@ -23,7 +23,13 @@
 - 범위(학교 기준): N1 = 1학기 1회 Ⅰ~Ⅱ(N01~N08, 320문항, 요점그림 40) / N2 = 1학기 2회 Ⅲ(N09~N14, 240문항, 요점그림 30).
 - 빌드: `python3 mk_isc.py N1 N01 … N08`, `python3 mk_isc.py N2 N09 … N14` → `python3 mk_skin.py data` → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/apply_isc.js 를 스킨 편집 탭에서 실행 → c 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakISC.
 - 2026-12-11 스킨 반영 완료(c={sdx:1,tq:1,blk:1}, lab은 수동 패치, 데이터 @b4db516). 실제 사이트 확인: 고1 1학기 1회/2회 통합과학 요점·그림·★·예상기출·16px 표 정상. DATA['고1']['1-1'/'1-2']['통합과학'] = ['N1']/['N2'].
-- 남은 것: 통합과학2(2학기 c1/c2, c01~c16)는 그림 문제 없음 → 자이스토리 통합과학2 e북(자료실 #7)으로 보강 필요. 오늘의 10문제에 N1/N2 미추가.
+- 남은 것: 오늘의 10문제에 N1/N2 미추가.
+
+## 고1 통합과학2 (2026-12-11, 브랜치 claude/project-thread-wh6xip)
+- 자이스토리 통합과학2(개정판) e북(/upload/ebook/26aeam/) 보고 새로 만듦. 원본 `backup/w1/isc/P01..P14.py`(단원당 40문항, 그림 문제 17~22개), 읽기 노트 `xi2_notes.md`, 그림 도우미 `sfig2.py`.
+- 범위(검색 근거: 내일교육 기사): P1 = 2학기 1회 Ⅰ 변화와 다양성(P01~P06, 240문항, 요점그림 26) / P2 = 2학기 2회 Ⅱ 환경과 에너지 + Ⅲ 과학과 미래 사회(P07~P14, 320문항, 요점그림 38).
+- 빌드: `mk_isc.py P1 …`, `mk_isc.py P2 …` → `mk_skin2.py data`(sdx_isc2.js) → 커밋 → `mk_skin2.py skin <해시>` → tskin/apply_isc2.js 실행(블록 /*AMGI-ISC2*/, 백업 window.__bakISC2).
+- 2026-12-11 반영(데이터 @dac87ae, c={sdx:1,tq:1,blk:1}, lab은 수동 패치 — mk_skin2 검사식 수정함). DATA['고1']['2-1'/'2-2']['통합과학'] = ['P1']/['P2'] (옛 c1/c2 대체). 실제 사이트에서 요점 6·8단원, 그림 26·38개 확인.
 
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
