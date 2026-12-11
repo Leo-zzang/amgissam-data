@@ -70,3 +70,7 @@
 - 주의: 원제·원문에 Fire, 원 스타일에 warm 포함 → MJ 금지어와는 무관하지만 Suno 스타일 문구에서도 빼 둠.
 
 (12-11 형님 링크 suno.com/s/b4gHCxKbTNSdZaLo = 곡이 아니라 Suno '직원 추천(Staff Picks)' 재생목록 990fd5fe, 22곡. 첫 곡 "Gimme that"(mossy, 19b5c9d5, 2:26): K-pop lo-fi hip hop, chillhop, japanese lo-fi, warm rhodes piano, airy female vocal samples, mellow groove, nostalgic, calm, late night tokyo, downtempo. 어느 곡을 참고할지 형님 확인 대기.)
+
+14. Something Lived in the Pause by Sonic (0cb4dcee, 3:24, 12-11 형님 참고곡 suno.com/s/trS6GTXsupPTfdZ8, Staff Picks 재생목록 10번째 곡)
+- 원곡 스타일: industrial soul, post punk, 112 BPM, baritone male vocals, dry talk-sing, syncopated bass pulse, distorted synth bass, metallic kick, metallic snare, interlocking guitar lines, trombone stabs, close-mic room tone, hard cuts, sparse breakdown, call and response, controlled dynamics, restless intimacy, nocturnal dread
+- 암기송 스타일: industrial soul and post punk, 112 BPM, syncopated distorted synth bass pulse, metallic kick and snare, interlocking guitar lines, trombone stabs, hard cuts, call and response, baritone male talk-sing verses with a clear sung chorus, clear Korean diction louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
