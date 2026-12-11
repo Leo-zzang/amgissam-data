@@ -59,3 +59,7 @@
 - 원곡 스타일: Hyptnotické šamanské bubnovanie, dark ambient, spoken word (슬로바키아어: 최면 같은 샤먼 북 연주, 다크 앰비언트, 낭독)
 - 암기송 스타일: hypnotic shamanic tribal drumming with a steady driving pulse, dark ambient drones, rhythmic spoken-word chant verses and a sung catchy chorus, clear upfront Korean female voice louder than the drums, 1-bar intro under 3 seconds, decisive ending, no fade out
 - 메모: 낭독(스포큰 워드)은 용어 또박또박 외우기에 좋지만, 후렴은 노래로 해야 귀에 남는다. 선사·고대 단원과 분위기가 맞는다.
+
+12. Come Closer (KYLE and COBRA) by VANGUARD (05045b27, 2:46, 12-11 형님 참고곡 suno.com/s/V1TBPZOuXScnIoXj)
+- 원곡 스타일: K-pop with Afro-dancehall, Korean hip-hop and R&B; deep, rich powerful crooning vocals with deep gritty commanding rap, legato phrasing and layered octave doubles; high-energy syncopated 103 BPM groove in B minor; heavy bouncing bass, crisp punchy drums, plucky Caribbean-inspired melodies and funky synth accents; dynamic polished international K-pop production with unexpected beat switches, layered harmonies, creative ad-libs and explosive vocal moments.
+- 암기송 스타일: K-pop with Afro-dancehall and Korean hip-hop/R&B, syncopated 103 BPM groove in B minor, heavy bouncing bass, crisp punchy drums, plucky Caribbean-inspired melodies, rich male crooning vocals trading with a gritty commanding rap, clear Korean diction, vocals louder than the beat, 1-bar intro under 3 seconds, decisive ending, no fade out
