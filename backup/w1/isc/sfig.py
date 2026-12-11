@@ -282,9 +282,9 @@ def pie(parts, W=280, H=230, title=None):
         if p >= 8: b += T(tx, ty - 7, esc(nm), 11.5, '#fff', w='800') + T(tx, ty + 7, f'{p:g}%', 11, '#fff', w='700')
         a = a2
     if small:
-        x = W / 2 - 56 * len(small) + 8
+        iw = min(112, (W - 16) / len(small)); x = W / 2 - iw * len(small) / 2 + 4
         for nm, p, c in small:
-            b += R(x, H - 22, 10, 10, c, 'none', 0, 2) + T(x + 14, H - 17, esc(f'{nm} {p:g}%'), 11, INK, 'start', '700'); x += 112
+            b += R(x, H - 22, 10, 10, c, 'none', 0, 2) + T(x + 13, H - 17, esc(f'{nm} {p:g}%'), 10.5, INK, 'start', '700'); x += iw
     return svg(W, H, b, W)
 
 
@@ -767,7 +767,7 @@ def boundary(kind, W=280, H=190, labels=None, title=None):
         b += P(f'M4,{sea} L{W/2-20},{sea} L{W/2-6},{sea-40} L{W/2},{sea-52} L{W/2+6},{sea-40} L{W/2+20},{sea} L{W-4},{sea} L{W-4},{y2} L4,{y2} Z', '#666', 1.2, LAND)
         b += R(4, y2, W - 8, bot - y2, MANT, '#666', 1, 0)
         b += L(30, sea + 20, W / 2 - 24, sea + 20, INK, 2.4, 'k') + L(W - 30, sea + 20, W / 2 + 24, sea + 20, INK, 2.4, 'k')
-        b += T(W / 2, 22, '습곡 산맥', 12.5, RED, w='800')
+        b += T(W / 2 + 50, 40 if title else 22, '습곡 산맥', 12.5, RED, w='800')
     elif kind == 'transform':
         b += R(20, 30, W - 40, H - 66, '#b9c4d6', '#666', 1.2, 0)
         b += P(f'M{W/2-50},30 L{W/2-50},{H/2} L{W/2+50},{H/2} L{W/2+50},{H-36}', RED, 3)
