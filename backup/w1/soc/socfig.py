@@ -218,3 +218,23 @@ def experiment(rows, W=540, fs=13):
             if j: body += L(x - 20, y + h / 2, x - 3, y + h / 2, INK, 1.6, 'k')
         y += h + 14
     return svg(W, H, body)
+
+
+def hbars(items, title=None, unit='%', W=540, fs=12.5, vmax=None):
+    """가로 막대그래프: items=[(항목 글, 값)]"""
+    vmax = vmax or max(v for _, v in items) * 1.15
+    lw = 250; pw = W - lw - 60
+    hts = [max(len(wrap(t, lw - 16, fs)) * fs * 1.35 + 12, 30) for t, _ in items]
+    top = 30 if title else 10
+    H = top + sum(hts) + 12
+    body = R(3, 3, W - 6, H - 6, '#fff', '#c5cee0', 1.2, 8)
+    if title: body += T(W / 2, 17, esc(title), 14, NAVY, w='800')
+    y = top
+    for (t, v), h in zip(items, hts):
+        tb, _ = textblock(12, y + (h - len(wrap(t, lw - 16, fs)) * fs * 1.35) / 2, t, lw - 16, fs)
+        body += tb
+        w = pw * v / vmax
+        body += R(lw, y + h / 2 - 9, w, 18, BLU, 'none', 0, 3) + T(lw + w + 6, y + h / 2, f'{v:g}{unit}', 12.5, INK, 'start', '700')
+        y += h
+    body += L(lw, top, lw, H - 10, INK, 1.4)
+    return svg(W, H, body)
