@@ -96,3 +96,9 @@
 - 12-11 09:51 02 재제작 2안(들고 가기/모래에 박기) 게시. MJ가 V자를 거꾸로(뾰족한 쪽 위) 그리는 경우 많음. 1안 1번이 가장 가까움.
 - 12-11 10:38 02 c/d: 'amphora without handles, pointed end facing down buried in sand' 표현으로 바로 선 토기 나옴(밑은 모래에 묻혀 안 보임). 주의: 02c 프롬프트에 campfire/burning(금지어) 실수로 들어갔으나 경고 없음. 다음부터 BAN 검사 후 제출.
 - 12-11 10:41 형님 참고 링크: https://suno.com/s/yYyLFdVlvPlg9EAB (Suno 훅 'SILK' by NØX, 노래 '명주' song af2cf0ad, 3:15). 세로 화면 가운데 큰 흰 글씨 가사 한 줄씩. 용도 확인 카드 대기(추천: 숏츠 자막 방식).
+
+### 참고 곡 스타일 (2026-12-11 형님 선택: 노래 분위기·장르 참고)
+- 출처: Suno 'SILK' by NØX (song af2cf0ad-0654-447d-9c74-d986e7411ce0, 3:14, v6)
+- 원 스타일 요지: 134 BPM, F# minor, dark vogue house + UK garage swing, 베이스/드럼 인트로, 밝고 맑은 고음 남성 테너(탄탄한 흉성, 정확한 랩, 긴 레가토, 깨끗한 벨팅, 자연스러운 화음), 댄스 브레이크, 페이드아웃 없이 딱 끝남.
+- 암기송용 스타일 문구(초안): "134 BPM, F# minor, dark vogue house with UK garage swing, punchy bass and crisp drums, 1-bar intro under 3 seconds, bright clear high male tenor lead with solid chest voice, precise rhythmic rap verses, long legato chorus, clean powerful belting, natural harmonies, vocals louder than the beat, short dance break, decisive ending, no fade out"
+- 다시 만드는 곡에 적용(곡 길이 3:45 필수, 간주 3초 이내 규칙 유지).
