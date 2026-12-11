@@ -5,6 +5,7 @@ import html
 
 NAVY = '#1f3b73'; INK = '#222'
 FS = 'font-size:16px;line-height:1.55;'
+MJ = "'Nanum Myeongjo','HY신명조','바탕',Batang,serif"  # 시험지 글씨체(명조)
 HEADC = ['#eef2fa', '#2f6fd6', '#d64545', '#2f9e6a', '#8a5cc8']
 
 
@@ -13,7 +14,7 @@ def _e(s):
 
 
 def _wrap(inner, mw=560):
-    return f'<div class="hfig" style="max-width:{mw}px;margin:0 auto;text-align:left;{FS}color:{INK}">{inner}</div>'
+    return f'<div class="hfig" style="max-width:{mw}px;margin:0 auto;text-align:left;{FS}color:{INK};font-family:{MJ}">{inner}</div>'
 
 
 TD = 'border:1px solid #b8c2d6;padding:6px 8px;text-align:center;vertical-align:middle;'
@@ -104,7 +105,7 @@ def _row(av, bub, left=True):
 
 
 def _frame(inner, bg=CREAM, bd='#e6dcc0', W=560):
-    return _wrap(f'<div style="background:{bg};border:1.2px solid {bd};border-radius:14px;padding:8px 10px">{inner}</div>', W)
+    return _wrap(f'<div style="background:{bg};border:1.2px solid {bd};border-radius:14px;padding:6px 6px">{inner}</div>', W)
 
 
 def dialog(items, kinds=None, W=560, fs=None, title=None):

@@ -4,7 +4,7 @@ import math, html, zlib
 
 INK = '#24324a'; RED = '#d64545'; BLU = '#2f6fd1'; GRY = '#8a94a6'; GOLD = '#F5A623'; GRN = '#2e9d5b'
 NAVY = '#2b3a67'; CREAM = '#fffaf0'; PAPER = '#fffdf6'
-FONT = "font-family='Pretendard,Noto Sans KR,Malgun Gothic,sans-serif'"
+FONT = "font-family=\"'Nanum Myeongjo',HY신명조,Batang,serif\""
 _ID = [0]
 
 
