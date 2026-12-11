@@ -522,3 +522,52 @@ def bogi(*l):
 
 def bx(s):
     return '<div class="bx">' + s + '</div>'
+
+
+def tree(leaves, qs=None, W=560):
+    """학교 시험식 순서도: 질문 A → 예: leaves[0] / 아니요 → 질문 B → 예: leaves[1] / 아니요: leaves[2] ...
+    leaves=['갑','을','병'] (질문 수 = len(leaves)-1), qs=['A','B']"""
+    n = len(leaves); qs = qs or list('ABCD')[:n - 1]
+    rowh = 62; H = 30 + rowh * (n - 1) + 30
+    body = R(6, 4, W - 12, H - 8, '#fffdf6', '#c9b98a', 1.4, 12)
+    qx, qw, lx = 40, 230, 400
+    for i in range(n - 1):
+        y = 22 + i * rowh
+        body += R(qx, y, qw, 40, '#eaf1fb', NAVY, 1.6, 20)
+        body += T(qx + qw / 2, y + 20, '질문 ' + qs[i], 15, NAVY, w='800')
+        body += L(qx + qw, y + 20, lx - 6, y + 20, INK, 2, 'k') + T((qx + qw + lx) / 2, y + 10, '예', 13, BLU, w='800')
+        body += R(lx, y + 2, 110, 36, '#fff', INK, 1.6, 8) + T(lx + 55, y + 20, esc(leaves[i]), 15, INK, w='800')
+        if i < n - 2:
+            body += L(qx + qw / 2, y + 40, qx + qw / 2, y + rowh - 4, INK, 2, 'k') + T(qx + qw / 2 + 30, y + 51, '아니요', 12.5, RED, w='800')
+        else:
+            yy = y + rowh
+            body += L(qx + qw / 2, y + 40, qx + qw / 2, yy + 20, INK, 2) + L(qx + qw / 2, yy + 20, lx - 6, yy + 20, INK, 2, 'k')
+            body += T(qx + qw / 2 + 30, y + 51, '아니요', 12.5, RED, w='800')
+            body += R(lx, yy + 2, 110, 36, '#fff', INK, 1.6, 8) + T(lx + 55, yy + 20, esc(leaves[-1]), 15, INK, w='800')
+    return svg(W, H + 8, body)
+
+
+def critic(a='갑', b='을', la='A', lb='B', W=520):
+    """(가)의 대화를 (나) 그림으로: a→b 비판 A, b→a 비판 B"""
+    H = 150
+    body = R(6, 4, W - 12, H - 8, '#fffdf6', '#c9b98a', 1.4, 12)
+    body += C(110, 75, 42, '#eaf1fb', BLU, 2) + T(110, 76, esc(a), 18, BLU, w='800')
+    body += C(W - 110, 75, 42, '#fdeeee', RED, 2) + T(W - 110, 76, esc(b), 18, RED, w='800')
+    body += P(f'M160,55 Q{W/2},10 {W-162},55', INK, 2, arrow='k') + R(W / 2 - 18, 18, 36, 26, '#fff', NAVY, 1.6, 13) + T(W / 2, 31, la, 14, NAVY, w='800')
+    body += P(f'M{W-160},96 Q{W/2},140 162,96', INK, 2, arrow='k') + R(W / 2 - 18, 106, 36, 26, '#fff', NAVY, 1.6, 13) + T(W / 2, 119, lb, 14, NAVY, w='800')
+    cap = f'※ {la}는 {a}이(가) {b}에게, {lb}는 {b}이(가) {a}에게 제기할 비판임.'
+    body2 = T(W / 2, H + 8, cap, 12, '#5a6b85', w='500')
+    return svg(W, H + 20, body + body2)
+
+
+def syllogism(major, minor, concl, W=560, fs=14, labels=('대전제(도덕 원리)', '소전제(사실 판단)', '결론(도덕 판단)')):
+    """도덕 추론 삼단 논법 상자"""
+    rows = [(labels[0], major, '#eaf1fb'), (labels[1], minor, '#fdf1e2'), (labels[2], concl, '#e9f7ef')]
+    lw = 150; tw_ = W - 40 - lw; y = 10; body = ''
+    for lab, s, f in rows:
+        h = max(1, len(wrap(s, tw_ - 20, fs))) * fs * 1.45 + 18
+        body += R(14, y, lw, h, f, '#8a9ab5', 1.4, 8) + T(14 + lw / 2, y + h / 2, esc(lab), 13, NAVY, w='800')
+        body += R(14 + lw + 8, y, tw_, h, '#fff', '#8a9ab5', 1.4, 8)
+        tb, th = textblock(14 + lw + 18, y + 9, s, tw_ - 20, fs)
+        body += tb; y += h + 10
+    return svg(W, y + 4, body)

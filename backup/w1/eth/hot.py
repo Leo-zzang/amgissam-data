@@ -16,10 +16,17 @@ R7 = {'E01': [(646, 1178), (2017, 2176)], 'E02': [(1180, 2176)], 'E03': [(1180, 
       'U08': [(6426, 6921)], 'U09': [(6922, 7576)], 'U10': [(6922, 7576)], 'U11': [(4297, 4789)], 'U12': [(4790, 5459)], 'U13': [(5460, 6119)],
       'V14': [(8789, 9443)], 'V15': [(9444, 10126)], 'V16': [(10127, 10789)], 'V17': [(11102, 11727)], 'V18': [(11102, 11727)], 'V19': [(11728, 12569)]}
 R3 = {'U08': (1, 364), 'U09': (364, 687), 'U10': (687, 1309)}
+B12 = open(os.path.join(BASE, 'src', 'hy12_text.txt')).read().split('\n') if os.path.exists(os.path.join(BASE, 'src', 'hy12_text.txt')) else []  # 1등급 만들기 1·2단원 글자본
+R12 = {'E01': (7, 479), 'E02': (479, 1373), 'E03': (479, 1373), 'F04': (1377, 1910), 'F05': (1377, 1910), 'F06': (1910, 2288), 'F07': (2288, 3211)}
+EX12 = open(os.path.join(BASE, 'src', 'exams12.txt')).read() if os.path.exists(os.path.join(BASE, 'src', 'exams12.txt')) else ''  # 학교 중간·모의고사(Ⅰ·Ⅱ)
+
+
 def src_of(u):
     t = '\n'.join('\n'.join(BOOK[a - 1:b]) for a, b in RNG.get(u, [(1, len(BOOK))]))
     t += '\n'.join('\n'.join(B7[a - 1:b]) for a, b in R7.get(u, []))
     if u in R3: t += '\n'.join(B3[R3[u][0] - 1:R3[u][1]])
+    if u in ('U08', 'U09', 'U10') and os.path.exists(os.path.join(BASE, 'src', 'school_mid.txt')): t += open(os.path.join(BASE, 'src', 'school_mid.txt')).read()
+    if u in R12: t += '\n'.join(B12[R12[u][0] - 1:R12[u][1]]) + '\n' + EX12
     return re.sub(r'\s', '', t)
 kw = {}; raw = {}
 for u in UN:
@@ -34,5 +41,5 @@ for u, d in raw.items():  # 단원 안 최다 핵심어 = 9(★5), 나머지는 
     mx = max(d.values() or [1]) or 1
     for t, c in d.items():
         if c: kw[t] = max(kw.get(t, 0), max(1, round(9.4 * c / mx)))
-json.dump({'kw': kw, 'src': '1등급 만들기 현대사회와 윤리·생활과 윤리 출제 빈도'}, open(f'{BASE}/hot_{KEY}.json', 'w'), ensure_ascii=False, indent=0)
+json.dump({'kw': kw, 'src': '1등급 만들기 현대사회와 윤리·학교 기출·모의고사 출제 빈도'}, open(f'{BASE}/hot_{KEY}.json', 'w'), ensure_ascii=False, indent=0)
 print(sorted(kw.items(), key=lambda x: -x[1]))
