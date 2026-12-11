@@ -33,12 +33,31 @@ LESSONS=[
  '어제의 나보다<br>한 줄만 더',
  '포기하지 않으면<br>실패가 아니다',
 ]
+# 12-11 형님: 한국사1부터 '요즘 신세대식' 교훈. 곡마다 다르게, 순서대로 씀.
+LESSONS_NEW=[
+ '갓생은<br>오늘 한 줄부터',
+ '미루면<br>시험이 날 미룬다',
+ '오늘의 폰은<br>내일의 재시험',
+ '외운 건<br>배신 안 한다',
+ '벼락치기는<br>벼락 맞는다',
+ '1회독은 국룰,<br>3회독은 찐',
+ '킹받으면<br>한 문제 더',
+ '시험은 템빨 아니고<br>복습빨',
+ '오답노트는<br>내 공략집',
+ '틀린 문제는<br>레벨업 경험치',
+ '잠은 최고의<br>암기 버프',
+ '끝까지 버틴 자가<br>최종 보스',
+ '알림 끄고<br>집중 켜고',
+]
+NEW_OF={f'hs1_{i:02d}':i-1 for i in range(1,14)}  # 한국사1 01~13곡
 # 곡 키 → 교훈 번호(0부터). 시험마다 첫 곡이 0번.
 LESSON_OF={'hs1_01':0}
 LESSON_OF.update({k:i for i,k in enumerate(['t09','t10','t11','t12','t13','t14','t15','t16','t17','t18','t19'])})  # 통합사회2 2회고사 곡 순서
 # 12-11 형님: 한국사1부터 끝 문구는 구독 대신 홈페이지 예상 기출문제 안내
 ENDTXT={'hs1_01':'예상 기출문제<br>풀어 보세요!'}
-def lesson(k): return LESSONS[LESSON_OF.get(k,0)%len(LESSONS)]
+def lesson(k):
+    if k in NEW_OF: return LESSONS_NEW[NEW_OF[k]%len(LESSONS_NEW)]
+    return LESSONS[LESSON_OF.get(k,0)%len(LESSONS)]
 async def m(k,V,out,img1,img2,dur=10,snap=None):
     W,H=(1080,1920) if V else (1920,1080)
     async with async_playwright() as p:
