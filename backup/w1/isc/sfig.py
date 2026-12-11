@@ -880,7 +880,7 @@ def cell(kind='animal', W=300, H=230, marks=None, named=False):
     if kind == 'plant':
         b += R(cx - 118, cy - 88, 236, 176, '#dff3d8', '#2e9d5b', 5, 18) + R(cx - 110, cy - 80, 220, 160, '#f4fbf1', '#7a9', 1.6, 14)
         b += R(cx - 20, cy - 50, 100, 90, '#d6ecff', '#6a9ad1', 1.5, 30)
-        pos = {'세포벽': (cx - 118, cy - 70), '세포막': (cx - 110, cy + 40), '핵': (cx - 62, cy - 30), '엽록체': (cx - 70, cy + 44), '미토콘드리아': (cx + 86, cy + 62), '액포': (cx + 30, cy - 5), '리보솜': (cx - 30, cy + 60), '소포체': (cx - 30, cy - 62)}
+        pos = {'세포벽': (cx + 40, cy - 88), '세포막': (cx - 110, cy + 40), '핵': (cx - 62, cy - 30), '엽록체': (cx - 70, cy + 44), '미토콘드리아': (cx + 86, cy + 62), '액포': (cx + 30, cy - 5), '리보솜': (cx - 30, cy + 60), '소포체': (cx - 30, cy - 62)}
         for (x, y) in ((cx - 70, cy + 44), (cx + 96, cy - 60), (cx - 92, cy - 64)):
             b += f"<ellipse cx='{x}' cy='{y}' rx='16' ry='9' fill='#7ccf6a' stroke='#2e7d32' stroke-width='1.2'/>"
     else:
