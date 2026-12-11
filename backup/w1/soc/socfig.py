@@ -179,3 +179,42 @@ def popyr(rows, W=520, title=None):
         body += R(lx, H - 22, 12, 12, cl[j], INK, 1, 0) + T(lx + 16, H - 16, nm, 11.5, INK, 'start', '600')
         lx += 22 + tw(nm, 11.5)
     return svg(W, H, body)
+
+
+def survey(title, items, W=540, fs=13.5):
+    """질문지 그림: items=[(질문, [선택지...])]"""
+    blocks = []; H = 48
+    for i, (q, ops) in enumerate(items):
+        ql = wrap(f'{i+1}. {q}', W - 50, fs)
+        ol = wrap('   '.join(f'{"①②③④⑤⑥"[j]} {o}' for j, o in enumerate(ops)), W - 64, fs - 0.5)
+        blocks.append((ql, ol)); H += (len(ql) + len(ol)) * fs * 1.45 + 14
+    body = R(6, 4, W - 12, H - 8, '#fff', '#8a97b0', 1.4, 4) + R(6, 4, W - 12, 34, '#eef2fa', '#8a97b0', 1.2, 4)
+    body += T(W / 2, 21, esc(title), 14.5, NAVY, w='800')
+    y = 50
+    for ql, ol in blocks:
+        for l in ql:
+            body += T(22, y + fs * 0.6, esc(l), fs, INK, 'start', '700'); y += fs * 1.45
+        for l in ol:
+            body += T(36, y + fs * 0.6, esc(l), fs - 0.5, INK, 'start', '500'); y += fs * 1.45
+        y += 14
+    return svg(W, H, body)
+
+
+def experiment(rows, W=540, fs=13):
+    """실험 설계 그림: rows=[(집단 이름, [단계, 단계, ...])] 각 단계 상자를 화살표로 연결"""
+    n = max(len(r[1]) for r in rows); lw = 92; bw = (W - lw - 20 - (n - 1) * 22) / n
+    hts = [max(len(wrap(s, bw - 12, fs)) for s in st) * fs * 1.35 + 16 for _, st in rows]
+    H = sum(hts) + 14 * (len(rows) + 1)
+    body = R(4, 3, W - 8, H - 6, '#fffdf6', '#c9b98a', 1.2, 10); y = 14
+    for (nm, st), h in zip(rows, hts):
+        body += R(12, y, lw - 8, h, '#2b3a67', 'none', 0, 8) + T(12 + (lw - 8) / 2, y + h / 2, esc(nm), 13.5, '#fff', w='800')
+        for j, s in enumerate(st):
+            x = lw + 10 + j * (bw + 22)
+            fill = '#fde8d8' if '처치' in s or '★' in s else '#eaf1fb'
+            body += R(x, y, bw, h, fill, NAVY, 1.4, 8)
+            ls = wrap(s.replace('★', ''), bw - 12, fs)
+            for k, l in enumerate(ls):
+                body += T(x + bw / 2, y + (h - len(ls) * fs * 1.35) / 2 + fs * 0.68 + k * fs * 1.35, esc(l), fs, INK, w='600')
+            if j: body += L(x - 20, y + h / 2, x - 3, y + h / 2, INK, 1.6, 'k')
+        y += h + 14
+    return svg(W, H, body)
