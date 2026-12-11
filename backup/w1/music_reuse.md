@@ -20,3 +20,8 @@
 - https://suno.com/song/23dcc259-49ca-41fa-9398-7d85ac899e00 (4:51, v6, 형님 링크는 훅 영상)
 - 원 스타일: "EDM, electronic rock, gothic" (어둡고 극적인 분위기, AI 이야기 콘셉트)
 - 암기송용 문구(초안): "EDM electronic rock with gothic dark atmosphere, driving distorted synth bass and live rock drums, dramatic build-ups and big drops, powerful clear lead vocal, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
+
+## 참고 스타일: Dentist (Remastered) (tglee) — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
+- https://suno.com/song/54114320-90bd-4e98-9798-dd6c61d35b8d (2:55, 형님 링크는 훅 영상)
+- 원 스타일: "experimental rap, industrial"
+- 암기송용 문구(초안): "experimental rap with industrial beat, gritty metallic percussion, heavy distorted bass, sharp precise rap flow with clear diction, catchy shouted hook, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
