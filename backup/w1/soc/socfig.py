@@ -246,4 +246,21 @@ def venn2(names, letters=('㉠', '㉡', '㉢'), title=None, W=520):
     a, b = esc(names[0]), esc(names[1])
     old = f'※ A는 {a}만의 입장, B는 {a}·{b}의 공통 입장, C는 {b}만의 입장임.'
     new = f'※ {letters[0]}은 {a}에만, {letters[1]}은 둘 다에, {letters[2]}은 {b}에만 해당함.'
-    return s.replace(old, new)
+    return s.replace(old, '')
+
+
+_dialog0 = dialog
+
+
+def dialog(items, kinds=None, **kw):
+    """같은 이름은 같은 인물 그림으로, 교사는 교사 그림으로 그리는 대화 그림."""
+    if kinds is None:
+        seen = {}; kinds = []
+        for lab, _ in items:
+            if lab not in seen:
+                n = len(seen)
+                if lab in KINDS: seen[lab] = KINDS[lab]
+                elif lab in ('교사', '선생님'): seen[lab] = ('t', n)
+                else: seen[lab] = ('m' if n % 2 == 0 else 'f', n)
+            kinds.append(seen[lab])
+    return _dialog0(items, kinds, **kw)
