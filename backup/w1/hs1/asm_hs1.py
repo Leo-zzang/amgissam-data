@@ -1,0 +1,14 @@
+import json,subprocess,glob,sys
+k=sys.argv[1] if len(sys.argv)>1 else 'hs1_01'
+R=lambda *a:subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
+C=json.load(open(f'cfg{k}.json'));E=C['endst'];T=E+10
+fs=sorted(glob.glob(f'seg/cfg{k}_[0-9][0-9][0-9].mp4'))
+open('/tmp/lk.txt','w').write(''.join(f'file /home/claude/w1/{f}\n' for f in fs))
+R('-f','concat','-safe','0','-i','/tmp/lk.txt','-c','copy','/tmp/raw.mp4')
+R('-i','/tmp/raw.mp4','-t',str(E),'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/a.mp4')
+R('-i',f'seg/cred_{k}_L.mp4','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/c.mp4')
+open('/tmp/l2.txt','w').write('file /tmp/a.mp4\nfile /tmp/c.mp4\n')
+R('-f','concat','-safe','0','-i','/tmp/l2.txt','-c','copy','/tmp/b.mp4')
+cut=E-0.6  # 노래 끝(구독 문구 전)
+R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af',f'atrim=0:{cut+0.5},afade=t=out:st={cut-0.6}:d=1.1,apad=whole_dur={T}','-t',str(T),f'out/{k}_longform.mp4')
+print('done',T)
