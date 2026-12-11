@@ -21,7 +21,9 @@ def arrange(Q):
     for q in Q:
         if not q.get('o') or not _isfixed(q): continue
         o=q['o']; ans=o[q['a']-1]
-        if all(x[:1] in 'ㄱㄴㄷㄹ' for x in o):
+        if all(x in CIR for x in o):
+            new=sorted(o,key=CIR.index)
+        elif all(x[:1] in 'ㄱㄴㄷㄹ' for x in o):
             new=sorted(o,key=lambda x:(len(x.split(',')),x))
         elif ordered(o):
             new=sorted(o,key=okey)

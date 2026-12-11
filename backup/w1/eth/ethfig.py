@@ -517,6 +517,7 @@ def fig(s):
 
 
 def bogi(*l):
+    if len(l) == 1 and isinstance(l[0], (list, tuple)): l = tuple(l[0])
     return '<div class="bogi">' + '<br>'.join(l) + '</div>'
 
 
@@ -571,3 +572,177 @@ def syllogism(major, minor, concl, W=560, fs=14, labels=('대전제(도덕 원�
         tb, th = textblock(14 + lw + 18, y + 9, s, tw_ - 20, fs)
         body += tb; y += h + 10
     return svg(W, y + 4, body)
+
+
+def classroom(question, students, board_title=None, board_lines=None, W=560, fs=13.5):
+    """교사 질문 + 칠판 + 학생 답변 말풍선 (자이스토리식 수업 장면). students=[(이름, 말)]"""
+    body = ''; y = 8
+    if board_lines:
+        bl = []
+        for l in board_lines:
+            bl += wrap(l, W - 220, 13)
+        bh = 30 + len(bl) * 19
+        body += R(14, y, W - 190, bh, '#fff', '#8a9ab5', 1.6, 6)
+        if board_title: body += T(14 + (W - 190) / 2, y + 15, esc(board_title), 13.5, NAVY, w='800')
+        for i, l in enumerate(bl):
+            body += T(26, y + 34 + i * 19, esc(l), 13, INK, a='start', w='500')
+        top_h = bh
+    else:
+        top_h = 70
+    # 교사
+    bw = 116 if board_lines else 300
+    tb, th = textblock(0, 0, question, bw - 16, 13)
+    qh = th + 20
+    body += bubble(W - 56 - bw, y + 2, bw, qh, W - 66, y + qh + 16)
+    tb, th = textblock(W - 48 - bw, y + 2 + (qh - th) / 2, question, bw - 16, 13)
+    body += tb + person(W - 50, y + qh + 40, 1.0, 't', 0, '교사')
+    y0 = max(top_h, qh + 110) + 30
+    n = len(students); cw_ = (W - 20) / n
+    ths = [textblock(0, 0, s, cw_ - 30, fs)[1] for _, s in students]
+    bh = max(ths) + 22
+    for i, (lab, s) in enumerate(students):
+        x0 = 10 + i * cw_
+        k, ci = _kind(lab, i, None)
+        px = x0 + cw_ / 2
+        body += bubble(x0 + 5, y0, cw_ - 10, bh, px, y0 + bh + 16)
+        tb, th = textblock(x0 + 15, y0 + (bh - ths[i]) / 2, s, cw_ - 30, fs)
+        body += tb + person(px, y0 + bh + 38, 0.9, k, ci, lab)
+    H = y0 + bh + 116
+    return svg(W, H, R(1, 1, W - 2, H - 2, '#f6f9fc', '#cfd8e6', 1.2, 14) + body)
+
+
+def comic(panels, W=560, fs=13):
+    """4컷 만화: panels=[(말하는 사람 종류 'f'|'m'|'t'|'w', 말, 이름)] 2x2 칸."""
+    n = len(panels); cols = 2; rows = (n + 1) // 2
+    cw_ = (W - 30) / 2
+    ths = [textblock(0, 0, s, cw_ - 110, fs)[1] for _, s, _ in panels]
+    ch = max(max(ths) + 30, 120)
+    body = ''
+    for i, (k, s, lab) in enumerate(panels):
+        r_, c_ = divmod(i, 2)
+        x0 = 10 + c_ * (cw_ + 10); y0 = 10 + r_ * (ch + 10)
+        body += R(x0, y0, cw_, ch, '#fff', INK, 1.6, 4)
+        body += R(x0, y0 + ch - 20, 20, 20, '#fff', INK, 1.2, 0) + T(x0 + 10, y0 + ch - 10, str(i + 1), 12, INK, w='800')
+        body += person(x0 + 44, y0 + ch / 2 - 18, 0.9, k, i, lab)
+        bw = cw_ - 96
+        tb, th = textblock(0, 0, s, bw - 16, fs)
+        body += bubble(x0 + 86, y0 + 8, bw, ch - 16, x0 + 70, y0 + ch / 2 - 14)
+        tb, th = textblock(x0 + 94, y0 + 8 + (ch - 16 - th) / 2, s, bw - 16, fs)
+        body += tb
+    H = 10 + rows * (ch + 10)
+    return svg(W, H, body)
+
+
+def letter(lines, to=None, frm=None, W=540, fs=14):
+    """가상 편지(두루마리) 그림."""
+    txt = ' '.join(lines)
+    tb, th = textblock(0, 0, txt, W - 120, fs, lh=1.55)
+    H = th + 70 + (22 if to else 0) + (22 if frm else 0)
+    body = R(30, 14, W - 60, H - 28, '#fbf6e9', '#b9a67a', 1.6, 4)
+    body += f"<ellipse cx='{W/2}' cy='16' rx='{W/2-24}' ry='9' fill='#e9dcb8' stroke='#b9a67a' stroke-width='1.4'/>"
+    body += f"<ellipse cx='{W/2}' cy='{H-16}' rx='{W/2-24}' ry='9' fill='#e9dcb8' stroke='#b9a67a' stroke-width='1.4'/>"
+    y = 34
+    if to:
+        body += T(60, y + 4, esc(to), 14, INK, a='start', w='700'); y += 24
+    tb, th = textblock(60, y, txt, W - 120, fs, lh=1.55)
+    body += tb; y += th + 8
+    if frm:
+        body += T(W - 60, y + 6, esc(frm), 13.5, INK, a='end', w='700')
+    return svg(W, H, body)
+
+
+def tree2(a='갑', b='을', W=520):
+    """자이스토리식 순서도: 질문 A ─예→ 질문 B ─예→ (a의 입장) / A ─아니요→ 질문 C ─예→ (b의 입장)"""
+    H = 300
+    body = R(6, 4, W - 12, H - 8, '#fffdf6', '#c9b98a', 1.4, 12)
+    body += R(30, 18, 150, 44, '#fff', INK, 1.6, 10) + T(105, 34, '사상가 ' + esc(a) + ', ' + esc(b) + '의', 12.5, INK) + T(105, 50, '입장을 탐구한다.', 12.5, INK)
+    def dia(cx, cy, lab):
+        return P(f'M{cx-60},{cy} L{cx},{cy-24} L{cx+60},{cy} L{cx},{cy+24} Z', NAVY, 1.8, '#eaf1fb') + T(cx, cy + 1, lab, 16, NAVY, w='800')
+    ax, ay = 105, 110; bx_, by = 105, 190; cx, cy = 330, 190
+    body += L(105, 62, 105, 84, INK, 2, 'k') + dia(ax, ay, 'A') + dia(bx_, by, 'B') + dia(cx, cy, 'C')
+    body += L(ax, ay + 24, bx_, by - 26, INK, 2, 'k') + T(ax + 16, 152, '예', 13, BLU, w='800')
+    body += L(ax + 60, ay, cx, ay, INK, 2) + L(cx, ay, cx, cy - 26, INK, 2, 'k') + T(250, ay - 10, '아니요', 13, RED, w='800')
+    body += L(bx_, by + 24, bx_, 246, INK, 2, 'k') + T(bx_ + 16, 232, '예', 13, BLU, w='800')
+    body += L(cx, cy + 24, cx, 246, INK, 2, 'k') + T(cx + 16, 232, '예', 13, BLU, w='800')
+    body += R(45, 248, 120, 36, '#fff', INK, 1.6, 8) + T(105, 266, esc(a) + '의 입장', 14, INK, w='800')
+    body += R(270, 248, 120, 36, '#fff', INK, 1.6, 8) + T(330, 266, esc(b) + '의 입장', 14, INK, w='800')
+    body += R(410, 18, 96, 92, '#fff', '#8a9ab5', 1.2, 4) + T(458, 32, '〈범례〉', 11.5, INK) + T(458, 52, '◇ 질문', 11.5, INK) + T(458, 70, '→ 판단 방향', 11.5, INK) + T(458, 90, '□ 사상가 입장', 11.5, INK)
+    return svg(W, H, body)
+
+
+def news(head, text, W=540, fs=13.5, paper='○○신문', date='○○○○년 ○○월 ○○일'):
+    """신문 칼럼 그림: 상단 신문 이름·날짜, 제목 띠, 본문, 아래 물결선"""
+    tb, th = textblock(26, 74, text, W - 52, fs)
+    H = 74 + th + 34
+    body = R(4, 4, W - 8, H - 8, '#fff', '#9aa3b2', 1.4, 4)
+    body += T(20, 22, esc(paper), 12, '#5a6b85', a='start') + T(W - 20, 22, esc(date), 12, '#5a6b85', a='end')
+    body += L(14, 32, W - 14, 32, INK, 1.6) + R(14, 38, W - 28, 26, '#f0f2f6', 'none', 0, 0) + T(W / 2, 52, esc(head), 14.5, NAVY, w='800')
+    body += tb
+    yy = H - 18
+    body += P(' '.join(f'{"M" if i == 0 else "L"}{14 + i * 16},{yy + (4 if i % 2 else -4)}' for i in range((W - 28) // 16 + 1)), '#9aa3b2', 1.4)
+    return svg(W, H, body)
+
+
+def cube(points, legend, W=540):
+    """자이스토리식 3차원 상대 위치 그림. points=[(라벨,(x,y,z))] x,y,z∈{0,1}; legend=['X: ...','Y: ...','Z: ...']
+    X: 오른쪽(높음), Y: 앞쪽 왼아래(높음), Z: 위(높음). 원점은 뒤쪽 아래 왼쪽."""
+    ox, oy = 120, 200; X = (170, 0); Y = (-70, 50); Z = (0, -140)
+    def pt(x, y, z): return (ox + X[0] * x + Y[0] * y + Z[0] * z, oy + X[1] * x + Y[1] * y + Z[1] * z)
+    body = R(4, 4, W - 8, 284, '#fffdf6', '#c9b98a', 1.4, 12)
+    edges = []
+    for a in range(2):
+        for b in range(2):
+            edges += [((0, a, b), (1, a, b)), ((a, 0, b), (a, 1, b)), ((a, b, 0), (a, b, 1))]
+    for p, q in edges:
+        (x1, y1), (x2, y2) = pt(*p), pt(*q)
+        hidden = (p[1] == 0 and q[1] == 0 and (p[0] == 0 or q[0] == 0) and False)
+        body += L(x1, y1, x2, y2, '#8a9ab5', 1.3, dash='4,3')
+    # 축
+    x0, y0 = pt(0, 0, 0)
+    body += L(x0, y0, pt(1.25, 0, 0)[0], y0, INK, 1.8, 'k') + T(pt(1.25, 0, 0)[0] + 12, y0 + 4, 'X', 14, INK, w='800')
+    body += L(x0, y0, x0, pt(0, 0, 1.25)[1], INK, 1.8, 'k') + T(x0, pt(0, 0, 1.25)[1] - 8, 'Z', 14, INK, w='800')
+    yx, yy = pt(0, 1.3, 0); body += L(x0, y0, yx, yy, INK, 1.8, 'k') + T(yx - 10, yy + 6, 'Y', 14, INK, w='800')
+    body += T(x0 + 10, y0 + 16, '낮음', 11, '#5a6b85') + T(pt(1, 0, 0)[0], y0 + 16, '높음', 11, '#5a6b85')
+    body += T(x0 - 26, pt(0, 0, 1)[1], '높음', 11, '#5a6b85') + T(pt(0, 1, 0)[0] - 28, pt(0, 1, 0)[1] - 4, '높음', 11, '#5a6b85')
+    for lab, (x, y, z) in points:
+        px, py = pt(x, y, z)
+        body += C(px, py, 5, NAVY, NAVY, 1) + T(px + 14, py - 10, lab, 15, RED, w='800')
+    ly = 40
+    for l in legend:
+        tb, th = textblock(350, ly, l, W - 370, 12.5)
+        body += tb; ly += th + 8
+    return svg(W, 292, body)
+
+
+def track(n=5, start='출발', labels=None, W=540):
+    """말 이동 게임판: 출발 → A → B → C → D → E"""
+    labels = labels or list('ABCDE')[:n]
+    cells = [start] + labels; k = len(cells)
+    cw_ = (W - 30) / k; body = R(4, 4, W - 8, 56, '#f6f9fc', '#cfd8e6', 1.2, 10)
+    for i, c in enumerate(cells):
+        x = 15 + i * cw_
+        body += R(x + 4, 14, cw_ - 26, 36, '#fff3c4' if i == 0 else '#fff', INK, 1.6, 6) + T(x + 4 + (cw_ - 26) / 2, 32, esc(c), 15, INK, w='800')
+        if i < k - 1:
+            body += L(x + cw_ - 20, 32, x + cw_ + 2, 32, INK, 2.4, 'k')
+    return svg(W, 64, body)
+
+
+def critic3(a='갑', b='을', c='병', W=520):
+    """세 사상가의 상호 비판 삼각형: 갑→을 A, 을→갑 B, 을→병 C, 병→을 D, 병→갑 E, 갑→병 F"""
+    H = 250
+    body = R(6, 4, W - 12, H - 8, '#fffdf6', '#c9b98a', 1.4, 12)
+    P1 = (190, 50); P2 = (90, 200); P3 = (290, 200)
+    for (x, y), n, col, f in [(P1, a, BLU, '#eaf1fb'), (P2, b, RED, '#fdeeee'), (P3, c, GRN, '#e9f7ef')]:
+        body += C(x, y, 32, f, col, 2) + T(x, y + 1, esc(n), 17, col, w='800')
+    def arr(p, q, off, lab):
+        import math
+        dx, dy = q[0] - p[0], q[1] - p[1]; d = math.hypot(dx, dy); ux, uy = dx / d, dy / d; nx, ny = -uy * off, ux * off
+        x1, y1 = p[0] + ux * 38 + nx, p[1] + uy * 38 + ny; x2, y2 = q[0] - ux * 40 + nx, q[1] - uy * 40 + ny
+        mx, my = (x1 + x2) / 2 + nx * 1.9, (y1 + y2) / 2 + ny * 1.9
+        return L(x1, y1, x2, y2, INK, 1.8, 'k') + T(mx, my + 4, lab, 13.5, NAVY, w='800')
+    body += arr(P1, P2, -7, 'A') + arr(P2, P1, -7, 'B') + arr(P2, P3, -7, 'D') + arr(P3, P2, -7, 'C')
+    body += arr(P3, P1, -7, 'E') + arr(P1, P3, -7, 'F')
+    body += R(350, 40, 156, 132, '#fff', '#8a9ab5', 1.2, 4) + T(428, 58, '〈범례〉', 12, INK)
+    body += T(428, 80, '→ : 비판의 방향', 11.5, INK) + T(428, 100, 'A~F : 비판의 내용', 11.5, INK)
+    body += T(428, 126, '예) ㉮ ─A→ ㉯', 11.5, INK) + T(428, 144, 'A는 ㉮가 ㉯에게 제기', 11, '#5a6b85') + T(428, 158, '할 수 있는 비판임.', 11, '#5a6b85')
+    return svg(W, H, body)
