@@ -25,3 +25,8 @@
 - https://suno.com/song/54114320-90bd-4e98-9798-dd6c61d35b8d (2:55, 형님 링크는 훅 영상)
 - 원 스타일: "experimental rap, industrial"
 - 암기송용 문구(초안): "experimental rap with industrial beat, gritty metallic percussion, heavy distorted bass, sharp precise rap flow with clear diction, catchy shouted hook, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
+
+## 참고 스타일: 카케구루이 (발자크) — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
+- https://suno.com/song/8fe69145-7650-4563-b9ad-c92eaae0c533 (2:16, 형님 링크는 훅 영상)
+- 원 스타일: "alt pop, trap, alternative pop"
+- 암기송용 문구(초안): "alternative pop with trap beat, deep 808 bass and crisp hi-hat rolls, moody catchy melody, confident clear lead vocal mixing singing and rap, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"
