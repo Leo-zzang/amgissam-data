@@ -50,8 +50,8 @@ def cw(ch, fs):
     if ch == ' ':
         return fs * 0.3
     if o < 128:
-        return fs * 0.56
-    return fs * 0.98
+        return fs * 0.6
+    return fs * 1.02
 
 
 def tw(s, fs):
@@ -207,7 +207,7 @@ def lecture(s, label='강연자', kind='w', board=None, W=560, fs=14.5, ci=2):
     # 강연대
     body += P(f'M{px-34},{py+52} L{px+34},{py+52} L{px+28},{py+112} L{px-28},{py+112} Z', '#6b4a2b', 1.5, '#a87b4f')
     body += R(px - 38, py + 46, 76, 8, '#8a6239', '#6b4a2b', 1, 2)
-    body += T(px, py + 84, esc(label), 13, '#fff', w='800')
+    body += T(px, py + 84, esc(label), 13 if len(label) <= 4 else 11, '#fff', w='800')
     bx = 132
     body += bubble(bx, top + 4, bw, bh, bx - 14, py + 4)
     tb, th = textblock(bx + 15, top + 4 + (bh - th) / 2, s, bw - 30, fs)
@@ -221,7 +221,7 @@ def panel2(items, W=560, fs=14, kinds=None):
     tbs = []
     for lab, s in items:
         tb, th = textblock(0, 0, s, cwid - 36, fs); tbs.append(th)
-    bh = max(tbs) + 24
+    bh = max(tbs) + 30
     H = bh + 120
     body = R(1, 1, W - 2, H - 2, CREAM, '#e6dcc0', 1.2, 14)
     for i, (lab, s) in enumerate(items):
@@ -292,7 +292,7 @@ def interview(qas, W=560, fs=14, host='기자', guest='사상가', gk='w'):
         body += person(W - 48, y + 22, 0.8, gk, 2, guest if i == 0 else None)
         body += bubble(40, y, W - 140, ha, W - 86, y + 22, '#fff8e6')
         body += textblock(54, y + 10, a, W - 170, fs)[0]
-        y += max(ha, 64) + 12
+        y += max(ha, 64) + 24
     return svg(W, y + 4, R(1, 1, W - 2, y + 2, '#f7f9fc', '#d5dde9', 1.2, 14) + body)
 
 
@@ -324,26 +324,26 @@ def venn(names, letters=None, W=520, title=None):
     if title:
         body += T(W / 2, 16, esc(title), 14, NAVY, w='800')
     if len(names) == 2:
-        H = top + 190
+        top += 22; H = top + 190
         cx1, cx2, cy, r = W / 2 - 70, W / 2 + 70, top + 92, 110 * 0.82
         body += f"<circle cx='{cx1}' cy='{cy}' r='{r}' fill='#5b8def' fill-opacity='.16' stroke='{BLU}' stroke-width='2'/>"
         body += f"<circle cx='{cx2}' cy='{cy}' r='{r}' fill='#ef7b6b' fill-opacity='.16' stroke='{RED}' stroke-width='2'/>"
-        body += T(cx1 - 45, top + 14, esc(names[0]), 15, BLU, w='800') + T(cx2 + 45, top + 14, esc(names[1]), 15, RED, w='800')
+        body += T(cx1 - 60, top - 6, esc(names[0]), 15, BLU, w='800') + T(cx2 + 60, top - 6, esc(names[1]), 15, RED, w='800')
         lt = letters or ['A', 'B', 'C']
         for (x, l) in zip([cx1 - 40, W / 2, cx2 + 40], lt):
             body += C(x, cy, 15, '#fff', NAVY, 1.8) + T(x, cy + 1, l, 15, NAVY, w='800')
         body += T(W / 2, H - 8, f'※ A는 {names[0]}만의 입장, B는 {names[0]}·{names[1]}의 공통 입장, C는 {names[1]}만의 입장임.', 12, '#5a6b85', w='500')
         return svg(W, H, body)
-    H = top + 270
+    top += 16; H = top + 312
     r = 92; cs = [(W / 2 - 62, top + 100), (W / 2 + 62, top + 100), (W / 2, top + 185)]
     cols = [(BLU, '#5b8def'), (RED, '#ef7b6b'), (GRN, '#4dbb8a')]
     for (x, y), (c, f) in zip(cs, cols):
         body += f"<circle cx='{x}' cy='{y}' r='{r}' fill='{f}' fill-opacity='.14' stroke='{c}' stroke-width='2'/>"
-    body += T(cs[0][0] - 70, top + 16, esc(names[0]), 15, BLU, w='800') + T(cs[1][0] + 70, top + 16, esc(names[1]), 15, RED, w='800') + T(cs[2][0] + 104, cs[2][1] + 60, esc(names[2]), 15, GRN, w='800')
+    body += T(cs[0][0] - 80, top - 4, esc(names[0]), 15, BLU, w='800') + T(cs[1][0] + 80, top - 4, esc(names[1]), 15, RED, w='800') + T(cs[2][0], cs[2][1] + r + 14, esc(names[2]), 15, GRN, w='800')
     lt = letters or list('ABCDEFG')
     pos = [(cs[0][0] - 42, top + 80), (W / 2, top + 72), (cs[1][0] + 42, top + 80), (W / 2 - 42, top + 150), (W / 2, top + 128), (W / 2 + 42, top + 150), (W / 2, top + 210)]
     for (x, y), l in zip(pos, lt):
-        body += C(x, y, 13, '#fff', NAVY, 1.6) + T(x, y + 1, l, 13.5, NAVY, w='800')
+        if l: body += C(x, y, 13, '#fff', NAVY, 1.6) + T(x, y + 1, l, 13.5, NAVY, w='800')
     return svg(W, H, body)
 
 
@@ -381,17 +381,17 @@ def search(query, results, W=560, fs=13.5):
     for r in rs:
         body += R(30, y, W - 60, len(r) * fs * 1.5 + 8, '#f7f9fc', '#e1e7f0', 1, 6)
         for j, l in enumerate(r):
-            body += T(42, y + 4 + fs * 0.75 + j * fs * 1.5, esc(l), fs, '#1a4f9c' if j == 0 else INK, 'start', '700' if j == 0 else '500')
+            body += T(42, y + 4 + fs * 0.75 + j * fs * 1.5, esc(l), fs, INK, 'start', '500')
         y += len(r) * fs * 1.5 + 14
     return svg(W, H, body)
 
 
 def chart_lines(series, xlabel='', ylabel='', W=520, H=240, labels=None, marks=None):
     """간단 선 그래프: series=[(이름, 색, [(x0..1,y0..1),...])]."""
-    x0, y0, x1, y1 = 60, H - 40, W - 30, 24
+    x0, y0, x1, y1 = 50, H - 40, W - 30, 24
     body = R(1, 1, W - 2, H - 2, '#fff', '#d5dde9', 1.2, 10)
     body += L(x0, y0, x1 + 8, y0, INK, 2, 'k') + L(x0, y0, x0, y1 - 8, INK, 2, 'k')
-    body += T((x0 + x1) / 2, H - 16, esc(xlabel), 13, INK, w='700') + T(24, (y0 + y1) / 2, esc(ylabel), 13, INK, w='700')
+    body += T((x0 + x1) / 2, H - 16, esc(xlabel), 13, INK, w='700') + f"<text x='22' y='{(y0 + y1) / 2:.1f}' font-size='13' fill='{INK}' text-anchor='middle' font-weight='700' transform='rotate(-90 22 {(y0 + y1) / 2:.1f})'>{esc(ylabel)}</text>"
     for name, c, pts in series:
         d = 'M' + ' L'.join(f'{x0 + (x1 - x0) * px:.1f},{y0 - (y0 - y1) * py:.1f}' for px, py in pts)
         body += P(d, c, 3)

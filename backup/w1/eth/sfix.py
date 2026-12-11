@@ -12,12 +12,19 @@ def _num(s):
 def _isfixed(q):
     o=q['o'][0]
     return q.get('fix') or o[:1] in 'ㄱ㉠갑을(' or re.match(r'^[\d.,/²⁰¹²³⁴⁵⁶⁷⁸⁹⁻ ]+[^\s]{0,4}$', o)
+ORD='갑을병정무㉠㉡㉢㉣㉤ABCDE'
+def ordered(o):
+    return all(re.fullmatch(r'[갑을병정무㉠㉡㉢㉣㉤ABCDE](, [갑을병정무㉠㉡㉢㉣㉤ABCDE])*', x) for x in o)
+def okey(x):
+    p=x.split(', '); return (len(p),[ORD.index(c) for c in p])
 def arrange(Q):
     for q in Q:
         if not q.get('o') or not _isfixed(q): continue
         o=q['o']; ans=o[q['a']-1]
         if all(x[:1] in 'ㄱㄴㄷㄹ' for x in o):
             new=sorted(o,key=lambda x:(len(x.split(',')),x))
+        elif ordered(o):
+            new=sorted(o,key=okey)
         elif all(_num(x) is not None for x in o):
             new=sorted(o,key=_num)
         else:
