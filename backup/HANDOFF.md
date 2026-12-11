@@ -120,3 +120,4 @@
 - 12-11 13:5x 한국사1 01곡 롱폼 제작: 형님 "끝에 구독은 빼고 암기쌤 홈페이지에 예상기출문제 있으니 풀어보라는 말 넣어줘". 노래는 160.0초('구독하고 같이 외워요' 앞)에서 끊고 크레딧 끝 문구를 '예상 기출문제 풀어 보세요!'로(endcred.html C.endText, rend_cred.py ENDTXT). 가사 시간은 Suno aligned_lyrics API(studio-api /api/gen/{id}/aligned_lyrics/v2, 브라우저 __session 쿠키)로 받음 → ASR 불필요. 파일: hs1/build_cfg_hs1_01.py → cfghs1_01.json, render_hs1.html(실제 유물 카드 .rel, 오른쪽 아래 2줄 30px, tlx 연대표 추가), rec_hs1.py, hs1/snap_hs1.py. 작업 폴더는 /home/claude/w1 → backup/w1 심볼릭 링크, img/seg/out/aud는 .gitignore. MP3: project-files hanguksa1/songs/audio/hs1_01.mp3(Suno 다운로드 1회 사용).
 - 12-11 14:50 형님: 크레딧 '오늘의 교훈'은 옛 속담 대신 **요즘 신세대식 교훈**으로, 곡마다 다르게. 목록 rend_cred.py LESSONS_NEW(13개, 한국사1 01~13곡 순서: 01 '갓생은 오늘 한 줄부터', 02 '미루면 시험이 날 미룬다', …). 새 과목·시험도 이 방식, 목록이 모자라면 같은 말투로 더 만들어 형님께 보여 드린 뒤 추가.
 - 12-11 형님: 실제 유물 카드가 기울어 보임 → render_hs1.html .rel 회전(1.5deg) 제거. 카드는 반듯하게.
+- 12-11 18:32 형님: 참고곡 2번(Obviously)·9번(끝났어요)을 다음 새 암기송 만들 때 **먼저** 쓸 스타일로 지정.
