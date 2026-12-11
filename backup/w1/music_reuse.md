@@ -9,3 +9,9 @@
 ## 참고 스타일: SILK (NØX) — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
 - https://suno.com/song/af2cf0ad-0654-447d-9c74-d986e7411ce0
 - "134 BPM, F# minor, dark vogue house with UK garage swing, punchy bass and crisp drums, 1-bar intro under 3 seconds, bright clear high male tenor lead with solid chest voice, precise rhythmic rap verses, long legato chorus, clean powerful belting, natural harmonies, vocals louder than the beat, short dance break, decisive ending, no fade out"
+
+## 참고 스타일: Obviously \\ m37r0 — 2026-12-11 형님 저장, 다음 새 곡 만들 때 참고
+- https://suno.com/song/7997d857-b9bc-4ed7-997d-c0929cfa04e8 (3:46, v6, 70만 재생, Suno v6 베스트 1위)
+- 원 스타일: "Electroclash with a pinch of UK bass and a dash of bass house, Shaken"
+- 특징: 짧고 반복적인 훅("말해봐 말해봐", "당연히 널 원해" 같은 반복), 리듬감 있는 말하듯 부르는 보컬, 떼창 같은 추임새
+- 암기송용 문구(초안): "Electroclash with a pinch of UK bass and a dash of bass house, shaken groove, catchy repetitive chant hook, rhythmic talk-sung vocals, punchy bass, 1-bar intro under 3 seconds, vocals louder than the beat, decisive ending, no fade out"

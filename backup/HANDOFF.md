@@ -101,4 +101,5 @@
 - 출처: Suno 'SILK' by NØX (song af2cf0ad-0654-447d-9c74-d986e7411ce0, 3:14, v6)
 - 원 스타일 요지: 134 BPM, F# minor, dark vogue house + UK garage swing, 베이스/드럼 인트로, 밝고 맑은 고음 남성 테너(탄탄한 흉성, 정확한 랩, 긴 레가토, 깨끗한 벨팅, 자연스러운 화음), 댄스 브레이크, 페이드아웃 없이 딱 끝남.
 - 암기송용 스타일 문구(초안): "134 BPM, F# minor, dark vogue house with UK garage swing, punchy bass and crisp drums, 1-bar intro under 3 seconds, bright clear high male tenor lead with solid chest voice, precise rhythmic rap verses, long legato chorus, clean powerful belting, natural harmonies, vocals louder than the beat, short dance break, decisive ending, no fade out"
+- 참고곡 2: Obviously \\ m37r0 (Electroclash + UK bass + bass house, 반복 훅) → music_reuse.md
 - (12-11 형님) 지금 곡은 다시 만들지 않는다. 다음번 새 곡 만들 때 참고(곡 길이 3:45 필수, 간주 3초 이내 규칙 유지).
