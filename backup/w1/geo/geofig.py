@@ -366,10 +366,13 @@ def section(layers, W=360, H=250, fold=0, fault=None, intr=None, unconf=None, ti
     x0, x1 = 12, W - 12
 
     def ybase(i, x):  # i번째 층의 아래 경계
+        if i == 0: return bot
         y = bot - i * hh
-        if fold: y += fold * math.cos((x - x0) / (x1 - x0) * 2 * math.pi)
-        if tilt and (unconf is None or i < unconf[0]): y += tilt * (x - W / 2) / (W / 2)
+        below = unconf is None or i < unconf[0]
+        if fold and below: y += fold * math.cos((x - x0) / (x1 - x0) * 2 * math.pi)
+        if tilt and below: y += tilt * (x - W / 2) / (W / 2)
         if unconf and i == unconf[0]: y += 5 * math.sin(x / 13) + 3 * math.sin(x / 5)
+        if unconf and i < unconf[0]: y = max(y, ybase(unconf[0], x))
         return y
     xs = [x0 + (x1 - x0) * k / 40 for k in range(41)]
     for i in range(n - 1, -1, -1):
@@ -379,8 +382,9 @@ def section(layers, W=360, H=250, fold=0, fault=None, intr=None, unconf=None, ti
         d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in hi) + ' L' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in lo[::-1]) + ' Z'
         b += P(d, '#7d6f55', 1, c)
         mx = (x0 + x1) / 2 + (W * 0.32 if fold else 0) * 0
-        ym = (ybase(i, W * 0.5) + (ybase(i + 1, W * 0.5) if i < n - 1 else top)) / 2
-        if nm: b += T(W * 0.5 if not intr else W * 0.22, ym, esc(nm), 14, NAVY, w='800')
+        lx = W * 0.5 if not (intr or fault) else W * 0.16
+        ym = (min(bot, ybase(i, lx)) + (ybase(i + 1, lx) if i < n - 1 else top)) / 2
+        if nm: b += T(lx, ym, esc(nm), 14, NAVY, w='800')
     if fault:
         kind, fx = fault; dy = hh * 0.8 * (1 if kind == 'normal' else -1)
         # 오른쪽(상반)을 아래(정단층)/위(역단층)로 이동한 모습: 오른쪽을 다시 그림
@@ -397,10 +401,15 @@ def section(layers, W=360, H=250, fold=0, fault=None, intr=None, unconf=None, ti
         b += L(fx - 60, top, fx, bot, RED, 2.6)
         b += R(x0, top - 40, x1 - x0, 40, '#fbf8f0', 'none', 0, 0) if top > 40 else ''
     if intr:
-        x, w, s = intr
-        b += P(f'M{x-w/2},{bot} Q{x-w/2-6},{(top+bot)/2} {x-w/4},{top+hh*0.6} Q{x},{top+hh*0.3} {x+w/4},{top+hh*0.6} Q{x+w/2+6},{(top+bot)/2} {x+w/2},{bot} Z', '#7a3b2e', 1.2, '#c2574a')
+        x, w, s = intr[:3]; reach = intr[3] if len(intr) > 3 else n - 1; xeno = intr[4] if len(intr) > 4 else None
+        yt = (ybase(reach, x) + (ybase(reach + 1, x) if reach < n - 1 else top)) / 2
+        b += P(f'M{x-w/2},{bot} Q{x-w/2-6},{(yt+bot)/2} {x-w/4},{yt+12} Q{x},{yt-6} {x+w/4},{yt+12} Q{x+w/2+6},{(yt+bot)/2} {x+w/2},{bot} Z', '#7a3b2e', 1.2, '#c2574a')
+        if xeno is not None:
+            for k, (dx, dy) in enumerate(((-0.18, 0.15), (0.12, 0.35))):
+                xx = x + dx * w; yy = yt + (bot - yt) * (0.35 + dy)
+                b += P(f'M{xx-7},{yy} L{xx-2},{yy-7} L{xx+8},{yy-4} L{xx+6},{yy+6} L{xx-4},{yy+7} Z', '#7d6f55', 1, layers[xeno][1])
         b += ''.join(L(x - w / 2 - 2 + k * 5, bot - 4 - k * 3, x - w / 2 - 6 + k * 5, bot - 10 - k * 3, '#7a3b2e', 1) for k in range(0))
-        b += T(x, (top + bot) / 2 + 10, esc(s), 14, '#fff', w='800')
+        b += T(x, (yt + bot) / 2 - 6, esc(s), 14, '#fff', w='800')
     for x, y, s in tags: b += tag(x, y, s, LBL, 13)
     b = b.replace(f"<rect x='{x0:.1f}' y='{bot:.1f}'", f"<rect x='{x0:.1f}' y='{bot:.1f}'")
     return svg(W, H, b, W)
