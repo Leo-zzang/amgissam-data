@@ -35,3 +35,11 @@
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
 - 저장소 루트 파일은 jsDelivr `@커밋해시`로 서비스.
+
+## 고3 생명과학 (2026-12-12, 브랜치 claude/project-thread-w4ynkd)
+- 교육과정: 2022 개정 선택과목 '생명과학'(동아 하이탑 목차 기준, 가계도 빠짐). 시험 범위는 가정: 1학기 1회 = LS01~LS08(Ⅰ 생명 시스템의 구성 + Ⅱ-1 신경계), 1학기 2회 = LS09~LS15(Ⅱ-2 방어 작용 + Ⅲ 생명의 연속성과 다양성).
+- 과목 키 LS1(1-1)/LS2(1-2), 단원 LS01~LS15, 단원당 40문제(10/20/10, 서술형 2), 총 600문제, 그림 문제 단원당 17~24개, 요점그림 단원당 3~6개.
+- 소스: `backup/w1/bio/LS??.py`, 그림 도구 `bfig.py`(isc/sfig·sfig2, eth/ethfig 위에 생명과학 그림 추가).
+- 빌드: `python3 mk_bio.py LS1 LS01 … LS08`, `python3 mk_bio.py LS2 LS09 … LS15` → `python3 mk_skin_bio.py data`(tqd_LS1/LS2.js, sdx_bio.js) → 커밋 → `python3 mk_skin_bio.py skin <해시>` → tskin/apply_bio.js.
+- 스킨 반영(형님 로그인 필요): apply_bio.js 실행 → c 확인(btn 고3 버튼 켜기, sdx, tq, blk /*AMGI-BIO*/, lab) → setValue(window.__ok) → 적용. 백업 window.__bakBIO. 데이터 @94e35ac. GRADES에 '고3' 추가, DATA['고3']['1-1'/'1-2']['생명과학'].
+- 남은 것: 스킨 반영·실제 사이트 확인(브라우저 연결 필요), 오늘의 10문제(plus_block)에 LS1/LS2 미추가.
