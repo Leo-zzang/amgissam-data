@@ -40,7 +40,8 @@ LEGS = {k: '<div class="amstarMX" style="margin:6px 0 10px;padding:7px 10px;bord
 LEGJS = "var LEGS=%s;setInterval(function(){try{var c=window.__amgi&&window.__amgi.cur?window.__amgi.cur():(typeof cur!=='undefined'?cur:null);var L=LEGS[c];['ptq','pnote'].forEach(function(id){var r=document.getElementById(id);if(!r)return;var l=r.querySelector('.amstarMX');if(L&&!l&&r.firstElementChild){var d=document.createElement('div');d.innerHTML=L;r.insertBefore(d.firstChild,r.children[1]||null)}else if(!L&&l){l.remove()}})}catch(e){}},900);" % json.dumps(LEGS, ensure_ascii=True).replace('</', '<\\/')
 hs2 = open(E + '../hs2/mk_skin.py').read()
 FIGJS = re.search(r'FIGJS = r"""(.*?)"""', hs2, re.S).group(1).replace('RX', RX).replace('amgi hs2 fig', 'amgi mx fig')
-block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + FIGJS + "}catch(e){console.log('amgi MX',e)}})();\n"
+CSS2 = "var st2=document.createElement('style');st2.textContent='#amgi-home details.nt .nb li.efig .cap{position:static!important;display:block!important;width:auto!important;transform:none!important}#amgi-home details.nt .nb li.efig::before{content:none!important;display:none!important}#amgi-home details.nt .nb li.efig svg{min-width:min(100%,360px)}';document.head.appendChild(st2);"
+block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + CSS2 + FIGJS + "}catch(e){console.log('amgi MX',e)}})();\n"
 open(TS + 'mx_block.js', 'w').write(block)
 TQ = ",".join("%s:'%stqd_%s.js'" % (k, CDN, k) for k in KEYS)
 apply = """(()=>{const EB=%s;const TQS=%s;const H=%s;const KEYS=%s;
