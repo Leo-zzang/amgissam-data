@@ -546,3 +546,40 @@ def constr(sol,kind,w=300,h=180):
         for c,a0,a1 in ((A,40,70),(A,-70,-40),(Bp,110,140),(Bp,220,250)): arcmark(f,c,110,a0,a1)
         f.L((150,20),(150,175),c=R if sol else K,w=1.6);f.T((160,30),'l',size=13,it=True);f.ra((150,100),(230,100),(150,20));f.T((150,118),'M',size=12,it=True,anchor='start')
     return f.out()
+def rotfig(sol,shape,w=230,h=200,lab=()):
+    """회전축 l과 평면도형: rect, tri(직각삼각형), trap(사다리꼴), semi(반원), rtri2(축에서 떨어진 직사각형)"""
+    f=F(w,h,sol);ax=70;y0,y1=20,h-20;f.L((ax,y0-8),(ax,y1+8),dash=True,w=1.2);f.T((ax-8,y0),'l',size=13,it=True,anchor='end')
+    if shape=='rect': f.poly([(ax,40),(ax+80,40),(ax+80,160),(ax,160)],fill='#eef3fb',w=1.6)
+    elif shape=='tri': f.poly([(ax,40),(ax,160),(ax+90,160)],fill='#eef3fb',w=1.6);f.ra((ax,160),(ax+90,160),(ax,40))
+    elif shape=='trap': f.poly([(ax,50),(ax+50,50),(ax+100,160),(ax,160)],fill='#eef3fb',w=1.6)
+    elif shape=='semi': f.path(f'M{ax},30 A70,70 0 0 1 {ax},170 Z',fill='#eef3fb',w=1.6)
+    elif shape=='gap': f.poly([(ax+30,50),(ax+100,50),(ax+100,150),(ax+30,150)],fill='#eef3fb',w=1.6)
+    for x,y,t in lab: f.T((x,y),t,size=12)
+    return f.out()
+def cubenet(sol,w=260,h=200,marks=None):
+    f=F(w,h,sol);s=46;cells=[(1,0),(0,1),(1,1),(2,1),(3,1),(1,2)];x0,y0=20,15
+    for i,(c,r) in enumerate(cells):
+        f.poly([(x0+c*s,y0+r*s),(x0+(c+1)*s,y0+r*s),(x0+(c+1)*s,y0+(r+1)*s),(x0+c*s,y0+(r+1)*s)],fill='#eef3fb',w=1.4)
+        if marks and i<len(marks): f.T((x0+c*s+s/2,y0+r*s+s/2+5),marks[i],size=14,bold=True)
+    return f.out()
+def cylnet(sol,r='3 cm',hh='8 cm',w=260,h=230):
+    f=F(w,h,sol);f.circ((120,32),24,fill='#eef3fb');f.poly([(40,58),(200,58),(200,168),(40,168)],fill='#eef3fb',w=1.5);f.circ((120,194),24,fill='#eef3fb')
+    f.T((150,30),r,size=12,anchor='start');f.T((212,118),hh,size=12,anchor='start');f.T((120,182-120+132),'',size=1)
+    return f.out()
+def stemleaf(sol,d,hl=()):
+    """d={줄기:[잎...]}"""
+    rows=[['줄기','잎']]+[[str(k),'  '.join(str(x) for x in v)] for k,v in d.items()]
+    return table(sol,rows,cw=[60,200],hl=hl)
+def rpoly(sol,edges,series,w=320,h=220,xl='',yl='상대도수'):
+    """상대도수 다각형 여러 개: series=[(이름,[값..],색)]"""
+    f=F(w,h,sol);x0,y0=44,h-34;x1,y1=w-60,18;n=len(series[0][1]);mx_=max(max(v) for _,v,_ in series);top=math.ceil(mx_*10+0.5)/10
+    kx=(x1-x0)/(n+1);ky=(y0-y1)/top
+    v=0
+    while v<=top+1e-9:
+        f.L((x0,y0-v*ky),(x1,y0-v*ky),c='#e6e6e6',w=.8);f.T((x0-6,y0-v*ky+4),f'{v:.1f}',size=10,anchor='end',c='#555');v+=0.1
+    for i,e in enumerate(edges): f.T((x0+kx*(i+0.5),y0+15),str(e),size=10,c='#444')
+    for name,vals,c in series:
+        pts=[(x0,y0)]+[(x0+kx*(i+1),y0-v_*ky) for i,v_ in enumerate(vals)]+[(x0+kx*(n+1),y0)]
+        f.el.append('<polyline points="'+' '.join(f'{a:.1f},{b:.1f}' for a,b in pts)+f'" fill="none" stroke="{c}" stroke-width="2"/>');f.T((pts[-2][0]+8,pts[-2][1]-6),name,size=12,c=c,anchor='start')
+    f.L((x0,y0),(x1,y0),w=1.4);f.L((x0,y0),(x0,y1-4),w=1.4);f.T((x1+40,y0+28),xl,size=11,anchor='end');f.T((x0+4,y1-4),yl,size=11,anchor='start')
+    return f.out()
