@@ -34,6 +34,7 @@
 ## 고3 지구과학 (2022 개정, 2026-12-12, 브랜치 claude/project-thread-jrbg5q)
 - 범위: 1학기 1회(Z1) Ⅰ 대기와 해양의 상호작용 Z01~Z07 / 1학기 2회(Z2) Ⅱ 지구의 역사와 한반도의 암석 Z08~Z11 + Ⅲ 태양계 천체와 별과 우주의 진화 Z12~Z14. 단원마다 40문항(기본10·예상20·고난도10, 서술형 2), SVG 그림 문제 16~25개, 요점 그림 4~8개.
 - 파일: `backup/w1/geo/` (Z01~Z14.py, geofig.py 그림 함수, mk_geo.py, mk_skin.py). 빌드: `python3 mk_geo.py Z1 Z01 … Z07`, `python3 mk_geo.py Z2 Z08 … Z14` → `python3 mk_skin.py data`(tqd_Z1/Z2.js, sdx_geo.js) → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/apply_geo.js 실행(데이터 @9a8cf2e, 2026-12-12 스킨 반영·사이트 확인 완료, c.btn 고3 버튼 켜기, GRADES에 고3 추가, 블록 /*AMGI-GEO*/, 백업 window.__bakGEO).
+- 2026-12-12 10:2x(KST) 같은 날 윤리와 사상(apply_ys @0fc40a4, 데이터 de7a648)·생명과학(apply_bio, c 모두 1) 함께 스킨 반영. **주의**: jsDelivr가 커밋 94e35ac에 'Package size exceeded 50 MB'(403)를 캐시해 tqd_LS2.js가 안 떴음 → 스킨의 생명과학 주소를 @e792812(같은 데이터)로 바꿔 해결. 새 데이터 반영 뒤엔 `fetch(cdn주소)` 상태 200인지 꼭 확인. 저장소가 커져 앞으로 자주 생길 수 있음.
 - 남은 것: 오늘의 10문제 Z1/Z2 미추가, 고난도 정답 ④ 약간 많음.
 
 ## 데이터 구조
