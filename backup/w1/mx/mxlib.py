@@ -169,3 +169,164 @@ def T3(A,B,C,**k): return dict(A=A,B=B,C=C,**k)
 def iso(top,base=8,apex=40,s=None):
     """꼭지각 apex인 이등변삼각형 A(위), B, C"""
     h=(base/2)/math.tan(math.radians(apex/2));return {'A':(base/2,h),'B':(0,0),'C':(base,0)}
+
+# ---- 수·연산 그림 도구 (중1) ----
+def numline(sol,pts=(),rng=(-5,5),step=1,w=340,h=86,every=1,show=True,arcs=(),hl=()):
+    """수직선. pts=[(이름,값)] 점 위에 이름, 값은 숨김(show=False)도 가능. arcs=[(a,b,글자)] 위쪽 호. hl=빨강 이름(해설)"""
+    a,b=rng;f=F(w,h,sol);x0,x1=22,w-22;y=h-34;k=(x1-x0)/(b-a);m=lambda v:x0+(v-a)*k
+    f.L((x0-12,y),(x1+12,y),w=1.5);f.path(f'M{x1+12},{y} l-8,-4 l0,8 z',fill=K,w=0)
+    v=a;i=0
+    while v<=b+1e-9:
+        f.L((m(v),y-5),(m(v),y+5),w=1.1)
+        if show and i%every==0: f.T((m(v),y+20),fmtn(v,2) if v!=int(v) else str(int(v)),size=12,c='#444')
+        v+=step;i+=1
+    for s,e,t in arcs:
+        xs,xe=m(s),m(e);mx_=(xs+xe)/2;f.path(f'M{xs:.1f},{y-6} Q{mx_:.1f},{y-40} {xe:.1f},{y-6}',c=B,w=1.3);f.T((mx_,y-28),t,size=12,c=B)
+    for n,val in pts:
+        c=R if (sol and n in hl) else K;f.dot((m(val),y),c=c,r=3.6);f.T((m(val),y-12),n,size=14,bold=True,c=c,it=len(n)==1 and n.isalpha())
+    return f.out()
+def ftree(sol,n,hide=None,w=300,h=None):
+    """소인수분해 나뭇가지. hide={값:'글자'} 로 가린다"""
+    hide=hide or {};rows=[];x=n
+    while True:
+        p=next(d for d in range(2,x+1) if x%d==0)
+        if p==x: break
+        rows.append((x,p));x//=p
+    h=h or 40+52*len(rows);f=F(w,h,sol);cx=w/2-40;y=24
+    def tx(v,pos):
+        if sol: return str(v)
+        if pos in hide: return hide[pos]
+        return hide.get(v,str(v)) if isinstance(hide.get(v,''),str) else str(v)
+    f.T((cx,y),tx(n,('q',-1)),size=15,bold=True)
+    for i,(x,p) in enumerate(rows):
+        q=x//p;f.L((cx-4,y+6),(cx-30,y+34));f.L((cx+4,y+6),(cx+30,y+34))
+        f.T((cx-34,y+48),tx(p,('p',i)),size=15,bold=True);cx+=34;y+=52;f.T((cx,y),tx(q,('q',i)),size=15,bold=True)
+    return f.out()
+def ladder(sol,nums,divs,hide=None,w=260):
+    """공약수로 나누기(거꾸로 나눗셈). hide={(행,열):'글자'} 열 0=나눈 수"""
+    hide=hide or {};rows=[list(nums)]
+    for d in divs: rows.append([x//d if x%d==0 else x for x in rows[-1]])
+    h=30+34*len(rows);f=F(w,h,sol);x0=60;cw=54
+    def tx(r,c,v): return str(v) if sol or (r,c) not in hide else hide[(r,c)]
+    for r,row in enumerate(rows):
+        y=26+34*r
+        if r<len(divs):
+            f.T((x0-22,y+5),tx(r,0,divs[r]),size=15,bold=True);f.L((x0-8,y-12),(x0-8,y+12));f.path(f'M{x0-8},{y+12} Q{x0-8},{y+16} {x0},{y+16} L{x0+cw*len(row)-10},{y+16}',w=1.5)
+        for c,v in enumerate(row): f.T((x0+cw*c+cw/2-6,y+5),tx(r,c+1,v),size=15,bold=True)
+    return f.out()
+def venn(sol,a_only,both,b_only,la='A',lb='B',w=330,h=190,title=None):
+    f=F(w,h,sol);f.ell((125,100),88,72,stroke=B,fill=B,op=.08);f.ell((205,100),88,72,stroke=R,fill=R,op=.06)
+    f.ell((125,100),88,72,stroke=B);f.ell((205,100),88,72,stroke=R)
+    f.T((70,30),la,size=14,bold=True,c=B);f.T((262,30),lb,size=14,bold=True,c=R)
+    def put(items,cx):
+        for i,t in enumerate(items): f.T((cx,80+i*20-(len(items)-1)*6),str(t),size=13)
+    put(a_only,85);put(both,165);put(b_only,245)
+    if title: f.T((w/2,h-6),title,size=12,c='#555')
+    return f.out()
+def table(sol,rows,cw=None,rh=30,w=None,hl=(),bold_first=True):
+    """표. rows=[[셀,...],...]. hl=[(r,c)] 빨강(해설)"""
+    n=len(rows[0]);cw=cw or [max(46,min(90,14*max(len(str(r[c])) for r in rows)+18)) for c in range(n)]
+    W=w or sum(cw)+4;H=rh*len(rows)+4;f=F(W,H,sol);x=2
+    xs=[2];[xs.append(xs[-1]+c) for c in cw]
+    for r,row in enumerate(rows):
+        y=2+rh*r
+        if bold_first and r==0: f.poly([(2,y),(xs[-1],y),(xs[-1],y+rh),(2,y+rh)],fill='#eef3fb',stroke=K,w=1)
+        for c,t in enumerate(row):
+            f.poly([(xs[c],y),(xs[c+1],y),(xs[c+1],y+rh),(xs[c],y+rh)],w=1)
+            f.T(((xs[c]+xs[c+1])/2,y+rh/2+5),str(t),size=13,bold=(r==0 and bold_first) or (c==0 and bold_first),c=R if (sol and (r,c) in hl) else K)
+    return f.out()
+def tiles(sol,W,H,s,w=300,h=200,show_grid=True,lw=None,lh=None):
+    """W×H 직사각형을 s×s 정사각형으로 채운 그림"""
+    k=min((w-60)/W,(h-50)/H);f=F(w,h,sol);x0=(w-W*k)/2;y0=(h-H*k)/2-4
+    if show_grid and s:
+        for i in range(1,int(W/s)): f.L((x0+i*s*k,y0),(x0+i*s*k,y0+H*k),c='#9bb3d8',w=1)
+        for j in range(1,int(H/s)): f.L((x0,y0+j*s*k),(x0+W*k,y0+j*s*k),c='#9bb3d8',w=1)
+    f.poly([(x0,y0),(x0+W*k,y0),(x0+W*k,y0+H*k),(x0,y0+H*k)],w=1.8)
+    f.T((x0+W*k/2,y0+H*k+18),lw or f'{W} cm',size=13);f.T((x0-8,y0+H*k/2+4),lh or f'{H} cm',size=13,anchor='end')
+    return f.out()
+def gears(sol,n1,n2,la='A',lb='B',w=300,h=170):
+    f=F(w,h,sol)
+    def g(cx,cy,r,n,lab):
+        pts=[]
+        for i in range(n*2):
+            a=math.pi*i/n;rr=r+(6 if i%2==0 else 0)
+            pts+= [(cx+rr*math.cos(a),cy+rr*math.sin(a)),(cx+rr*math.cos(a+math.pi/n),cy+rr*math.sin(a+math.pi/n))]
+        f.poly(pts,fill='#f4f4f4',w=1.3);f.circ((cx,cy),5)
+    r1=min(56,16+n1*1.2);r2=min(56,16+n2*1.2);c1=(28+r1,h/2-12);c2=(28+2*r1+r2+10,h/2-12)
+    g(*c1,r1,min(n1,36),la);g(*c2,r2,min(n2,36),lb)
+    f.T((c1[0],h-8),f'{la} (톱니 {n1}개)',size=12);f.T((c2[0],h-8),f'{lb} (톱니 {n2}개)',size=12)
+    return f.out()
+def cards(sol,items,w=None,h=70,hl=()):
+    n=len(items);w=w or 20+n*52;f=F(w,h,sol)
+    for i,t in enumerate(items):
+        x=12+i*52;f.poly([(x,12),(x+42,12),(x+42,58),(x,58)],fill='#fffdf3',w=1.5);f.T((x+21,41),str(t),size=17,bold=True,c=R if (sol and i in hl) else K)
+    return f.out()
+def thermo(sol,vals,w=320,h=200,lo=-10,hi=20,names=None):
+    """온도계 여러 개: vals=[값], names=[이름]"""
+    f=F(w,h,sol);n=len(vals);y0,y1=24,h-40;m=lambda v:y1-(v-lo)/(hi-lo)*(y1-y0)
+    for i,v in enumerate(vals):
+        x=50+i*((w-80)/max(1,n-1) if n>1 else 0)
+        f.poly([(x-7,y0-6),(x+7,y0-6),(x+7,y1+4),(x-7,y1+4)],fill='#fff',w=1.3);f.circ((x,y1+14),11,fill='#d33',stroke=K,w=1.3)
+        f.poly([(x-3.5,m(v)),(x+3.5,m(v)),(x+3.5,y1+6),(x-3.5,y1+6)],fill='#d33',stroke='none',w=0)
+        for t in range(lo,hi+1,5):
+            f.L((x+7,m(t)),(x+12,m(t)),w=1);f.T((x+26,m(t)+4),str(t),size=10,c='#555')
+        f.T((x,h-4),(names[i] if names else ''),size=12,bold=True)
+    return f.out()
+def square(sol,lab,w=200,h=170,inner=None):
+    f=F(w,h,sol);s=min(w,h)-60;x0=(w-s)/2;y0=16
+    f.poly([(x0,y0),(x0+s,y0),(x0+s,y0+s),(x0,y0+s)],fill='#eef3fb',w=1.8);f.T((x0+s/2,y0+s+20),lab,size=14)
+    if inner: f.T((x0+s/2,y0+s/2+5),inner,size=14,c=B)
+    return f.out()
+def cube(sol,lab,w=200,h=180):
+    f=F(w,h,sol);s=90;x0,y0=40,60;d=34
+    A=[(x0,y0),(x0+s,y0),(x0+s,y0+s),(x0,y0+s)];T=[(x0,y0),(x0+d,y0-d),(x0+s+d,y0-d),(x0+s,y0)];Rr=[(x0+s,y0),(x0+s+d,y0-d),(x0+s+d,y0+s-d),(x0+s,y0+s)]
+    f.poly(A,fill='#eef3fb',w=1.6);f.poly(T,fill='#dfe8f6',w=1.6);f.poly(Rr,fill='#cfdcf0',w=1.6);f.T((x0+s/2,y0+s+20),lab,size=14)
+    return f.out()
+def fold(sol,n,w=320,h=120):
+    """종이를 n번 접기 그림"""
+    f=F(w,h,sol);x=14
+    for i in range(n+1):
+        k=2**i;ww=min(56,240/(n+1)-8);hh=70;
+        f.poly([(x,20),(x+ww,20),(x+ww,20+hh),(x,20+hh)],fill='#fffdf3',w=1.3)
+        for j in range(1,min(k,8)): f.L((x+3,20+hh-j*3),(x+ww-3,20+hh-j*3),c='#ccc',w=.8)
+        f.T((x+ww/2,h-10),f'{i}번' if i else '처음',size=12);x+=ww+14
+        if i<n: f.T((x-7,58),'→',size=14,c=B)
+    return f.out()
+def boxes(sol,W,H,D,lab=None,w=240,h=190):
+    """직육면체(벽돌) 하나"""
+    f=F(w,h,sol);k=min(120/max(W,1),90/max(H,1));s=W*k;t=H*k;d=min(50,D*k*.5);x0,y0=40,h-40-t
+    f.poly([(x0,y0),(x0+s,y0),(x0+s,y0+t),(x0,y0+t)],fill='#fbefe0',w=1.5);f.poly([(x0,y0),(x0+d,y0-d),(x0+s+d,y0-d),(x0+s,y0)],fill='#f5e1c8',w=1.5);f.poly([(x0+s,y0),(x0+s+d,y0-d),(x0+s+d,y0+t-d),(x0+s,y0+t)],fill='#efd3b0',w=1.5)
+    f.T((x0+s/2,y0+t+18),f'{W} cm',size=12);f.T((x0-6,y0+t/2+4),f'{H} cm',size=12,anchor='end');f.T((x0+s+d/2+12,y0+t-d/2+10),f'{D} cm',size=12,anchor='start')
+    if lab: f.T((w/2,14),lab,size=12,c=B)
+    return f.out()
+def clock_tbl(sol,rows):
+    return table(sol,rows)
+def nested(sol,levels,w=330,h=200,items=None):
+    """수의 분류 포함 관계 상자: levels=[이름,...] 바깥→안"""
+    f=F(w,h,sol);n=len(levels)
+    for i,t in enumerate(levels):
+        x0=8+i*26;y0=8+i*28;f.poly([(x0,y0),(w-8-i*10,y0),(w-8-i*10,h-8-i*34),(x0,h-8-i*34)],fill=['#f7f7f7','#eef3fb','#e3ecf8','#d7e4f5'][i%4],w=1.3)
+        f.T((x0+6,y0+18),t,size=12,bold=True,anchor='start',c=B)
+    for (x,y,t) in (items or []): f.T((x,y),t,size=13)
+    return f.out()
+def flow(sol,items,w=None,h=70):
+    """계산 흐름도: items=['입력','× (−2)','+ 3','?']"""
+    n=len(items);w=w or 14+n*78;f=F(w,h,sol)
+    for i,t in enumerate(items):
+        x=8+i*78;rnd=(i==0 or i==n-1)
+        f.poly([(x,16),(x+62,16),(x+62,54),(x,54)],fill='#fffdf3' if rnd else '#eef3fb',w=1.4);f.T((x+31,40),str(t),size=14,bold=True)
+        if i<n-1: f.L((x+62,35),(x+76,35),w=1.4);f.path(f'M{x+77},35 l-6,-4 l0,8 z',fill=K,w=0)
+    return f.out()
+def jumps(sol,start,moves,rng,w=340,h=110,hide_end=True):
+    """수직선 위 이동 화살표: start에서 moves만큼 차례로 이동"""
+    a,b=rng;f=F(w,h,sol);x0,x1=22,w-22;y=h-30;k=(x1-x0)/(b-a);m=lambda v:x0+(v-a)*k
+    f.L((x0-12,y),(x1+12,y),w=1.5)
+    for v in range(a,b+1):
+        f.L((m(v),y-5),(m(v),y+5),w=1.1);f.T((m(v),y+20),str(v),size=11,c='#444')
+    cur=start;lv=0
+    for i,d in enumerate(moves):
+        e=cur+d;yy=y-18-14*i;c=[B,R,'#2a8a3a'][i%3]
+        f.L((m(cur),yy),(m(e),yy),c=c,w=2);dx=-7 if d>0 else 7;f.path(f'M{m(e):.1f},{yy} l{dx},-4 l0,8 z',fill=c,w=0)
+        f.T(((m(cur)+m(e))/2,yy-5),('+' if d>0 else '−')+str(abs(d)),size=12,c=c);cur=e
+    f.dot((m(start),y),r=3.5)
+    return f.out()
