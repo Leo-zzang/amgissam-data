@@ -88,3 +88,4 @@
 - 2026-12-12 15:50 두 번째 화면(section#now) 배경 적용: /*AMGI-NOWBG*/ (AMGI-SEA 블록 뒤), sticky ::before, PC sea_A2_pc(덮개 .25) / 폰 sea_B3_m(덮개 .3). 되돌리기: 블록 삭제.
 - 2026-12-12 18:30 노을 안 보이던 문제: 두 번째 화면 sticky ::before 가 섹션 밖으로 100vh 넘쳐 footer를 덮음 → section#now 에 overflow:clip 추가로 해결(AMGI-NOWBG).
 - 2026-12-12 18:45 첫째·둘째 화면 사이 남색 띠: section 위쪽 여백(120px, 900px 이하 72px)에 sticky 그림이 안 깔려 생김 → ::before margin-top:-var(--np), margin-bottom:var(--np)-100vh. 히어로 ::after 아래 남색 그라데이션도 .35·10%로 약하게(AMGI-NOWBG 블록).
+- 2026-12-12 19:00 폰에서 둘째 화면 위가 파랗게 보임(그림 윗부분 짙은 파란 하늘) → ::before background-size 키우고 아래쪽(85%) 기준으로 맞춰 구름·바다가 바로 보이게(AMGI-NOWBG 끝).
