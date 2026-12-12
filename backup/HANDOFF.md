@@ -129,3 +129,4 @@
 - 12-12 12:56 형님: "하루에 롱폼 2개씩 올리도록 하자" → 유튜브 롱폼 업로드는 하루 2편(시험 순서대로). 
 - 12-12 12:55 형님 02곡 그림 선택: hs1/picks_s02.txt (06·18은 2장씩).
 - 12-12 13:0x 02곡 롱폼 완성: Suno b6865e55(좋아요, 3:15) MP3 다운로드(남은 다운로드 3회, 12/24 갱신), aligned_lyrics로 싱크, END=177.3. hs1/build_cfg_hs1_02.py → cfghs1_02.json, 그림 img/hs1_02/*.jpg, 실물 카드 rel_02-02/04/05/06/08/09/10/14(Commons). NG: 사자탈 a98ed830 0_0, 대왕암 물벼락 3bd6e57b 0_2 (형님 선택). CAST/ENDTXT hs1_02 추가. 결과 project-files video/hs1_02_longform.mp4(3:08). 크레딧 형님 확인 대기.
+- 12-12 13:1x Suno 다운로드 한도: Premier 60/월, 이번 기간 57 사용(3 남음, 12/24 갱신). **한도 안 쓰는 방법(확인함)**: suno.com/studio → 노래를 편집하세요 → 곡 검색 → 열려 있는 → 단일 트랙 → 내보내다 > Full Song → 보관함에 새 클립(type studio_export, is_download_unlocked=true) 생김 → 그 곡 페이지 ⋯ > Download > MP3 > Download. 사용량 57 그대로(03곡으로 확인: 새 클립 2d4b7c3d, 2:54). 앞으로 Suno MP3는 이 방법으로 받는다.
