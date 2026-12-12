@@ -36,6 +36,12 @@
 - wfig.chart에 ymin 인자 추가(음수 성장률 그래프용, 기본 0이라 다른 과목 영향 없음).
 - 남은 것: 오늘의 10문제 J1/J2 미추가. 한국사1 자이스토리(e-book 25adak)는 아직 안 씀.
 
+## 고1 한국사1 자이스토리 보강 (2026-12-12, 브랜치 claude/project-thread-netmbl, 형님 "오키")
+- 기존 한국사1(A: A01~A09, B: B10~B12, 데이터 @0572cbe)에 자이스토리 내신 한국사1(2027, e-book 25adak) 유형을 참고해 새로 쓴 그림 문제를 단원마다 15개 = 단원당 55문항, 총 660문항. 새 키 A1(1학기 1회)·B1(1학기 2회). 기존 문항·요점의 별(9개교 기출 빈도)은 그대로, 새 문항 별만 e-book 키워드 빈도.
+- 유물 그림 `backup/w1/hs1q/relic.py`(주먹도끼·빗살무늬 토기·비파형 동검·고인돌·광개토 대왕릉비·척화비·석가탑·첨성대·상감 청자·앙부일구·독립문, 상평통보·사발통문은 x_A06/x_B10 안) — 한국민족문화대백과·문화유산 위키 등 사진 구도 참고해 새로 그림. 지도는 hist/maps.py(삼국·고려·조선) + hs2fig(eamap·kmapf).
+- 빌드: `python3 mk_hot.py /tmp/xi1/xi_hs1_text.json` → `python3 mk_hs1.py A1`, `python3 mk_hs1.py B1` → `python3 mk_skin.py data`(루트 tqd_A1/B1.js, sdx_hs1.js) → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/apply_hs1.js(블록 /*AMGI-HS1*/, 백업 window.__bakHS1). DATA 고1 1-1/1-2 '한국사1' 목록에서 A→A1, B→B1만 바꿈(다른 항목 유지).
+- (가)~(마) 한 글자 선택지는 (가)부터 차례로 정렬하도록 mk_hs1/mk_hs2 수정(J2도 다시 냄).
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.

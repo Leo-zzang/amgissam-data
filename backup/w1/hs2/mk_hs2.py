@@ -112,6 +112,14 @@ for u in SRC[2]:
     NF[u] = [list(x) for x in nfig]
     for x in NF[u]: assert any(l.startswith(x[0]) for l in clean), (u, '그림 소제목 없음', x[0])
     Q = arrange(Q)
+    GA = '가나다라마'
+    for q in Q:   # (가)~(마) 하나씩만 쓴 선택지는 (가)부터 차례로
+        o = q.get('o') or []
+        lab = [re.match(r'^\(([가나다라마])\)(?!\s*[-,])', x) for x in o]
+        if len(o) == 5 and all(lab) and len({m.group(1) for m in lab}) == 5:
+            new = sorted(o, key=lambda x: GA.index(x[1])); ans = o[q['a'] - 1]
+            mp = {i: new.index(o[i]) for i in range(5)}
+            q['o'] = new; q['a'] = new.index(ans) + 1; q['ex'] = remap(q['ex'], mp); q['fix'] = True
     for tier in 'beh':
         c = {i: 0 for i in range(1, 6)}
         for q in [q for q in Q if q['t'] == tier and q.get('o')]:
