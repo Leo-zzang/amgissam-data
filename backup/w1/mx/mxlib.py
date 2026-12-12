@@ -310,12 +310,14 @@ def nested(sol,levels,w=330,h=200,items=None):
     for (x,y,t) in (items or []): f.T((x,y),t,size=13)
     return f.out()
 def flow(sol,items,w=None,h=70):
-    """계산 흐름도: items=['입력','× (−2)','+ 3','?']"""
-    n=len(items);w=w or 14+n*78;f=F(w,h,sol)
+    """계산 흐름도: items=['입력','× (−2)','+ 3','?'] (칸 너비 자동)"""
+    n=len(items);bw=[max(62,int(8.6*len(str(t)))+16) for t in items];W=14+sum(bw)+16*(n-1)
+    w=max(w or 0,W);f=F(w,h,sol);x=8+(w-W)/2
     for i,t in enumerate(items):
-        x=8+i*78;rnd=(i==0 or i==n-1)
-        f.poly([(x,16),(x+62,16),(x+62,54),(x,54)],fill='#fffdf3' if rnd else '#eef3fb',w=1.4);f.T((x+31,40),str(t),size=14,bold=True)
-        if i<n-1: f.L((x+62,35),(x+76,35),w=1.4);f.path(f'M{x+77},35 l-6,-4 l0,8 z',fill=K,w=0)
+        b=bw[i];rnd=(i==0 or i==n-1)
+        f.poly([(x,16),(x+b,16),(x+b,54),(x,54)],fill='#fffdf3' if rnd else '#eef3fb',w=1.4);f.T((x+b/2,40),str(t),size=14,bold=True)
+        if i<n-1: f.L((x+b,35),(x+b+14,35),w=1.4);f.path(f'M{x+b+15},35 l-6,-4 l0,8 z',fill=K,w=0)
+        x+=b+16
     return f.out()
 def jumps(sol,start,moves,rng,w=340,h=110,hide_end=True):
     """수직선 위 이동 화살표: start에서 moves만큼 차례로 이동"""
@@ -583,3 +585,65 @@ def rpoly(sol,edges,series,w=320,h=220,xl='',yl='상대도수'):
         f.el.append('<polyline points="'+' '.join(f'{a:.1f},{b:.1f}' for a,b in pts)+f'" fill="none" stroke="{c}" stroke-width="2"/>');f.T((pts[-2][0]+8,pts[-2][1]-6),name,size=12,c=c,anchor='start')
     f.L((x0,y0),(x1,y0),w=1.4);f.L((x0,y0),(x0,y1-4),w=1.4);f.T((x1+40,y0+28),xl,size=11,anchor='end');f.T((x0+4,y1-4),yl,size=11,anchor='start')
     return f.out()
+# ---- 중2 1학기 도구 ----
+def ineq(sol,segs,rng=(-3,5),w=320,h=90,labels=True,marks=()):
+    """부등식 해 수직선. segs=[(a,'r'|'l'|b, a포함, b포함)] 'r'=오른쪽 끝까지, 'l'=왼쪽 끝까지, 숫자=그 점까지. marks=[(값,글자)] 눈금 대신 글자"""
+    a0,b0=rng;f=F(w,h,sol);x0,x1=22,w-22;y=h-32;k=(x1-x0)/(b0-a0);m=lambda v:x0+(v-a0)*k
+    f.L((x0-12,y),(x1+12,y),w=1.4)
+    mk_={v:t for v,t in marks}
+    for v in range(a0,b0+1):
+        f.L((m(v),y-4),(m(v),y+4),w=1)
+        if labels and not marks: f.T((m(v),y+19),str(v) if v>=0 else '−'+str(-v),size=12,c='#444')
+    for v,t in marks: f.L((m(v),y-4),(m(v),y+4),w=1);f.T((m(v),y+19),t,size=13,c='#444',it=t.isalpha())
+    for i,(a,b,ia,ib) in enumerate(segs):
+        yy=y-16-10*i;c=R if sol else B
+        xa=m(a);xb=x1+8 if b=='r' else (x0-8 if b=='l' else m(b))
+        f.L((xa,yy),(xa,y),c=c,w=1.6);f.L((xa,yy),(xb,yy),c=c,w=2.6)
+        if b in('r','l'):
+            d=1 if b=='r' else -1;f.path(f'M{xb+6*d:.1f},{yy} l{-9*d},-5 l0,10 z',fill=c,c=c,w=0)
+        else: f.L((xb,yy),(xb,y),c=c,w=1.6)
+        for xv,inc in ((xa,ia),(None if b in('r','l') else xb,ib)):
+            if xv is None: continue
+            f.top.append(f'<circle cx="{xv:.1f}" cy="{yy}" r="4.6" fill="{c if inc else "#fff"}" stroke="{c}" stroke-width="1.8"/>')
+    return f.out()
+def box3(sol,wl,hl,dl,lab=None,w=250,h=190,W=120,H=80,D=46):
+    """직육면체: 가로 wl, 높이 hl, 깊이 dl (글자)"""
+    f=F(w,h,sol);s,t,d=W,H,D*.7;x0=(w-s-d)/2;y0=h-34-t
+    f.poly([(x0,y0),(x0+s,y0),(x0+s,y0+t),(x0,y0+t)],fill='#eef3fb',w=1.5);f.poly([(x0,y0),(x0+d,y0-d),(x0+s+d,y0-d),(x0+s,y0)],fill='#dfe9f7',w=1.5);f.poly([(x0+s,y0),(x0+s+d,y0-d),(x0+s+d,y0+t-d),(x0+s,y0+t)],fill='#cddcf1',w=1.5)
+    f.T((x0+s/2,y0+t+19),wl,size=13);f.T((x0-6,y0+t/2+4),hl,size=13,anchor='end');f.T((x0+s+d/2+8,y0+t-d/2+12),dl,size=13,anchor='start')
+    if lab: f.T((w/2,14),lab,size=12,c=B)
+    return f.out()
+def areamodel(sol,cols,rows,cells=None,w=300,h=190,hl=()):
+    """넓이 모형: cols=[(글자,비율)], rows=[(글자,비율)], cells[r][c] 칸 안 글자"""
+    f=F(w,h,sol);TW=sum(c[1] for c in cols);TH=sum(r[1] for r in rows);k=min((w-70)/TW,(h-50)/TH);x0=(w-TW*k)/2+14;y0=30
+    cols_=['#eef3fb','#fdf0dc','#e7f5e9','#f6e8f4'];yy=y0
+    for ri,(rt,rv) in enumerate(rows):
+        xx=x0
+        for ci,(ct,cv) in enumerate(cols):
+            f.poly([(xx,yy),(xx+cv*k,yy),(xx+cv*k,yy+rv*k),(xx,yy+rv*k)],fill=cols_[(ri+ci)%4],w=1.5)
+            if cells and cells[ri][ci]: f.T((xx+cv*k/2,yy+rv*k/2+5),cells[ri][ci],size=13,c=R if (sol and (ri,ci) in hl) else K,bold=True)
+            if ri==0: f.T((xx+cv*k/2,y0-8),ct,size=13)
+            xx+=cv*k
+        f.T((x0-7,yy+rv*k/2+5),rt,size=13,anchor='end');yy+=rv*k
+    return f.out()
+def system_pts(sol,lines,pts=None,rng=(-5,5,-5,5),w=270,h=250,names=None):
+    """연립방정식 그래프: lines=[(a,b,c)] → ax + by = c, names=[글자]"""
+    L=[];CV=[]
+    cols=[B,R,'#2e8b57','#8a2be2']
+    for i,(a,b,c) in enumerate(lines):
+        if b: L.append((-a/b,c/b,cols[i%4]))
+        else: CV.append((c/a,cols[i%4]))
+    s=coord(sol,pts or {},lines=L,rng=rng,w=w,h=h)
+    if CV or names:
+        xa,xb,ya,yb=rng;k=min((w-30)/(xb-xa),(h-30)/(yb-ya));ox=15-xa*k;oy=h-15+ya*k;add=''
+        for x,c in CV: add+=f'<line x1="{ox+x*k:.1f}" y1="{oy-ya*k:.1f}" x2="{ox+x*k:.1f}" y2="{oy-yb*k:.1f}" stroke="{c}" stroke-width="2"/>'
+        for i,(a,b,c) in enumerate(lines):
+            if not names: break
+            if b:
+                xs_=[x/10 for x in range(xa*10,xb*10+1) if ya<=(c-a*x/10)/b<=yb]
+                xe=xs_[int(len(xs_)*(.8 if i%2==0 else .15))];ye=(c-a*xe)/b
+                if a==0: xe=xs_[int(len(xs_)*(.7 if i%2==0 else .03))]
+            else: xe,ye=c/a,yb-.6
+            add+=f'<text x="{ox+xe*k+6:.1f}" y="{oy-ye*k-6:.1f}" font-size="13" font-style="italic" fill="{cols[i%4]}">{names[i]}</text>'
+        s=s.replace('</svg>',add+'</svg>',1) if s.count('</svg>') else s
+    return s
