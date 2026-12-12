@@ -59,5 +59,6 @@
 - 새 학기 세트: `backup/w1/mx/`. 단원 모듈(ma01~ma09, mb01~mb06, md01~md04): U, TIP, TRAP, NOTE(flow, L, kw), NF(요점 그림: ▶소제목, 그림함수, 설명), `P,a=mk()` 후 a(t,q,o(정답 첫째),st,fg,wr,ans,xs=별). 그림 도구는 mxlib.py(numline, ftree, ladder, venn, table, tiles, gears, cards, thermo, balance, road, beakers, lgraph, coord, pl(평행선), zig, sector, regpoly, solid, hist, cuboid, constr 등).
 - 빌드: `cd backup/w1/mx && python3 build.py MA1`(키별 단원 목록은 build.py의 C) → 미리보기 `python3 /tmp/m2x/pvm.py <모듈>`(pvm은 /tmp라 새 세션에서 다시 만들 것: NF와 문제 그림을 shot.js로 찍음).
 - 올리기: mk_skin.py CFG에 (학년, 시험, 제목, 대단원) 추가 → `bash publish.sh "메시지"`(루트 데이터 sdx_mx.js·tqd_M?.js, 데이터 전용 커밋 + ours 병합으로 jsDelivr 50MB 회피, tskin/apply_mx.js 생성, 푸시) → 편집 탭에서 raw.githubusercontent의 apply_mx.js를 fetch+eval → c 확인 → setValue(window.__ok) → 적용. 블록 /*AMGI-MX*/, 단원 번호 라벨은 /^M[A-F][12]$/면 uid.slice(2).
-- 완료: MD1(중2 2학기 1회, 2-2 A~D), MA1(중1 1학기 1회, 1-1 A~D), MA2(중1 1학기 2회, 1-1 E~I), MB1(중1 2학기 1회, 1-2 A~F). 데이터 @71e0bb6.
-- 남은 일: MB2(1-2 G~K 입체도형·통계), MC1/MC2(2-1), ME1/ME2(3-1), MF1/MF2(3-2, 중3 버튼은 스킨에서 class soon·disabled 해제 필요), 오늘의 10문제 추가.
+- 완료(모두 사이트 반영·확인): MD1(중2 2학기 1회), MA1·MA2(중1 1학기), MB1·MB2(중1 2학기), MC1·MC2(중2 1학기, 2-1 A~K), ME1·ME2(중3 1학기, 3-1 A~M), MF1·MF2(중3 2학기, 3-2 A~G). 최신 데이터 @1455f8c, 스킨 적용 HEAD 1d26a26. 중3 버튼 3곳(class soon·disabled)은 apply_mx.js의 c.g3에서 열었음(g3 = 3이면 정상, 이미 열려 있으면 0).
+- 추가 그림 도구(mxlib.py): ineq(부등식 수직선), box3(글자 직육면체), areamodel(넓이 모형), system_pts(연립방정식 그래프), tiltsq(모눈 기울어진 정사각형), rootline(수직선 위 √2), parab(포물선), rtri(직각삼각형), circ(원·현·접선·각 표시), gfig(일반 도형), boxplot, scatter, bars, angmark(각 표시).
+- 남은 일: 오늘의 10문제에 새 학기 문제 넣기, 형님 검토 후 문제·그림 수정.
