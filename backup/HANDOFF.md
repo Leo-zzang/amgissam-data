@@ -54,6 +54,7 @@
 - 다음: 과학(S3)·수학(M2) 도표도 같은 방식.
 
 ## 중등 수학 자이스토리 (2026-12-12, 브랜치 claude/project-thread-54moyc, PR #3 위에 쌓임)
+- **규칙(형님 지시 2026-12-12): 수학 과목에는 빈칸 채우기를 넣지 않는다.** 스킨 MX 블록의 NOBLANK(mk_skin.py)가 과목 이름이 '수학'인 코스(중1~중3 전부, 중2 2학기 2회 M 포함)에서 빈칸 채우기 버튼을 숨긴다. 새 수학 세트를 만들 때도 빈칸 채우기 자료·버튼을 만들지 말 것.
 - 자이스토리 중등은 수학만 있음(e북 book-sk.co.kr: 1-1 bcaa, 1-2 bcab, 2-1 bcac, 2-2 bcad, 3-1 bcae, 3-2 bcaf. 쪽 그림만 있고 글자 검색 안 됨).
 - 중2 2학기 2회(M): `backup/w1/m2n/x_u0..x_u6.py` 단원당 그림 문제 15개 추가(314→419), `python3 m2n/build.py` → tqd_M2.js. 데이터 @eeb160d.
 - 새 학기 세트: `backup/w1/mx/`. 단원 모듈(ma01~ma09, mb01~mb06, md01~md04): U, TIP, TRAP, NOTE(flow, L, kw), NF(요점 그림: ▶소제목, 그림함수, 설명), `P,a=mk()` 후 a(t,q,o(정답 첫째),st,fg,wr,ans,xs=별). 그림 도구는 mxlib.py(numline, ftree, ladder, venn, table, tiles, gears, cards, thermo, balance, road, beakers, lgraph, coord, pl(평행선), zig, sector, regpoly, solid, hist, cuboid, constr 등).
