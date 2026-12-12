@@ -26,7 +26,10 @@ HOT = {'자본주의': 5, '수정 자본주의': 7, '신자유주의': 8, '스�
 
 KH = p2(('갑', '시장은 스스로 완전 고용을 이루지 못한다. 불황기에는 정부가 지출을 늘려 유효 수요를 창출해야 한다.'), ('을', '정부의 계획과 개입은 개인의 자유를 침해하고 예속의 길로 이끈다. 시장의 자생적 질서에 맡겨야 한다.'), kinds='w')
 HIST = fig(flow(['상업 자본주의 (중상주의)', '산업 자본주의 (자유방임)', '수정 자본주의 (케인스, 복지)', '신자유주의 (하이에크, 작은 정부)']))
-HAND = '''<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 200' style='width:100%;max-width:540px;height:auto;display:block;margin:6px auto'><rect x='4' y='4' width='532' height='192' rx='12' fill='#fffdf6' stroke='#c9b98a'/><text x='270' y='26' font-size='14' font-weight='800' fill='#2b3a67' text-anchor='middle'>보이지 않는 손</text><path d='M200,60 q20,-20 40,-4 l8,-18 q8,-8 14,2 l-2,22 l10,-24 q8,-8 14,2 l-6,26 l12,-18 q8,-6 12,4 l-10,30 q-10,30 -40,34 l-36,0 Z' fill='none' stroke='#8a9ab5' stroke-width='2' stroke-dasharray='5,4'/>''' + ''.join(f"<g><circle cx='{x}' cy='150' r='14' fill='#ffe0c2' stroke='#6b4a2b'/><text x='{x}' y='182' font-size='11.5' fill='#24324a' text-anchor='middle' font-weight='700'>{t}</text></g>" for x, t in [(70, '빵집 주인'), (170, '정육점 주인'), (370, '양조장 주인'), (470, '소비자')]) + '''<text x='270' y='150' font-size='12.5' fill='#d64545' text-anchor='middle' font-weight='800'>각자 자기 이익 추구</text><text x='270' y='168' font-size='12.5' fill='#2e9d5b' text-anchor='middle' font-weight='800'>→ 시장 가격 기구 → 사회 전체 이익</text></svg>'''
+HAND = svg(540, 230, R(4, 4, 532, 222, '#fffdf6', '#c9b98a', 1.4, 12) + T(270, 26, '보이지 않는 손', 15, NAVY, w='800')
+    + ''.join(C(x, 180, 14, '#ffe0c2', '#6b4a2b', 1.5) + T(x, 208, t, 12, INK, w='700') + T(x, 150, '자기 이익', 10.5, RED, w='700') + L(x, 140, 270 + (x - 270) * 0.25, 108, GRY, 1.6, 'k') for x, t in [(70, '빵집 주인'), (200, '정육점 주인'), (340, '양조장 주인'), (470, '소비자')])
+    + R(170, 62, 200, 44, '#eef2fa', NAVY, 1.6, 22) + T(270, 78, '시장 가격 기구', 13.5, NAVY, w='800') + T(270, 96, '(보이지 않는 손)', 11.5, GRY, w='700')
+    + L(370, 84, 430, 84, INK, 2, 'k') + R(432, 64, 96, 40, '#e9f7ef', GRN, 1.6, 10) + T(480, 78, '사회 전체', 12, GRN, w='800') + T(480, 94, '이익 증진', 12, GRN, w='800'))
 
 Q = [
 B('개인의 이익 추구가 시장을 통해 사회 전체 이익으로 이어진다는 스미스의 개념은?', ['보이지 않는 손', '일반 의지', '유효 수요', '잉여 가치', '겸애교리'],
