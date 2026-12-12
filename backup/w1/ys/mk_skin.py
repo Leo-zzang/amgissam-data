@@ -1,15 +1,15 @@
-"""고3 윤리와 사상 → tqd_Y1/Y2.js, sdx_ys.js, ys_block.js, apply_ys.js
+"""고3 윤리와 사상 → tqd_R1/R2.js, sdx_ys.js, ys_block.js, apply_ys.js
 사용: python3 mk_skin.py data      (루트 데이터 파일 만들기)
       python3 mk_skin.py skin HASH (커밋 해시로 스킨 블록·적용 스크립트 만들기)"""
 import json, sys, os, shutil
 E = os.path.dirname(os.path.abspath(__file__)) + '/'
 ROOT = os.path.abspath(E + '../../../') + '/'
 TS = ROOT + 'backup/w1/tskin/'
-KEYS = ['Y1', 'Y2']
-TT = {'Y1': '고3 윤리와 사상 1학기 1회고사 (Ⅰ 동양 윤리 사상 · Ⅱ 한국 윤리 사상)',
-      'Y2': '고3 윤리와 사상 1학기 2회고사 (Ⅲ 서양 윤리 사상 · Ⅳ 사회사상)'}
-EX = {'Y1': '1-1', 'Y2': '1-2'}
-RX = '^Y[12]$'
+KEYS = ['R1', 'R2']
+TT = {'R1': '고3 윤리와 사상 1학기 1회고사 (Ⅰ 동양 윤리 사상 · Ⅱ 한국 윤리 사상)',
+      'R2': '고3 윤리와 사상 1학기 2회고사 (Ⅲ 서양 윤리 사상 · Ⅳ 사회사상)'}
+EX = {'R1': '1-1', 'R2': '1-2'}
+RX = '^R[12]$'
 
 if sys.argv[1] == 'data':
     SDX = {}; LYX = {}; FIG = {}
@@ -39,9 +39,9 @@ TQRE = ",".join("%s:'[^']*tqd_%s\\.js'" % (k, k) for k in KEYS)
 apply = """(()=>{const EB=%s;const TQS=%s;
 const m=monaco.editor.getModels()[0];let v=m.getValue();window.__bakYS=v;const c={};
 const has=s=>v.indexOf(s)>=0;
-const b0=v.match(/<button type="button" class="soon" disabled><i>High 3<\\/i><b>고3<\\/b><\\/button>/);c.btn=b0?1:(has('data-hg="고3"')?2:0);if(b0)v=v.replace(b0[0],'<button type="button" data-hg="고3"><i>High 3</i><b>고3</b></button>');
+const b0=v.match(/<button type="button" class="soon" disabled(?:="")?><i>High 3<\\/i><b>고3<\\/b><\\/button>/);c.btn=b0?1:(has('data-hg="고3"')?2:0);if(b0)v=v.replace(b0[0],'<button type="button" data-hg="고3"><i>High 3</i><b>고3</b></button>');
 c.sdx=0;if(!has('/sdx_ys.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx8\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx8\\.js(\\?[^"']*)?/,'@%s/sdx_ys.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_ys\\.js/,'amgissam-data@%s/sdx_ys.js');c.sdx=2}
-c.tq=0;if(!has('/tqd_Y1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
+c.tq=0;if(!has('/tqd_R1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-YS*/')){v=v.replace(/\\/\\*AMGI-YS\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
 c.lab=0;if(!has("||/%s/.test(cur))")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
 c.tbf=0;v=v.replace('#ptq table.tb{border-collapse:collapse;margin:10px 0;font-size:13.5px;width:100%%}',()=>{c.tbf=1;return '#ptq table.tb{border-collapse:collapse;margin:10px 0;font-size:16px;line-height:1.5;width:100%%;word-break:keep-all}'}).replace('#ptq table.tb th,#ptq table.tb td{border:1px solid #444;padding:5px 6px;text-align:center}',()=>{c.tbf+=2;return '#ptq table.tb th,#ptq table.tb td{border:1px solid #444;padding:7px 8px;text-align:center}'});

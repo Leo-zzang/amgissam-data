@@ -1,5 +1,5 @@
-"""고3 윤리와 사상 단원 데이터(ys/Y01.py …) → tqd_{키}.js + sdx_{키}.json
-사용: python3 mk_ys.py Y1 Y01 Y02 …"""
+"""고3 윤리와 사상 단원 데이터(ys/R01.py …) → tqd_{키}.js + sdx_{키}.json
+사용: python3 mk_ys.py Y1 R01 Y02 …"""
 import os, sys, json, re, zlib, importlib.util, collections
 BASE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, BASE)
 from sfix import arrange, ordered
