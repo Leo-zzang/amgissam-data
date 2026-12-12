@@ -145,3 +145,4 @@
 - 12-12 08:10 형님 03 선택(hs1/picks_s03.txt) → 원본 img/hs1_03/*.jpg, 유물 rel_03-11 만월대(CC BY-SA 4.0 Eternal and life), rel_03-19 청자 매병(PD Daderot). cfg hs1/build_cfg_hs1_03.py(스튜디오 내보내기 2d4b7c3d aligned_lyrics, END 165.2). 03 롱폼 렌더 중.
 - 02 NG 교체(형님: 탈 얼굴·눈 이상) → NG1=a98ed830 0_1, NG2=3bd6e57b 0_0. 02 롱폼·숏츠 다시 조립 완료.
 - 유튜브: 형님 "롱폼은 유튜브 올려줘". 영상 25MB 넘어 형님 PC로 못 보냄 → 형님이 파일 선택. 제목·설명 hs1/yt_hs1.md. Studio 업로드 창 탭 1422918161.
+- 08:20 한국사1 03곡 롱폼 완성: video/hs1_03_longform.mp4 (175.8초 = 노래 165.2 + 크레딧 10). 프레임 hs1_03_longform_frames.jpg, 크레딧 cred_hs1_03.jpg (형님 확인 대기). 연도 918·956·958·982, 유물 만월대(65.8초)·청자 매병(122.6초). 다음: 03 숏츠(세로 그림).

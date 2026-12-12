@@ -93,12 +93,7 @@
    "img": "img/hs1_03/03-11_3.jpg",
    "yr": "",
    "card": null,
-   "gag": "",
-   "relic": {
-    "img": "img/rel_03-11.jpg",
-    "cap": "개성 만월대 (고려 궁궐터)",
-    "src": "Eternal and life · Wikimedia Commons · CC BY-SA 4.0"
-   }
+   "gag": ""
   },
   {
    "t0": 51.8,
@@ -126,7 +121,12 @@
    "img": "img/hs1_03/03-11_3.jpg",
    "yr": "",
    "card": null,
-   "gag": ""
+   "gag": "",
+   "relic": {
+    "img": "img/rel_03-11.jpg",
+    "cap": "개성 만월대 (고려 궁궐터)",
+    "src": "Eternal and life · Wikimedia Commons · CC BY-SA 4.0"
+   }
   },
   {
    "t0": 70.05,
