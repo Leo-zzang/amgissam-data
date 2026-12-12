@@ -714,7 +714,7 @@ def hr(points=(), W=360, H=300, regions=True, title=None, lum=True):
         b += T(sx(t), y0 + 27, s, 11, '#ffd84d', w='800')
     b += T(x1, y0 + 40 if H > 260 else y0 + 38, '표면 온도(K) → 낮음', 11, '#fff', 'end', '700')
     if lum:
-        for ll in (-4, -2, 0, 2, 4, 6):
+        for ll in (-4, -2, 0, 2, 4):
             b += T(x0 - 5, sy(ll), '1' if ll == 0 else f'10{sup(ll)}', 10.5, '#fff', 'end', '600')
         b += T(6, y1 - 2, '광도(태양=1)', 11, '#fff', 'start', '700')
     b += C(sx(3.76), sy(0), 4.5, '#ffd84d', '#fff', 1) + T(sx(3.76) + 7, sy(0) - 9, '태양', 10.5, '#ffd84d', 'start', '800')
