@@ -62,7 +62,7 @@ def resp(hide={}, W=560, H=200):
     b += L(372, 80, 420, 50, INK, 2, 'k') + L(372, 95, 420, 95, INK, 2, 'k') + L(372, 110, 420, 140, INK, 2, 'k')
     b += T(430, 46, lab('이산화 탄소', hide), 13, NAVY, 'start', '800') + T(430, 95, lab('물', hide), 13, NAVY, 'start', '800')
     b += T(430, 140, lab('에너지', hide), 13, RED, 'start', '800')
-    b += T(430, 162, '→ ATP(약 40%) + 열', 11, GRY, 'start', '700') if 'ATP' not in hide else T(430, 162, '→ ㉠ + 열', 11, GRY, 'start', '700')
+    b += T(430, 162, '→ ' + lab('ATP', hide) + '(약 40%) + 열', 11, GRY, 'start', '700')
     b += T(280, 24, '세포 호흡(이화 작용, 발열 반응)', 13, NAVY, w='800')
     return svg(W, H, b)
 
@@ -310,17 +310,22 @@ def brain(marks=None, named=False, W=380, H=260):
     return svg(W, H, b, W)
 
 
-def autonomic(rows=None, W=560, H=210, hide_tx=False):
+def autonomic(rows=None, W=560, H=None, hide_tx=False):
     """자율 신경: 척수/뇌 → 신경절 이전 뉴런 → 신경절 → 신경절 이후 뉴런 → 기관. rows=[(이름, 이전 길이, 이후 길이, 이전 물질, 이후 물질)]."""
     rows = rows or [('A', 70, 200, '아세틸콜린', '노르에피네프린'), ('B', 220, 50, '아세틸콜린', '아세틸콜린')]
+    H = H or 30 + 90 * len(rows)
     b = frame(W, H)
-    b += R(14, 24, 56, H - 48, '#e7d9ff', '#7a3fd1', 1.4, 8) + T(42, H / 2, '중추', 12, NAVY, w='800')
-    b += R(W - 84, 24, 70, H - 48, '#ffe0e0', RED, 1.4, 8) + T(W - 49, H / 2, '기관', 12, NAVY, w='800')
+    b += R(14, 20, 56, H - 40, '#e7d9ff', '#7a3fd1', 1.4, 8) + T(42, H / 2, '중추', 12, NAVY, w='800')
+    b += R(W - 84, 20, 70, H - 40, '#ffe0e0', RED, 1.4, 8) + T(W - 49, H / 2, '기관', 12, NAVY, w='800')
     for i, (nm, a, z, t1, t2) in enumerate(rows):
         y = 60 + i * 90
-        x0 = 72; xg = x0 + a; xe = W - 88
-        b += L(x0, y, xg - 8, y, BLU, 3) + C(xg, y, 9, '#ffe7b3', '#c9a227', 1.6) + L(xg + 10, y, xe, y, '#2e9d5b', 3, '')
+        x0 = 72; xe = W - 88
         b += T(x0 + 8, y - 22, nm, 14, LBL, 'start', '800')
+        if a is None:
+            b += L(x0, y, xe, y, '#c0582a', 3) + (T(xe - 4, y + 20, t2, 11, '#c0582a', 'end', '700') if not hide_tx else '')
+            continue
+        xg = x0 + a
+        b += L(x0, y, xg - 8, y, BLU, 3) + C(xg, y, 9, '#ffe7b3', '#c9a227', 1.6) + L(xg + 10, y, xe, y, '#2e9d5b', 3, '')
         if not hide_tx:
             b += T(xg - 6, y + 20, t1, 11, BLU, 'end', '700') + T(xe - 4, y + 20, t2, 11, '#2e9d5b', 'end', '700')
         b += T(xg, y - 18, '신경절', 10.5, GRY, w='700')
@@ -721,3 +726,40 @@ def endo(marks=None, W=320, H=300, named=False):
         if s is None: continue
         b += L(x, y, ox - (14 if ox > x else -14), oy, GRY, 1.1) + (tag(ox, oy, s) if k in m else T(ox, oy, s, 12, NAVY, 'middle', '800'))
     return svg(W, H, b, W)
+
+
+def inflam(hide={}, W=560, H=230):
+    """염증 반응: 상처 → 비만세포 히스타민 → 모세 혈관 확장 → 백혈구(대식세포) 이동 → 식세포 작용."""
+    b = frame(W, H)
+    b += R(0 + 20, 40, 520, 50, '#fde0d0', '#c0582a', 1.4, 4) + T(40, 30, '피부', 11.5, '#c0582a', 'start', '800')
+    b += P('M250 40 L270 82 L284 40', '#8d6e63', 3) + T(300, 26, lab('병원체 침입(상처)', hide), 11.5, INK, 'start', '800')
+    for x, y in ((262, 100), (276, 112), (290, 98)): b += C(x, y, 4, '#43a047', 'none', 0)
+    b += R(20, 160, 520, 40, '#ffcdd2', RED, 1.6, 20) + T(70, 182, '모세 혈관', 11.5, RED, w='800')
+    b += C(130, 120, 16, '#ffe0b2', '#e65100', 1.4) + T(130, 146, lab('비만세포', hide), 11, '#e65100', w='800')
+    for k in range(5): b += C(150 + k * 8, 112 + (k % 2) * 8, 2.6, '#e65100', 'none', 0)
+    b += T(200, 106, lab('히스타민', hide), 11.5, '#e65100', 'start', '800')
+    b += C(380, 180, 12, '#e1bee7', '#7b1fa2', 1.4) + L(380, 166, 330, 120, '#7b1fa2', 2, 'k') + T(390, 140, lab('대식세포(백혈구) 이동', hide), 11, '#7b1fa2', 'start', '800')
+    b += C(318, 108, 14, '#e1bee7', '#7b1fa2', 1.4) + C(312, 106, 3.5, '#43a047', 'none', 0) + T(318, 136, lab('식세포 작용', hide), 11, '#7b1fa2', w='800')
+    b += T(W - 14, H - 10, '혈관 확장 → 혈류량 증가(붉어짐·열·부어오름·통증)', 10.5, GRY, 'end', '700')
+    return svg(W, H, b)
+
+
+def pathogens(items, W=560, H=170):
+    """병원체 모식도 줄: items=[(종류 'bac'|'vir'|'pro'|'fun'|'pri', 라벨)]."""
+    n = len(items); cw = W / n; b = frame(W, H)
+    for i, (k, lb) in enumerate(items):
+        cx, cy = cw * i + cw / 2, 70
+        if k == 'bac':
+            b += R(cx - 34, cy - 14, 68, 28, '#c8e6c9', '#2e7d32', 1.6, 14) + P(f'M{cx-20},{cy} q8,-8 16,0 t16,0', '#2e7d32', 1.4) + L(cx + 34, cy, cx + 54, cy - 10, '#2e7d32', 1.4)
+        elif k == 'vir':
+            for t in range(12):
+                a = t * math.pi / 6; b += L(cx + 22 * math.cos(a), cy + 22 * math.sin(a), cx + 30 * math.cos(a), cy + 30 * math.sin(a), '#c0392b', 2)
+            b += C(cx, cy, 22, '#cfe2ff', '#2f6fd1', 2) + P(f'M{cx-10},{cy} q5,-8 10,0 t10,0', '#e0a800', 2)
+        elif k == 'pro':
+            b += P(f'M{cx-36},{cy} Q{cx-20},{cy-30} {cx+10},{cy-18} Q{cx+40},{cy-8} {cx+30},{cy+14} Q{cx},{cy+34} {cx-36},{cy}', '#8e24aa', 1.6, '#f3e5f5') + C(cx - 4, cy, 8, '#ce93d8', '#8e24aa', 1)
+        elif k == 'fun':
+            b += P(f'M{cx-40},{cy+20} L{cx},{cy} L{cx+40},{cy+18} M{cx},{cy} L{cx},{cy-24} M{cx},{cy-24} L{cx-16},{cy-34} M{cx},{cy-24} L{cx+16},{cy-36}', '#795548', 3) + C(cx - 16, cy - 36, 5, '#a1887f', 'none', 0) + C(cx + 16, cy - 38, 5, '#a1887f', 'none', 0)
+        else:
+            b += P(f'M{cx-26},{cy+8} q6,-24 18,-10 q10,-20 22,0 q14,4 6,18 q-20,12 -46,-8', '#455a64', 2, '#cfd8dc')
+        b += T(cx, H - 22, lb, 13, NAVY, w='800')
+    return svg(W, H, b)

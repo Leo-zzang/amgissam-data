@@ -27,9 +27,10 @@ ATPH = atp({'아데닌': '㉠', '리보스': '㉡', 'ATP': '(가)', 'ADP': '(나
 RESP = resp()
 RESPH = resp({'포도당': 'A', '산소': 'B', '이산화 탄소': 'C', '물': 'D', 'ATP': 'ATP'})
 def epath(r, p, nm):
-    pts = [(0, r), (2, r)] + curve(lambda t: r + (max(r, p) + 3 - r) * math.sin(math.pi * (t - 2) / 4) ** 2 if t < 4 else p + (max(r, p) + 3 - p) * math.sin(math.pi * (t - 2) / 4) ** 2, 2, 6, 40) + [(8, p)]
-    return graph([('', BLU, pts)], (0, 8.5), (0, 10.5), '반응 경로', '에너지', 300, 220, hl=[r, p], title=nm)
-EN = row(epath(2, 5.5, '(가)'), epath(5.5, 2, '(나)'))
+    pts = [(0, r), (2, r)] + curve(lambda t: r + (max(r, p) + 2.5 - r) * math.sin(math.pi * (t - 2) / 4) ** 2 if t < 4 else p + (max(r, p) + 2.5 - p) * math.sin(math.pi * (t - 2) / 4) ** 2, 2, 6, 40) + [(8, p)]
+    g = graph([('', BLU, pts)], (0, 8.5), (0, 10.5), '반응 경로', '에너지', 300, 220, hl=[r, p], title=nm)
+    return gtext(g, 300, 220, (0, 8.5), (0, 10.5), [(1.0, r + 0.9, '반응물', NAVY), (7.2, p + 0.9, '생성물', NAVY)], title=True)
+EN = row(epath(1.5, 6.5, '(가)'), epath(6.5, 1.5, '(나)'))
 PSR = ps_resp()
 PSRH = ps_resp({'엽록체': 'A', '미토콘드리아': 'B', '광합성': '(가)', '세포 호흡': '(나)'})
 FL = flasks([('A', '발아 중인 씨 + KOH', True, 'L'), ('B', '삶은 씨 + KOH', True, '0')])
