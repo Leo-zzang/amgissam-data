@@ -31,6 +31,12 @@
 - 빌드: `mk_isc.py P1 …`, `mk_isc.py P2 …` → `mk_skin2.py data`(sdx_isc2.js) → 커밋 → `mk_skin2.py skin <해시>` → tskin/apply_isc2.js 실행(블록 /*AMGI-ISC2*/, 백업 window.__bakISC2).
 - 2026-12-11 반영(데이터 @dac87ae, c={sdx:1,tq:1,blk:1}, lab은 수동 패치 — mk_skin2 검사식 수정함). DATA['고1']['2-1'/'2-2']['통합과학'] = ['P1']/['P2'] (옛 c1/c2 대체). 실제 사이트에서 요점 6·8단원, 그림 26·38개 확인.
 
+## 고3 윤리와 사상 (2026-12-12, 브랜치 claude/project-thread-18bbkj)
+- 2022 개정 선택과목. 키 R1(1학기 1-1: Ⅰ 동양·Ⅱ 한국, R01~R06, 240문항) / R2(1-2: Ⅲ 서양·Ⅳ 사회사상, R07~R15, 360문항). 단원당 기본10·예상기출20·고난도10(서술형2), 그림 문제 17~20, 요점 그림 4~5.
+- 주의: Y1/Y2는 고2 사회와 문화가 이미 사용 → R1/R2로 바꿈.
+- 소스 backup/w1/ys/ (R01~R15.py, ysfig.py 그림, yh.py). 빌드: `python3 mk_ys.py R1 R01 … R06`, `python3 mk_ys.py R2 R07 … R15`, `python3 mk_skin.py data` → 루트 tqd_R1.js·tqd_R2.js·sdx_ys.js 커밋 후 `python3 mk_skin.py skin <해시>` → tskin/ys_block.js·apply_ys.js.
+- 데이터 커밋 de7a648. 스킨 적용(apply_ys.js, 고3 버튼 활성화·DATA['고3'] 추가)은 티스토리 로그인 후 진행 — 아직 미적용.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
