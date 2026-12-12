@@ -1,0 +1,5 @@
+import sys;sys.path.insert(0,'/home/claude/w1/mx')
+from mxlib import build
+C={'MD1':['md01','md02','md03','md04']}
+k=sys.argv[1];mods=[m for m in C[k] if __import__('os').path.exists(f'/home/claude/w1/mx/{m}.py')]
+build(k,mods,'/home/claude/w1/mx')

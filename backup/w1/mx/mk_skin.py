@@ -1,0 +1,57 @@
+"""중등 수학 새 학기(자이스토리 중등수학 유형) → 저장소 루트 데이터(tqd_<KEY>.js, sdx_mx.js) + 스킨 블록(mx_block.js) + 적용 스크립트(apply_mx.js)
+사용: python3 mk_skin.py data          (루트 데이터 파일 만들기: 만든 모든 키)
+      python3 mk_skin.py skin HASH     (데이터 전용 커밋 해시로 스킨 블록·적용 스크립트 만들기)"""
+import json, sys, os, shutil, re
+E = os.path.dirname(os.path.abspath(__file__)) + '/'
+ROOT = os.path.abspath(E + '../../../') + '/'
+TS = ROOT + 'backup/w1/tskin/'
+# 키: (학년, 시험, 제목, {uid: 대단원})
+CFG = {
+ 'MD1': ('중2', '2-1', '중2 수학 2학기 1회고사 (삼각형의 성질 · 사각형의 성질)',
+         {'MD01': 'Ⅰ 삼각형의 성질', 'MD02': 'Ⅰ 삼각형의 성질', 'MD03': 'Ⅱ 사각형의 성질', 'MD04': 'Ⅱ 사각형의 성질'}),
+}
+BOOK = {'MD1': '2-2'}
+KEYS = [k for k in CFG if os.path.exists(E + f'tqd_{k}.js')]
+RX = '^M[A-F][12]$'
+
+if sys.argv[1] == 'data':
+    SDX = {}; LYX = {}; FIG = {}
+    for k in KEYS:
+        shutil.copy(E + f'tqd_{k}.js', ROOT + f'tqd_{k}.js')
+        d = json.load(open(E + f'sdx_{k}.json'))
+        SDX[k] = {'notes': d['notes'], 'qs': d['qs']}; LYX.update(d['lyx'])
+        s = open(E + f'efig_{k}.js').read()
+        FIG.update(json.loads(s[s.index('Object.assign(EFIG,') + 19:s.rindex(');')].replace('<\\/', '</')))
+    out = 'window.SDX=window.SDX||{};window.LYX=window.LYX||{};window.EFIG=window.EFIG||{};Object.assign(SDX,%s);Object.assign(LYX,%s);Object.assign(EFIG,%s);' % tuple(json.dumps(x, ensure_ascii=False) for x in (SDX, LYX, FIG))
+    open(ROOT + 'sdx_mx.js', 'w').write(out.replace('</', '<\\/'))
+    print(KEYS, {k: len(v['notes']) for k, v in SDX.items()}, len(LYX), len(FIG), len(out))
+    sys.exit()
+
+H = sys.argv[2]
+CDN = 'https://cdn.jsdelivr.net/gh/Leo-zzang/amgissam-data@%s/' % H
+C = []; D = []
+for k in KEYS:
+    g, ex, tt, UG = CFG[k]
+    d = json.load(open(E + f'sdx_{k}.json'))
+    eps = [{'n': uid, 'lab': uid[2:], 'u': UG.get(uid, ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
+    C.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, json.dumps(g, ensure_ascii=False), json.dumps(g + ' · 수학', ensure_ascii=False), json.dumps(tt, ensure_ascii=False), len(eps), json.dumps(eps, ensure_ascii=False)))
+    D.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % ((json.dumps(g, ensure_ascii=False),) * 3 + (json.dumps(ex),) + (json.dumps(g, ensure_ascii=False), json.dumps(ex)) + (json.dumps(g, ensure_ascii=False), json.dumps(ex)) + (json.dumps(k),)))
+LEGS = {k: '<div class="amstarMX" style="margin:6px 0 10px;padding:7px 10px;border:1px dashed #c9a227;border-radius:8px;background:#fffbea;font-size:13px;line-height:1.6;color:#5a4a10"><b>★ 빈출 표시</b> (자이스토리 중등수학 %s의 유형별 중요·빈출 표시를 기준으로 정리) &nbsp; ★ 가끔 · ★★★ 자주 · ★★★★★ 매우 자주 · 그림 문제는 새로 그린 것</div>' % BOOK[k] for k in KEYS}
+LEGJS = "var LEGS=%s;setInterval(function(){try{var c=window.__amgi&&window.__amgi.cur?window.__amgi.cur():(typeof cur!=='undefined'?cur:null);var L=LEGS[c];['ptq','pnote'].forEach(function(id){var r=document.getElementById(id);if(!r)return;var l=r.querySelector('.amstarMX');if(L&&!l&&r.firstElementChild){var d=document.createElement('div');d.innerHTML=L;r.insertBefore(d.firstChild,r.children[1]||null)}else if(!L&&l){l.remove()}})}catch(e){}},900);" % json.dumps(LEGS, ensure_ascii=True).replace('</', '<\\/')
+hs2 = open(E + '../hs2/mk_skin.py').read()
+FIGJS = re.search(r'FIGJS = r"""(.*?)"""', hs2, re.S).group(1).replace('RX', RX).replace('amgi hs2 fig', 'amgi mx fig')
+block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + FIGJS + "}catch(e){console.log('amgi MX',e)}})();\n"
+open(TS + 'mx_block.js', 'w').write(block)
+TQ = ",".join("%s:'%stqd_%s.js'" % (k, CDN, k) for k in KEYS)
+apply = """(()=>{const EB=%s;const TQS=%s;const H=%s;const KEYS=%s;
+const m=monaco.editor.getModels()[0];let v=m.getValue();window.__bakMX=v;const c={};
+const has=s=>v.indexOf(s)>=0;
+c.sdx=0;if(!has('/sdx_mx.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx_hs2\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx_hs2\\.js/,'@'+H+'/sdx_mx.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_mx\\.js/,'amgissam-data@'+H+'/sdx_mx.js');c.sdx=2}
+KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
+c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
+c.blk=0;if(has('/*AMGI-MX*/')){v=v.replace(/\\/\\*AMGI-MX\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
+c.lab=0;if(!has('M[A-F][12]$/.test(cur)?n[0].slice(2)')){v=v.replace('?n[0].slice(1):n[0];',()=>{c.lab=1;return '?(/^M[A-F][12]$/.test(cur)?n[0].slice(2):n[0].slice(1)):n[0];'})}
+return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
+""" % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), json.dumps(H), json.dumps(KEYS))
+open(TS + 'apply_mx.js', 'w').write(apply)
+print(KEYS, len(block), len(apply))
