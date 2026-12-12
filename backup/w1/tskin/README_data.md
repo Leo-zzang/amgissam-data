@@ -86,3 +86,4 @@
 - 2026-12-10 19:30 홈피 맨 아래(footer) 바다 배경: 스킨 /*AMGI-SEA*/ CSS(AMGI-FOOT 블록 뒤) + footer 바로 뒤 <script>/*AMGI-SEA-JS*/(링크 앞 아이콘 제거). PC bg/sea_A2_pc.webp, 폰(≤700px) bg/sea_B3_m.webp (jsDelivr @40f3b17, 브랜치 claude/project-thread-kgweh8). Midjourney 원본 작업 14272957(A, 16:9)·b92ead27(B, 9:16), 업스케일 A2=39fdb4bc, B3=b30adadb. 문구는 테두리·아이콘 없이 맨 아래 한 줄 정리. 되돌리기: 두 블록 삭제.
 - 2026-12-12 15:25 footer 배경을 노을로 교체: PC bg/sunset_K4_pc.webp, 폰 bg/sunset_Q4_m.webp (jsDelivr @a1fd8ed). 최신 스킨을 새로 불러와 AMGI-SEA 블록의 그림 주소 2개만 바꿈. MJ 업스케일 K4=22bfc923, Q4=baf3e71e. 낮 바다(A2·B3)는 학년 화면(section#now) 배경 시안으로 대기(sticky ::before, 남색 덮개 0.45/0.2).
 - 2026-12-12 15:50 두 번째 화면(section#now) 배경 적용: /*AMGI-NOWBG*/ (AMGI-SEA 블록 뒤), sticky ::before, PC sea_A2_pc(덮개 .25) / 폰 sea_B3_m(덮개 .3). 되돌리기: 블록 삭제.
+- 2026-12-12 18:30 노을 안 보이던 문제: 두 번째 화면 sticky ::before 가 섹션 밖으로 100vh 넘쳐 footer를 덮음 → section#now 에 overflow:clip 추가로 해결(AMGI-NOWBG).
