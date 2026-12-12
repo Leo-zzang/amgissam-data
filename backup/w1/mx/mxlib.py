@@ -1,4 +1,4 @@
-"""중등 수학 새 학기(자이스토리 중등수학 1-1~3-2 유형 참고, 2026-12-12) 공통: 문제 추가 함수·빌드
+"""중등 수학 새 학기(중등수학 1-1~3-2 유형 참고, 2026-12-12) 공통: 문제 추가 함수·빌드
 단원 모듈: U=(uid,'제목'), TIP, TRAP, NOTE=dict(flow,L,kw), NF=[(소제목 앞부분, svg함수, 설명)], P(문제: a()로 추가)
 빌드: python3 build.py KEY"""
 import sys,math,re,zlib,json,collections

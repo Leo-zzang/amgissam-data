@@ -1,4 +1,4 @@
-"""중등 수학 새 학기(자이스토리 중등수학 유형) → 저장소 루트 데이터(tqd_<KEY>.js, sdx_mx.js) + 스킨 블록(mx_block.js) + 적용 스크립트(apply_mx.js)
+"""중등 수학 새 학기(중등수학 유형) → 저장소 루트 데이터(tqd_<KEY>.js, sdx_mx.js) + 스킨 블록(mx_block.js) + 적용 스크립트(apply_mx.js)
 사용: python3 mk_skin.py data          (루트 데이터 파일 만들기: 만든 모든 키)
       python3 mk_skin.py skin HASH     (데이터 전용 커밋 해시로 스킨 블록·적용 스크립트 만들기)"""
 import json, sys, os, shutil, re
@@ -56,7 +56,7 @@ for k in KEYS:
     eps = [{'n': uid, 'lab': uid[2:], 'u': UG.get(uid, ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
     C.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, json.dumps(g, ensure_ascii=False), json.dumps(g + ' · 수학', ensure_ascii=False), json.dumps(tt, ensure_ascii=False), len(eps), json.dumps(eps, ensure_ascii=False)))
     D.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % ((json.dumps(g, ensure_ascii=False),) * 3 + (json.dumps(ex),) + (json.dumps(g, ensure_ascii=False), json.dumps(ex)) + (json.dumps(g, ensure_ascii=False), json.dumps(ex)) + (json.dumps(k),)))
-LEGS = {k: '<div class="amstarMX" style="margin:6px 0 10px;padding:7px 10px;border:1px dashed #c9a227;border-radius:8px;background:#fffbea;font-size:13px;line-height:1.6;color:#5a4a10"><b>★ 빈출 표시</b> (자이스토리 중등수학 %s의 유형별 중요·빈출 표시를 기준으로 정리) &nbsp; ★ 가끔 · ★★★ 자주 · ★★★★★ 매우 자주 · 그림 문제는 새로 그린 것</div>' % BOOK[k] for k in KEYS}
+LEGS = {k: '<div class="amstarMX" style="margin:6px 0 10px;padding:7px 10px;border:1px dashed #c9a227;border-radius:8px;background:#fffbea;font-size:13px;line-height:1.6;color:#5a4a10"><b>★ 빈출 표시</b> (단원별 유형의 중요도·출제 빈도를 기준으로 정리) &nbsp; ★ 가끔 · ★★★ 자주 · ★★★★★ 매우 자주 · 그림 문제는 새로 그린 것</div>' for k in KEYS}
 LEGJS = "var LEGS=%s;setInterval(function(){try{var c=window.__amgi&&window.__amgi.cur?window.__amgi.cur():(typeof cur!=='undefined'?cur:null);var L=LEGS[c];['ptq','pnote'].forEach(function(id){var r=document.getElementById(id);if(!r)return;var l=r.querySelector('.amstarMX');if(L&&!l&&r.firstElementChild){var d=document.createElement('div');d.innerHTML=L;r.insertBefore(d.firstChild,r.children[1]||null)}else if(!L&&l){l.remove()}})}catch(e){}},900);" % json.dumps(LEGS, ensure_ascii=True).replace('</', '<\\/')
 hs2 = open(E + '../hs2/mk_skin.py').read()
 FIGJS = re.search(r'FIGJS = r"""(.*?)"""', hs2, re.S).group(1).replace('RX', RX).replace('amgi hs2 fig', 'amgi mx fig')
@@ -75,6 +75,7 @@ c.blk=0;if(has('/*AMGI-MX*/')){v=v.replace(/\\/\\*AMGI-MX\\*\\/.*\\n/,()=>{c.blk
 c.g3=0;v=v.replace(/<button type="button" class="soon" disabled(="")?>\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-hg="중3"><i>Middle 3</i><b>중3</b></button>'});
 v=v.replace(/<div class="gr off">\s*<div class="en">Middle 3<\/div>\s*<h4>중3<\/h4>\s*<p>준비 중이에요<\/p>\s*<\/div>/,()=>{c.g3++;return '<a class="gr" href="#now" data-g="중3"><div class="en">Middle 3</div><h4>중3</h4><p>수학 · 1학기 · 2학기</p></a>'});
 v=v.replace(/<button type="button" data-g="중3" class="soon">\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<span class="msg">준비 중<\/span>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-g="중3"><i>Middle 3</i><b>중3</b><span>수학</span></button>'});
+c.xi=0;v=v.replace(' / 자이스토리 그림 문제는 자이스토리 중등수학 2-2의 유형 빈출도',()=>{c.xi++;return ' / 그림 문제는 유형별 출제 빈도'});c.xileft=(v.match(/자이스토리|\\\\uc790\\\\uc774\\\\uc2a4\\\\ud1a0\\\\ub9ac/g)||[]).length;
 c.lab=0;if(!has('M[A-F][12]$/.test(cur)?n[0].slice(2)')){v=v.replace('?n[0].slice(1):n[0];',()=>{c.lab=1;return '?(/^M[A-F][12]$/.test(cur)?n[0].slice(2):n[0].slice(1)):n[0];'})}
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), json.dumps(H), json.dumps(KEYS))
