@@ -87,7 +87,7 @@ def ring(items, center=None, W=420, H=None, hide=(), arrows=True, fs=13):
 
 def wheel8(names=('정견', '정사유', '정어', '정업', '정명', '정정진', '정념', '정정'), hide=(), W=440):
     """팔정도 법륜(바퀴살 8개)."""
-    H = W; cx = cy = W / 2; r = W / 2 - 70
+    H = W; cx = cy = W / 2; r = W / 2 - 92
     b = R(4, 4, W - 8, H - 8, '#fffdf6', '#c9b98a', 1.4, 12)
     b += C(cx, cy, r, 'none', '#c9a227', 6) + C(cx, cy, 30, '#fff3c4', '#c9a227', 4) + T(cx, cy, '팔정도', 13, '#8a6d00', w='800')
     mk = iter('㉠㉡㉢㉣㉤㉥㉦㉧')
