@@ -40,7 +40,7 @@ apply = """(()=>{const EB=%s;const TQS=%s;
 const m=monaco.editor.getModels()[0];let v=m.getValue();window.__bakGEO=v;const c={};
 const has=s=>v.indexOf(s)>=0;
 const b0=v.match(/<button type="button" class="soon" disabled><i>High 3<\\/i><b>고3<\\/b><\\/button>/);c.btn=b0?1:(has('data-hg="고3"')?2:0);if(b0)v=v.replace(b0[0],'<button type="button" data-hg="고3"><i>High 3</i><b>고3</b></button>');
-c.sdx=0;if(!has('/sdx_geo.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx8\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx8\\.js(\\?[^"']*)?/,'@%s/sdx_geo.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_isc2\\.js/,'amgissam-data@%s/sdx_geo.js');c.sdx=2}
+c.sdx=0;if(!has('/sdx_geo.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx8\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx8\\.js(\\?[^"']*)?/,'@%s/sdx_geo.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_geo\\.js/,'amgissam-data@%s/sdx_geo.js');c.sdx=2}
 c.tq=0;if(!has('/tqd_Z1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/%s/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-GEO*/')){v=v.replace(/\\/\\*AMGI-GEO\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
 c.lab=0;if(!has("||/%s/.test(cur))")){v=v.replace(/cur==='W'\\|\\|cur==='H'((\\|\\|\\/[^\\/]+\\/\\.test\\(cur\\))*)\\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/%s/.test(cur))"})}else c.lab=2;
