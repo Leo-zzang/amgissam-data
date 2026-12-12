@@ -763,3 +763,37 @@ def pathogens(items, W=560, H=170):
             b += P(f'M{cx-26},{cy+8} q6,-24 18,-10 q10,-20 22,0 q14,4 6,18 q-20,12 -46,-8', '#455a64', 2, '#cfd8dc')
         b += T(cx, H - 22, lb, 13, NAVY, w='800')
     return svg(W, H, b)
+
+
+def limbs(names=('사람의 팔', '박쥐의 날개', '고래의 가슴지느러미'), W=560, H=210):
+    """상동 기관: 앞다리 뼈 구조(위팔뼈 빨강·아래팔뼈 파랑·손뼈 노랑)."""
+    n = len(names); cw = W / n; b = frame(W, H)
+    for i, nm in enumerate(names):
+        cx = cw * i + cw / 2; y = 28
+        if i == 0:
+            b += R(cx - 6, y, 12, 50, '#ef9a9a', '#c62828', 1.2, 5) + R(cx - 10, y + 54, 8, 46, '#90caf9', '#1565c0', 1.2, 4) + R(cx + 2, y + 54, 8, 46, '#90caf9', '#1565c0', 1.2, 4)
+            for k in range(5): b += R(cx - 16 + k * 7, y + 104, 5, 28 + (k % 3) * 4, '#fff59d', '#f9a825', 1, 2)
+        elif i == 1:
+            b += R(cx - 30, y + 10, 12, 44, '#ef9a9a', '#c62828', 1.2, 5) + R(cx - 22, y + 56, 10, 40, '#90caf9', '#1565c0', 1.2, 4)
+            for k in range(4): b += L(cx - 14, y + 96, cx + 20 + k * 14, y + 20 + k * 34, '#f9a825', 4)
+            b += P(f'M{cx-14},{y+96} L{cx+20},{y+20} L{cx+34},{y+54} L{cx+48},{y+88} L{cx+62},{y+122} Z', '#bbb', 1, '#eeeeee55')
+        else:
+            b += R(cx - 6, y + 10, 14, 30, '#ef9a9a', '#c62828', 1.2, 5) + R(cx - 10, y + 42, 9, 26, '#90caf9', '#1565c0', 1.2, 4) + R(cx + 2, y + 42, 9, 26, '#90caf9', '#1565c0', 1.2, 4)
+            b += P(f'M{cx-26},{y+64} Q{cx},{y+170} {cx+26},{y+64} Z', '#90a4ae', 1.4, '#eceff1')
+            for k in range(5): b += R(cx - 16 + k * 7, y + 70, 5, 40 + (k % 2) * 10, '#fff59d', '#f9a825', 1, 2)
+        b += T(cx, H - 14, nm, 12.5, NAVY, w='800')
+    for i, (nm, cl) in enumerate([('위팔뼈', '#ef9a9a'), ('아래팔뼈', '#90caf9'), ('손뼈', '#ffe082')]):
+        x0 = W - 210 + i * 70
+        b += f'<rect x="{x0}" y="8" width="11" height="11" rx="2" fill="{cl}" stroke="#555"/>' + T(x0 + 15, 17, nm, 10, GRY, 'start', '700')
+    return svg(W, H, b)
+
+
+def strata(layers, W=360, H=None, title=None):
+    """지층과 화석: layers 위(최근)→아래(오래됨) [(글, 색)]."""
+    n = len(layers); H = H or 30 + n * 40 + (20 if title else 0)
+    b = frame(W, H) + (cap(W, 16, title) if title else '')
+    top = 32 if title else 14
+    for i, (s, c) in enumerate(layers):
+        y = top + i * 40
+        b += R(20, y, W - 40, 38, c, '#8d6e63', 1, 2) + T(W / 2, y + 19, s, 12, INK, w='800')
+    return svg(W, H, b)
