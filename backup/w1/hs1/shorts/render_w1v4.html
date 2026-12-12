@@ -79,6 +79,11 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 .note{top:330px!important;background:rgba(20,24,40,.16)!important;backdrop-filter:blur(5px) saturate(1.2)!important;-webkit-backdrop-filter:blur(5px) saturate(1.2)!important}
 #stitle{white-space:nowrap}
 #tg{white-space:nowrap}
+.rel{position:absolute;top:340px;right:40px;width:440px;background:#FFFDF5;border-radius:18px;padding:12px 12px 10px;box-shadow:0 12px 34px rgba(0,0,0,.55);opacity:0;z-index:4;transform-origin:100% 0}
+.rel .ph{width:100%;height:330px;border-radius:10px;background:#fff center/contain no-repeat}
+.rel .k{position:absolute;top:-16px;left:16px;background:#C0392B;color:#fff;font:900 26px 'Noto Sans CJK KR',sans-serif;border-radius:14px;padding:2px 16px}
+.rel .cap{font:900 32px 'Noto Sans CJK KR',sans-serif;color:#2B2B2B;text-align:center;margin-top:8px;word-break:keep-all}
+.rel .src{font:500 16px 'Noto Sans CJK KR',sans-serif;color:#777;text-align:center;margin-top:2px}
 </style></head><body>
 <div id="st"></div>
 <script>
@@ -87,7 +92,7 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=x=>{const c1=1.70158*1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 function hl(t){return t.replace(/(\d[\d·.]*(?:년대|년|월|일|호|차|도선|만인|억|저|국|대|개년)?|[A-Z]{2,}[ A-Z]*)/g,'<b>$1</b>')}
 function chars(html){let n=0;const t=document.createElement('div');t.innerHTML=html;const walk=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const i=document.createElement('i');i.textContent=ch===' '?' ':ch;i.dataset.n=n++;f.appendChild(i)});c.replaceWith(f)}else walk(c)})};walk(t);return t.innerHTML}
-document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc" id="s'+i+'"><img src="'+s.img+'">'+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+'</div>').join('')+
+document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc" id="s'+i+'"><img src="'+s.img+'">'+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+(s.relic?'<div class="rel"><span class="k">실제 유물</span><div class="ph" style="background-image:url('+s.relic.img+')"></div><div class="cap">'+s.relic.cap+'</div><div class="src">'+s.relic.src+'</div></div>':'')+'</div>').join('')+
  '<div id="yr"></div><div id="ly"><span class="box" style="display:none"></span></div><div id="tg">'+C.tag+'</div><div id="bar"></div><div id="intro"><div class="k">'+C.kicker+'</div><div class="t">'+C.title+'</div></div>';
 C.lines.forEach(l=>l.h=chars(hl(l.text)));
 let lastL=-2,lastS=-1;const F=0.8;
@@ -106,7 +111,7 @@ window.render=function(t){
   e.style.opacity=o;e.style.zIndex=k===i?2:1;
   if(o>0){const dur=(C.scenes[k+1]?C.scenes[k+1].t0:C.dur)-s.t0+F;const p=cl(u/dur);const img=e.querySelector('img');
    img.style.transform=k%2?'scale('+(1.06-0.06*p)+') translate(0,'+(0.8*(1-p))+'%)':'scale('+(1+0.06*p)+') translate(0,'+(-0.8*p)+'%)';
-   const g=e.querySelector('.gag');if(g){const q=cl((u-0.9)/0.6);const out=Math.min(cl((dur-F-u-0.2)/0.4),cl((4.4-u)/0.5));g.style.opacity=cl(q*3)*out;g.style.transform='rotate(-2deg) scale('+(q>0?back(q)*0.7+0.3:0.3)+')'}const fu=e.querySelector('.fun');if(fu){const q=cl((u-2.0)/0.5);const out=cl((dur-F-u-0.2)/0.4);fu.style.opacity=q*out;fu.style.transform='translateX('+(-40*(1-q))+'px)'}const n=e.querySelector('.note');if(n){const q=cl((u-1.2)/0.7);const out=cl((dur-F-u-0.3)/0.5);n.style.opacity=cl(q*3)*out;n.style.transform='scale('+(q>0?back(q)*0.6+0.4:0.4)+')'}}
+   const g=e.querySelector('.gag');if(g){const q=cl((u-0.9)/0.6);const out=Math.min(cl((dur-F-u-0.2)/0.4),cl((4.4-u)/0.5));g.style.opacity=cl(q*3)*out;g.style.transform='rotate(-2deg) scale('+(q>0?back(q)*0.7+0.3:0.3)+')'}const fu=e.querySelector('.fun');if(fu){const q=cl((u-2.0)/0.5);const out=cl((dur-F-u-0.2)/0.4);fu.style.opacity=q*out;fu.style.transform='translateX('+(-40*(1-q))+'px)'}const rl=e.querySelector('.rel');if(rl){const q=cl((u-1.0)/0.6);const out=cl((dur-F-u-0.3)/0.5);rl.style.opacity=cl(q*3)*out;rl.style.transform='scale('+(q>0?back(q)*0.5+0.5:0.5)+')'}const n=e.querySelector('.note');if(n){const q=cl((u-1.2)/0.7);const out=cl((dur-F-u-0.3)/0.5);n.style.opacity=cl(q*3)*out;n.style.transform='scale('+(q>0?back(q)*0.6+0.4:0.4)+')'}}
  });
  const s=C.scenes[i];const yr=document.getElementById('yr');
  if(i!==lastS){yr.textContent=s.yr||'';lastS=i}
