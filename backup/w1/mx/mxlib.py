@@ -311,7 +311,7 @@ def nested(sol,levels,w=330,h=200,items=None):
     return f.out()
 def flow(sol,items,w=None,h=70):
     """계산 흐름도: items=['입력','× (−2)','+ 3','?'] (칸 너비 자동)"""
-    n=len(items);bw=[max(62,int(8.6*len(str(t)))+16) for t in items];W=14+sum(bw)+16*(n-1)
+    n=len(items);bw=[max(62,int(sum(13.5 if ord(ch)>0x3000 else 8.6 for ch in str(t)))+16) for t in items];W=14+sum(bw)+16*(n-1)
     w=max(w or 0,W);f=F(w,h,sol);x=8+(w-W)/2
     for i,t in enumerate(items):
         b=bw[i];rnd=(i==0 or i==n-1)
@@ -647,3 +647,124 @@ def system_pts(sol,lines,pts=None,rng=(-5,5,-5,5),w=270,h=250,names=None):
             add+=f'<text x="{ox+xe*k+6:.1f}" y="{oy-ye*k-6:.1f}" font-size="13" font-style="italic" fill="{cols[i%4]}">{names[i]}</text>'
         s=s.replace('</svg>',add+'</svg>',1) if s.count('</svg>') else s
     return s
+# ---- 중3 도구 ----
+def tiltsq(sol,a,b,n=6,s=26,lab='',shade=True):
+    """모눈 위 기울어진 정사각형(변 벡터 (a, b)) → 넓이 a² + b²"""
+    W=n*s+20;f=F(W,W,sol);o=10
+    for i in range(n+1): f.L((o+i*s,o),(o+i*s,o+n*s),c='#bbb',w=.8);f.L((o,o+i*s),(o+n*s,o+i*s),c='#bbb',w=.8)
+    x0,y0=b,0;P_=[(x0,y0),(x0+a,y0+b),(x0+a-b,y0+b+a),(x0-b,y0+a)]
+    m=lambda p:(o+p[0]*s,o+(n-p[1])*s)
+    f.poly([m(p) for p in P_],fill='#cfe3f7' if shade else 'none',w=1.8)
+    if lab: f.T(m(((P_[0][0]+P_[2][0])/2,(P_[0][1]+P_[2][1])/2)),lab,size=13,c=R if sol else K,bold=True)
+    return f.out()
+def rootline(sol,x0=0,rng=(-2,3),dir=1,name='P',w=320,h=150,sqlab=True):
+    """수직선 위 넓이 1 정사각형의 대각선을 반지름으로 원을 그려 √2를 나타냄"""
+    a,b=rng;f=F(w,h,sol);X0,X1=22,w-22;y=h-34;k=(X1-X0)/(b-a);m=lambda v:X0+(v-a)*k
+    f.L((X0-12,y),(X1+12,y),w=1.5)
+    for v in range(a,b+1): f.L((m(v),y-4),(m(v),y+4),w=1);f.T((m(v),y+19),str(v) if v>=0 else '−'+str(-v),size=12,c='#444')
+    sx=x0 if dir==1 else x0-1
+    f.poly([(m(sx),y),(m(sx+1),y),(m(sx+1),y-k),(m(sx),y-k)],fill='#eef3fb',w=1.4)
+    tip=(m(x0+dir),y-k);f.L((m(x0),y),tip,c=B,w=1.6)
+    r=k*math.sqrt(2);pt=m(x0)+dir*r
+    f.path(f'M{tip[0]:.1f},{tip[1]:.1f} A{r:.1f},{r:.1f} 0 0 {1 if dir==1 else 0} {pt:.1f},{y}',c=R if sol else K,w=1.3,dash=True)
+    f.dot((pt,y),r=3.6,c=R if sol else K);f.T((pt,y-10),name,size=14,bold=True)
+    if sqlab: f.T((m(sx+.5),y-k/2+5),'1',size=11,c='#666')
+    return f.out()
+def parab(sol,fs,pts=None,rng=(-4,4,-4,6),w=260,h=270,fill=()):
+    """포물선: fs=[(함수,색)]"""
+    return coord(sol,pts or {},curves=fs,rng=rng,w=w,h=h,fill=fill)
+def _ang(f,V,P1,P2,t,r=18,col=None,sol=False,hlt=False):
+    """꼭짓점 V에서 P1, P2 방향 사이 각 표시 + 글자"""
+    a1=math.degrees(math.atan2(-(P1[1]-V[1]),P1[0]-V[0]));a2=math.degrees(math.atan2(-(P2[1]-V[1]),P2[0]-V[0]))
+    d=(a2-a1)%360
+    if d>180: a1,a2=a2,a1;d=360-d
+    arcmark(f,V,r,a1,a1+d,col=R if (sol and hlt) else col)
+    m=math.radians(a1+d/2);rr=r+12
+    if t: f.T((V[0]+rr*math.cos(m),V[1]-rr*math.sin(m)+4),t,size=12,c=R if (sol and hlt) else K)
+def rtri(sol,names='ABC',sides=('','',''),ang=None,W=180,H=110,w=270,h=170,hl=()):
+    """직각삼각형: ∠C = 90°, B 왼쪽 아래, C 오른쪽 아래, A 오른쪽 위. sides=(BC, CA, AB), ang=(꼭짓점 'A'|'B', 글자)"""
+    f=F(w,h,sol);x0=(w-W)/2-6;y0=h-30;Bp=(x0,y0);C=(x0+W,y0);A=(x0+W,y0-H)
+    f.poly([A,Bp,C],fill='#eef3fb',w=1.7);f.ra(C,Bp,A)
+    f.T((Bp[0]-8,Bp[1]+6),names[1],size=14,bold=True,anchor='end');f.T((C[0]+8,C[1]+6),names[2],size=14,bold=True,anchor='start');f.T((A[0]+8,A[1]+4),names[0],size=14,bold=True,anchor='start')
+    a,b,c=sides
+    if a: f.T(((Bp[0]+C[0])/2,y0+18),a,size=13,c=R if (sol and 0 in hl) else K)
+    if b: f.T((C[0]+8,y0-H/2+4),b,size=13,anchor='start',c=R if (sol and 1 in hl) else K)
+    if c: f.T(((Bp[0]+A[0])/2-10,(Bp[1]+A[1])/2-8),c,size=13,anchor='end',c=R if (sol and 2 in hl) else K)
+    if ang:
+        v,t=ang
+        if v=='B': _ang(f,Bp,C,A,t,r=22)
+        else: _ang(f,A,Bp,C,t,r=20)
+    return f.out()
+def circ(sol,pts,segs=(),ext=None,R0=70,w=260,h=210,O=True,angs=(),tang=(),fill=(),lab_out=None,hl=(),Opos=(-2,16)):
+    """원: pts={이름: 각도(도)}, ext={이름:(x,y) 반지름 단위, 중심 기준, y 위쪽 +}, segs=[(이름,이름)], angs=[(꼭짓점,점1,점2,글자)], fill=[[이름...]]"""
+    f=F(w,h,sol);cx,cy=w/2,h/2;P_={}
+    for n,a in pts.items(): P_[n]=(cx+R0*math.cos(math.radians(a)),cy-R0*math.sin(math.radians(a)))
+    for n,(x,y) in (ext or {}).items(): P_[n]=(cx+R0*x,cy-R0*y)
+    if O: P_['O']=(cx,cy)
+    for poly in fill: f.poly([P_[n] for n in poly],fill='#cfe3f7',stroke='none',w=0,op=.8)
+    f.circ((cx,cy),R0,w=1.7)
+    for s_ in segs:
+        a,b=s_[0],s_[1];dash=len(s_)>2 and s_[2]=='d'
+        f.L(P_[a],P_[b],w=1.5,dash=dash,c=R if (sol and (a,b) in hl) else K)
+    for V,p1,p2,t in angs: _ang(f,P_[V],P_[p1],P_[p2],t,sol=sol,hlt=t in hl)
+    for n,p in P_.items():
+        if n.startswith('_'): continue
+        f.dot(p,r=2.8)
+        dx,dy=p[0]-cx,p[1]-cy;L=math.hypot(dx,dy) or 1
+        if n=='O': f.T((p[0]+Opos[0],p[1]+Opos[1]),'O',size=13,bold=True,it=True);continue
+        f.T((p[0]+dx/L*14,p[1]+dy/L*14+5),n,size=13,bold=True)
+    return f.out()
+def boxplot(sol,five,rng=(0,100),step=10,w=330,h=110,title='',hl=()):
+    """상자그림: five=(최솟값, Q1, Q2, Q3, 최댓값)"""
+    a,b=rng;f=F(w,h,sol);x0,x1=24,w-20;y=h-30;k=(x1-x0)/(b-a);m=lambda v:x0+(v-a)*k
+    f.L((x0,y),(x1,y),w=1.2);v=a
+    while v<=b+1e-9: f.L((m(v),y-4),(m(v),y+4),w=1);f.T((m(v),y+17),fmtn(v,1),size=10,c='#555');v+=step
+    mn,q1,q2,q3,mx=five;yc=y-34
+    f.L((m(mn),yc),(m(q1),yc),w=1.5);f.L((m(q3),yc),(m(mx),yc),w=1.5)
+    f.L((m(mn),yc-8),(m(mn),yc+8),w=1.5);f.L((m(mx),yc-8),(m(mx),yc+8),w=1.5)
+    f.poly([(m(q1),yc-14),(m(q3),yc-14),(m(q3),yc+14),(m(q1),yc+14)],fill='#cfe3f7',w=1.5);f.L((m(q2),yc-14),(m(q2),yc+14),w=2,c=R if (sol and 2 in hl) else K)
+    if title: f.T((w/2,12),title,size=12,c=B)
+    return f.out()
+def scatter(sol,pts,xr=(0,10),yr=(0,10),xs=1,ys=1,xl='x',yl='y',w=280,h=240,line=False,hl=()):
+    f=F(w,h,sol);x0,y0=40,h-32;x1,y1=w-14,16
+    kx=(x1-x0)/(xr[1]-xr[0]);ky=(y0-y1)/(yr[1]-yr[0]);m=lambda x,y:(x0+(x-xr[0])*kx,y0-(y-yr[0])*ky)
+    v=xr[0]
+    while v<=xr[1]+1e-9: f.L(m(v,yr[0]),m(v,yr[1]),c='#e6e6e6',w=.8);f.T((m(v,yr[0])[0],y0+14),fmtn(v,1),size=10,c='#555');v+=xs
+    v=yr[0]
+    while v<=yr[1]+1e-9: f.L(m(xr[0],v),m(xr[1],v),c='#e6e6e6',w=.8);f.T((x0-5,m(xr[0],v)[1]+4),fmtn(v,1),size=10,c='#555',anchor='end');v+=ys
+    f.L((x0,y0),(x1,y0),w=1.3);f.L((x0,y0),(x0,y1),w=1.3);f.T((x1,y0+26),xl,size=11,anchor='end');f.T((x0+4,y1-4),yl,size=11,anchor='start')
+    if line: f.L(m(xr[0],yr[0]),m(xr[1],yr[1]),c='#999',w=1.2,dash=True)
+    for i,(x,y) in enumerate(pts): f.dot(m(x,y),r=3.6,c=R if (sol and i in hl) else B)
+    return f.out()
+angmark=_ang
+def gfig(sol,pts,polys=(),segs=(),labs=(),angs=(),ras=(),w=280,h=190,fills=(),texts=(),dash=(),hl=()):
+    """일반 도형: pts={이름:(x,y) 픽셀}, polys=[[이름..]], segs=[(a,b)], labs=[(a,b,글자[,off])], angs=[(V,p1,p2,글자)], ras=[(V,p1,p2)]
+    이름이 '_'로 시작하면 점 이름을 쓰지 않는다. 글자 위치: 도형 중심의 반대쪽"""
+    f=F(w,h,sol);P_=pts;cx=sum(p[0] for p in P_.values())/len(P_);cy=sum(p[1] for p in P_.values())/len(P_)
+    for poly in fills: f.poly([P_[n] for n in poly],fill='#cfe3f7',stroke='none',w=0,op=.9)
+    for poly in polys: f.poly([P_[n] for n in poly],fill='#eef3fb',w=1.6)
+    for a,b in segs: f.L(P_[a],P_[b],w=1.5,c=R if (sol and (a,b) in hl) else K)
+    for a,b in dash: f.L(P_[a],P_[b],w=1.2,dash=True)
+    for V,p1,p2 in ras: f.ra(P_[V],P_[p1],P_[p2],sz=9)
+    for V,p1,p2,t in angs: angmark(f,P_[V],P_[p1],P_[p2],t,sol=sol,hlt=t in hl)
+    for item in labs:
+        a,b,t=item[:3];off=item[3] if len(item)>3 else 14
+        A,Bq=P_[a],P_[b];mx,my=(A[0]+Bq[0])/2,(A[1]+Bq[1])/2;dx,dy=Bq[1]-A[1],-(Bq[0]-A[0]);L=math.hypot(dx,dy) or 1;dx/=L;dy/=L
+        if (mx+dx-cx)**2+(my+dy-cy)**2<(mx-cx)**2+(my-cy)**2: dx,dy=-dx,-dy
+        f.T((mx+dx*off,my+dy*off+4),t,size=13,c=R if (sol and t in hl) else K)
+    for n,p in P_.items():
+        if n.startswith('_'): continue
+        dx,dy=p[0]-cx,p[1]-cy;L=math.hypot(dx,dy) or 1
+        f.T((p[0]+dx/L*13,p[1]+dy/L*13+5),n,size=14,bold=True)
+    for p,t in texts: f.T(p,t,size=12)
+    return f.out()
+def bars(sol,labels,vals,ymax=None,ys=1,xl='',yl='',w=300,h=200,hl=()):
+    """막대그래프"""
+    f=F(w,h,sol);x0,y0=44,h-34;x1,y1=w-14,18;ymax=ymax or max(vals)+1;ky=(y0-y1)/ymax;n=len(vals);bw=(x1-x0)/n
+    v=0
+    while v<=ymax+1e-9: f.L((x0,y0-v*ky),(x1,y0-v*ky),c='#e6e6e6',w=.8);f.T((x0-6,y0-v*ky+4),fmtn(v,1),size=10,c='#555',anchor='end');v+=ys
+    for i,(l,val) in enumerate(zip(labels,vals)):
+        xa=x0+i*bw+bw*.2;f.poly([(xa,y0-val*ky),(xa+bw*.6,y0-val*ky),(xa+bw*.6,y0),(xa,y0)],fill='#f6b26b' if (sol and i in hl) else '#9fc5e8',w=1.2)
+        f.T((xa+bw*.3,y0+15),str(l),size=11)
+    f.L((x0,y0),(x1,y0),w=1.3);f.L((x0,y0),(x0,y1),w=1.3);f.T((x1,y0+28),xl,size=11,anchor='end');f.T((x0+4,y1-6),yl,size=11,anchor='start')
+    return f.out()

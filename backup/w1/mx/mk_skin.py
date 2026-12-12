@@ -7,6 +7,14 @@ ROOT = os.path.abspath(E + '../../../') + '/'
 TS = ROOT + 'backup/w1/tskin/'
 # 키: (학년, 시험, 제목, {uid: 대단원})
 CFG = {
+ 'MF2': ('중3', '2-2', '중3 수학 2학기 2회고사 (원주각 · 통계)',
+         {'MF04': 'Ⅱ 원의 성질', 'MF05': 'Ⅲ 통계', 'MF06': 'Ⅲ 통계'}),
+ 'MF1': ('중3', '2-1', '중3 수학 2학기 1회고사 (삼각비 · 원과 직선)',
+         {'MF01': 'Ⅰ 삼각비', 'MF02': 'Ⅰ 삼각비', 'MF03': 'Ⅱ 원의 성질'}),
+ 'ME2': ('중3', '1-2', '중3 수학 1학기 2회고사 (이차방정식 · 이차함수)',
+         {'ME04': 'Ⅲ 이차방정식', 'ME05': 'Ⅳ 이차함수'}),
+ 'ME1': ('중3', '1-1', '중3 수학 1학기 1회고사 (제곱근과 실수 · 다항식의 곱셈과 인수분해)',
+         {'ME01': 'Ⅰ 제곱근과 실수', 'ME02': 'Ⅰ 제곱근과 실수', 'ME03': 'Ⅱ 다항식의 곱셈과 인수분해'}),
  'MC2': ('중2', '1-2', '중2 수학 1학기 2회고사 (연립방정식 · 일차함수)',
          {'MC04': 'Ⅳ 방정식', 'MC05': 'Ⅴ 일차함수와 그래프', 'MC06': 'Ⅴ 일차함수와 그래프'}),
  'MC1': ('중2', '1-1', '중2 수학 1학기 1회고사 (유리수와 순환소수 · 식의 계산 · 부등식)',
@@ -63,6 +71,9 @@ c.sdx=0;if(!has('/sdx_mx.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{4
 KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
 c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
 c.blk=0;if(has('/*AMGI-MX*/')){v=v.replace(/\\/\\*AMGI-MX\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
+c.g3=0;v=v.replace(/<button type="button" class="soon" disabled(="")?>\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-hg="중3"><i>Middle 3</i><b>중3</b></button>'});
+v=v.replace(/<div class="gr off">\s*<div class="en">Middle 3<\/div>\s*<h4>중3<\/h4>\s*<p>준비 중이에요<\/p>\s*<\/div>/,()=>{c.g3++;return '<a class="gr" href="#now" data-g="중3"><div class="en">Middle 3</div><h4>중3</h4><p>수학 · 1학기 · 2학기</p></a>'});
+v=v.replace(/<button type="button" data-g="중3" class="soon">\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<span class="msg">준비 중<\/span>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-g="중3"><i>Middle 3</i><b>중3</b><span>수학</span></button>'});
 c.lab=0;if(!has('M[A-F][12]$/.test(cur)?n[0].slice(2)')){v=v.replace('?n[0].slice(1):n[0];',()=>{c.lab=1;return '?(/^M[A-F][12]$/.test(cur)?n[0].slice(2):n[0].slice(1)):n[0];'})}
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), json.dumps(H), json.dumps(KEYS))
