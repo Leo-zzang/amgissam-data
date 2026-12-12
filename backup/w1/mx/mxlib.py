@@ -257,9 +257,9 @@ def gears(sol,n1,n2,la='A',lb='B',w=300,h=170):
     f.T((c1[0],h-8),f'{la} (톱니 {n1}개)',size=12);f.T((c2[0],h-8),f'{lb} (톱니 {n2}개)',size=12)
     return f.out()
 def cards(sol,items,w=None,h=70,hl=()):
-    n=len(items);w=w or 20+n*52;f=F(w,h,sol)
+    ws=[max(42,11*len(str(t))+14) for t in items];w=w or 24+sum(ws)+10*len(items);f=F(w,h,sol);x=12
     for i,t in enumerate(items):
-        x=12+i*52;f.poly([(x,12),(x+42,12),(x+42,58),(x,58)],fill='#fffdf3',w=1.5);f.T((x+21,41),str(t),size=17,bold=True,c=R if (sol and i in hl) else K)
+        b=ws[i];f.poly([(x,12),(x+b,12),(x+b,58),(x,58)],fill='#fffdf3',w=1.5);f.T((x+b/2,41),str(t),size=17 if len(str(t))<5 else 14,bold=True,c=R if (sol and i in hl) else K);x+=b+10
     return f.out()
 def thermo(sol,vals,w=320,h=200,lo=-10,hi=20,names=None):
     """온도계 여러 개: vals=[값], names=[이름]"""
@@ -329,4 +329,91 @@ def jumps(sol,start,moves,rng,w=340,h=110,hide_end=True):
         f.L((m(cur),yy),(m(e),yy),c=c,w=2);dx=-7 if d>0 else 7;f.path(f'M{m(e):.1f},{yy} l{dx},-4 l0,8 z',fill=c,w=0)
         f.T(((m(cur)+m(e))/2,yy-5),('+' if d>0 else '−')+str(abs(d)),size=12,c=c);cur=e
     f.dot((m(start),y),r=3.5)
+    return f.out()
+def rectlab(sol,wl,hl,W=5,H=3,inner=None,w=260,h=170,cut=None):
+    f=F(w,h,sol);k=min((w-80)/W,(h-50)/H);x0=(w-W*k)/2;y0=(h-H*k)/2-6
+    f.poly([(x0,y0),(x0+W*k,y0),(x0+W*k,y0+H*k),(x0,y0+H*k)],fill='#eef3fb',w=1.7)
+    if cut: f.poly([(x0+W*k*cut[0],y0),(x0+W*k,y0),(x0+W*k,y0+H*k*cut[1]),(x0+W*k*cut[0],y0+H*k*cut[1])],fill='#fff',w=1.4,dash=True)
+    f.T((x0+W*k/2,y0+H*k+18),wl,size=13);f.T((x0-8,y0+H*k/2+4),hl,size=13,anchor='end')
+    if inner: f.T((x0+W*k/2,y0+H*k/2+5),inner,size=14,c=B)
+    return f.out()
+def matches(sol,n,kind='sq',w=None,h=90):
+    """성냥개비로 정사각형(sq)/정삼각형(tri) n개 이어 붙이기"""
+    s=34;w=w or 30+n*s+20;f=F(w,h,sol);x0=15;y0=20
+    def st(a,b):
+        f.L(a,b,c='#b5651d',w=3);f.dot(b if False else a,r=0)
+    if kind=='sq':
+        for i in range(n):
+            x=x0+i*s;st((x,y0),(x+s,y0));st((x,y0+s),(x+s,y0+s));st((x,y0),(x,y0+s))
+        st((x0+n*s,y0),(x0+n*s,y0+s))
+    else:
+        hh=s*0.866
+        for i in range(n):
+            x=x0+(i//2)*s+(0 if i%2==0 else s/2)
+            if i%2==0: st((x,y0+hh),(x+s/2,y0));st((x+s/2,y0),(x+s,y0+hh));st((x,y0+hh),(x+s,y0+hh))
+            else: st((x,y0),(x+s,y0))
+    f.T((w/2,h-6),f'{n}개',size=12,c='#555')
+    return f.out()
+def matchrow(sol,ns,kind='sq'):
+    """여러 단계 나열"""
+    parts=[];W=0;f=None
+    s=26;tot=sum(30+n*s for n in ns)+20*len(ns);f=F(tot,96,sol);x0=10
+    for n in ns:
+        y0=22
+        for i in range(n):
+            x=x0+i*s
+            if kind=='sq':
+                f.L((x,y0),(x+s,y0),c='#b5651d',w=3);f.L((x,y0+s),(x+s,y0+s),c='#b5651d',w=3);f.L((x,y0),(x,y0+s),c='#b5651d',w=3)
+        if kind=='sq': f.L((x0+n*s,y0),(x0+n*s,y0+s),c='#b5651d',w=3)
+        f.T((x0+n*s/2,y0+s+26),f'[{ns.index(n)+1}단계]',size=12,c='#555');x0+=n*s+40
+    return f.out()
+def balance(sol,left,right,w=340,h=170):
+    f=F(w,h,sol);cx=w/2
+    bw=lambda t:max(30,10*len(t)+8)
+    wl=sum(bw(t)+6 for t in left);wr=sum(bw(t)+6 for t in right)
+    sl=max(62,wl/2+12);sr=w-max(62,wr/2+12)
+    f.poly([(cx-12,h-12),(cx+12,h-12),(cx,h-60)],fill='#ddd',w=1.4);f.L((min(40,sl-30),h-60),(max(w-40,sr+30),h-60),w=3)
+    for side,items,ww in ((sl,left,wl),(sr,right,wr)):
+        f.L((side,h-60),(side-30,h-95),w=1);f.L((side,h-60),(side+30,h-95),w=1);f.L((side-ww/2-4,h-95),(side+ww/2+4,h-95),w=2.5)
+        x=side-ww/2+3
+        for t in items:
+            b=bw(t);f.poly([(x,h-130),(x+b,h-130),(x+b,h-97),(x,h-97)],fill='#fff3d6' if t[0].isdigit() else '#e3ecf8',w=1.2);f.T((x+b/2,h-108),t,size=13,bold=True);x+=b+6
+    return f.out()
+def road(sol,pts,segs,w=330,h=100):
+    """pts=[(이름,위치0~1)], segs=[(a,b,윗글자,아랫글자)]"""
+    f=F(w,h,sol);x0,x1=24,w-24;y=50;m=lambda t:x0+(x1-x0)*t
+    f.L((x0,y),(x1,y),w=2)
+    for n,t in pts: f.dot((m(t),y),r=4);f.T((m(t),y+22),n,size=13,bold=True)
+    for a_,b_,up,dn in segs:
+        xa,xb=m(a_),m(b_)
+        if up: f.path(f'M{xa:.1f},{y-6} Q{(xa+xb)/2:.1f},{y-34} {xb:.1f},{y-6}',c=B,w=1.3);f.T(((xa+xb)/2,y-24),up,size=12,c=B)
+        if dn: f.T(((xa+xb)/2,y+38),dn,size=12,c=R)
+    return f.out()
+def beakers(sol,items,w=None,h=170):
+    """비커: items=[(위 글자, 아래 글자, 채움비율)] 사이에 + = 기호 넣으려면 글자 '+' 사용"""
+    n=len(items);w=w or 20+n*80;f=F(w,h,sol);x=14
+    for it in items:
+        if isinstance(it,str): f.T((x+12,h/2),it,size=20,bold=True);x+=30;continue
+        t1,t2,r=it;bw,bh=58,90;y0=30
+        f.poly([(x,y0),(x+bw,y0),(x+bw,y0+bh),(x,y0+bh)],fill='#fff',w=1.5)
+        f.poly([(x+2,y0+bh*(1-r)),(x+bw-2,y0+bh*(1-r)),(x+bw-2,y0+bh-2),(x+2,y0+bh-2)],fill='#cfe3f7',stroke='none',w=0)
+        f.T((x+bw/2,y0+bh+18),t1,size=12,bold=True);f.T((x+bw/2,y0+bh+34),t2,size=12,c=B);x+=bw+20
+    return f.out()
+def lgraph(sol,pts,xl='x',yl='y',xr=(0,10),yr=(0,10),xs=1,ys=1,w=320,h=230,marks=(),color=B,hl=None,more=()):
+    """상황 그래프(꺾은선): pts=[(x,y)...], 축 이름 xl,yl"""
+    f=F(w,h,sol);x0,y0=44,h-34;x1,y1=w-18,16
+    kx=(x1-x0)/(xr[1]-xr[0]);ky=(y0-y1)/(yr[1]-yr[0]);m=lambda x,y:(x0+(x-xr[0])*kx,y0-(y-yr[0])*ky)
+    v=xr[0]
+    while v<=xr[1]+1e-9:
+        f.L(m(v,yr[0]),m(v,yr[1]),c='#e6e6e6',w=.8);f.T((m(v,0)[0],y0+15),fmtn(v,1) if v!=int(v) else str(int(v)),size=10,c='#555');v+=xs
+    v=yr[0]
+    while v<=yr[1]+1e-9:
+        f.L(m(xr[0],v),m(xr[1],v),c='#e6e6e6',w=.8)
+        if v: f.T((x0-6,m(0,v)[1]+4),fmtn(v,1) if v!=int(v) else str(int(v)),size=10,c='#555',anchor='end')
+        v+=ys
+    f.L((x0,y0),(x1+6,y0),w=1.4);f.L((x0,y0),(x0,y1-6),w=1.4)
+    f.T((x1,y0+28),xl,size=11,anchor='end');f.T((x0+4,y1-4),yl,size=11,anchor='start');f.T((x0-8,y0+14),'O',size=11,it=True)
+    f.el.append('<polyline points="'+' '.join(f'{m(x,y)[0]:.1f},{m(x,y)[1]:.1f}' for x,y in pts)+f'" fill="none" stroke="{color}" stroke-width="2.4"/>')
+    for q in more: f.el.append('<polyline points="'+' '.join(f'{m(x,y)[0]:.1f},{m(x,y)[1]:.1f}' for x,y in q)+f'" fill="none" stroke="{R}" stroke-width="2.4"/>')
+    for (x,y,t) in marks: f.dot(m(x,y),r=3.4);f.T((m(x,y)[0]+6,m(x,y)[1]-8),t,size=12,bold=True,anchor='start')
     return f.out()
