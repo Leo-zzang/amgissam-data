@@ -87,3 +87,4 @@
 - 2026-12-12 15:25 footer 배경을 노을로 교체: PC bg/sunset_K4_pc.webp, 폰 bg/sunset_Q4_m.webp (jsDelivr @a1fd8ed). 최신 스킨을 새로 불러와 AMGI-SEA 블록의 그림 주소 2개만 바꿈. MJ 업스케일 K4=22bfc923, Q4=baf3e71e. 낮 바다(A2·B3)는 학년 화면(section#now) 배경 시안으로 대기(sticky ::before, 남색 덮개 0.45/0.2).
 - 2026-12-12 15:50 두 번째 화면(section#now) 배경 적용: /*AMGI-NOWBG*/ (AMGI-SEA 블록 뒤), sticky ::before, PC sea_A2_pc(덮개 .25) / 폰 sea_B3_m(덮개 .3). 되돌리기: 블록 삭제.
 - 2026-12-12 18:30 노을 안 보이던 문제: 두 번째 화면 sticky ::before 가 섹션 밖으로 100vh 넘쳐 footer를 덮음 → section#now 에 overflow:clip 추가로 해결(AMGI-NOWBG).
+- 2026-12-12 18:45 첫째·둘째 화면 사이 남색 띠: section 위쪽 여백(120px, 900px 이하 72px)에 sticky 그림이 안 깔려 생김 → ::before margin-top:-var(--np), margin-bottom:var(--np)-100vh. 히어로 ::after 아래 남색 그라데이션도 .35·10%로 약하게(AMGI-NOWBG 블록).
