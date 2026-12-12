@@ -28,6 +28,14 @@
 - 2026-12-11 폰 글씨 개선(형님 요청): `eth/htmlfig.py`가 글자 그림(boxes·dtable·compare·news·note·sheet·dialog·lecture·panel2·interview·classroom·comic·letter·qtable·survey·experiment·flow·concept·bars·hbars)을 SVG 대신 HTML(16px, 명조)로 만든다. ethfig·socfig 끝에서 import로 덮어씀 → 새 문제도 자동 적용. SVG 글꼴도 나눔명조. soc_block에 폰(≤640px) 카드 여백·보기 높이 축소, 짧은 보기(5개 모두 12자 이하) 3·2 두 줄 배치(op3, 모든 과목). 스킨 데이터 @384b549, 폰 폭 iframe으로 실제 사이트 확인.
 - 남은 일: 오늘의 10문제에 Y1/Y2 추가. 다른 과목(hist 등)은 자체 그림 도구라 글자 그림 HTML화는 아직.
 
+## 고1 한국사2 자이스토리 보강 (2026-12-12, 브랜치 claude/project-thread-netmbl)
+- 형님 질문 "한국사2도 자이스토리 문제 넣었나" → 기존 한국사2(j, K)엔 자이스토리 문항·그림 문제 0개였음 → 새 키 J1(2학기 1회, j01~j06)·J2(2학기 2회, K06~K11)로 보강.
+- 단원마다 기존 40 + 자이스토리 내신한국사2(2027, 2022 개정, book-sk 선생님 자료실 e-book 25adal) 유형을 참고해 새로 쓴 그림 문제 15개 = 55문항, 요점 그림 3~5개, 빈출 별은 e-book 단원 본문 키워드 빈도(hot_counts.json). 총 660문항. e-book 원문은 저장소에 넣지 않음(발문·선지 새로 씀).
+- 파일: `backup/w1/hs2/` (x_j01~x_j06.py, x_K06~x_K11.py 새 문항+NFIG, hs2fig.py 그림 함수: 동아시아 지도 eamap·6·25 전쟁 지도 war·태극기·독립 공채·총독부 청사 등, mk_hs2.py, mk_hot.py, mk_skin.py, jk_sdx.json 기존 요점). 동아시아 지도는 Natural Earth 50m 국가 경계(/tmp/geo/countries50.geojson, 없으면 raw.githubusercontent.com nvkelso/natural-earth-vector에서 받기) → eamap_cache에 저장됨.
+- 빌드: `python3 mk_hs2.py J1`, `python3 mk_hs2.py J2` → `python3 mk_skin.py data`(루트 tqd_J1/J2.js, sdx_hs2.js) → 커밋 → `python3 mk_skin.py skin <해시>` → tskin/apply_hs2.js 실행(블록 /*AMGI-HS2*/, AMGI-HOOK 앞, 백업 window.__bakHS2). DATA['고1']['2-1']['한국사2']=['J1'], ['2-2']=['J2','h'](암기송 h 유지). C.J1/J2는 기존 C.j/C.K를 복사해 이름만 바꿈.
+- wfig.chart에 ymin 인자 추가(음수 성장률 그래프용, 기본 0이라 다른 과목 영향 없음).
+- 남은 것: 오늘의 10문제 J1/J2 미추가. 한국사1 자이스토리(e-book 25adak)는 아직 안 씀.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.

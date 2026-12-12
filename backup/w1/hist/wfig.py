@@ -216,14 +216,14 @@ def triangle(nodes, edges, W=360, H=250):
     s.append('</svg>'); return ''.join(s)
 
 # ── 꺾은선·막대 그래프 ──────────────────────────────
-def chart(series, xs, W=440, H=220, ymax=None, unit='', title='', kind='line'):
-    """series: [(이름, 색, [값...])], xs: x축 글자"""
+def chart(series, xs, W=440, H=220, ymax=None, unit='', title='', kind='line', ymin=0):
+    """series: [(이름, 색, [값...])], xs: x축 글자 / ymin: 음수 값이 있을 때 아래 끝"""
     W, H = 360, 236; L, R, T, B = 44, 10, 30, 30
     ymax = ymax or max(max(v) for _, _, v in series) * 1.15
-    gx = lambda i: L + (W - L - R) * (i + .5) / len(xs); gy = lambda v: T + (H - T - B) * (1 - v / ymax)
+    gx = lambda i: L + (W - L - R) * (i + .5) / len(xs); gy = lambda v: T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin))
     s = [f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px;display:block;margin:6px auto;background:#fff;{FONT}" xmlns="http://www.w3.org/2000/svg">']
     for k in range(5):
-        v = ymax * k / 4; y = gy(v)
+        v = ymin + (ymax - ymin) * k / 4; y = gy(v)
         s.append(f'<line x1="{L}" y1="{y:.0f}" x2="{W-R}" y2="{y:.0f}" stroke="#e3e3e3"/><text x="{L-4}" y="{y+4:.0f}" font-size="13" text-anchor="end" fill="#555">{v:.0f}</text>')
     s.append(f'<text x="{L-4}" y="{T-7}" font-size="13" text-anchor="end" fill="#666">{E(unit)}</text>')
     for i, x in enumerate(xs): s.append(f'<text x="{gx(i):.0f}" y="{H-9}" font-size="15" font-weight="700" text-anchor="middle" fill="#333">{E(x)}</text>')
