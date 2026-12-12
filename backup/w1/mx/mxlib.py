@@ -85,6 +85,25 @@ def rebal(o,wr,key,seed):
             return nw,wr2
     return o,wr
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i,s in enumerate(l))
+PASTEL=['#eef3fb','#fdf0dc','#e7f5e9','#f6e8f4','#fffdf3','#fff3d6','#e3ecf8','#fbefe0','#f5e1c8','#efd3b0','#dfe9f7','#cddcf1','#f6d5d5','#9fc5e8','#ddd','#e6e6e6','#fff']
+ITAL=re.compile(r"^(?:[A-Z][′']?|[A-Z]\(.*\)|[a-z]|[A-Z]{2}|[a-z][a-z]?\s?[cm]*)$")
+def tb(svg):
+    """교과서풍 정리: 파스텔 채우기 제거, 색칠 부분은 회색, 굵은 글씨 해제, 점 이름 기울임, 선 굵기·점 크기 줄이기"""
+    for c in PASTEL: svg=svg.replace(f'fill="{c}"','fill="#ffffff"')
+    svg=svg.replace('fill="#cfe3f7"','fill="#d9d9d9"').replace('fill="#f6b26b"','fill="#bdbdbd"')
+    svg=re.sub(r'fill="#1f5fbf" fill-opacity="[0-9.]+"','fill="#9e9e9e" fill-opacity=".28"',svg)
+    svg=re.sub(r'fill="#1f5fbf" stroke="none" stroke-width="0" fill-opacity','fill="#9e9e9e" stroke="none" stroke-width="0" fill-opacity',svg)
+    svg=svg.replace('stroke="#e2e2e2"','stroke="#eeeeee"').replace('stroke="#e6e6e6"','stroke="#eeeeee"').replace('stroke="#bbb"','stroke="#dddddd"')
+    svg=re.sub(r'stroke-width="(2\.[2-9]|3(?:\.\d)?)"','stroke-width="1.8"',svg)
+    svg=re.sub(r'stroke-width="1\.[5-9]"','stroke-width="1.4"',svg)
+    svg=re.sub(r'(<circle [^>]*r=")(3\.[3-9]|[4-9](?:\.\d)?)(")',lambda m:m.group(1)+'2.8'+m.group(3),svg)
+    def tx(m):
+        attrs,body=m.group(1),m.group(2)
+        attrs=attrs.replace(' font-weight="700"','').replace('fill="#1f5fbf"','fill="#222"')
+        if ITAL.match(body) and 'font-style' not in attrs and not re.match(r'^[a-z]{2,}$',body): attrs+=' font-style="italic"'
+        return f'<text{attrs}>{body}</text>'
+    svg=re.sub(r'<text([^>]*)>([^<]*)</text>',tx,svg)
+    return svg
 def build(KEY,mods,out_dir):
     import importlib
     D=[];UN=[];SD={'notes':[],'qs':[],'lyx':{},'units':[]};NFIG={};bad=[];nfig=0
@@ -106,7 +125,7 @@ def build(KEY,mods,out_dir):
                 ex+=f'\n[핵심] {m.TIP}'+(f'\n[함정 주의] {m.TRAP}' if t!='b' else '')
                 q=dict(t=t,q=p['q'],o=o[:],a=1,ex=ex)
             if fg:
-                q['extra']=fg(False);sv=fg(True)
+                q['extra']=tb(fg(False));sv=tb(fg(True))
                 if sv!=q['extra']: q['ex']+='\n<b>[해설 그림]</b>'+sv
             q['_hot']=p.get('xs',3);Q.append(q)
         Q.sort(key=lambda q:('beh'.index(q['t']),-q['_hot']))
@@ -140,7 +159,7 @@ def build(KEY,mods,out_dir):
         N=m.NOTE;plain=[re.sub(r'\{\{(.*?)\}\}',r'\1',l) for l in N['L']]
         SD['notes'].append([uk,uname.split(' ',1)[1] if ' ' in uname else uname,N['flow'],plain,[N['kw']]])
         SD['lyx'][uk]=[f'📌 {uname} · 시험 대비 빈칸']+N['L']+['▶ '+N['kw']]
-        NFIG[uk]=[[k,fn(),cap] for k,fn,cap in m.NF];nfig+=len(m.NF)
+        NFIG[uk]=[[k,tb(fn()),cap] for k,fn,cap in m.NF];nfig+=len(m.NF)
         for k,_,_ in m.NF:
             if not any(re.sub(r'^▶\s*','',l).startswith(k) for l in plain): bad.append((uk,'NF키 없음',k))
     js='window.TQD=window.TQD||{};TQD["%s"]='%KEY+json.dumps({'units':UN,'D':D},ensure_ascii=False)+';'
