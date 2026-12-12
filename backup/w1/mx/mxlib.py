@@ -417,3 +417,132 @@ def lgraph(sol,pts,xl='x',yl='y',xr=(0,10),yr=(0,10),xs=1,ys=1,w=320,h=230,marks
     for q in more: f.el.append('<polyline points="'+' '.join(f'{m(x,y)[0]:.1f},{m(x,y)[1]:.1f}' for x,y in q)+f'" fill="none" stroke="{R}" stroke-width="2.4"/>')
     for (x,y,t) in marks: f.dot(m(x,y),r=3.4);f.T((m(x,y)[0]+6,m(x,y)[1]-8),t,size=12,bold=True,anchor='start')
     return f.out()
+# ---- 중1 2학기 도형·통계 도구 ----
+def pl(sol,th=60,labs=None,w=300,h=190,names=('l','m'),third=None,hl=()):
+    """평행선 l // m과 직선(가로지름, 기울기각 th). labs={'a1':..}: a=위 교점, b=아래 교점, 1 오른쪽위 2 왼쪽위 3 왼쪽아래 4 오른쪽아래"""
+    f=F(w,h,sol);y1,y2=60,140;cx=w/2;dx=(y2-y1)/math.tan(math.radians(th))
+    P1=(cx+dx/2,y1);P2=(cx-dx/2,y2)
+    for y,n in ((y1,names[0]),(y2,names[1])):
+        f.L((20,y),(w-30,y),w=1.7);f.T((w-18,y+5),n,size=14,it=True)
+        f.par((cx-90,y),(cx-60,y))
+    ux,uy=math.cos(math.radians(th)),-math.sin(math.radians(th));L=110
+    f.L((P1[0]+ux*45,P1[1]+uy*45),(P2[0]-ux*45,P2[1]-uy*45),w=1.7)
+    if third: f.L(*third,w=1.4)
+    labs=labs or {}
+    for key,t in labs.items():
+        P=P1 if key[0]=='a' else P2;q=int(key[1])
+        d={1:(ux,uy),2:(-1,0),3:(-ux,-uy),4:(1,0)}
+        e={1:(1,0),2:(ux,uy),3:(-1,0),4:(-ux,-uy)}
+        a_,b_=d[q],e[q];mx_,my_=a_[0]+b_[0],a_[1]+b_[1];n=math.hypot(mx_,my_) or 1
+        c=R if (sol and key in hl) else (B if str(t) in ('x','y','∠x','∠y','?') else K)
+        f.T((P[0]+mx_/n*24,P[1]+my_/n*24+5),str(t),size=13,c=c,bold=key in hl and sol)
+    return f.out()
+def sector(sol,deg,rl='r',inner=None,w=230,h=200,arcl=None,shade=True):
+    f=F(w,h,sol);r=min(w,h)*0.42;O=(w/2,h*0.62 if deg<=180 else h/2);a0=90-deg/2;a1=90+deg/2
+    p=lambda a:(O[0]+r*math.cos(math.radians(a)),O[1]-r*math.sin(math.radians(a)))
+    big=1 if deg>180 else 0;A,Bp=p(a0),p(a1)
+    f.path(f'M{O[0]:.1f},{O[1]:.1f} L{A[0]:.1f},{A[1]:.1f} A{r:.1f},{r:.1f} 0 {big} 0 {Bp[0]:.1f},{Bp[1]:.1f} Z',fill='#eef3fb' if shade else 'none',w=1.7)
+    f.T(((O[0]+A[0])/2+10,(O[1]+A[1])/2+12),rl,size=13);f.T((O[0],O[1]-16),inner or f'{deg}°',size=12,c=B)
+    if arcl: f.T(p(90)[0],arcl) if False else f.T((p(90)[0],p(90)[1]-8),arcl,size=12,c=R)
+    f.dot(O,r=2.6)
+    return f.out()
+def regpoly(sol,n,diag=False,w=200,h=200,labels=None,from0=False):
+    f=F(w,h,sol);c=(w/2,h/2+4);r=min(w,h)*(0.34 if labels else 0.4);P=[(c[0]+r*math.cos(math.radians(-90+360*i/n)),c[1]+r*math.sin(math.radians(-90+360*i/n))) for i in range(n)]
+    f.poly(P,fill='#eef3fb',w=1.7)
+    if diag:
+        for i in range(n):
+            for j in range(i+2,n):
+                if i==0 and j==n-1: continue
+                if from0 and i!=0: continue
+                f.L(P[i],P[j],c=B,w=1,dash=False)
+    if labels:
+        for i,t in enumerate(labels): f.T((c[0]+(r+14)*math.cos(math.radians(-90+360*i/n)),c[1]+(r+14)*math.sin(math.radians(-90+360*i/n))+5),t,size=13,bold=True)
+    return f.out()
+def solid(sol,kind,lab=(),w=220,h=200,n=4):
+    """입체: prism(n각기둥), pyramid(n각뿔), cyl, cone, sphere, frustum(원뿔대), hemi"""
+    f=F(w,h,sol);cx=w/2;top=30;bot=h-40;rx=60;ry=16
+    def ell(y,dash_back=True):
+        f.path(f'M{cx-rx},{y} A{rx},{ry} 0 0 0 {cx+rx},{y}',w=1.6)
+        f.path(f'M{cx-rx},{y} A{rx},{ry} 0 0 1 {cx+rx},{y}',w=1.2,dash=dash_back)
+    if kind=='cyl':
+        f.ell((cx,top),rx,ry,w=1.6);f.L((cx-rx,top),(cx-rx,bot));f.L((cx+rx,top),(cx+rx,bot));ell(bot)
+    elif kind=='cone':
+        f.L((cx,top),(cx-rx,bot));f.L((cx,top),(cx+rx,bot));ell(bot);f.L((cx,top),(cx,bot),dash=True,w=1);f.L((cx,bot),(cx+rx,bot),dash=True,w=1)
+    elif kind=='frustum':
+        r2=28;f.ell((cx,top+10),r2,8,w=1.6);f.L((cx-r2,top+10),(cx-rx,bot));f.L((cx+r2,top+10),(cx+rx,bot));ell(bot)
+    elif kind=='sphere':
+        r=min(w,h)*0.36;c=(cx,h/2);f.circ(c,r,w=1.7);f.path(f'M{c[0]-r},{c[1]} A{r},{r*0.25} 0 0 0 {c[0]+r},{c[1]}',w=1.2);f.path(f'M{c[0]-r},{c[1]} A{r},{r*0.25} 0 0 1 {c[0]+r},{c[1]}',w=1,dash=True);f.dot(c);f.L(c,(c[0]+r,c[1]),w=1)
+    elif kind=='hemi':
+        r=min(w,h)*0.38;c=(cx,h*0.42);f.path(f'M{c[0]-r},{c[1]} A{r},{r} 0 0 0 {c[0]+r},{c[1]}',w=1.7);f.ell(c,r,r*0.25,w=1.6);f.dot(c);f.L(c,(c[0]+r,c[1]),w=1)
+    elif kind in ('prism','pyramid'):
+        P=[(cx+rx*math.cos(math.radians(200+360*i/n)),bot+ry*math.sin(math.radians(200+360*i/n))) for i in range(n)]
+        if kind=='prism':
+            Q=[(x,y-(bot-top)) for x,y in P]
+            for i in range(n):
+                back=P[i][1]<bot-2 and P[(i+1)%n][1]<bot-2
+                f.L(P[i],P[(i+1)%n],dash=back,w=1.2 if back else 1.6);f.L(Q[i],Q[(i+1)%n],w=1.6)
+                f.L(P[i],Q[i],dash=P[i][1]<bot-ry*0.6 and abs(P[i][0]-cx)<rx*0.8,w=1.4)
+        else:
+            T=(cx,top)
+            for i in range(n):
+                back=P[i][1]<bot-2 and P[(i+1)%n][1]<bot-2
+                f.L(P[i],P[(i+1)%n],dash=back,w=1.2 if back else 1.6);f.L(T,P[i],dash=P[i][1]<bot-ry*0.6 and abs(P[i][0]-cx)<rx*0.8,w=1.5)
+    for (x,y,t) in lab: f.T((x,y),t,size=13,c=K)
+    return f.out()
+def hist(sol,edges,freqs,poly=False,bars=True,xl='',yl='(명)',w=320,h=220,hl=(),hide=()):
+    f=F(w,h,sol);x0,y0=40,h-34;x1,y1=w-16,18;n=len(freqs);mx_=max(freqs);top=math.ceil(mx_/2)*2+ (2 if mx_%2==0 else 0)
+    kx=(x1-x0)/(n+1);ky=(y0-y1)/top
+    for v in range(0,top+1,2 if top>10 else 1):
+        f.L((x0,y0-v*ky),(x1,y0-v*ky),c='#e6e6e6',w=.8);f.T((x0-6,y0-v*ky+4),str(v),size=10,anchor='end',c='#555')
+    for i,fr in enumerate(freqs):
+        X=x0+kx*(i+0.5)
+        if bars and i not in hide: f.poly([(X,y0),(X+kx,y0),(X+kx,y0-fr*ky),(X,y0-fr*ky)],fill=R if (sol and i in hl) else '#cfe0f5',w=1.2,op=1 if not (sol and i in hl) else .5)
+    for i,e in enumerate(edges): f.T((x0+kx*(i+0.5),y0+15),str(e),size=10,c='#444')
+    if poly:
+        pts=[(x0,y0)]+[(x0+kx*(i+1),y0-fr*ky) for i,fr in enumerate(freqs)]+[(x0+kx*(n+1),y0)]
+        f.el.append('<polyline points="'+' '.join(f'{a:.1f},{b:.1f}' for a,b in pts)+f'" fill="none" stroke="{R}" stroke-width="2"/>');[f.dot(p,c=R,r=2.6) for p in pts]
+    f.L((x0,y0),(x1,y0),w=1.4);f.L((x0,y0),(x0,y1-4),w=1.4);f.T((x1,y0+28),xl,size=11,anchor='end');f.T((x0+4,y1-4),yl,size=11,anchor='start')
+    return f.out()
+def cuboid(sol,names='ABCDEFGH',w=240,h=200,red=(),shade=None,W=120,H=90,D=50):
+    """직육면체 ABCD-EFGH (윗면 ABCD 시계, 아랫면 EFGH)"""
+    f=F(w,h,sol);x0,y0=40,h-30
+    E=(x0,y0);Fp=(x0+W,y0);G=(x0+W+D*.7,y0-D*.55);Hh=(x0+D*.7,y0-D*.55)
+    A=(E[0],E[1]-H);Bq=(Fp[0],Fp[1]-H);C=(G[0],G[1]-H);Dd=(Hh[0],Hh[1]-H)
+    P=dict(zip(names,[A,Bq,C,Dd,E,Fp,G,Hh]))
+    if shade: f.poly([P[c] for c in shade],fill=B,stroke='none',w=0,op=.18)
+    segs=[('A','B'),('B','C'),('C','D'),('D','A'),('E','F'),('F','G'),('A','E'),('B','F'),('C','G')];back=[('G','H'),('H','E'),('D','H')]
+    nm=dict(zip('ABCDEFGH',names))
+    for a_,b_ in segs: f.L(P[nm[a_]],P[nm[b_]],c=R if (sol and (nm[a_]+nm[b_] in red or nm[b_]+nm[a_] in red)) else K,w=2.4 if (sol and (nm[a_]+nm[b_] in red or nm[b_]+nm[a_] in red)) else 1.6)
+    for a_,b_ in back: f.L(P[nm[a_]],P[nm[b_]],dash=True,w=1.2,c=R if (sol and (nm[a_]+nm[b_] in red or nm[b_]+nm[a_] in red)) else K)
+    off={'A':(-10,-6),'B':(4,-10),'C':(10,-6),'D':(-4,-10),'E':(-10,12),'F':(8,14),'G':(12,6),'H':(-12,-4)}
+    for k,n in zip('ABCDEFGH',names): f.T((P[n][0]+off[k][0],P[n][1]+off[k][1]),n,size=13,it=True)
+    return f.out()
+def zig(sol,a1,a2,lab1=None,lab2=None,labx='x',w=300,h=200,mid=None):
+    """평행선 l // m 사이 꺾인 선: 위 각 a1(l과), 아래 각 a2(m과), 꼭짓점 각 x"""
+    f=F(w,h,sol);y1,y2=40,160;
+    for y,n in ((y1,'l'),(y2,'m')): f.L((20,y),(w-30,y),w=1.7);f.T((w-18,y+5),n,size=14,it=True);f.par((60,y),(90,y))
+    P=(110,(y1+y2)/2) if mid is None else mid
+    t1=math.tan(math.radians(a1));t2=math.tan(math.radians(a2))
+    A=(P[0]+(P[1]-y1)/t1,y1);Bp=(P[0]+(y2-P[1])/t2,y2)
+    f.L(A,P,w=1.7);f.L(P,Bp,w=1.7)
+    f.T((A[0]+30,A[1]+16),lab1 or f'{a1}°',size=13);f.T((Bp[0]+30,Bp[1]-6),lab2 or f'{a2}°',size=13);f.T((P[0]+22,P[1]+5),labx,size=13,c=B)
+    return f.out()
+def arcmark(f,c,r,a0,a1,col=None):
+    p=lambda a:(c[0]+r*math.cos(math.radians(a)),c[1]-r*math.sin(math.radians(a)))
+    A,Bp=p(a0),p(a1);f.path(f'M{A[0]:.1f},{A[1]:.1f} A{r},{r} 0 0 0 {Bp[0]:.1f},{Bp[1]:.1f}',c=col or '#7a7a7a',w=1.1)
+def constr(sol,kind,w=300,h=180):
+    """작도 그림: copyseg(선분 옮기기), copyang(각 옮기기), perp(수직이등분선)"""
+    f=F(w,h,sol)
+    if kind=='copyseg':
+        f.L((20,50),(120,50),w=1.7);f.T((20,40),'A',size=13,it=True);f.T((120,40),'B',size=13,it=True)
+        f.L((150,120),(290,120),w=1.4);f.dot((160,120));f.T((160,140),'P',size=13,it=True);arcmark(f,(160,120),100,-15,25);f.dot((260,120));f.T((260,140),'Q',size=13,it=True)
+        f.T((150,80),'① 컴퍼스로 AB의 길이를 잰다',size=11,anchor='start',c=B);f.T((150,96),'② P를 중심으로 원을 그린다',size=11,anchor='start',c=B)
+    elif kind=='copyang':
+        O=(40,150);f.L(O,(140,150));f.L(O,(120,70));arcmark(f,O,50,0,45);f.T((30,165),'O',size=13,it=True);f.T((84,132),'X',size=11);f.T((70,110),'Y',size=11)
+        P=(180,150);f.L(P,(290,150));f.L(P,(260,70),w=1.2);arcmark(f,P,50,0,45);arcmark(f,(230,150),37,90,140);f.T((172,165),'P',size=13,it=True);f.T((232,140),'A',size=11);f.T((212,110),'B',size=11)
+    elif kind=='perp':
+        A=(70,100);Bp=(230,100);f.L(A,Bp,w=1.7);f.T((60,105),'A',size=13,it=True,anchor='end');f.T((240,105),'B',size=13,it=True,anchor='start')
+        arcmark(f,A,110,30,-30) if False else None
+        for c,a0,a1 in ((A,40,70),(A,-70,-40),(Bp,110,140),(Bp,220,250)): arcmark(f,c,110,a0,a1)
+        f.L((150,20),(150,175),c=R if sol else K,w=1.6);f.T((160,30),'l',size=13,it=True);f.ra((150,100),(230,100),(150,20));f.T((150,118),'M',size=12,it=True,anchor='start')
+    return f.out()
