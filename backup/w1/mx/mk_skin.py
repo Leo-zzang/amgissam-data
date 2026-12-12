@@ -62,7 +62,7 @@ hs2 = open(E + '../hs2/mk_skin.py').read()
 FIGJS = re.search(r'FIGJS = r"""(.*?)"""', hs2, re.S).group(1).replace('RX', RX).replace('amgi hs2 fig', 'amgi mx fig')
 CSS2 = "var st2=document.createElement('style');st2.textContent='#amgi-home details.nt .nb li.efig .cap{position:static!important;text-align:center!important;font-size:13px!important;color:#555!important;display:block!important;width:auto!important;transform:none!important}#amgi-home details.nt .nb li.efig::before{content:none!important;display:none!important}#amgi-home details.nt .nb li.efig svg{min-width:min(100%,360px)}';document.head.appendChild(st2);"
 NOBLANK = "setInterval(function(){try{var c0=(typeof cur!=='undefined'&&typeof C!=='undefined')?C[cur]:null;var m=!!(c0&&c0.name==='수학');var b=document.querySelector('#modes [data-m=lyric]');if(!b)return;if(b.hidden!==m)b.hidden=m;if(m&&b.classList.contains('on')){var n=document.querySelector('#modes [data-m=note]');if(n)n.click()}}catch(e){}},400);"
-block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + CSS2 + FIGJS + NOBLANK + open(E + 'mxfmt.js').read().replace('</', '<\\/') + "}catch(e){console.log('amgi MX',e)}})();\n"
+block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + CSS2 + FIGJS + NOBLANK + open(E + 'mxfmt.js').read().replace('\n', ' ').replace('</', '<\\/') + "}catch(e){console.log('amgi MX',e)}})();\n"
 open(TS + 'mx_block.js', 'w').write(block)
 TQ = ",".join("%s:'%stqd_%s.js'" % (k, CDN, k) for k in KEYS)
 apply = """(()=>{const EB=%s;const TQS=%s;const H=%s;const KEYS=%s;
@@ -71,7 +71,7 @@ const has=s=>v.indexOf(s)>=0;
 c.sdx=0;if(!has('/sdx_mx.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{40}\\/sdx_hs2\\.js[^>]*><\\/script>/,t=>{c.sdx=1;return t+'\\n'+t.replace(/@[0-9a-f]{40}\\/sdx_hs2\\.js/,'@'+H+'/sdx_mx.js')})}else{v=v.replace(/amgissam-data@[0-9a-f]{40}\\/sdx_mx\\.js/,'amgissam-data@'+H+'/sdx_mx.js');c.sdx=2}
 KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
 c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
-c.blk=0;if(has('/*AMGI-MX*/')){v=v.replace(/\\/\\*AMGI-MX\\*\\/.*\\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
+c.blk=0;if(has('/*AMGI-MX*/')){const i0=v.indexOf('/*AMGI-MX*/');const T="console.log('amgi MX',e)}})();";const i1=v.lastIndexOf(T);if(i1>i0){let e1=i1+T.length;if(v[e1]==='\\n')e1++;v=v.slice(0,i0)+EB+v.slice(e1);c.blk=2}}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
 c.g3=0;v=v.replace(/<button type="button" class="soon" disabled(="")?>\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-hg="중3"><i>Middle 3</i><b>중3</b></button>'});
 v=v.replace(/<div class="gr off">\s*<div class="en">Middle 3<\/div>\s*<h4>중3<\/h4>\s*<p>준비 중이에요<\/p>\s*<\/div>/,()=>{c.g3++;return '<a class="gr" href="#now" data-g="중3"><div class="en">Middle 3</div><h4>중3</h4><p>수학 · 1학기 · 2학기</p></a>'});
 v=v.replace(/<button type="button" data-g="중3" class="soon">\s*<i>Middle 3<\/i>\s*<b>중3<\/b>\s*<span class="msg">준비 중<\/span>\s*<\/button>/,()=>{c.g3++;return '<button type="button" data-g="중3"><i>Middle 3</i><b>중3</b><span>수학</span></button>'});
