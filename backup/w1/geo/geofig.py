@@ -60,7 +60,7 @@ def wmap(letters=('A', 'B', 'C'), W=360, H=270, title=None, hp=True, obs=None):
     return svg(W, H, b, W)
 
 
-def front_sec(kind='cold', W=360, H=200, letters=None):
+def front_sec(kind='cold', W=360, H=200, letters=None, note=True):
     """전선의 연직 단면: 한랭 전선(급경사, 적운형 구름, 좁은 소나기) / 온난 전선(완경사, 층운형 구름, 넓은 비)."""
     b = frame(W, H, '#f4f9ff'); g = H - 26
     b += R(2, g, W - 4, 24, '#e9dcc0', 'none', 0, 0)
@@ -71,7 +71,7 @@ def front_sec(kind='cold', W=360, H=200, letters=None):
         for k in range(3): b += C(W * 0.55 + k * 14, g - 120 + k * 4, 16, CLOUD, '#9aa', 1)
         b += T(W * 0.6, g - 150, '적운형 구름', 13, INK, w='800')
         for k in range(5): b += L(W * 0.52 + k * 8, g - 100, W * 0.5 + k * 8, g - 4, '#5b8def', 1.2, dash='3 4')
-        b += T(W / 2, H - 12, '한랭 전선: 경사 급함 · 좁은 지역 소나기', 12.5, NAVY, w='800')
+        if note: b += T(W / 2, H - 12, '한랭 전선: 경사 급함 · 좁은 지역 소나기', 12.5, NAVY, w='800')
     else:
         b += P(f'M{W*0.9},{g} Q{W*0.5},{g-30} {W*0.1},{g-70} L{W*0.1},{g} Z', 'none', 0, '#bcd7f5')
         b += T(W * 0.3, g - 22, '찬 공기', 14, COLD, w='800') + T(W * 0.28, g - 110, '따뜻한 공기', 14, WARM, w='800')
@@ -79,7 +79,7 @@ def front_sec(kind='cold', W=360, H=200, letters=None):
         for k in range(6): b += f"<ellipse cx='{W*0.2+k*44:.1f}' cy='{g-86+k*10:.1f}' rx='30' ry='8' fill='{CLOUD}' stroke='#9aa' stroke-width='1'/>"
         b += T(W * 0.75, g - 120, '층운형 구름', 13, INK, w='800')
         for k in range(10): b += L(W * 0.18 + k * 14, g - 74 + k * 7, W * 0.17 + k * 14, g - 4, '#5b8def', 1.1, dash='3 4')
-        b += T(W / 2, H - 12, '온난 전선: 경사 완만 · 넓은 지역 지속적인 비', 12.5, NAVY, w='800')
+        if note: b += T(W / 2, H - 12, '온난 전선: 경사 완만 · 넓은 지역 지속적인 비', 12.5, NAVY, w='800')
     if letters:
         for x, y, s in letters: b += tag(x, y, s, LBL, 13)
     return svg(W, H, b, W)
@@ -170,7 +170,7 @@ def depth(series, xr=(0, 30), xl='수온(℃)', W=360, H=260, letters=None, dmax
              marks=[(x, -d, s) for x, d, s in (letters or [])], title=title)
 
 
-def cells(W=360, H=300, hide=False, letters=None):
+def cells(W=360, H=300, hide=False, letters=None, note=None):
     """대기 대순환 3세포 모형(북반구 단면 + 지상풍대)."""
     b = frame(W, H, '#fbfdff')
     x0, x1, top, g = 70, W - 18, 30, H - 50
@@ -192,7 +192,7 @@ def cells(W=360, H=300, hide=False, letters=None):
     for s, v in winds: b += T(8, lat(v), esc(s), 11.5 if not hide else 13, LBL, 'start', '800') if False else ''
     b += T(W / 2, H - 30, '적도 ← 위도 → 극 (세로축: 위도)', 11.5, GRY, w='700')
     b += T(x0 - 6, lat(0) + 16, '적도', 11, GRY, 'end', '700')
-    b += T(W / 2, H - 12, '0°·60°: 상승(저압대) / 30°·90°: 하강(고압대)', 12, NAVY, w='800')
+    if (not hide if note is None else note): b += T(W / 2, H - 12, '0°·60°: 상승(저압대) / 30°·90°: 하강(고압대)', 12, NAVY, w='800')
     return svg(W, H, b, W)
 
 
