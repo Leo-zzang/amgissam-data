@@ -1,7 +1,7 @@
 import json,subprocess,glob,sys
 k=sys.argv[1] if len(sys.argv)>1 else 'hs1_01'
 R=lambda *a:subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
-C=json.load(open(f'cfg{k}.json'));E=C['endst'];T=E+10
+C=json.load(open(f'cfg{k}.json'));E=C['endst'];T=E+float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'seg/cred_{k}_L.mp4'],capture_output=True,text=True).stdout)
 fs=sorted(glob.glob(f'seg/cfg{k}_[0-9][0-9][0-9].mp4'))
 open('/tmp/lk.txt','w').write(''.join(f'file /home/claude/w1/{f}\n' for f in fs))
 R('-f','concat','-safe','0','-i','/tmp/lk.txt','-c','copy','/tmp/raw.mp4')
