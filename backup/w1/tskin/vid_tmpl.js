@@ -23,7 +23,7 @@
 '#pnote.amvidm .nb>*:not(.amvid):not(.nact){display:none!important}'+
 '#pnote.amvidm [class^=amstar],#pnote.amvidm .amstarMX,#pnote.amvidm .ptop .pr,#pnote.amvidm summary .nh small{display:none!important}'+
 'body.amvidb .modes button[data-m=note]{-webkit-text-fill-color:transparent}body.amvidb .modes button[data-m=note] i{-webkit-text-fill-color:currentColor}body.amvidb .modes button[data-m=note]::after{content:"동영상 강의";position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;-webkit-text-fill-color:currentColor;pointer-events:none}'+
-'@media(max-width:640px){#pnote.amvidm .nb{padding-left:0!important;padding-right:0!important}#pnote .amvid{padding:8px 6px!important;border-radius:10px}#pnote .amvid .vp{border-radius:6px}}';
+'@media(max-width:640px){#amgi-home #pnote.amvidm details.nt .nb,#pnote.amvidm details.nt .nb{padding-left:0!important;padding-right:0!important}#pnote .amvid{padding:8px 0 10px!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important}#pnote .amvid .vp{border-radius:0!important;max-width:none!important}#pnote .amvid .vn,#pnote .amvid .vc,#pnote .amvid .vl{padding:0 10px}}';
   var st=document.getElementById('amvidcss');
   if(!st){st=document.createElement('style');st.id='amvidcss';document.head.appendChild(st);}
   st.textContent=css;
