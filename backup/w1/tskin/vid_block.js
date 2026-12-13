@@ -48,15 +48,16 @@
       if(r.top<0||r.top>innerHeight*0.5)window.scrollTo({top:scrollY+r.top-(window.__amgiTop||60),behavior:'smooth'});}});
     return box;
   }
-  var NB=null,lastKey=null;
+  var lastKey=null,OUR='<i>1</i>동영상 강의';
   function label(on){
-    var b=document.querySelector('.modes button[data-m=note]');if(!b)return;
-    if(!NB)NB=b.innerHTML;
-    var want=on?'<i>1</i>동영상 강의':NB;
-    if(b.innerHTML!==want)b.innerHTML=want;
+    var b=document.querySelector('.modes button[data-m=note]');
+    if(b){if(b.innerHTML!==OUR)b.dataset.o=b.innerHTML;
+      if(on&&b.innerHTML!==OUR)b.innerHTML=OUR;
+      else if(!on&&b.innerHTML===OUR&&b.dataset.o)b.innerHTML=b.dataset.o;}
     var p=document.getElementById('pnote'),t=p&&p.querySelector('.ptop b'),s=p&&p.querySelector('.ptop span');
-    if(t){if(!t.dataset.o)t.dataset.o=t.textContent;t.textContent=on?'동영상 강의':t.dataset.o;}
-    if(s){if(!s.dataset.o)s.dataset.o=s.textContent;s.textContent=on?'단원을 눌러 강의를 보세요 · 아래 버튼으로 다음 강의':s.dataset.o;}
+    var T='동영상 강의',U='단원을 눌러 강의를 보세요 · 아래 버튼으로 다음 강의';
+    if(t){if(t.textContent!==T)t.dataset.o=t.textContent;if(on&&t.textContent!==T)t.textContent=T;else if(!on&&t.textContent===T&&t.dataset.o)t.textContent=t.dataset.o;}
+    if(s){if(s.textContent!==U)s.dataset.o=s.textContent;if(on&&s.textContent!==U)s.textContent=U;else if(!on&&s.textContent===U&&s.dataset.o)s.textContent=s.dataset.o;}
   }
   function run(){
     var p=document.getElementById('pnote');if(!p)return;
@@ -77,6 +78,6 @@
   }
   var p=document.getElementById('pnote');
   if(p&&window.MutationObserver){new MutationObserver(function(){run()}).observe(p,{childList:true});}
-  setInterval(function(){var k=window.__amgi&&__amgi.cur?__amgi.cur():null;if(k!==lastKey)run();},700);
+  setInterval(function(){var k=window.__amgi&&__amgi.cur?__amgi.cur():null;if(k!==lastKey)run();else label(!!VID[k]);},500);
   run();
 })();
