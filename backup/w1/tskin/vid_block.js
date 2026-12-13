@@ -10,6 +10,11 @@
     MB1:{'01':[['HGk4rbhoe0o','점, 선, 면','hun','28:57'],
                ['8xne9yOUwbw','각','hun','30:35'],
                ['dDvUgJ1GRzw','기본 도형 한 번에 정리','gar','33:10']]}
+    ,MB2:{'07':[['0J9FD8o04yI','다면체','hun',''],
+               ['fmQw1y5zXeU','정다면체','hun',''],
+               ['VJarRodlH78','다면체와 회전체 한 번에 정리','gar',''],
+               ['i_7LavMC664','주사위에 숨겨진 수학 (정다면체, 5분)','ebs',''],
+               ['Vx1Pe52-47o','축구공에 숨은 수학 (5분)','ebs','']]}
   };
   window.__amgiVID=VID;
   if(!document.getElementById('amvidcss')){
