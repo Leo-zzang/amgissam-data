@@ -22,6 +22,7 @@
 '#pnote .amvid .vl button.on{background:#3f5f95;border-color:#3f5f95;color:#fff}'+
 '#pnote.amvidm .nb>*:not(.amvid):not(.nact){display:none!important}'+
 '#pnote.amvidm .amstarMX,#pnote.amvidm .ptop .pr,#pnote.amvidm summary .nh small{display:none!important}'+
+'body.amvidb .modes button[data-m=note]{font-size:0!important}body.amvidb .modes button[data-m=note] i{font-size:var(--amvi,15px)!important}body.amvidb .modes button[data-m=note]::after{content:"동영상 강의";font-size:var(--amvf,16px)}'+
 '@media(max-width:640px){#pnote.amvidm .nb{padding-left:0!important;padding-right:0!important}#pnote .amvid{padding:8px 6px!important;border-radius:10px}#pnote .amvid .vp{border-radius:6px}}';
   var st=document.getElementById('amvidcss');
   if(!st){st=document.createElement('style');st.id='amvidcss';document.head.appendChild(st);}
@@ -48,16 +49,18 @@
       if(r.top<0||r.top>innerHeight*0.5)window.scrollTo({top:scrollY+r.top-(window.__amgiTop||60),behavior:'smooth'});}});
     return box;
   }
-  var lastKey=null,OUR='<i>1</i>동영상 강의';
+  var lastKey=null;
   function label(on){
-    var b=document.querySelector('.modes button[data-m=note]');
-    if(b){if(b.innerHTML!==OUR)b.dataset.o=b.innerHTML;
-      if(on&&b.innerHTML!==OUR)b.innerHTML=OUR;
-      else if(!on&&b.innerHTML===OUR&&b.dataset.o)b.innerHTML=b.dataset.o;}
+    var bd=document.body,b=document.querySelector('.modes button[data-m=note]');
+    if(b){bd.classList.remove('amvidb');var i=b.querySelector('i');
+      document.documentElement.style.setProperty('--amvf',getComputedStyle(b).fontSize);
+      if(i)document.documentElement.style.setProperty('--amvi',getComputedStyle(i).fontSize);
+      if(on)bd.classList.add('amvidb');}
     var p=document.getElementById('pnote'),t=p&&p.querySelector('.ptop b'),s=p&&p.querySelector('.ptop span');
     var T='동영상 강의',U='단원을 눌러 강의를 보세요 · 아래 버튼으로 다음 강의';
     if(t){if(t.textContent!==T)t.dataset.o=t.textContent;if(on&&t.textContent!==T)t.textContent=T;else if(!on&&t.textContent===T&&t.dataset.o)t.textContent=t.dataset.o;}
     if(s){if(s.textContent!==U)s.dataset.o=s.textContent;if(on&&s.textContent!==U)s.textContent=U;else if(!on&&s.textContent===U&&s.dataset.o)s.textContent=s.dataset.o;}
+    if(on&&p)p.querySelectorAll('summary .nh b').forEach(function(x){var v=x.textContent;if(/ · 공식·개념 정리$/.test(v))x.textContent=v.replace(/ · 공식·개념 정리$/,'');});
   }
   function run(){
     var p=document.getElementById('pnote');if(!p)return;
