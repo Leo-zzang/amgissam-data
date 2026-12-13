@@ -21,8 +21,8 @@
 '#pnote .amvid .vl button{font:inherit;font-size:13px;padding:7px 12px!important;margin:0!important;border-radius:18px;border:1px solid #c9a227;background:#fff;color:#333;cursor:pointer;text-align:left}'+
 '#pnote .amvid .vl button.on{background:#3f5f95;border-color:#3f5f95;color:#fff}'+
 '#pnote.amvidm .nb>*:not(.amvid):not(.nact){display:none!important}'+
-'#pnote.amvidm .amstarMX,#pnote.amvidm .ptop .pr,#pnote.amvidm summary .nh small{display:none!important}'+
-'body.amvidb .modes button[data-m=note]{font-size:0!important}body.amvidb .modes button[data-m=note] i{font-size:var(--amvi,15px)!important}body.amvidb .modes button[data-m=note]::after{content:"동영상 강의";font-size:var(--amvf,16px)}'+
+'#pnote.amvidm [class^=amstar],#pnote.amvidm .amstarMX,#pnote.amvidm .ptop .pr,#pnote.amvidm summary .nh small{display:none!important}'+
+'body.amvidb .modes button[data-m=note]{-webkit-text-fill-color:transparent}body.amvidb .modes button[data-m=note] i{-webkit-text-fill-color:currentColor}body.amvidb .modes button[data-m=note]::after{content:"동영상 강의";position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;-webkit-text-fill-color:currentColor;pointer-events:none}'+
 '@media(max-width:640px){#pnote.amvidm .nb{padding-left:0!important;padding-right:0!important}#pnote .amvid{padding:8px 6px!important;border-radius:10px}#pnote .amvid .vp{border-radius:6px}}';
   var st=document.getElementById('amvidcss');
   if(!st){st=document.createElement('style');st.id='amvidcss';document.head.appendChild(st);}
@@ -51,11 +51,7 @@
   }
   var lastKey=null;
   function label(on){
-    var bd=document.body,b=document.querySelector('.modes button[data-m=note]');
-    if(b){bd.classList.remove('amvidb');var i=b.querySelector('i');
-      document.documentElement.style.setProperty('--amvf',getComputedStyle(b).fontSize);
-      if(i)document.documentElement.style.setProperty('--amvi',getComputedStyle(i).fontSize);
-      if(on)bd.classList.add('amvidb');}
+    document.body.classList.toggle('amvidb',!!on);
     var p=document.getElementById('pnote'),t=p&&p.querySelector('.ptop b'),s=p&&p.querySelector('.ptop span');
     var T='동영상 강의',U='단원을 눌러 강의를 보세요 · 아래 버튼으로 다음 강의';
     if(t){if(t.textContent!==T)t.dataset.o=t.textContent;if(on&&t.textContent!==T)t.textContent=T;else if(!on&&t.textContent===T&&t.dataset.o)t.textContent=t.dataset.o;}
@@ -67,7 +63,7 @@
     var key=window.__amgi&&__amgi.cur?__amgi.cur():null,m=VID[key];
     p.classList.toggle('amvidm',!!m);label(!!m);
     if(!m)return;
-    var first=true;
+    var added=false;
     p.querySelectorAll('details.nt').forEach(function(d){
       var nn=d.querySelector('summary .nn'),nb=d.querySelector('.nb');
       if(!nn||!nb)return;
@@ -75,9 +71,10 @@
       if(old&&old.dataset.k===key)return;
       if(old)old.remove();
       var list=m[nn.textContent.trim()];
-      if(list&&list.length){var b=build(list);b.dataset.k=key;nb.insertBefore(b,nb.firstChild);}
+      if(list&&list.length){var b=build(list);b.dataset.k=key;nb.insertBefore(b,nb.firstChild);added=true;}
     });
-    if(key!==lastKey){lastKey=key;var d0=p.querySelector('details.nt');if(d0&&!p.querySelector('details.nt[open]'))d0.open=true;}
+    var nw=key!==lastKey;lastKey=key;
+    if(nw||added){var d0=p.querySelector('details.nt');if(d0&&!p.querySelector('details.nt[open]'))d0.open=true;}
   }
   var p=document.getElementById('pnote');
   if(p&&window.MutationObserver){new MutationObserver(function(){run()}).observe(p,{childList:true});}
