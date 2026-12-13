@@ -183,3 +183,4 @@
 - 16:xx 05 다시: 18r 541a311e 0_1, 19r 3dc1dd03 0_1, 직업 #2 PC방 2001d057 0_1(제가 고름). 직업 카드 hs1/job5.html → img/hs1_05_JOB.jpg. 05 롱폼 완성 out/hs1_05_longform.mp4(165s) → project video/.
 - 06 시작: hs1/mj_hs1_s06.py → q_hs1_s06.json (역사 인물 중심, 듀오 중간 크기 ow15, 배경 멋있게). 탭 그룹이 바뀌어 window._submit 없어짐 → MJ 입력창에 execCommand('insertText')+Enter로 한 장씩 제출(15초 간격). 06-01~03 제출 16:0x.
 - 16:2x 06-04~06 기록, 06-07~09 제출
+- 16:3x 06-07~09 기록, 06-10~12 제출
