@@ -62,7 +62,9 @@ hs2 = open(E + '../hs2/mk_skin.py').read()
 FIGJS = re.search(r'FIGJS = r"""(.*?)"""', hs2, re.S).group(1).replace('RX', RX).replace('amgi hs2 fig', 'amgi mx fig')
 CSS2 = "var st2=document.createElement('style');st2.textContent='#amgi-home details.nt .nb li.efig .cap{position:static!important;text-align:center!important;font-size:13px!important;color:#555!important;display:block!important;width:auto!important;transform:none!important}#amgi-home details.nt .nb li.efig::before{content:none!important;display:none!important}#amgi-home details.nt .nb li.efig svg{min-width:min(100%,360px)}';document.head.appendChild(st2);"
 NOBLANK = "setInterval(function(){try{var c0=(typeof cur!=='undefined'&&typeof C!=='undefined')?C[cur]:null;var m=!!(c0&&c0.name==='수학');var b=document.querySelector('#modes [data-m=lyric]');if(!b)return;if(b.hidden!==m)b.hidden=m;if(m&&b.classList.contains('on')){var n=document.querySelector('#modes [data-m=note]');if(n)n.click()}}catch(e){}},400);"
-block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + CSS2 + FIGJS + NOBLANK + open(E + 'mxfmt.js').read().replace('\n', ' ').replace('</', '<\\/') + "}catch(e){console.log('amgi MX',e)}})();\n"
+# 교과서풍 그림 정리(전 과목 글자 그림 hfig·윤리/사회 도식 svg): tbstyle.css
+CSS3 = "var st3=document.createElement('style');st3.id='amtb';st3.textContent=" + json.dumps(open(E + 'tbstyle.css').read().replace('\n', '')).replace('</', '<\\/') + ";document.head.appendChild(st3);"
+block = "/*AMGI-MX*/(function(){try{" + ''.join(C) + ''.join(D) + LEGJS + CSS2 + CSS3 + FIGJS + NOBLANK + open(E + 'mxfmt.js').read().replace('\n', ' ').replace('</', '<\\/') + "}catch(e){console.log('amgi MX',e)}})();\n"
 open(TS + 'mx_block.js', 'w').write(block)
 TQ = ",".join("%s:'%stqd_%s.js'" % (k, CDN, k) for k in KEYS)
 apply = """(()=>{const EB=%s;const TQS=%s;const H=%s;const KEYS=%s;
