@@ -177,3 +177,5 @@
 - 10:5x 형님: 02가 두 번 올라감 → 확인해 보니 유튜브 초안 2개 모두 옛 02(3:08, NG·크레딧 있음). 첨부 카드가 처음 저장본을 열어서 생긴 일. 새 파일은 video/hs1_0N_longform_v2.mp4로 다시 첨부(같은 이름 재첨부 금지!). 01은 아직 업로드 안 됨. 초안 2개 삭제는 형님 결정 대기.
 - 11:00 형님 OK로 옛 02 초안 2개 영구 삭제. 유튜브 공개: 01 https://youtu.be/Vf5FLzzyb1s, 02 https://youtu.be/RmOuRjO3m4g (재생목록 '[고1] 한국사 암기송', 아동용 아님). 01 설명 맨 위에 '다음 곡 02' 링크. 내일 03·04(v2 파일, 03 설명에 처음부터=01, 02 설명에 다음 곡=03 추가).
 - 05 MJ 20장 완료(jobs_s05.txt). 고르기 페이지 hs1/picker_s05 → 아티팩트 bbd8d4e0-d71e-4a52-955c-0bd658c35ae3 (https://claude.ai/artifact/QCNqs6nk7JFidwdYhMRvpA), db picks/s05.
+- 11:4x 형님 05 선택(hs1/picks_s05.txt): 18·19 다시(책상 위·캐릭터 너무 작음) → q_hs1_s05r.json(ow 15, 캐릭터 중간 크기·오른쪽 앞 바닥) 제출. 직업탐방 #2 PC방 알바(다중 컴퓨터시스템 오퍼레이팅 매니저) 그림 1장 제출.
+- 05 원본 img/hs1_05/*.jpg(18장), 유물 rel_05-05 호패(Daderot PD), rel_05-07 훈민정음 해례본(Kbarends PD). cfg hs1/build_cfg_hs1_05.py(스튜디오 내보내기 5cb5f6c1 aligned_lyrics, END 156.45). 18r·19r 들어오면 img/hs1_05/05-18r.jpg, 05-19r.jpg로 저장 후 렌더.
