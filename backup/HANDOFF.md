@@ -186,3 +186,4 @@
 - 16:3x 06-07~09 기록, 06-10~12 제출
 - 16:4x 06-10~12 기록, 06-13~15 제출
 - 16:5x 06-13~15 기록, 06-16~18 제출
+- 17:1x 06 MJ 20장 완료(경고 0, jobs_s06.txt). 고르기 페이지 hs1/picker_s06 → 아티팩트 111ae1bf-8aad-424b-be5c-6069c5b953fb (https://claude.ai/artifact/37WSQrPvLLYrjsQ1ELtY98), db picks/s06.
