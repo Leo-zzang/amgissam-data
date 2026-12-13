@@ -160,3 +160,4 @@
 - 12-13 10:35 04곡 20장 MJ 완료(경고 0, jobs_s04.txt). 선택 페이지 picker_s04 → 아티팩트 c5bd71cd-f7d6-49ab-9688-50301acf1152 (https://claude.ai/artifact/RREQyHU81i5EaCF3hxKJF3), db picks/s04. 04 NG 미정(직업탐방 카드 여부 형님 결정 대기).
 - 12-13 11:15 형님 결정: 04곡 NG 자리 = 직업탐방 카드 1장(수중세라믹관리사=접시닦이). 기존 그림은 조리대 위라 바닥에 서게 다시 그림(MJ 제출, 경고 없음). 다음 곡부터 직업 하나씩.
 - 12-13 11:3x 04 직업탐방 카드 완성: MJ 434c3d3c 0_3(바닥/발판), project songs/job/job_hs1_04.jpg, img/hs1_04_JOB.jpg. 크레딧에서 NG 자리에 넣기(rend_cred에 카드 1장 지원 필요).
+- 12-13 14:3x 형님 04 picks 받음(picks_s04.txt, 06은 다시 만들기 → top-down 재그림 제출). build_cfg_hs1_04.py(aligned 1aaa070f, END 140.9, 30장면, 연도 1126/1170/1176/1198/1356/1388, 실물 공민왕·노국공주 초상 113.4s). rend_cred CAST/ENDTXT hs1_04 추가, 직업탐방 카드는 img1(크레딧 앞), img2=04-16_3. 05곡 MJ 시작(jobs_s05.txt).
