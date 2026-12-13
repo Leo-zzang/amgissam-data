@@ -154,3 +154,5 @@
 - Suno 플레이리스트 '고1 한국사1 1회고사 | 노래로 암기 01~13' (609cc814-427b-472b-91e6-29dbc6446646) 생성, 좋아요 곡 11개(01~07·09·10·12·13a6062326) 순서대로 넣음. 08·11은 좋아요 후 추가. API: POST studio-api /api/playlist/create/ {name}, /api/playlist/update_clips/ {update_type:'add',metadata:{clip_ids},playlist_id}.
 - 12-13 09:5x 형님: 11은 B(b096beaa) 확정 → 플레이리스트 10 다음에 넣음(현재 01~07·09~13). 08은 "허스키한 재즈 호소력있는" → 재즈팝 허스키 여성 보컬로 재생성: 08 0f93cf36/3f2c9fe0. 좋아요 후 플레이리스트 07 다음에 넣기(remove는 metadata:{indexes:[0-based]}, 토큰은 Clerk.session.getToken()).
 - 12-13 09:58 형님 08은 재즈 B(3f2c9fe0) 확정. 플레이리스트 01~13 순서 완성(13은 a6062326). 다음: 08·09·11·12·13 Studio 방식 MP3 받기.
+- 12-13 10:1x Studio 방식 MP3 받기: 08(내보내기 5ddf4209) 09(790bb2c9) 12(99657b1f) 13(07c556c4) → aud/shs1_NN.mp3 + project audio, 모두 224.5s. 11B(b096beaa)는 Studio 검색에 아직 안 떠서 나중에. 다운로드는 이동 직후 바로 누르면 안 받아짐 → 2초 기다린 뒤 클릭, 8초 후 Downloads 확인.
+- MJ 04: 04-13 bec04bb6, 04-14 b7e7f003 완료, 04-15 진행 중. 다음 _Q4all.slice(15,18), 그다음 18~19.
