@@ -1,12 +1,15 @@
 import json,subprocess,glob,sys
 k=sys.argv[1] if len(sys.argv)>1 else 'hs1_01'
 R=lambda *a:subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
-C=json.load(open(f'cfg{k}.json'));E=C['endst'];T=E+float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'seg/cred_{k}_L.mp4'],capture_output=True,text=True).stdout)
+import os
+NOC=not os.path.exists(f'seg/cred_{k}_L.mp4')
+C=json.load(open(f'cfg{k}.json'));E=C['endst'];T=E+1.5 if NOC else E+float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'seg/cred_{k}_L.mp4'],capture_output=True,text=True).stdout)
 fs=sorted(glob.glob(f'seg/cfg{k}_[0-9][0-9][0-9].mp4'))
 open('/tmp/lk.txt','w').write(''.join(f'file /home/claude/w1/{f}\n' for f in fs))
 R('-f','concat','-safe','0','-i','/tmp/lk.txt','-c','copy','/tmp/raw.mp4')
-R('-i','/tmp/raw.mp4','-t',str(E),'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/a.mp4')
-R('-i',f'seg/cred_{k}_L.mp4','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/c.mp4')
+R('-i','/tmp/raw.mp4','-t',str(E),*(['-vf',f'fade=t=out:st={E-1}:d=1'] if NOC else []),'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/a.mp4')
+if NOC: R('-f','lavfi','-i','color=c=black:s=1920x1080:r=30:d=1.5','-c:v','libx264','-pix_fmt','yuv420p','/tmp/c.mp4')
+else: R('-i',f'seg/cred_{k}_L.mp4','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/c.mp4')
 open('/tmp/l2.txt','w').write('file /tmp/a.mp4\nfile /tmp/c.mp4\n')
 R('-f','concat','-safe','0','-i','/tmp/l2.txt','-c','copy','/tmp/b.mp4')
 cut=E-0.6  # 노래 끝(구독 문구 전)
