@@ -157,3 +157,4 @@
 - 12-13 10:1x Studio 방식 MP3 받기: 08(내보내기 5ddf4209) 09(790bb2c9) 12(99657b1f) 13(07c556c4) → aud/shs1_NN.mp3 + project audio, 모두 224.5s. 11B(b096beaa)는 Studio 검색에 아직 안 떠서 나중에. 다운로드는 이동 직후 바로 누르면 안 받아짐 → 2초 기다린 뒤 클릭, 8초 후 Downloads 확인.
 - MJ 04: 04-13 bec04bb6, 04-14 b7e7f003 완료, 04-15 진행 중. 다음 _Q4all.slice(15,18), 그다음 18~19.
 - 12-13 10:2x 11B Studio 내보내기 46c3200c → MP3 받음(aud/shs1_11.mp3). 이제 13곡 MP3 전부 확보.
+- 12-13 10:35 04곡 20장 MJ 완료(경고 0, jobs_s04.txt). 선택 페이지 picker_s04 → 아티팩트 c5bd71cd-f7d6-49ab-9688-50301acf1152 (https://claude.ai/artifact/RREQyHU81i5EaCF3hxKJF3), db picks/s04. 04 NG 미정(직업탐방 카드 여부 형님 결정 대기).
