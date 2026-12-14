@@ -195,3 +195,4 @@
 - jobs: w1/hs1/jobs_s07.txt (20개, 경고 0)
 - 고르기 페이지: w1/hs1/picker_s07, artifact b118d3c6-6ebf-4f2a-9af4-caa965ba9a8e (https://claude.ai/artifact/NsPGtzSg22oL9EAHeyKaqT), db picks/s07
 - 대기: 06·07 형님 선택 (db picks/s06, picks/s07)
+- 12-14 15:2x KST 형님 06 선택(hs1/picks_s06.txt, 2장 고른 장면 있음). 원본 img/hs1_06/*.jpg(24장). 유물 rel_06-09 송시열 초상(국보, NMK, PD) 49.8~57.5 간주 구간. cfg hs1/build_cfg_hs1_06.py(aligned e5a1c9f3-02fa-4a51-b0cc-00779967d1a3, END 142.2, 25장면). 06-06(속오군) 2.x초밖에 안 돼서 뺌. 직업탐방 #3 생수 배달원 4c10b95e 0_3 → hs1/job6.html → img/hs1_06_JOB.jpg. 롱폼 out/hs1_06_longform.mp4(150.8s) → project video/.
