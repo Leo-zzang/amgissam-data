@@ -14,7 +14,9 @@ open('/tmp/l2.txt','w').write('file /tmp/a.mp4\nfile /tmp/c.mp4\n')
 R('-f','concat','-safe','0','-i','/tmp/l2.txt','-c','copy','/tmp/b.mp4')
 AE=C.get('audEnd',E)  # 노래 끝('시험 전에 한 번 더' 앞, 12-14 형님)
 cut=AE-0.6
-if 'audEnd' in C:
+if C.get('songFull'):
+    R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af',f'atrim=0:{T},afade=t=out:st={T-2.5}:d=2.5,apad=whole_dur={T}','-t',str(T),f'out/{k}_longform.mp4')
+elif 'audEnd' in C:
     import sys as _s;_s.path.insert(0,'hs1');import tail_bgm
     tail_bgm.build(k,T-AE+1.5)
     fc=f"[1:a]atrim=0:{AE},asetpts=PTS-STARTPTS[m];[2:a]volume=0.85[t];[m][t]acrossfade=d=1.2:c1=tri:c2=tri,atrim=0:{T},afade=t=out:st={T-2}:d=2[o]"

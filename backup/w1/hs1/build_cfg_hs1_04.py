@@ -37,4 +37,4 @@ for t0,im,yr,ev,rel in S:
 C={'dur':END+0.6,'endst':END+0.6,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 04','kicker':'고1 한국사1 · 04','title':'고려의<br>정치 변동','introEnd':1.25,'scenes':scenes,'tlx':[],'lines':lines}
 json.dump(C,open('../cfghs1_04.json','w'),ensure_ascii=False,indent=1)
 print(len(scenes),'scenes',len(lines),'lines')
-import end_fix; end_fix.fix('../cfghs1_04.json')
+import lesson_end; lesson_end.fix('../cfghs1_04.json',136.6,[(0.2,'넘어져도 다시 일어나면 돼'),(3.9,'틀린 문제가 나를 키워 줘')],8.8)

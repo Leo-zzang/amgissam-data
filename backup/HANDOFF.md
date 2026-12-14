@@ -223,3 +223,5 @@
   곡 배정: 03=1, 04=2, 05=5, 06=3, 07=6, 08=4, 09=5, 10=6, 11=1, 12=7, 13=4 (hs1/lessons_hs1.md 최종).
 - **끝 화면(직업탐방 카드 대체)**: '직업탐방' 글자 없음. "○○○는 어떤 직업일까요?" 질문 먼저 → 1.8초 뒤 그림 서서히 → 4.6초 뒤 그림 아래 "정답: ○○" (9.2초). hs1/make_quiz.py NN '직업' '정답' img.jpg → seg/cred_hs1_NN_L.mp4. 샘플 project-files hanguksa1/songs/video/quiz_end_sample_04.mp4.
 - 다음: 03부터 Suno Extend(03 export 2d4b7c3d, 02:37.0부터).
+- 12-14 10:2x 03·04 교훈 연장 완료: Suno Extend(03 157.0 → 클립 64456a67, 내보내기 8a9b252a / 04 136.6 → b1364764, 내보내기 e38eb562). 원본 aud/orig/, 새 aud/shs1_03.mp3(180.5s)·04(157.7s)=원본 앞+연장(40ms 크로스페이드). cfg는 hs1/lesson_end.py(교훈 2줄 자막, songFull=1 → asm이 노래를 끝까지 깔고 퀴즈 카드 뒤 2.5s 페이드). 퀴즈 카드 03 '대기열 점유 대행 전문가→줄서기 알바', 04 '수중 세라믹 관리사→접시닦이'. 결과 video/hs1_03_longform_v5, hs1_04_longform_v5.
+- Suno 연장 팁: Extend 패널 가사칸은 이전 가사가 자동으로 들어감 → 끝 클릭 후 BackSpace로 지우고 입력(트래시 아이콘·JS insertText 안 먹음). 새 클립은 제목이 비어 Studio 검색 안 됨 → set_metadata로 제목 넣고, 곡 페이지 ⋯ > Edit > Open in Studio > Single track > Export > Full Song. 다운로드는 Download 창이 뜬 걸 확인하고 누른 뒤 10초 기다림.
