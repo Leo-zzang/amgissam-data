@@ -12,6 +12,7 @@ if NOC: R('-f','lavfi','-i','color=c=black:s=1920x1080:r=30:d=1.5','-c:v','libx2
 else: R('-i',f'seg/cred_{k}_L.mp4','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-r','30','/tmp/c.mp4')
 open('/tmp/l2.txt','w').write('file /tmp/a.mp4\nfile /tmp/c.mp4\n')
 R('-f','concat','-safe','0','-i','/tmp/l2.txt','-c','copy','/tmp/b.mp4')
-cut=E-0.6  # 노래 끝(구독 문구 전)
+AE=C.get('audEnd',E)  # 노래 끝('시험 전에 한 번 더' 앞, 12-14 형님)
+cut=AE-0.6
 R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af',f'atrim=0:{cut+0.5},afade=t=out:st={cut-0.6}:d=1.1,apad=whole_dur={T}','-t',str(T),f'out/{k}_longform.mp4')
 print('done',T)

@@ -24,3 +24,4 @@ for t0,k,rel in S:
 C={'dur':END+0.6,'endst':END+0.6,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 05','kicker':'고1 한국사1 · 05','title':'조선 건국과<br>통치 체제','introEnd':1.25,'scenes':scenes,'tlx':[],'lines':lines}
 json.dump(C,open('../cfghs1_05.json','w'),ensure_ascii=False,indent=1)
 print(len(scenes),'scenes',len(lines),'lines')
+import end_fix; end_fix.fix('../cfghs1_05.json')

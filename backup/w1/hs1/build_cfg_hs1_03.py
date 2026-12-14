@@ -56,3 +56,4 @@ for t0,im,yr,ev,rel in S:
 C={'dur':END+0.6,'endst':END+0.6,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 03','kicker':'고1 한국사1 · 03','title':'고려의<br>체제 정비','introEnd':1.25,'scenes':scenes,'tlx':[],'lines':lines}
 json.dump(C,open('../cfghs1_03.json','w'),ensure_ascii=False,indent=1)
 print(len(scenes),'scenes',len(lines),'lines')
+import end_fix; end_fix.fix('../cfghs1_03.json')
