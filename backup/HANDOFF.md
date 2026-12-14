@@ -199,3 +199,4 @@
 - 12-14 15:4x KST 형님 07 선택(hs1/picks_s07.txt). 05·18은 다시 그림(q_hs1_s07r.json) → 05r 924ee75a 0_2, 18r d2fc6b19 0_2(제가 고름). 직업탐방 #4 엘리베이터 안내원 5e58b7a9 0_2 → hs1/job7.html. cfg hs1/build_cfg_hs1_07.py(aligned a81a8fe7-9296-4861-b23c-f8ea20c71481, END 153.4, 24장면, 유물 탕평비 CC0 34.7~42.8). 롱폼 out/hs1_07_longform.mp4(162s) → project video/.
 - 06 롱폼 완성(150.8s) → project video/hs1_06_longform.mp4.
 - 다음: 08곡 MJ(형님 요청 시), 유튜브 03·04 업로드(파일 선택은 형님).
+- 12-14 17:0x KST 형님 상시 지시(저장): "말 안 해도 이미지 계속 만들어줘" → 한 곡 끝나면 묻지 않고 다음 곡 MJ 이미지 20장 + 고르기 페이지까지 계속 진행. 08곡 프롬프트 hs1/mj_hs1_s08.py → q_hs1_s08.json.
