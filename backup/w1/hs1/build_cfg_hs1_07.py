@@ -22,4 +22,4 @@ for t0,k,rel in S:
 C={'dur':END+0.6,'endst':END+0.6,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 07','kicker':'고1 한국사1 · 07','title':'탕평과<br>세도 정치','introEnd':1.25,'scenes':scenes,'tlx':[],'lines':lines}
 json.dump(C,open('../cfghs1_07.json','w'),ensure_ascii=False,indent=1)
 print(len(scenes),'scenes',len(lines),'lines')
-import end_fix; end_fix.fix('../cfghs1_07.json')
+import lesson_end; lesson_end.fix('../cfghs1_07.json',149.12,[(0.2,'출발선은 달라도 괜찮아'),(4.2,'오늘의 노력이 내일을 바꿔')],8.0)

@@ -24,4 +24,4 @@ for t0,k,rel in S:
 C={'dur':END+0.6,'endst':END+0.6,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 05','kicker':'고1 한국사1 · 05','title':'조선 건국과<br>통치 체제','introEnd':1.25,'scenes':scenes,'tlx':[],'lines':lines}
 json.dump(C,open('../cfghs1_05.json','w'),ensure_ascii=False,indent=1)
 print(len(scenes),'scenes',len(lines),'lines')
-import end_fix; end_fix.fix('../cfghs1_05.json')
+import lesson_end; lesson_end.fix('../cfghs1_05.json',154.32,[(0.2,'한꺼번에보다 매일 조금씩'),(5.0,'작은 복습이 큰 점수 돼')],7.2)

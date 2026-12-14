@@ -3,7 +3,7 @@
 import json
 def fix(path,AE,ls,end):
     C=json.load(open(path)); L=C['lines']
-    L[:]=[l for l in L if l['t0']<AE-0.05 and '외운 만큼' not in l['text']]
+    L[:]=[l for l in L if l['t0']<AE-0.05 and not any(w in l['text'] for w in ('외운 만큼','시험 전에','구독하고'))]
     L[-1]['t1']=min(L[-1]['t1'],AE)
     for i,(s,t) in enumerate(ls):
         e=ls[i+1][0]-0.1 if i+1<len(ls) else end+0.6
