@@ -196,3 +196,6 @@
 - 고르기 페이지: w1/hs1/picker_s07, artifact b118d3c6-6ebf-4f2a-9af4-caa965ba9a8e (https://claude.ai/artifact/NsPGtzSg22oL9EAHeyKaqT), db picks/s07
 - 대기: 06·07 형님 선택 (db picks/s06, picks/s07)
 - 12-14 15:2x KST 형님 06 선택(hs1/picks_s06.txt, 2장 고른 장면 있음). 원본 img/hs1_06/*.jpg(24장). 유물 rel_06-09 송시열 초상(국보, NMK, PD) 49.8~57.5 간주 구간. cfg hs1/build_cfg_hs1_06.py(aligned e5a1c9f3-02fa-4a51-b0cc-00779967d1a3, END 142.2, 25장면). 06-06(속오군) 2.x초밖에 안 돼서 뺌. 직업탐방 #3 생수 배달원 4c10b95e 0_3 → hs1/job6.html → img/hs1_06_JOB.jpg. 롱폼 out/hs1_06_longform.mp4(150.8s) → project video/.
+- 12-14 15:4x KST 형님 07 선택(hs1/picks_s07.txt). 05·18은 다시 그림(q_hs1_s07r.json) → 05r 924ee75a 0_2, 18r d2fc6b19 0_2(제가 고름). 직업탐방 #4 엘리베이터 안내원 5e58b7a9 0_2 → hs1/job7.html. cfg hs1/build_cfg_hs1_07.py(aligned a81a8fe7-9296-4861-b23c-f8ea20c71481, END 153.4, 24장면, 유물 탕평비 CC0 34.7~42.8). 롱폼 out/hs1_07_longform.mp4(162s) → project video/.
+- 06 롱폼 완성(150.8s) → project video/hs1_06_longform.mp4.
+- 다음: 08곡 MJ(형님 요청 시), 유튜브 03·04 업로드(파일 선택은 형님).
