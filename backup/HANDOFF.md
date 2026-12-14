@@ -187,3 +187,6 @@
 - 16:4x 06-10~12 기록, 06-13~15 제출
 - 16:5x 06-13~15 기록, 06-16~18 제출
 - 17:1x 06 MJ 20장 완료(경고 0, jobs_s06.txt). 고르기 페이지 hs1/picker_s06 → 아티팩트 111ae1bf-8aad-424b-be5c-6069c5b953fb (https://claude.ai/artifact/37WSQrPvLLYrjsQ1ELtY98), db picks/s06.
+
+## 2026-12-14 04:3x UTC
+- 형님 "이미지 계속 만들고 있니" → 06 picks 아직 없음(db picks/s06 비어 있음). 07곡(탕평과 세도 정치) 시작: hs1/mj_hs1_s07.py → q_hs1_s07.json. 새 MJ 탭에서 입력창 방식으로 07-01~03 제출. 오늘 유튜브 03·04 업로드(형님 파일 선택 필요, v2 파일).
