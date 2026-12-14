@@ -14,5 +14,11 @@ open('/tmp/l2.txt','w').write('file /tmp/a.mp4\nfile /tmp/c.mp4\n')
 R('-f','concat','-safe','0','-i','/tmp/l2.txt','-c','copy','/tmp/b.mp4')
 AE=C.get('audEnd',E)  # 노래 끝('시험 전에 한 번 더' 앞, 12-14 형님)
 cut=AE-0.6
-R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af',f'atrim=0:{cut+0.5},afade=t=out:st={cut-0.6}:d=1.1,apad=whole_dur={T}','-t',str(T),f'out/{k}_longform.mp4')
+if 'audEnd' in C:
+    import sys as _s;_s.path.insert(0,'hs1');import tail_bgm
+    tail_bgm.build(k,T-AE+1.5)
+    fc=f"[1:a]atrim=0:{AE},asetpts=PTS-STARTPTS[m];[2:a]volume=0.85[t];[m][t]acrossfade=d=1.2:c1=tri:c2=tri,atrim=0:{T},afade=t=out:st={T-2}:d=2[o]"
+    R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-i','/tmp/tail.wav','-filter_complex',fc,'-map','0:v','-map','[o]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(T),f'out/{k}_longform.mp4')
+else:
+    R('-i','/tmp/b.mp4','-i',f'aud/s{k}.mp3','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-af',f'atrim=0:{cut+0.5},afade=t=out:st={cut-0.6}:d=1.1,apad=whole_dur={T}','-t',str(T),f'out/{k}_longform.mp4')
 print('done',T)
