@@ -236,7 +236,7 @@
 - MJ 결과 받기: cdn.midjourney.com은 컨테이너 403 → MJ 탭 JS로 fetch→canvas jpg→zip(_mkzip) 다운로드 → device_stage_files. 페이지 이동 시 함수 다시 정의.
 - 12-14 11:4x 09곡 MJ 20장 모두 제출(경고 0, jobs_s09.txt). 다음: 잡ID 모으기(/imagine 스크롤, 프롬프트 앞부분 매칭) → picker_s09 → 10곡.
 - 12-14 21:0x KST 09-20은 대기열 초과로 처음 제출 실패 → 재제출 5db01392(jobs_s09.txt 정정). 09곡 고르기 페이지 picker_s09 → 8fdfbdbe-c7d0-401f-b574-99dda69b488a (https://claude.ai/artifact/JmSQejAK1u5HTBcDNHnjcD), db picks/s09. 10곡 10-01~06 제출(같은 계정 다른 작업 때문에 relax 대기열이 차므로 대기열 1 이하일 때만 한 장씩).
-- 형님께 물어볼 것: "다시 만들어줘"가 무엇(숏츠 03/04?)을 다시 만들라는 뜻인지.
+- "다시 만들어줘"는 홈피 첫 화면 오토바이 그림 이야기(다른 스레드). 03·04 숏츠 배포는 형님 확인 대기.
 - 12-14 21:3x KST 10곡 MJ 20장 완료(jobs_s10.txt, 10-06은 대기열에서 빠져 재제출). 고르기 페이지 picker_s10 → da54ff31-d5c3-4099-8fba-56d1a23a2a46 (https://claude.ai/artifact/TxiMSbb8Qm9WaZCRpT8pTo), db picks/s10.
 - 11곡 프롬프트 준비 완료(mj_hs1_s11.py/json, 금지어 통과). 오늘 MJ 사용량(09·10곡 40장 + 숏츠 세로 약 25장)이 하루 한도(최대 60장)에 닿아 11곡 제출은 다음 날(12-15)부터. 주입 스크립트 형식은 /tmp/inj11.js와 같음(_t11(i) → Return, 대기열 1 이하일 때만).
 - 주의: relax 대기열은 같은 계정 다른 작업과 공유. 대기열이 차면 "대기열에 프롬프트가 너무 많습니다"가 뜨고 제출이 버려짐(경고 아님) → 대기열 1 이하일 때만 넣고, 끝나면 빠진 장면을 확인해 다시 넣기. 검사 정규식의 moderat는 프롬프트 속 'moderator'와 겹치니 프롬프트 줄은 빼고 검사.
