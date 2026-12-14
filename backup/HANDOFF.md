@@ -234,3 +234,4 @@
 - 12-14 03·04 숏츠 완성: video/hs1_03_shorts.mp4 (57.2초 = 0.4~48.4초 + 세로 퀴즈 9.2초), hs1_04_shorts.mp4 (2.3~50.3초 + 퀴즈), 프레임 시트 *_shorts_frames.jpg. 크레딧 없음, 끝은 세로 퀴즈(hs1/quizV.html, make_quizV.py → seg/credV_hs1_NN.mp4). vcfg: hs1/shorts/build_vcfg_0304.py(→/tmp/rr2/vcfg_NN.json), rend.js는 VCFG 환경변수로 설정 파일 지정, 4조각 병렬 렌더 후 concat. 고른 번호 hs1/vert_s0304_picks.json.
 - **세로 늘리기 새 방법(12-14 확정)**: 9:16 선택 후 오른쪽 아래 핸들 (874,479)→(1013,557)로 약 140% 키우고 몸통 (700,400)→(631,361)로 가운데. 프롬프트는 'a tall vertical photorealistic scene, extended above with more sky and background and below with plain empty paved ground: ' + 원래 프롬프트에서 'the two main characters …'(다음 ', all other people' 앞까지) 문장 삭제. 117%로 작게 넣고 주인공 문장을 남기면 아래에 주인공이 한 번 더 그려짐(17장 중 9장 재작업).
 - MJ 결과 받기: cdn.midjourney.com은 컨테이너 403 → MJ 탭 JS로 fetch→canvas jpg→zip(_mkzip) 다운로드 → device_stage_files. 페이지 이동 시 함수 다시 정의.
+- 12-14 11:4x 09곡 MJ 20장 모두 제출(경고 0, jobs_s09.txt). 다음: 잡ID 모으기(/imagine 스크롤, 프롬프트 앞부분 매칭) → picker_s09 → 10곡.
