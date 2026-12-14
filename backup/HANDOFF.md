@@ -235,3 +235,5 @@
 - **세로 늘리기 새 방법(12-14 확정)**: 9:16 선택 후 오른쪽 아래 핸들 (874,479)→(1013,557)로 약 140% 키우고 몸통 (700,400)→(631,361)로 가운데. 프롬프트는 'a tall vertical photorealistic scene, extended above with more sky and background and below with plain empty paved ground: ' + 원래 프롬프트에서 'the two main characters …'(다음 ', all other people' 앞까지) 문장 삭제. 117%로 작게 넣고 주인공 문장을 남기면 아래에 주인공이 한 번 더 그려짐(17장 중 9장 재작업).
 - MJ 결과 받기: cdn.midjourney.com은 컨테이너 403 → MJ 탭 JS로 fetch→canvas jpg→zip(_mkzip) 다운로드 → device_stage_files. 페이지 이동 시 함수 다시 정의.
 - 12-14 11:4x 09곡 MJ 20장 모두 제출(경고 0, jobs_s09.txt). 다음: 잡ID 모으기(/imagine 스크롤, 프롬프트 앞부분 매칭) → picker_s09 → 10곡.
+- 12-14 21:0x KST 09-20은 대기열 초과로 처음 제출 실패 → 재제출 5db01392(jobs_s09.txt 정정). 09곡 고르기 페이지 picker_s09 → 8fdfbdbe-c7d0-401f-b574-99dda69b488a (https://claude.ai/artifact/JmSQejAK1u5HTBcDNHnjcD), db picks/s09. 10곡 10-01~06 제출(같은 계정 다른 작업 때문에 relax 대기열이 차므로 대기열 1 이하일 때만 한 장씩).
+- 형님께 물어볼 것: "다시 만들어줘"가 무엇(숏츠 03/04?)을 다시 만들라는 뜻인지.
