@@ -1,6 +1,6 @@
 # 12-14 형님: 끝 '시험 전에 한 번 더 / 구독하고 같이 외워요' 빼고 다른 문구로. 노래는 그 줄 앞에서 끊고(audEnd), 새 문구를 화면 자막으로 3초.
 import json,sys
-NEW='외운 만큼 점수 된다! 예상 기출문제로 확인해 봐요'
+NEW='외운 만큼 점수 된다! 문제로 확인해 봐요'
 def fix(path):
     C=json.load(open(path))
     L=C['lines']; i=[j for j,l in enumerate(L) if '시험 전에' in l['text']]
