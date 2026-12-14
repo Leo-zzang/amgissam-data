@@ -1,0 +1,11 @@
+<html><body style="margin:0;width:1920px;height:1080px;background:radial-gradient(#1c2a55,#0b1230);font-family:'Noto Sans CJK KR','WenQuanYi Zen Hei',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center">
+<div id="q" style="margin-top:70px;font-size:84px;font-weight:900;letter-spacing:2px;text-align:center;line-height:1.25;text-shadow:0 6px 0 #000,0 0 30px rgba(255,216,77,.5)"></div>
+<div id="im" style="margin-top:30px;width:960px;height:540px;border-radius:26px;border:8px solid #fff;background-position:center;background-size:cover"></div>
+<div id="a" style="margin-top:26px;font-size:96px;font-weight:900;color:#FFD84D;text-shadow:0 6px 0 #000"></div>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('q').innerHTML='<span style="color:#FFD84D">'+p.get('job')+'</span>는<br>어떤 직업일까요?';
+const im=document.getElementById('im');im.style.backgroundImage='url('+p.get('img')+')';
+const st=+p.get('st');if(st<1)im.style.visibility='hidden';
+if(st>=2)document.getElementById('a').textContent='정답: '+p.get('ans');
+</script></body></html>

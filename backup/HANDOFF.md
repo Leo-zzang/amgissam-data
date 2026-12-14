@@ -205,3 +205,6 @@
 - 12-14 18:2x KST 형님: 03·04 뒤(끝 문구·직업 카드)에 음악 없음 → hs1/tail_bgm.py: 가장 긴 간주 구간을 이어 붙여 배경음악, asm_hs1.py에서 audEnd 있으면 crossfade로 깔고 끝 2초 페이드. 03·04 v4, 05~07 v3.
 - 12-14 18:4x KST 08 MJ 20장 완료(jobs_s08.txt), 고르기 페이지 picker_s08 → 4f996215-1268-4437-95de-a0f47a202e46 (https://claude.ai/artifact/Aq6aDDJG6USAQixwEuhghT), db picks/s08. 09곡 MJ 시작(mj_hs1_s09.py, 09-01~03 제출).
 - 형님: 03·04 노래 다시(앞부분 그대로, 끝에 '외운 만큼 점수' + '[직업 이름]은 어떤 직업일까요?') → Suno 연장(Extend)으로 '시험 전에' 앞에서 이어 부르기. 03·04 유튜브 업로드 보류.
+
+## 12-14 퀴즈 끝화면
+- hs1/make_quiz.py NN '직업' '정답' img.jpg → seg/cred_hs1_NN_L.mp4 (9.2s: 질문 0s → 그림 1.8s → 정답 4.6s). 직업탐방 카드 대체. 샘플 04 만듦.
