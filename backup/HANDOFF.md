@@ -249,3 +249,4 @@
 - 12-15 20:0x 형님 11곡 최종 선택 저장(17=1 s판, 18=4 s판). 12곡 프롬프트 준비(mj_hs1_s12.py, 전쟁·박해·도굴 장면은 평화적 상징, 금지어 통과) → 12-16 제출.
 - 12-15 22:1x KST 유튜브 05 롱폼 공개 https://youtu.be/xKATiuzStts (재생목록 [고1] 한국사 암기송). 06 업로드 창 열어 둠(형님 파일 선택). 01~04 숏츠는 형님 PC Downloads에 넣음(hs1_0N_shorts.mp4), 05·06 숏츠는 아직 없음.
 - 12-15 22:15 KST 유튜브 06 롱폼 공개 https://youtu.be/sgBtPjYTfeY (재생목록 [고1] 한국사 암기송). 오늘 롱폼 2곡 완료. 다음 롱폼: 07·08. 형님: 숏츠(01~04)는 12-16에 올리기, 12-16 00시(KST) 이후 12곡 MJ 이미지 계속(mj_hs1_s12.json).
+- 12-16 01:0x KST 12곡 MJ 20장 제출(경고 0). 12-09(외규장각)만 '시작 중'에서 안 끝남(jobs_s12.txt PENDING) — 재제출하지 말고 끝나면 picker에 추가(img/12-09_N.webp, v 올리기). 고르기 페이지 picker_s12 → 60d8cd15-7845-425c-a854-d534138e0ac6 (https://claude.ai/artifact/CxdJCMJcueDoQhBxjw8qem), db picks/s12. 페이지 MJ 헬퍼: q12c.js 방식(/tmp, 공통 P/M/T + 장면).
