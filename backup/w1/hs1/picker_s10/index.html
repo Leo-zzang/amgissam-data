@@ -36,7 +36,7 @@ const $=id=>document.getElementById(id);
 function render(){const L=$('list');L.textContent='';
 for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
 const d=document.createElement('div');d.className='sc';
-const h=document.createElement('h2');h.textContent='04-'+n+' · '+l;d.appendChild(h);
+const h=document.createElement('h2');h.textContent='10-'+n+' · '+l;d.appendChild(h);
 const g=document.createElement('div');g.className='grid';
 for(let i=0;i<4;i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
 const im=document.createElement('img');im.loading='lazy';im.src='img/10-'+n+'_'+i+'.webp?v=6';im.alt='';
@@ -55,7 +55,7 @@ rc.onchange=()=>{s.re=rc.checked;r.classList.toggle('on',s.re);save()};
 ta.oninput=()=>{s.msg=ta.value;save()};
 r.append(rl,ta);d.appendChild(r);L.appendChild(d)}}
 $('zoom').onclick=()=>$('zoom').classList.remove('on');
-function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='04-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
+function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='10-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
 function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
 clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s10').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
