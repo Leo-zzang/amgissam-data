@@ -240,4 +240,4 @@
 - 12-14 21:3x KST 10곡 MJ 20장 완료(jobs_s10.txt, 10-06은 대기열에서 빠져 재제출). 고르기 페이지 picker_s10 → da54ff31-d5c3-4099-8fba-56d1a23a2a46 (https://claude.ai/artifact/TxiMSbb8Qm9WaZCRpT8pTo), db picks/s10.
 - 11곡 프롬프트 준비 완료(mj_hs1_s11.py/json, 금지어 통과). 오늘 MJ 사용량(09·10곡 40장 + 숏츠 세로 약 25장)이 하루 한도(최대 60장)에 닿아 11곡 제출은 다음 날(12-15)부터. 주입 스크립트 형식은 /tmp/inj11.js와 같음(_t11(i) → Return, 대기열 1 이하일 때만).
 - 주의: relax 대기열은 같은 계정 다른 작업과 공유. 대기열이 차면 "대기열에 프롬프트가 너무 많습니다"가 뜨고 제출이 버려짐(경고 아님) → 대기열 1 이하일 때만 넣고, 끝나면 빠진 장면을 확인해 다시 넣기. 검사 정규식의 moderat는 프롬프트 속 'moderator'와 겹치니 프롬프트 줄은 빼고 검사.
-- 12-15 형님 참고용 Suno 훅 2개(작업 지시 아님): GH::ST "Neurotronium"(어두운 사이버펑크 그림+전자음악, suno.com/s/bkpI57Do7mluWGyg), "Level Up"(검은 배경에 노란 하트 파티클 세로 클립, suno.com/s/iSDrZog4Uw6tkrnP). 숏츠·훅 스타일 참고로 기억.
+- 12-15 형님 참고용 Suno 훅 2개(작업 지시 아님): GH::ST "Neurotronium"(어두운 사이버펑크 그림+전자음악, suno.com/s/bkpI57Do7mluWGyg), "Level Up"(검은 배경에 노란 하트 파티클 세로 클립, suno.com/s/iSDrZog4Uw6tkrnP). + "Old World, New World"(세로, 낡은 골목에서 사방치기하는 아이 일러스트에 음파 효과, suno.com/s/a1vHdKqbnRUykpdE). 숏츠·훅 스타일 참고로 기억.
