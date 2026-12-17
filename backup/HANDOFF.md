@@ -91,10 +91,12 @@
 - 오늘의 10문제(plus_block.js, 실제 스킨본 @539b1ac 기준 수정): 자나기 4 · 만틀기 3 · 고기 2 · 덜 나오는 문제 1, 문제마다 단계 꼬리표.
 - 시범 과목 고2 현대사회와 윤리 1회(E1): 단원마다 자나기 10↑·고기 8↑ 되도록 새 문항 17개(`backup/w1/eth/lv/{단원}.py`, lv 지정, 그림 문제: 강연자·답안지·수업 노트·대화·자율주행차 갈림길 그림). mk_eth.py가 lv/ 파일을 읽어 **맨 뒤에** 붙여 기존 문항 id 유지(오답노트 보존), lv 필드 전달. E1 544→561. 분류 결과 자나기 146 · 만틀기 188 · 고기 85 · 덜 나오는 142.
 - 데이터 전용 커밋 @65851d8c46abb1ed3b50272ec5c1e5d82851b7c5 (tqd_E1.js, tqd_E2.js, plus_block.js). 스킨 스크립트 `backup/w1/tskin/apply_lv.js` (`python3 backup/w1/lv/mk_apply.py <해시> [파일들]`로 다시 만듦): LV 블록 넣기/교체, TN 맵 → 자나기·만틀기·고기, 오답노트 문구, tqd_E1·plus_block 해시 교체. c 값 정상 = {lv:1(처음)/2(교체), tn:1, txt:1, tqd_E1.js:2, tqd_E2.js:1~2, plus_block.js:1}. 실제 페이지 HTML로 모의 실행해 이 값 확인함.
-- 반영(형님 로그인 필요, 아직 안 함): 편집 탭에서 raw.githubusercontent의 apply_lv.js를 fetch+eval → window.__lvc 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakLV.
+- **2026-12-17 16:0x 스킨 반영 완료(형님 "올려")**: apply_lv c={lv:1→2, tn:1, txt:1, tqd_E1:1, tqd_E2:1, plus_block:1}, 데이터 @402db640541d632e55b0276d333d0c92e15dd3b4. 실제 사이트 확인: 고2 윤리 1회 자나기 16·만틀기 22·고기 8(첫 단원), 설명 줄 표시, E1 561·E2 458, 고1 한국사1 만틀기 정상, 오늘의 10문제 자나기4·만틀기3·고기2·덜 나오는1. plus_block에 pmFill() 추가: 스킨 안 TQ 맵의 tqd 주소를 읽어 PM에 없는 과목(E1·E2·Y·A1·M… 등)도 오늘의 10문제가 단계별 문제를 씀.
+- 반영 방법(다시 할 때): 편집 탭에서 raw.githubusercontent의 apply_lv.js를 fetch+eval → window.__lvc 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakLV.
 - 시범 화면: project-files lv/preview_E1_3tiers.jpg, lv/preview_E1_jangagi_tail.jpg.
 - **순서(형님 12-17 "저장"): 1학기 시험을 모두 먼저 끝내고 그다음 2학기.** 1학기 = E1·E2(고2 윤리), Y1·Y2(사회와 문화), A1·B1(한국사1), T(통합사회1, 다른 스레드 재제작 중), MA1·MA2·MC1·MC2·ME1·ME2(수학). 2학기 = W·H(중2 역사), o1·j·J1·J2(고1), MB·MD·MF, M2·S2 등.
 - **순서(형님 12-17): 과목마다 자이스토리 작업을 먼저 하고, 그다음 기출문제 작업.** 모자란 단계를 채울 때도 자이스토리 e북 유형부터 참고하고 학교·수능 기출은 그 뒤에.
 - E2(고2 윤리 1학기 2회)도 단원마다 자나기 10↑·고기 8↑로 채움: 새 29문항(`eth/lv/U11~V19.py`), 429→458. 〈보기〉 고르기는 `eth/lv/_kb.py` KB('ㄴㄷㄹ')로 보기·오답 해설 자동 생성(정답 조합을 여러 가지로, ㄱㄴㄷ 쏠림 방지).
 - 다음(1학기 순서): 사회와 문화 Y1(자나기 1·만틀기 1·고기 12 모자람)·Y2(4·6·10). 자이스토리 사회와 문화 2027 e북 = book-sk.co.kr/upload/ebook/27adac/ (형님 크롬 로그인, 선생님 자료실 검색 POST SearchString). 쪽은 그림뿐(assets/page-images/page-c4a400ed-c2628c8c-NNNN.jpg, 241쪽, 3쪽에 단원별 문항 구성표). 고3 학평·수능 기출이 들어 있어 고난도·정답률 표시로 만틀기·고기 유형을 고른다. 그다음 1학기 수학(MA·MC·ME, 자이스토리 중등 e북 bcaa·bcac·bcae).
-- 남은 일: 형님 OK 후 스킨 반영, 다른 과목도 단원별 단계 개수 점검 후 모자란 단계 새 문제 채우기(같은 방식: 과목 폴더/lv/ + lv 필드), 수학 만틀기 기준.
+- 형님 자료: 수경출판사 자이스토리 e북은 국영수과사 전 과목 있음(선생님 자료실 검색).
+- 남은 일: 다른 과목도 단원별 단계 개수 점검 후 모자란 단계 새 문제 채우기(같은 방식: 과목 폴더/lv/ + lv 필드), 수학 만틀기 기준.
