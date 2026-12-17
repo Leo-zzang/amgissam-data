@@ -90,7 +90,7 @@
   - 단계 이름 아래 설명 줄(.lvd) 자동 삽입.
 - 오늘의 10문제(plus_block.js, 실제 스킨본 @539b1ac 기준 수정): 자나기 4 · 만틀기 3 · 고기 2 · 덜 나오는 문제 1, 문제마다 단계 꼬리표.
 - 시범 과목 고2 현대사회와 윤리 1회(E1): 단원마다 자나기 10↑·고기 8↑ 되도록 새 문항 17개(`backup/w1/eth/lv/{단원}.py`, lv 지정, 그림 문제: 강연자·답안지·수업 노트·대화·자율주행차 갈림길 그림). mk_eth.py가 lv/ 파일을 읽어 **맨 뒤에** 붙여 기존 문항 id 유지(오답노트 보존), lv 필드 전달. E1 544→561. 분류 결과 자나기 146 · 만틀기 188 · 고기 85 · 덜 나오는 142.
-- 데이터 전용 커밋 @81e302dc7bff6d25a52608daef9ad13f91e9f255 (tqd_E1.js, plus_block.js). 스킨 스크립트 `backup/w1/tskin/apply_lv.js` (`python3 backup/w1/lv/mk_apply.py <해시> [파일들]`로 다시 만듦): LV 블록 넣기/교체, TN 맵 → 자나기·만틀기·고기, 오답노트 문구, tqd_E1·plus_block 해시 교체. c 값 정상 = {lv:1(처음)/2(교체), tn:1, txt:1, tqd_E1.js:2, plus_block.js:1}. 실제 페이지 HTML로 모의 실행해 이 값 확인함.
+- 데이터 전용 커밋 @65851d8c46abb1ed3b50272ec5c1e5d82851b7c5 (tqd_E1.js, tqd_E2.js, plus_block.js). 스킨 스크립트 `backup/w1/tskin/apply_lv.js` (`python3 backup/w1/lv/mk_apply.py <해시> [파일들]`로 다시 만듦): LV 블록 넣기/교체, TN 맵 → 자나기·만틀기·고기, 오답노트 문구, tqd_E1·plus_block 해시 교체. c 값 정상 = {lv:1(처음)/2(교체), tn:1, txt:1, tqd_E1.js:2, tqd_E2.js:1~2, plus_block.js:1}. 실제 페이지 HTML로 모의 실행해 이 값 확인함.
 - 반영(형님 로그인 필요, 아직 안 함): 편집 탭에서 raw.githubusercontent의 apply_lv.js를 fetch+eval → window.__lvc 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakLV.
 - 시범 화면: project-files lv/preview_E1_3tiers.jpg, lv/preview_E1_jangagi_tail.jpg.
 - **순서(형님 12-17 "저장"): 1학기 시험을 모두 먼저 끝내고 그다음 2학기.** 1학기 = E1·E2(고2 윤리), Y1·Y2(사회와 문화), A1·B1(한국사1), T(통합사회1, 다른 스레드 재제작 중), MA1·MA2·MC1·MC2·ME1·ME2(수학). 2학기 = W·H(중2 역사), o1·j·J1·J2(고1), MB·MD·MF, M2·S2 등.
