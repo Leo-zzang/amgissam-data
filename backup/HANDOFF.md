@@ -93,4 +93,7 @@
 - 데이터 전용 커밋 @81e302dc7bff6d25a52608daef9ad13f91e9f255 (tqd_E1.js, plus_block.js). 스킨 스크립트 `backup/w1/tskin/apply_lv.js` (`python3 backup/w1/lv/mk_apply.py <해시> [파일들]`로 다시 만듦): LV 블록 넣기/교체, TN 맵 → 자나기·만틀기·고기, 오답노트 문구, tqd_E1·plus_block 해시 교체. c 값 정상 = {lv:1(처음)/2(교체), tn:1, txt:1, tqd_E1.js:2, plus_block.js:1}. 실제 페이지 HTML로 모의 실행해 이 값 확인함.
 - 반영(형님 로그인 필요, 아직 안 함): 편집 탭에서 raw.githubusercontent의 apply_lv.js를 fetch+eval → window.__lvc 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. 백업 window.__bakLV.
 - 시범 화면: project-files lv/preview_E1_3tiers.jpg, lv/preview_E1_jangagi_tail.jpg.
+- **순서(형님 12-17 "저장"): 1학기 시험을 모두 먼저 끝내고 그다음 2학기.** 1학기 = E1·E2(고2 윤리), Y1·Y2(사회와 문화), A1·B1(한국사1), T(통합사회1, 다른 스레드 재제작 중), MA1·MA2·MC1·MC2·ME1·ME2(수학). 2학기 = W·H(중2 역사), o1·j·J1·J2(고1), MB·MD·MF, M2·S2 등.
+- **순서(형님 12-17): 과목마다 자이스토리 작업을 먼저 하고, 그다음 기출문제 작업.** 모자란 단계를 채울 때도 자이스토리 e북 유형부터 참고하고 학교·수능 기출은 그 뒤에.
+- E2(고2 윤리 1학기 2회)도 단원마다 자나기 10↑·고기 8↑로 채움: 새 29문항(`eth/lv/U11~V19.py`), 429→458. 〈보기〉 고르기는 `eth/lv/_kb.py` KB('ㄴㄷㄹ')로 보기·오답 해설 자동 생성(정답 조합을 여러 가지로, ㄱㄴㄷ 쏠림 방지).
 - 남은 일: 형님 OK 후 스킨 반영, 다른 과목도 단원별 단계 개수 점검 후 모자란 단계 새 문제 채우기(같은 방식: 과목 폴더/lv/ + lv 필드), 수학 만틀기 기준.
