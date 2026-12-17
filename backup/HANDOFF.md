@@ -22,3 +22,10 @@
 - 경고가 뜨면 즉시 멈추고 형님께 알린다(그날 MJ 중단).
 - 캐릭터 성장 시안 기록: `/mnt/project-files/char_growth/final_picks.md`(확정 1 Z2_4, 2 C3_1, 3 E3_4, 4 C4_3, 5 F5_4).
 - 12-17 12:50경(한국 시간) 조선시대 복장 시안 3장(--oref 확정 캐릭터 + "same faces as the reference" + 경복궁·두루마기)도 "AI 콘텐츠 검토 필터가 확실하게 판단하지 못함, 사실적인 이미지(특히 인물)에 신중" 문구로 막힘. 사람 캐릭터 실사 --oref 작업은 형님 확인 전까지 중단.
+
+### MJ 경고 문구 원문 (2026-12-17, 형님 지시로 저장)
+1. 아이 나이 바꾸기(08:5x경): "죄송합니다! AI 콘텐츠 검토 필터가 이 프롬프트를 확실하게 판단하지 못했어요. 사유: This may be a violation of Midjourney's Terms of Service. Please try another prompt."
+   - 원인: 20살 남자 실사 얼굴 --oref + "the same person from the reference as a cute little Korean boy about 8 years old, small child" / "...about 13 years old, early teen".
+2. 조선 복장 시안(12:5x경): "죄송합니다! AI 콘텐츠 검토 필터가 이 프롬프트를 확실하게 판단하지 못했어요. AI 콘텐츠 검토 필터는 사실적인 이미지(특히 인물 관련)에 대해 신중하게 반응합니다. 프롬프트를 조정하거나 다른 아이디어를 시도해 보세요."
+   - 원인 추정: 실사 인물(hyperrealistic, real photograph of Korean actors) + --oref 실사 얼굴 + "same faces as the reference".
+- **규칙**: ① 실사 인물의 나이를 바꾸는 프롬프트 금지(특히 어른→아이). ② 실사 인물 기준 그림에 "same face/same person as the reference" 문장 금지. ③ 사람 캐릭터는 3D 애니메이션 느낌 위주로, 옷·배경만 바꿀 때는 편집기 방식. ④ 경고 문구가 하루 1번이라도 나오면 그날 MJ 중단.
