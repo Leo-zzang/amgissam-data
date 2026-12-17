@@ -82,3 +82,15 @@
 - 보강: hs1q/y_A01~y_B12.py(새 54문항 + 요점 ADD 줄 + 요점 그림), hs2/y_K06~K08.py(새 8문항). mk_hs1/mk_hs2가 x_ 다음에 y_도 읽고 ADD를 요점·빈칸 끝에 붙임. 새 유물 그림 hs1q/relic2.py: 성덕 대왕 신종·반가 사유상·팔만대장경판·장경판전·덩이쇠·호우명 그릇·칠지도·세한도·인왕제색도·몽유도원도·명동 성당·덕수궁 석조전·연등회(국가유산청·백과사전 사진 구도 참고, 새로 그림).
 - 결과: A1 495→539, B1 165→175, J2 330→338. 데이터 전용 커밋 @b1571d6bd95bad2d33a66e0318775073377fe3c8 (jsDelivr 50MB 회피, tqd_J1 포함), 스킨 스크립트 tskin/apply_hs1.js·apply_hs2.js 해시 갱신.
 - 2026-12-17 스킨 반영 완료(형님 크롬 로그인 상태, apply_hs1 c={sdx:2,tq:2,blk:2}, apply_hs2 c={sdx:2,tq:2,blk:2,lab:1}). 실제 사이트 확인: sdx_hs1/hs2 @b1571d6, A1 539·B1 175·J2 338, A09 요점 그림 6. 이전 스킨 값은 그 탭 window.__orig1217(탭 닫으면 사라짐, 되돌리려면 apply 스크립트를 이전 해시로).
+
+## 2026-12-17 고1 통합사회1 새로 만들기 (브랜치 claude/project-thread-4kw3l9, h81k29 위)
+- **규칙(형님 지시 2026-12-17): 단원마다 문제 수를 정해 두지 않고 내용에 따라 정한다.**
+- **규칙(형님 지시 2026-12-17): 문제 단계는 자나기(자주 나오는 기출, t='b') · 만틀기(많이 틀리는 기출, t='e') · 고기(고난도 킬러, t='h')로 나눈다.** (단계 이름 표시는 스킨 /*AMGI-LV*/ 블록, 다른 스레드 작업 – 지우지 말 것)
+- **규칙(형님 지시 2026-12-17): 1학기(1회·2회)를 먼저 모두 끝내고, 그다음 2학기를 진행한다.**
+- 출처: 자이스토리 통합사회1(2027 개정판, 2022 개정) e북 book-sk.co.kr 선생님 자료실 26adak(형님 크롬 로그인). 원문은 저장소에 넣지 않고 발문·선지·그림 새로 씀. 읽기 메모 `backup/w1/tsx/xi_notes.md`.
+- 시험 범위(학교 일반 기준, 교재 대단원 순서): 1학기 1회 Z1 = Ⅰ~Ⅲ(Z01~Z06, 184문항, 그림 문제 146, 요점 그림 26) / 1학기 2회 Z2 = Ⅳ~Ⅴ(Z07~Z13, 135문항, 그림 문제 116, 요점 그림 26). 옛 T(T01~T07)는 DATA['고1']['1-1']['통합사회']에서 Z1로 바뀜(파일은 그대로).
+- 파일 `backup/w1/tsx/`: Z01~Z13.py(U, NOTE, MEMO, HOT 별 가중치, Q, NFIG), tsfig.py(hs2fig·socfig·htmlfig 위에 새 그림: wmap 세계·대륙·한반도 지도(lines 경로선), climap 쾨펜 기후 지도(data/kg_groups.png), climo/climos 기후 그래프, scatter, lchart, pie(작은 조각 바깥 라벨), stackbar, houses 전통 가옥 7종, culmap 문화권, relmap 종교, ucurve 도시화 곡선, clock 환경 위기 시계, side), mk_ts.py(빌드: fix=True 문항은 정답만 옮기고 나머지 순서 유지), mk_skin.py, publish.sh.
+- 지도는 Natural Earth 50m(/tmp/geo/countries50.geojson, 없으면 raw.githubusercontent.com nvkelso/natural-earth-vector에서 받기) → tsx/wm_cache(커밋 안 함).
+- 빌드·올리기: `python3 mk_ts.py Z1 Z01 Z02 Z03 Z04 Z05 Z06` / `python3 mk_ts.py Z2 Z07 … Z13` → `bash publish.sh "메시지"`(루트 tqd_Z1/Z2.js·sdx_ts1.js, 데이터 전용 커밋 + ours 병합, tskin/apply_ts1.js) → 스킨 편집 탭을 **새로 열어** raw.githubusercontent의 apply_ts1.js를 fetch+eval → c 확인(sdx·tq·blk·lab, xi=0, lv=1) → setValue(window.__ok) → 적용. 블록 /*AMGI-TS1*/(AMGI-HOOK 앞), 백업 window.__bakTS1. 오늘의 10문제는 plus_block의 pmFill이 TQ 맵에서 Z1·Z2를 자동으로 가져옴.
+- 2026-12-17 스킨 반영 완료(데이터 @360e69e, c={sdx:1,tq:1,blk:1,lab:1,xi:0,lv:1}). 실제 사이트 확인: 고1 1학기 1회 통합사회 요점 6단원·그림 26, 1학기 2회 통합사회 요점 7단원·그림 26, 자나기·만틀기·고기 탭·금색 별·그림 정상, 오늘의 10문제에 Z2 문제 나옴.
+- 남은 일: 형님 검토 후 문제·그림 수정, 2학기(통합사회2) 자이스토리 보강은 1학기 확인 뒤.
