@@ -5,6 +5,7 @@ c.sdx=0;if(!has('/sdx_xs.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{4
 c.tq=0;if(!has('/tqd_LB1.js')){v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','})}else{v=v.replace(/LB1:'[^']*tqd_LB1\.js',LB2:'[^']*tqd_LB2\.js',GZ1:'[^']*tqd_GZ1\.js',GZ2:'[^']*tqd_GZ2\.js'/,()=>{c.tq=2;return TQS})}
 c.blk=0;if(has('/*AMGI-XS*/')){v=v.replace(/\/\*AMGI-XS\*\/.*\n/,()=>{c.blk=2;return EB})}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
 c.lab=0;if(!has("||/^(LB|GZ)[12]$/.test(cur))")){v=v.replace(/cur==='W'\|\|cur==='H'((\|\|\/[^\/]+\/\.test\(cur\))*)\)/,(t,g)=>{c.lab++;return "cur==='W'||cur==='H'"+g+"||/^(LB|GZ)[12]$/.test(cur))"})}else c.lab=2;
+c.l2=0;if(has('?(/^M[A-F][12]$/.test(cur)?n[0].slice(2)')){v=v.replace('?(/^M[A-F][12]$/.test(cur)?n[0].slice(2)',()=>{c.l2=1;return '?(/^(M[A-F]|LB|GZ)[12]$/.test(cur)?n[0].slice(2)'})}else if(has('?(/^(M[A-F]|LB|GZ)[12]$/.test(cur)?n[0].slice(2)'))c.l2=2;else if(has('?n[0].slice(1):n[0];')){v=v.replace('?n[0].slice(1):n[0];',()=>{c.l2=3;return '?(/^(LB|GZ)[12]$/.test(cur)?n[0].slice(2):n[0].slice(1)):n[0];'})}
 c.lv=has('/*AMGI-LV*/')?1:0;c.bio=has('/*AMGI-BIO*/')?1:0;c.geo=has('/*AMGI-GEO*/')?1:0;
 c.order=(v.indexOf('/*AMGI-XS*/')>v.indexOf('/*AMGI-BIO*/')&&v.indexOf('/*AMGI-XS*/')>v.indexOf('/*AMGI-GEO*/'))?1:0;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
