@@ -18,7 +18,7 @@ function lv(q,hs){if(q.lv)return q.lv;const t=q.t0||q.t,f=traps(q),s=stars(q);
  if(f.length>=2||(f.length>=1&&t==='e'))return 'm';
  if(!hs||s>=2)return 'j';
  return 'x'}
-const XM='tail';// 세 단계에 안 맞는 문제: 'tail'=자나기 맨 아래 따로, 'hide'=숨김(오답노트·오늘의 10문제에서도 뺌)
+const XM='hide';// 세 단계에 안 맞는 문제: 'tail'=자나기 맨 아래 따로, 'hide'=숨김(오답노트·오늘의 10문제에서도 뺌)
 const LX=new Set();
 const MAP={j:'b',m:'e',g:'h',x:XM==='tail'?'b':'x'};
 function conv(T,key){if(!T||!T.D||T.__lv)return T;T.__lv=1;const MX=/^M/.test(key||'')||T.math;const hs=T.D.some(q=>/^\s*★/.test(tx(q.q)));T.D.forEach(q=>{if(!q.t0)q.t0=q.t;if(!MX&&lv(q,hs)==='x'){q.lx=1;LX.add(q.id)}q.t=MX&&!q.lv?(q.t0==='h'?'h':q.t0==='e'||traps(q).length?'e':'b'):(MAP[lv(q,hs)]||'b')});const R={b:0,e:1,h:2,x:3};T.D=T.D.map((q,i)=>[q,i]).sort((a,b)=>(R[a[0].t]-R[b[0].t])||((a[0].lx||0)-(b[0].lx||0))||(stars(b[0])-stars(a[0]))||(a[1]-b[1])).map(x=>x[0]);return T}

@@ -52,11 +52,11 @@ function loadT(k,cb){if(window.TQD&&TQD[k])return cb();const s=document.createEl
 function seedRand(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000}}
 function today(){const n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()}
 function d10(k){const go=function(){let pool=[];let isT=false;
-  if(PM[k]&&window.TQD&&TQD[k]){isT=true;pool=TQD[k].D.filter(q=>q.o&&q.o.length&&q.t!=='x'&&!q.lx).map(q=>({id:q.id,t:q.t,q:q.q,box:(q.box||'')+(q.extra||''),o:q.o,a:q.a,ex:q.ex}))}
+  if(PM[k]&&window.TQD&&TQD[k]){isT=true;pool=TQD[k].D.filter(q=>q.o&&q.o.length).map(q=>({id:q.id,t:q.t,q:q.q,box:(q.box||'')+(q.extra||''),o:q.o,a:q.a,ex:q.ex}))}
   else if(window.SDX&&SDX[k]&&SDX[k].qs){pool=SDX[k].qs.map((x,i)=>({id:'s'+i,q:x[1],box:'',o:x[2],a:x[3]+1,ex:x[4]||''}))}
   if(!pool.length){alertBox('이 과목은 아직 문제가 준비 중이에요.');return}
   const R=seedRand(today()+'|'+k);const a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}
-  let L=a.slice(0,Math.min(10,a.length));if(isT){const N={b:4,e:4,h:2},g=[];['b','e','h'].forEach(t=>g.push(...a.filter(q=>q.t===t).slice(0,N[t])));a.forEach(q=>{if(g.length<10&&g.indexOf(q)<0)g.push(q)});L=g.slice(0,10)}const dk='amgi-d10-'+k+'-'+today();const Dn=L2.get(dk,{});
+  let L=a.slice(0,Math.min(10,a.length));if(isT){const N={b:4,e:3,h:2,x:1},g=[];['b','e','h','x'].forEach(t=>g.push(...a.filter(q=>q.t===t).slice(0,N[t])));a.forEach(q=>{if(g.length<10&&g.indexOf(q)<0)g.push(q)});L=g.slice(0,10)}const dk='amgi-d10-'+k+'-'+today();const Dn=L2.get(dk,{});
   const box=document.createElement('div');box.id='amd10';
   let h='<div class="bx0"><div class="hd"><b>🎯 오늘의 10문제<\/b><button class="x" type="button">닫기 ✕<\/button><\/div><div style="font-size:13px;color:#555">매일 바뀌어요. 틀린 문제는 오답노트에 저장돼요.<\/div>';
   h+=L.map((q,i)=>'<div class="qc" data-i="'+i+'"><div><b>'+(i+1)+'.<\/b> '+(q.t&&{b:'자나기',e:'만틀기',h:'고기'}[q.t]?'<span style="display:inline-block;font-size:11.5px;border:1px solid #c9a227;border-radius:4px;padding:0 5px;margin-right:5px;color:#8a6d00">'+{b:'자나기',e:'만틀기',h:'고기'}[q.t]+'<\/span>':'')+'<span class="qt">'+q.q+'<\/span><\/div>'+q.box+'<div class="op">'+q.o.map((o,j)=>'<button type="button" data-k="'+(j+1)+'">'+'①②③④⑤'[j]+' '+o+'<\/button>').join('')+'<\/div><div class="ex">'+String(q.ex)+'<\/div><\/div>').join('');
