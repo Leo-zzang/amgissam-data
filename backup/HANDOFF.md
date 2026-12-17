@@ -9,6 +9,11 @@
 3. **그림**: 09·10·14·15·16 Midjourney 완료(작업 ID `backup/w1/ts2/jobs_t*.txt`, 다운로드 `getmj2.sh`). 선택: `picks_t1416.json`, `picks_t0910R.json`, 고르기 페이지 https://claude.ai/artifact/DFAwStT3LuoaF6SxNmJBWB. 17·18·19 그림 아직(4분 간격, 금지어 검사).
 4. 영상: render_w1.html/render_w1v3.html, recv_ts4.py, asm_v.py, rend_cred.py(크레딧), 연대표 자막 포함. 업로드 기록 `night_1130.md`.
 
+## 티스토리 로그인 (2026-12-17 확인)
+- 형님 PC의 **Chrome(Claude in Chrome 확장)** 에 티스토리 카카오 로그인이 유지되어 있음 → `mcp__claude-in-chrome__*` 도구로 `https://amgissam.tistory.com/manage` 를 열면 바로 관리 페이지가 뜬다(로그인 불필요).
+- Claude 데스크톱 앱 내장 브라우저는 클라우드 스레드에서 열리지 않았음(“browser pane is not available”). 티스토리 작업은 Chrome 확장으로 한다.
+- 로그인이 풀려 있으면: 형님이 Chrome에서 https://www.tistory.com/auth/login → 카카오 로그인 → **로그인 상태 유지** 체크를 한 번만 해 주시면 됨. 비밀번호·인증코드는 Claude가 대신 입력하지 않는다.
+
 ## 데이터 구조
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
