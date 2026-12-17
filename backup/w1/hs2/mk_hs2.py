@@ -80,11 +80,18 @@ def conv_new(q, u):
     return d
 
 
+ADD = {}
+
+
 def load(u):
-    f = f'{BASE}/x_{u}.py'
-    if not os.path.exists(f): return [], []
-    sp = importlib.util.spec_from_file_location('x_' + u, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
-    return m.Q, getattr(m, 'NFIG', [])
+    """x_{u}.py(자이스토리 보강) + y_{u}.py(2026-12-17 학교 기말 읽기자료 보강). y의 ADD = 요점·빈칸 끝에 붙일 줄"""
+    Q, NF = [], []
+    for pre in ('x_', 'y_'):
+        f = f'{BASE}/{pre}{u}.py'
+        if not os.path.exists(f): continue
+        sp = importlib.util.spec_from_file_location(pre + u, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        Q += m.Q; NF += getattr(m, 'NFIG', []); ADD.setdefault(u, []).extend(getattr(m, 'ADD', []))
+    return Q, NF
 
 
 D = []; UN = []; NOTES = []; LYX = {}; SQ = []; NF = {}; bad = []; rep = []
@@ -105,7 +112,7 @@ for u in SRC[2]:
     Q.sort(key=lambda q: ('beh'.index(q['t']), -q['_hot']))
     n0 = NOTES0[u]; lyx = JK['LYX'][u]
     star = lambda l: (('★' * lvl(l) + ' ') if (not l.startswith(('▶', '★', '[헷갈림]', '📌')) and lvl(l)) else '') + l
-    lyx2 = [lyx[0]] + [star(l) for l in lyx[1:]]
+    lyx2 = [lyx[0]] + [star(l) for l in lyx[1:] + ADD.get(u, [])]
     clean = [re.sub(r'\{\{(.*?)\}\}', r'\1', l) for l in lyx2[1:]]
     NOTES.append([u, n0[1], n0[2], clean, n0[4]]); LYX[u] = lyx2
     UN.append((u, f'{LAB[u]} {n0[1]}'))
