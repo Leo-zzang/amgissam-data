@@ -23,6 +23,12 @@ const LX=new Set();
 const MAP={j:'b',m:'e',g:'h',x:XM==='tail'?'b':'x'};
 function conv(T,key){if(!T||!T.D||T.__lv)return T;T.__lv=1;const MX=/^M/.test(key||'')||T.math;const hs=T.D.some(q=>/^\s*★/.test(tx(q.q)));T.D.forEach(q=>{if(!q.t0)q.t0=q.t;if(!MX&&lv(q,hs)==='x'){q.lx=1;LX.add(q.id)}q.t=MX&&!q.lv?(q.t0==='h'?'h':q.t0==='e'||traps(q).length?'e':'b'):(MAP[lv(q,hs)]||'b')});const R={b:0,e:1,h:2,x:3};T.D=T.D.map((q,i)=>[q,i]).sort((a,b)=>(R[a[0].t]-R[b[0].t])||((a[0].lx||0)-(b[0].lx||0))||(stars(b[0])-stars(a[0]))||(a[1]-b[1])).map(x=>x[0]);return T}
 window.AMGI_LV={conv,lv,traps,stars};
+const WS=document.createElement('style');WS.id='amlvw';WS.textContent=`
+.wrap:has(#ptq:not([hidden])){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important;padding-left:6px!important;padding-right:6px!important}
+#ptq:not([hidden]){padding-left:8px!important;padding-right:8px!important;margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important}
+@media(max-width:700px){.wrap:has(#ptq:not([hidden])){padding-left:0!important;padding-right:0!important}#ptq:not([hidden]){padding-left:4px!important;padding-right:4px!important;border-left:0!important;border-right:0!important;border-radius:0!important}#ptq .qc{padding-left:6px!important;padding-right:6px!important}}
+`;document.head.appendChild(WS);
+
 const src=window.TQD||{};for(const k in src)conv(src[k],k);
 window.TQD=new Proxy(src,{set(o,k,v){o[k]=conv(v,k);return true}});
 const DS={'자나기':'자주 나오는 기출문제 · 시험에 자주 나오는 개념·유형만 모았어요','만틀기':'많이 틀리는 기출문제 · 함정·헷갈리는 선지·자료 비교처럼 오답이 많은 유형','고기':'고난도 기출문제 · 1등급을 가르는 킬러 문항'};
