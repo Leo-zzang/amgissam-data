@@ -21,3 +21,4 @@
 - 나이 변화 그림은 **어린 얼굴을 기준으로 위로 나이를 올리는 방향**으로만 그린다. 아이 그림에 "same person from the reference", "small child", "early teen" 같은 표현과 어른 기준 그림을 같이 쓰지 않는다.
 - 경고가 뜨면 즉시 멈추고 형님께 알린다(그날 MJ 중단).
 - 캐릭터 성장 시안 기록: `/mnt/project-files/char_growth/final_picks.md`(확정 1 Z2_4, 2 C3_1, 3 E3_4, 4 C4_3, 5 F5_4).
+- 12-17 12:50경(한국 시간) 조선시대 복장 시안 3장(--oref 확정 캐릭터 + "same faces as the reference" + 경복궁·두루마기)도 "AI 콘텐츠 검토 필터가 확실하게 판단하지 못함, 사실적인 이미지(특히 인물)에 신중" 문구로 막힘. 사람 캐릭터 실사 --oref 작업은 형님 확인 전까지 중단.
