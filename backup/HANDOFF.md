@@ -13,3 +13,11 @@
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
 - 저장소 루트 파일은 jsDelivr `@커밋해시`로 서비스.
+
+## Midjourney 금지 프롬프트 (2026-12-17 형님 지시, 경고 받음)
+- **어른 얼굴을 `--oref`(기준 그림)로 걸고 "같은 사람을 8살·13살 아이로" 바꾸라는 프롬프트는 쓰지 않는다.** 12-17 아래 프롬프트에서 "ToS 위반 가능" 경고가 떴다.
+  - `the same person from the reference as a cute little Korean boy about 8 years old, small child, round soft cheeks ... --oref (20살 남자 얼굴)`
+  - `the same person from the reference as a young Korean boy about 13 years old, early teen ... --oref (20살 남자 얼굴)`
+- 나이 변화 그림은 **어린 얼굴을 기준으로 위로 나이를 올리는 방향**으로만 그린다. 아이 그림에 "same person from the reference", "small child", "early teen" 같은 표현과 어른 기준 그림을 같이 쓰지 않는다.
+- 경고가 뜨면 즉시 멈추고 형님께 알린다(그날 MJ 중단).
+- 캐릭터 성장 시안 기록: `/mnt/project-files/char_growth/final_picks.md`(확정 1 Z2_4, 2 C3_1, 3 E3_4, 4 C4_3, 5 F5_4).
