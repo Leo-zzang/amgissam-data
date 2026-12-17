@@ -4,7 +4,7 @@
  - apply_hmv.js : 티스토리 스킨 편집 탭에서 실행 → c 확인 → monaco setValue(window.__ok) → 적용.
 사용: python3 mk_hmv.py"""
 import json, os
-from hmv_data import COURSES
+from hmv_data import COURSES, TODAY
 E = os.path.dirname(os.path.abspath(__file__)) + '/'
 J = lambda x: json.dumps(x, ensure_ascii=False)
 # 1) 과목 블록
@@ -15,6 +15,8 @@ for k, g, ex, title, units in COURSES:
     parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 수학'), J(title), len(eps), J(eps)))
     parts.append("SD.%s={notes:%s,qs:[]};" % (k, J(notes)))
     parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
+# 첫 화면 TODAY 한 문제: qs가 비어 있으면 quiz()가 멈추므로 Q 맵에 기본 문제를 넣음
+parts.append("try{" + ''.join("Q.%s=%s;" % (k, J([[q, o, e] for q, o, e in v])) for k, v in TODAY.items()) + "}catch(e){}")
 hmv = "/*AMGI-HMV*/(function(){try{" + ''.join(parts) + "}catch(e){console.log('amgi HMV',e)}})();\n"
 open(E + 'hmv_block.js', 'w').write(hmv)
 # 2) 영상 블록
