@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다시 그린 세로 장면 고르기</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업 도구, 차분하고 빠르게
+   IDEA: 사진 현상소의 밀착 인화지 — 장면마다 4컷 중 하나에 체크
+   PICTURE: 4컷 그림 자체가 화면의 주인공
+   COLOUR/TYPE: 짙은 남색 바탕 + 금색 체크 / Noto Sans KR
+   LAYOUT: 곡 탭 → 장면 줄(4컷 그리드) → 하단 고정 결과 바 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0e1424);--card:light-dark(#fff,#18213a);--ink:light-dark(#1b2233,#e9edf5);--sub:light-dark(#5b6478,#a5afc5);--gold:#c9a227;--line:light-dark(#ddd6c6,#2b3757)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:20px max(4vw,14px) 8px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+header p{margin:0;color:var(--sub);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:10px max(4vw,14px);position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{font:700 15px "Noto Sans KR";padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1407}
+</style>
+<header><h1>다시 그린 세로 장면 4개 고르기</h1><p>장면마다 영상에 쓸 1장을 눌러 체크하세요(다시 누르면 해제). 처음엔 아무것도 체크되어 있지 않아요. 마음에 드는 그림이 없으면 '다시 만들기'를 체크하고 어떻게 그릴지 적어 주세요. 다 고르면 맨 아래 <b>선택 결과 복사</b>를 눌러 대화창에 붙여 주세요.</p></header>
+<nav class="tabs" id="tabs"></nav>
+<style>
+main{padding:8px max(4vw,14px) 20px;max-width:1500px;margin:0 auto}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px}
+.sc h3{margin:0 0 8px;font-size:17px}.sc h3 small{color:var(--sub);font-weight:400;margin-left:6px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pic{position:relative;border:3px solid transparent;border-radius:9px;padding:0;background:none;cursor:pointer;overflow:hidden;display:block}
+.pic img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#0003}
+.pic .n{position:absolute;left:6px;top:6px;background:#000a;color:#fff;font:700 13px "Noto Sans KR";padding:2px 8px;border-radius:999px}
+.pic .ck{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#0006;display:grid;place-items:center;color:#1a1407;font-weight:900}
+.pic.on{border-color:var(--gold)}.pic.on .ck{background:var(--gold);border-color:var(--gold)}.pic.on .ck::after{content:"✓"}
+.pic:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zoom{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:20;padding:16px}.zoom.on{display:grid}.zoom img{max-width:100%;max-height:90vh;border-radius:8px}
+.redo{margin-top:10px;display:grid;gap:8px}.redo label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:40px}.redo input{width:22px;height:22px;accent-color:#d9534f}.redo textarea{width:100%;min-height:64px;font:15px/1.4 "Noto Sans KR";border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+</style>
+<main id="list"><p>그림을 불러오는 중…</p></main>
+<div class="zoom" id="zoom"><img id="zimg" alt=""></div>
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--gold);padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:6}
+.bar button{font:800 15px "Noto Sans KR";padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1407;cursor:pointer;min-height:44px}
+.bar button.alt{background:var(--card);color:var(--ink)}
+.bar span{color:var(--sub);font-size:14px}
+#out{width:100%;font:13px/1.4 monospace;display:none;min-height:60px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px}
+</style>
+<div class="bar"><button id="copy">선택 결과 복사</button><button class="alt" id="reset">처음 선택으로</button><span id="msg">사진을 길게 누르거나 더블클릭하면 크게 보여요.</span><textarea id="out" readonly></textarea></div>
+<script>
+{
+let D=[{"s": "09", "name": "09 금융 자산과 투자", "sc": [["09r", "", 1, ["09-09r"]], ["11r", "", 1, ["09-11r"]]]}, {"s": "10", "name": "10 국제 분업과 무역", "sc": [["08r", "", 1, ["10-08r"]]]}, {"s": "16", "name": "16 지속가능한 발전", "sc": [["13r", "", 1, ["16-13r"]]]}],cur='09',sel={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{return JSON.parse(localStorage.getItem('amgiPickR1')||'{}')}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem('amgiPickR1',JSON.stringify(sel))}catch(e){}};
+function defaults(){}
+function tabs(){$('tabs').innerHTML=D.map(s=>`<button data-t="${esc(s.s)}" aria-pressed="${s.s===cur}">${esc(s.name)}</button>`).join('')}
+function list(){const s=D.find(x=>x.s===cur);$('list').innerHTML=s.sc.map(([k,l,,U])=>{const key=s.s+'-'+k;const ims=U.flatMap(u=>[1,2,3,4].map(i=>'img/'+u+'_'+i+'.jpg'));return `<section class="sc"><h3>${esc(k)}<small>${ims.length>4?'두 번 그려져서 8장 중 고르기':''}</small></h3><div class="g">${ims.map((src,j)=>{const m=j+1;return `<button class="pic${sel[key]===m?' on':''}" data-k="${esc(key)}" data-m="${m}" aria-label="${esc(k)} ${m}번"><img loading="lazy" src="${src}" alt=""><span class="n">${m}</span><span class="ck"></span></button>`}).join('')}</div><div class="redo"><label><input type="checkbox" data-r="${esc(key)}"${sel['R:'+key]?' checked':''}> 다시 만들기</label><textarea data-m2="${esc(key)}" placeholder="어떻게 다시 그릴지 적어 주세요 (예: 주인공을 더 작게, 밤 장면으로)"${sel['R:'+key]?'':' hidden'}>${esc(sel['M:'+key]||'')}</textarea></div></section>`}).join('')}
+function render(){tabs();list()}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.t){cur=t.dataset.t;render();scrollTo({top:0});return}
+ if(t.dataset.k){const v=+t.dataset.m;sel[t.dataset.k]=sel[t.dataset.k]===v?0:v;save();t.parentElement.querySelectorAll('.pic').forEach(b=>b.classList.toggle('on',sel[t.dataset.k]===+b.dataset.m));return}
+});
+document.addEventListener('change',e=>{const r=e.target.dataset&&e.target.dataset.r;if(!r)return;sel['R:'+r]=e.target.checked;const ta=e.target.closest('.redo').querySelector('textarea');ta.hidden=!e.target.checked;if(e.target.checked)ta.focus();save()});
+document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.m2;if(!m)return;sel['M:'+m]=e.target.value;save()});
+document.addEventListener('dblclick',e=>{const t=e.target.closest('.pic');if(!t)return;$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')});
+let lp;document.addEventListener('pointerdown',e=>{const t=e.target.closest('.pic');if(!t)return;lp=setTimeout(()=>{$('zimg').src=t.querySelector('img').src;$('zoom').classList.add('on')},550)});
+['pointerup','pointercancel','pointermove'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lp)));
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+$('copy').onclick=async()=>{const L=[];let miss=0;D.forEach(s=>s.sc.forEach(([k])=>{const key=s.s+'-'+k;const p=sel[key]||0,r=sel['R:'+key];if(!p&&!r)miss++;L.push(key+' = '+(p?p+'번':'-')+(r?' | 다시 만들기: '+(sel['M:'+key]||'(설명 없음)'):''))}));const txt='숏폼 세로 선택\n'+L.join('\n');
+ $('out').value=txt;$('out').style.display='block';
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent=(miss?'아직 안 고른 장면 '+miss+'개. ':'')+'복사됐어요. 대화창에 붙여 넣어 주세요.'}catch(err){$('out').select();$('msg').textContent='아래 글을 길게 눌러 복사해 주세요.'}};
+$('reset').onclick=()=>{sel={};defaults();save();list();$('msg').textContent='처음 선택으로 돌렸어요.'};
+sel=load();defaults();render();
+}
+</script></body></html>
