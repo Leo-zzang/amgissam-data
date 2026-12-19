@@ -13,3 +13,13 @@
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
 - 저장소 루트 파일은 jsDelivr `@커밋해시`로 서비스.
+
+## Midjourney 사용 규칙 (2026-12-19 형님 지시)
+- **Fast 시간은 동영상 만들 때만 쓴다.** 이미지는 모두 Relax 모드로 그린다.
+- 움직이는 영상은 5분 영상 5~6편이면 충분하다(Fast는 그 분량에 맞춰 아껴 둔다).
+
+## 주기율송 영화판 진행 (2026-12-19)
+- 콘티: Claude Doc https://claude.ai/artifact/TxjgJ5yZZz37qcQKkoNUi8 (약 5분 20초, 물 스타일, 원소 히어로 소환, 주인공 마무리 엔딩).
+- 그림: /mnt/project-files/periodic_song/ (heroes_v2/final 원소 히어로 20명 확정, img_entrance 등장·마무리 장면).
+- 주인공 갑옷은 홈피 첫 화면(guard4 여·guard5 남: 검은 강철 + 금 리벳·금 메달, 남 청록빛 + 초록 목도리) 기준, 여자 빨강은 연하게. 얼굴 기준 E4b https://cdn.midjourney.com/fb92f09a-a11c-4fc9-970d-ce44913b8d58/0_0.png
+- 노래는 영상이 끝난 뒤 영상에 맞춰 마지막에 만든다.
