@@ -250,3 +250,4 @@
 - 12-15 22:1x KST 유튜브 05 롱폼 공개 https://youtu.be/xKATiuzStts (재생목록 [고1] 한국사 암기송). 06 업로드 창 열어 둠(형님 파일 선택). 01~04 숏츠는 형님 PC Downloads에 넣음(hs1_0N_shorts.mp4), 05·06 숏츠는 아직 없음.
 - 12-15 22:15 KST 유튜브 06 롱폼 공개 https://youtu.be/sgBtPjYTfeY (재생목록 [고1] 한국사 암기송). 오늘 롱폼 2곡 완료. 다음 롱폼: 07·08. 형님: 숏츠(01~04)는 12-16에 올리기, 12-16 00시(KST) 이후 12곡 MJ 이미지 계속(mj_hs1_s12.json).
 - 12-16 01:0x KST 12곡 MJ 20장 제출(경고 0). 12-09(외규장각)만 '시작 중'에서 안 끝남(jobs_s12.txt PENDING) — 재제출하지 말고 끝나면 picker에 추가(img/12-09_N.webp, v 올리기). 고르기 페이지 picker_s12 → 60d8cd15-7845-425c-a854-d534138e0ac6 (https://claude.ai/artifact/CxdJCMJcueDoQhBxjw8qem), db picks/s12. 페이지 MJ 헬퍼: q12c.js 방식(/tmp, 공통 P/M/T + 장면).
+- 12-19 숏츠 화면 구도 v5 확정(형님 OK, 다른 스레드): 다음 숏츠부터 적용. 규칙 /mnt/project-files/shorts_layout/숏츠_구도_v5_규칙.md, 시안 구도정리안_원본화면.jpg, 예시 layout_v5_mock.html. 맨 위 230px 비움 → 노란 딱지·큰 제목·작은 주소, 연도·핵심어 top 520px 한 줄, 가사 자막 bottom 430px 두 줄(핵심어 금색), 1500px 아래 비움.
