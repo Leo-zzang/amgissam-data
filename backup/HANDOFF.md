@@ -26,3 +26,4 @@
 
 ## 그림 고르기 페이지 규칙 추가 (2026-12-19 형님 지시)
 - 형님이 고른 뒤에는 **선택 안 한 그림은 지우고 고른 그림만 남겨서** 다시 보여 드린다(페이지와 저장 폴더 모두). 다시 만들기 표시된 장면은 새 그림으로 바꿔 넣는다.
+- 주기율송 주인공 기준 확정(12-19 형님): D5_4 https://cdn.midjourney.com/65ce5a3c-8356-4115-aa86-b8d4dd4300c3/0_3.png , D6_1 https://cdn.midjourney.com/a80f13ae-6e4b-45c5-ad7a-d1ed5b5f63ba/0_0.png (여 홈피 얼굴, 남 매끈한 얼굴 + 홈피 갑옷). 선택 기록 /mnt/project-files/periodic_song/img_entrance/main_ref.json
