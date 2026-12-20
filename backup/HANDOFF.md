@@ -112,3 +112,12 @@
 - 주의: SD[키].qs가 비면 첫 화면 TODAY quiz()가 멈춤 → Q 맵에 기본 문제(TODAY)를 넣어 해결. 나중에 고등 수학 문제 세트를 만들면 VONLY에서 빼고 qs/TQ 연결, TODAY는 지워도 됨.
 - AMGI-VID를 다시 만들 때는 이 폴더의 mk_hmv.py로(중등 vid_data_mid.json + 고등) 만들어야 고등 영상이 안 빠짐.
 - 제안(형님 확인 필요): 고등 수학 문제(자이스토리 공통수학1·2)는 별도 순서로.
+
+## 2026-12-20 고2 대수 문제·강의 (브랜치 claude/project-thread-wc2p3c, e646l1 + uflwu0 위)
+- 과목 키: AL1 = 고2 1학기 1회고사(지수·로그·지수함수와 로그함수·활용, AL01~AL04, 138문제), AL2 = 고2 1학기 2회고사(삼각함수·그래프·활용·등차등비·수열의 합·수학적 귀납법, AL05~AL10, 184문제). 단원마다 그림 문제 14~18개, 서술형 2개.
+- 원본: backup/w1/al/al01~al10.py(U, TIP, TRAP, NOTE, a(...)), 그림 도구 alfig.py(plot·ucircle·tri·poly_fig·seqbox·dots 등), 강의 영상 vid_al.py(수악중독 대수 재생목록 중심, 86개).
+- 빌드: `cd backup/w1/al && python3 build_al.py AL1` (AL2도 같은 방법). 고2 대수는 mxlib.NOGEN=True(오답 보기를 최대 2개까지만 같은 간격으로 보충, 엉뚱한 숫자 금지).
+- 올리기: `bash backup/w1/al/publish.sh "메시지"` → 루트 tqd_AL1.js·tqd_AL2.js·sdx_al.js, 데이터 전용 커밋(ours 병합), 스킨 스크립트 backup/w1/tskin/apply_al.js 생성 후 푸시. 현재 데이터 커밋 04eb6e63b6c72316dfd53ce302aded5427fa9d55.
+- 스킨 반영(로그인 필요, 아직 안 함): 스킨 편집 화면에서 raw apply_al.js를 fetch+eval → 결과 c 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. /*AMGI-AL*/ 블록, TQ 맵, AMGI-VID의 CH에 sak(수악중독), 단원 라벨 정규식에 AL[12] 추가.
+- 다른 스레드: 미적분I·확통(키 CA1/CA2/PS1/PS2, 폴더 backup/w1/hx, 블록 /*AMGI-HX*/)과 같은 VID 방식 공유.
+- 남은 일: 스킨 반영 후 실제 사이트 확인 → 기출(학평·모평·학교) 점수 검사와 보강.
