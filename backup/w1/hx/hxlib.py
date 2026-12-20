@@ -130,7 +130,7 @@ def grid_path(sol, cols, rows, A='A', B_='B', block=(), via=(), cut=(), w=None, 
     return f.out()
 
 
-def pascal(sol, n, hl=(), show=None, w=None):
+def pascal(sol, n, hl=(), show=None, w=None, mark=None):
     """파스칼의 삼각형 n줄(0~n). hl=[(줄,칸)] 강조, show=None이면 수, 'C'면 ₙCᵣ 기호"""
     s = 40; W = (n + 1) * s + 30; H = (n + 1) * 30 + 16
     f = F(W, H, sol); SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
@@ -138,6 +138,7 @@ def pascal(sol, n, hl=(), show=None, w=None):
         for c in range(r + 1):
             x = W / 2 + (c - r / 2) * s; y = 20 + r * 30
             t = str(math.comb(r, c)) if show != 'C' else (str(r).translate(SUB) + 'C' + str(c).translate(SUB))
+            if mark and (r, c) in mark and not (sol and show != 'C'): t = mark[(r, c)]
             if (r, c) in hl:
                 f.el.append('<rect x="%.1f" y="%.1f" width="%d" height="22" rx="6" fill="%s" fill-opacity=".25"/>' % (x - 17, y - 11, 34, R if sol else '#999'))
             f.T((x, y), t, size=14 if show != 'C' else 12)
@@ -238,11 +239,11 @@ def numline_motion(sol, pts, rng=(-4, 6), w=320, h=80, names=None):
 
 def dice(sol, faces, w=None, h=70):
     """주사위 눈 그림 faces=[1..6]"""
-    W = len(faces) * 62 + 14; f = F(W, h, sol)
+    W0 = len(faces) * 62 + 14; W = max(W0, 300); ox = (W - W0) / 2; f = F(W, h, sol)
     D = {1: [(0, 0)], 2: [(-1, -1), (1, 1)], 3: [(-1, -1), (0, 0), (1, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)],
          5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)]}
     for i, v in enumerate(faces):
-        x = 12 + i * 62; y = (h - 48) / 2
+        x = ox + 12 + i * 62; y = (h - 48) / 2
         f.el.append('<rect x="%.1f" y="%.1f" width="48" height="48" rx="8" fill="#fff" stroke="%s" stroke-width="1.6"/>' % (x, y, K))
         for dx, dy in D.get(v, []): f.dot((x + 24 + dx * 12, y + 24 + dy * 12), r=4.2, c=R if (v == 1) else K)
     return f.out()
@@ -250,15 +251,15 @@ def dice(sol, faces, w=None, h=70):
 
 def coins(sol, faces, w=None, h=70):
     """동전: faces=['앞','뒤',...]"""
-    W = len(faces) * 60 + 14; f = F(W, h, sol)
+    W0 = len(faces) * 60 + 14; W = max(W0, 300); ox = (W - W0) / 2; f = F(W, h, sol)
     for i, t in enumerate(faces):
-        c = (36 + i * 60, h / 2); f.circ(c, 24, fill='#f3e3b0', w=1.6); f.circ(c, 19, w=.8); f.T(c, t, size=14)
+        c = (ox + 36 + i * 60, h / 2); f.circ(c, 24, fill='#f3e3b0', w=1.6); f.circ(c, 19, w=.8); f.T((c[0], c[1] + 5), t, size=14)
     return f.out()
 
 
 def chips(sol, items, w=300, h=64, hl=()):
     """종류 카드(가운데 정렬)"""
-    ws = [max(50, 15 * len(str(t)) + 18) for t in items]; tot = sum(ws) + 10 * (len(items) - 1)
+    ws = [max(46, 11 * len(str(t)) + 16) for t in items]; tot = sum(ws) + 10 * (len(items) - 1)
     W = max(w, tot + 20); f = F(W, h, sol); x = (W - tot) / 2
     for i, t in enumerate(items):
         b = ws[i]; f.poly([(x, 10), (x + b, 10), (x + b, 52), (x, 52)], fill='#fffdf3', w=1.4)
@@ -300,4 +301,13 @@ def arrows_map(sol, X, Y, pairs=(), w=300, h=None, nx='X', ny='Y'):
     for x, y in pairs:
         a, b = P1[x], P2[y]; f.L((a[0] + 12, a[1]), (b[0] - 14, b[1]), w=1.3)
         f.path('M%.1f,%.1f l-8,-4 l0,8 z' % (b[0] - 12, b[1]), fill=K, w=0.8)
+    return f.out()
+
+
+def venn_disjoint(sol, la='A', lb='B', title='배반사건 A ∩ B = ∅', w=320, h=170):
+    """서로 만나지 않는 두 집합"""
+    f = F(w, h, sol); f.poly([(6, 6), (w - 6, 6), (w - 6, h - 26), (6, h - 26)], w=1.2)
+    f.ell((95, 74), 62, 48, stroke='#3a6fc4', fill='#e6eefb'); f.ell((225, 74), 62, 48, stroke='#c44', fill='#fbecec')
+    f.T((95, 80), la, size=16, it=True); f.T((225, 80), lb, size=16, it=True); f.T((22, 24), 'S', size=13, it=True)
+    f.T((w / 2, h - 8), title, size=13)
     return f.out()
