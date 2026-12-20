@@ -311,3 +311,28 @@ def venn_disjoint(sol, la='A', lb='B', title='배반사건 A ∩ B = ∅', w=320
     f.T((95, 80), la, size=16, it=True); f.T((225, 80), lb, size=16, it=True); f.T((22, 24), 'S', size=13, it=True)
     f.T((w / 2, h - 8), title, size=13)
     return f.out()
+
+
+def _bl(f, a, b, t):
+    if not t: return
+    px, py = a[0] + (b[0] - a[0]) * .5, a[1] + (b[1] - a[1]) * .5
+    up = b[1] <= a[1]
+    f.T((px - (8 if up else -8) * 0 , py + (-7 if up else 15)), t, size=12, c='#2a5db0')
+
+
+def ptree(sol, br, w=320, h=None, root='', hl=()):
+    """확률 나무: br=[(이름, 확률, [(이름2, 확률2), ...]), ...]  hl=[(i, j)] 강조 경로"""
+    leaves = sum(max(1, len(c)) for _, _, c in br); h = h or max(120, 34 * leaves + 20)
+    f = F(w, h, sol); x0, x1, x2 = 22, 140, 262; y = 20; P0 = (x0, h / 2)
+    if root: f.T((x0, h / 2 - 12), root, size=12)
+    f.dot(P0, r=3)
+    for i, (n1, p1, ch) in enumerate(br):
+        ys = [y + 34 * k for k in range(max(1, len(ch)))]; y += 34 * max(1, len(ch)); y1 = sum(ys) / len(ys)
+        on = sol and any(a == i for a, _ in hl); c = R if on else K
+        f.L(P0, (x1 - 24, y1), c=c, w=1.4); f.T((x1, y1 + 5), n1, size=13, bold=True, c=c)
+        _bl(f, P0, (x1 - 24, y1), p1)
+        for j, (n2, p2) in enumerate(ch):
+            c2 = R if (sol and (i, j) in hl) else K
+            f.L((x1 + 24, y1), (x2 - 22, ys[j]), c=c2, w=1.4); f.T((x2, ys[j] + 5), n2, size=13, c=c2)
+            _bl(f, (x1 + 24, y1), (x2 - 22, ys[j]), p2)
+    return f.out()
