@@ -101,3 +101,13 @@
 - 다음(1학기 순서): 사회와 문화 Y1(자나기 1·만틀기 1·고기 12 모자람)·Y2(4·6·10). 자이스토리 사회와 문화 2027 e북 = book-sk.co.kr/upload/ebook/27adac/ (형님 크롬 로그인, 선생님 자료실 검색 POST SearchString). 쪽은 그림뿐(assets/page-images/page-c4a400ed-c2628c8c-NNNN.jpg, 241쪽, 3쪽에 단원별 문항 구성표). 고3 학평·수능 기출이 들어 있어 고난도·정답률 표시로 만틀기·고기 유형을 고른다. 그다음 1학기 수학(MA·MC·ME, 자이스토리 중등 e북 bcaa·bcac·bcae).
 - 형님 자료: 수경출판사 자이스토리 e북은 국영수과사 전 과목 있음(선생님 자료실 검색).
 - 남은 일: 다른 과목도 단원별 단계 개수 점검 후 모자란 단계 새 문제 채우기(같은 방식: 과목 폴더/lv/ + lv 필드), 수학 만틀기 기준.
+
+## 2026-12-20 고2 미적분Ⅰ · 고3 확률과 통계 문제·강의 (브랜치 claude/project-thread-se7h58, 중등 수학 e646l1 위)
+- 과목 키: CA1 = 고2 2학기 1회고사(미적분Ⅰ 01 함수의 극한 ~ 04 접선·평균값 정리, 133문제), CA2 = 고2 2학기 2회고사(05 증가·감소·극대·극소 ~ 09 정적분의 활용, 124문제), PS1 = 고3 1학기 1회고사(확통 01 여러 가지 순열 ~ 04 확률의 뜻과 활용, 108문제), PS2 = 고3 1학기 2회고사(05 조건부확률 ~ 09 통계적 추정, 114문제). 단원마다 그림 문제 11~22개, 서술형 2개. 확통을 고3에 둔 것은 임시(2027 자이스토리는 고2 표기) — 형님 확인 필요.
+- 원본: backup/w1/hx/ca01~ca09.py, ps01~ps09.py (U, TIP, TRAP, NOTE, NF, a(...)), 그림 도구 hxlib.py(gr 함수 그래프·signtab·grid_path·pascal·urns·seats·bars_p·normal·ztab·ptable·dice·coins·chips·starbar·arrows_map·ptree·venn_disjoint), 강의 vid_hx.py(수악중독 2022개정 미적분 I·확률과 통계 + 설레는 수학, 111개, 모두 퍼가기 허용 확인).
+- 빌드: `cd backup/w1/hx && python3 build.py CA1` (CA2·PS1·PS2도). mxlib는 /home/claude/w1 심볼릭 링크 경로로 불러옴(`ln -s /home/user/amgissam-data/backup/w1 /home/claude/w1`).
+- 올리기: `bash backup/w1/hx/publish.sh "메시지"` → 루트 tqd_CA1·CA2·PS1·PS2.js, sdx_hx.js, 데이터 전용 커밋(ours 병합), backup/w1/tskin/apply_hx.js·hx_block.js 생성 후 푸시. 현재 데이터 커밋 3a35d1ba9bc64780e6eff55da3576d6542492a3e.
+- 스킨 반영(로그인 필요, 아직 안 함): 스킨 편집 화면에서 raw apply_hx.js를 fetch+eval → c 확인(sdx·tq·blk·lab·ch) → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. /*AMGI-HX*/ 블록, TQ 맵, sdx_hx.js 태그(sdx_mx.js 다음), 단원 라벨 정규식 앞에 `/^(CA|PS)[12]$/.test(cur)||` 추가, AMGI-VID의 CH에 sak(수악중독)이 없으면 추가. 영상은 실행 중 window.__amgiVID에 더함(대수 AL과 같은 방식, 같이 적용해도 충돌 없음).
+- 확인: 실제 사이트 HTML에 apply_hx.js를 적용해 브라우저에서 띄워 봄 → 고2 2학기 1회고사·고3 1학기 2회고사에 '수학'이 생기고, 동영상 강의·문제·그림·분수 표시 정상.
+- 참고: 지금 사이트의 라벨 정규식은 `/^(M[A-F]|LB|GZ)[12]$/`로 바뀌어 있어 대수 apply_al.js의 lab 치환(옛 `/^M[A-F][12]$/` 기준)은 0이 나올 수 있음 → AL도 slice(2)가 필요하면 같은 방식으로 앞에 붙이면 됨.
+- 남은 일: 스킨 반영 → 기출(수능·모평·학평·학교) 점수 검사와 보강.
