@@ -117,7 +117,8 @@
 - 과목 키: AL1 = 고2 1학기 1회고사(지수·로그·지수함수와 로그함수·활용, AL01~AL04, 138문제), AL2 = 고2 1학기 2회고사(삼각함수·그래프·활용·등차등비·수열의 합·수학적 귀납법, AL05~AL10, 184문제). 단원마다 그림 문제 14~18개, 서술형 2개.
 - 원본: backup/w1/al/al01~al10.py(U, TIP, TRAP, NOTE, a(...)), 그림 도구 alfig.py(plot·ucircle·tri·poly_fig·seqbox·dots 등), 강의 영상 vid_al.py(수악중독 대수 재생목록 중심, 86개).
 - 빌드: `cd backup/w1/al && python3 build_al.py AL1` (AL2도 같은 방법). 고2 대수는 mxlib.NOGEN=True(오답 보기를 최대 2개까지만 같은 간격으로 보충, 엉뚱한 숫자 금지).
-- 올리기: `bash backup/w1/al/publish.sh "메시지"` → 루트 tqd_AL1.js·tqd_AL2.js·sdx_al.js, 데이터 전용 커밋(ours 병합), 스킨 스크립트 backup/w1/tskin/apply_al.js 생성 후 푸시. 현재 데이터 커밋 04eb6e63b6c72316dfd53ce302aded5427fa9d55.
+- 올리기: `bash backup/w1/al/publish.sh "메시지"` → 루트 tqd_AL1.js·tqd_AL2.js·sdx_al.js, 데이터 전용 커밋(ours 병합), 스킨 스크립트 backup/w1/tskin/apply_al.js 생성 후 푸시. 현재 데이터 커밋 54dbe796e732190f6757ee334694b93a80ab15c1.
 - 스킨 반영(로그인 필요, 아직 안 함): 스킨 편집 화면에서 raw apply_al.js를 fetch+eval → 결과 c 확인 → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. /*AMGI-AL*/ 블록, TQ 맵, AMGI-VID의 CH에 sak(수악중독), 단원 라벨 정규식에 AL[12] 추가.
 - 다른 스레드: 미적분I·확통(키 CA1/CA2/PS1/PS2, 폴더 backup/w1/hx, 블록 /*AMGI-HX*/)과 같은 VID 방식 공유.
-- 남은 일: 스킨 반영 후 실제 사이트 확인 → 기출(학평·모평·학교) 점수 검사와 보강.
+- 2026-12-20 기출 점수 검사·보강: 자이스토리 e북 단원별 '1등급 마스터'(수능·모평·학평 고난도) 유형과 비교해 빠진 유형 31문제를 각 al0X.py 끝 '# ---- 기출 보강' 아래에 새 숫자로 추가(AL1 155, AL2 202). 추가 유형: 거듭제곱근 조건·자연수 최소, 지수 대소, 상용로그 정수 부분 f(2n), 2ˣ=5ʸ=10ᶻ 보기, y=x 대칭 지수·로그 교점, 로그 부등식 개수, 부채꼴+반원, 원 굴리기, 삼각 부등식 정수 개수, 외접원 반지름 비, 등차 aₙaₙ₊₁ ≥ 0, 등차·등비 연계, Σ log 소거, 경우로 나뉜 귀납적 정의(수능형) 등.
+- 남은 일: 스킨 반영 후 실제 사이트 확인, 학교 기출(형님 자료)이 오면 같은 방식으로 한 번 더 검사.
