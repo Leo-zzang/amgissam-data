@@ -15,11 +15,14 @@ CFG = {
          {'CA01': I + ' 함수의 극한과 연속', 'CA02': I + ' 함수의 극한과 연속', 'CA03': II + ' 미분', 'CA04': II + ' 미분'}),
  'CA2': ('고2', '2-2', '고2 미적분Ⅰ 2학기 2회고사 (도함수의 활용 · 부정적분 · 정적분과 활용)',
          {'CA05': II + ' 미분', 'CA06': II + ' 미분', 'CA07': III + ' 적분', 'CA08': III + ' 적분', 'CA09': III + ' 적분'}),
- 'PS1': ('고3', '1-1', '고3 확률과 통계 1학기 1회고사 (여러 가지 순열 · 중복조합 · 이항정리 · 확률)',
+ 'PS1': ('고2', '2-1', '확률과 통계 1회고사 (여러 가지 순열 · 중복조합 · 이항정리 · 확률) · 고2 2학기 / 고3 1학기',
          {'PS01': I + ' 경우의 수', 'PS02': I + ' 경우의 수', 'PS03': I + ' 경우의 수', 'PS04': II + ' 확률'}),
- 'PS2': ('고3', '1-2', '고3 확률과 통계 1학기 2회고사 (조건부확률 · 독립시행 · 확률분포 · 통계적 추정)',
+ 'PS2': ('고2', '2-2', '확률과 통계 2회고사 (조건부확률 · 독립시행 · 확률분포 · 통계적 추정) · 고2 2학기 / 고3 1학기',
          {'PS05': II + ' 확률', 'PS06': II + ' 확률', 'PS07': III + ' 통계', 'PS08': III + ' 통계', 'PS09': III + ' 통계'}),
 }
+# 과목 버튼 이름과 놓을 자리(학년, 시험). 확통은 학교마다 고2 2학기 또는 고3 1학기에 배워 두 곳에 모두 둔다(형님 질문 2026-12-20)
+PLACE = {'CA1': ('수학', [('고2', '2-1')]), 'CA2': ('수학', [('고2', '2-2')]),
+         'PS1': ('확률과 통계', [('고2', '2-1'), ('고3', '1-1')]), 'PS2': ('확률과 통계', [('고2', '2-2'), ('고3', '1-2')])}
 KEYS = [k for k in CFG if os.path.exists(E + f'tqd_{k}.js')]
 J = lambda x: json.dumps(x, ensure_ascii=False)
 if sys.argv[1] == 'data':
@@ -37,8 +40,10 @@ for k in KEYS:
     g, ex, tt, UG = CFG[k]
     d = json.load(open(E + f'sdx_{k}.json'))
     eps = [{'n': uid, 'lab': uid[2:], 'u': UG.get(uid, ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
-    parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 수학'), J(tt), len(eps), J(eps)))
-    parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
+    sub, pl = PLACE[k]
+    parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J('·'.join(x for x, _ in pl) + ' · ' + sub), J(tt), len(eps), J(eps)))
+    for g2, ex2 in pl:
+        parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s][%s]=[%s];" % (J(g2), J(g2), J(g2), J(ex2), J(g2), J(ex2), J(g2), J(ex2), J(sub), J(k)))
 V = {}
 for k in KEYS:
     V[k] = {}
