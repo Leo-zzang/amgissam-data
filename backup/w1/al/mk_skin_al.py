@@ -52,7 +52,7 @@ c.sdx=0;if(!has('/sdx_al.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{4
 KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
 c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
 c.blk=0;if(has('/*AMGI-AL*/')){const i0=v.indexOf('/*AMGI-AL*/');const T="console.log('amgi AL',e)}})();";const i1=v.indexOf(T,i0);if(i1>i0){let e1=i1+T.length;if(v[e1]==='\\n')e1++;v=v.slice(0,i0)+EB+v.slice(e1);c.blk=2}}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;if(!has('AL[12]')){v=v.replace(/\\/\\^M\\[A-F\\]\\[12\\]\\$\\/\\.test\\(cur\\)/g,()=>{c.lab++;return '/^(M[A-F][12]|AL[12])$/.test(cur)'})}else c.lab=-1;
+c.lab=0;if(!has('/^AL[12]$/.test(cur)')){v=v.replace(/\\/\\^\\(?M\\[A-F\\][^\\/]*\\/\\.test\\(cur\\)/,m=>{c.lab++;return '/^AL[12]$/.test(cur)||'+m})}else c.lab=-1;
 c.ch=0;if(!has("sak:['수악중독'")){v=v.replace("sel:['설레는 수학',",()=>{c.ch++;return "sak:['수악중독','https://www.youtube.com/@SAJD'],sel:['설레는 수학',"})}else c.ch=-1;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
 """ % (json.dumps(block, ensure_ascii=True), json.dumps(TQ), json.dumps(H), json.dumps(KEYS))
