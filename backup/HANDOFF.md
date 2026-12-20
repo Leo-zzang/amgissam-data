@@ -107,7 +107,8 @@
 - 원본: backup/w1/hx/ca01~ca09.py, ps01~ps09.py (U, TIP, TRAP, NOTE, NF, a(...)), 그림 도구 hxlib.py(gr 함수 그래프·signtab·grid_path·pascal·urns·seats·bars_p·normal·ztab·ptable·dice·coins·chips·starbar·arrows_map·ptree·venn_disjoint), 강의 vid_hx.py(수악중독 2022개정 미적분 I·확률과 통계 + 설레는 수학, 111개, 모두 퍼가기 허용 확인).
 - 빌드: `cd backup/w1/hx && python3 build.py CA1` (CA2·PS1·PS2도). mxlib는 /home/claude/w1 심볼릭 링크 경로로 불러옴(`ln -s /home/user/amgissam-data/backup/w1 /home/claude/w1`).
 - 올리기: `bash backup/w1/hx/publish.sh "메시지"` → 루트 tqd_CA1·CA2·PS1·PS2.js, sdx_hx.js, 데이터 전용 커밋(ours 병합), backup/w1/tskin/apply_hx.js·hx_block.js 생성 후 푸시. 현재 데이터 커밋 d16f5728b90da3f0e6f8947144525a8dbae28af3.
-- 스킨 반영(로그인 필요, 아직 안 함): 스킨 편집 화면에서 raw apply_hx.js를 fetch+eval → c 확인(sdx·tq·blk·lab·ch) → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. /*AMGI-HX*/ 블록, TQ 맵, sdx_hx.js 태그(sdx_mx.js 다음), 단원 라벨 정규식 앞에 `/^(CA|PS)[12]$/.test(cur)||` 추가, AMGI-VID의 CH에 sak(수악중독)이 없으면 추가. 영상은 실행 중 window.__amgiVID에 더함(대수 AL과 같은 방식, 같이 적용해도 충돌 없음).
+- 2026-12-20 14:26(KST) 스킨 반영 완료(형님 카카오 QR 로그인, c={sdx:1,tq:1,blk:1,lab:1,ch:1}, 데이터 @951f0d0e). 확통은 형님 OK로 '확률과 통계' 과목 버튼으로 고2 2학기(2-1·2-2)와 고3 1학기(1-1·1-2) 두 곳에 둠, 미적분Ⅰ은 고2 2학기 '수학'. 실제 사이트에서 영상·문제·그림 확인. 이어서 대수 스레드가 apply_al.js 적용 예정.
+- 다시 반영하는 법: 스킨 편집 화면에서 raw apply_hx.js를 fetch+eval → c 확인(sdx·tq·blk·lab·ch) → `monaco.editor.getModels()[0].setValue(window.__ok)` → 적용. /*AMGI-HX*/ 블록, TQ 맵, sdx_hx.js 태그(sdx_mx.js 다음), 단원 라벨 정규식 앞에 `/^(CA|PS)[12]$/.test(cur)||` 추가, AMGI-VID의 CH에 sak(수악중독)이 없으면 추가. 영상은 실행 중 window.__amgiVID에 더함(대수 AL과 같은 방식, 같이 적용해도 충돌 없음).
 - 확인: 실제 사이트 HTML에 apply_hx.js를 적용해 브라우저에서 띄워 봄 → 고2 2학기 1회고사·고3 1학기 2회고사에 '수학'이 생기고, 동영상 강의·문제·그림·분수 표시 정상.
 - 참고: 지금 사이트의 라벨 정규식은 `/^(M[A-F]|LB|GZ)[12]$/`로 바뀌어 있어 대수 apply_al.js의 lab 치환(옛 `/^M[A-F][12]$/` 기준)은 0이 나올 수 있음 → AL도 slice(2)가 필요하면 같은 방식으로 앞에 붙이면 됨.
 - 기출 보강(1차): 각 단원 끝 '# 기출 유형 보강' 묶음에 수능·모평·학평 빈출 유형을 새로 쓴 문제 3~4개씩(확통 32, 미적분Ⅰ 28) 추가, 정답은 파이썬으로 전수 검산.
