@@ -1,0 +1,1 @@
+window.EFIG=window.EFIG||{};Object.assign(EFIG,{"AL05": [], "AL06": [], "AL07": [], "AL08": [], "AL09": [], "AL10": []});

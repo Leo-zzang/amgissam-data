@@ -181,3 +181,89 @@ def sector2(sol, r_lab, ang_lab, w=230, h=190, deg=70, shade=True, arc_lab=None)
 
 
 def bars2(sol, labels, vals, **k): return bars(sol, labels, vals, **k)
+
+
+def clock(sol, h=4, m=0, w=200, hh=200, mark=True):
+    """시계: h시 m분, 시침·분침과 사이 각 표시"""
+    f = F(w, hh, sol); c = (w / 2, hh / 2); R0 = min(w, hh) / 2 - 16
+    f.circ(c, R0, w=1.6)
+    for k in range(12):
+        a = math.radians(90 - 30 * k); p1 = (c[0] + R0 * .88 * math.cos(a), c[1] - R0 * .88 * math.sin(a)); p2 = (c[0] + R0 * math.cos(a), c[1] - R0 * math.sin(a)); f.L(p1, p2, w=1.4)
+        f.T((c[0] + R0 * .74 * math.cos(a), c[1] - R0 * .74 * math.sin(a)), str(k or 12), size=11, c='#444')
+    ah = 90 - 30 * (h % 12) - m * .5; am = 90 - 6 * m
+    f.L(c, (c[0] + R0 * .5 * math.cos(math.radians(ah)), c[1] - R0 * .5 * math.sin(math.radians(ah))), w=3)
+    f.L(c, (c[0] + R0 * .78 * math.cos(math.radians(am)), c[1] - R0 * .78 * math.sin(math.radians(am))), w=2)
+    if mark:
+        a0, a1 = sorted([ah, am]); rr = 22
+        s_ = (c[0] + rr * math.cos(math.radians(a0)), c[1] - rr * math.sin(math.radians(a0))); e_ = (c[0] + rr * math.cos(math.radians(a1)), c[1] - rr * math.sin(math.radians(a1)))
+        f.path(f'M{s_[0]:.1f},{s_[1]:.1f} A{rr},{rr} 0 0 0 {e_[0]:.1f},{e_[1]:.1f}', w=1.3, c=R if sol else K)
+    f.dot(c, r=3)
+    return f.out()
+
+
+def sector_in(sol, deg=60, R_lab='6', w=240, h=220, incircle=True, labs=('O', 'A', 'B'), ang_lab=None):
+    """부채꼴 OAB(아래 꼭짓점 O)와 내접원"""
+    f = F(w, h, sol); O = (w / 2, h - 24); Rr = h - 50
+    a0 = 90 - deg / 2; a1 = 90 + deg / 2
+    p = lambda a, r=Rr: (O[0] + r * math.cos(math.radians(a)), O[1] - r * math.sin(math.radians(a)))
+    A, Bp = p(a0), p(a1)
+    f.path(f'M{O[0]:.1f},{O[1]:.1f} L{A[0]:.1f},{A[1]:.1f} A{Rr:.1f},{Rr:.1f} 0 0 0 {Bp[0]:.1f},{Bp[1]:.1f} Z', w=1.6)
+    if incircle:
+        sn = math.sin(math.radians(deg / 2)); r = Rr * sn / (1 + sn); C = (O[0], O[1] - (Rr - r))
+        f.circ(C, r, w=1.4, stroke=R if sol else K)
+        if sol: f.L(C, (C[0] + r, C[1]), w=1.2, c=R); f.T((C[0] + r / 2, C[1] - 8), 'r', it=True, size=13, c=R); f.L(O, C, w=1, c=R, dash=True)
+    f.T((O[0], O[1] + 14), labs[0], it=True, size=14); f.T((A[0] + 12, A[1]), labs[1], it=True, size=14); f.T((Bp[0] - 12, Bp[1]), labs[2], it=True, size=14)
+    f.lab(O, A, R_lab, ref=(O[0], O[1] - Rr / 2))
+    if ang_lab: f.T((O[0], O[1] - 30), ang_lab, size=12)
+    return f.out()
+
+
+def poly_fig(sol, pts, order=None, segs=(), dash=(), sides=(), angs=(), ras=(), circ=False, fill=(), w=280, h=210, hl=(), texts=(), hide=()):
+    """다각형 그림. pts=[(이름,(x,y))], order=외곽 순서(번호), segs/dash=[(i,j)] 추가 선분(해설 전용은 (i,j,'!')),
+    sides=[(i,j,글자)] ('!'로 시작하면 해설 전용·빨강), angs=[(꼭짓점,끝1,끝2,글자)], ras=[(꼭짓점,끝1,끝2)] 직각,
+    circ=True 앞 세 점의 외접원, fill=[번호들] 색칠, texts=[((x,y),글자)], hide=해설에서만 보일 점 번호"""
+    xy = [p for _, p in pts]; xs = [p[0] for p in xy]; ys = [p[1] for p in xy]
+    O = Rr = None
+    if circ:
+        O = cc(xy[0], xy[1], xy[2]); Rr = math.dist(O, xy[0])
+        xs += [O[0] - Rr, O[0] + Rr]; ys += [O[1] - Rr, O[1] + Rr]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    s = min((w - 60) / (x1 - x0 or 1), (h - 50) / (y1 - y0 or 1))
+    m = lambda p: (30 + (p[0] - x0) * s + ((w - 60) - (x1 - x0) * s) / 2, h - 25 - (p[1] - y0) * s - ((h - 50) - (y1 - y0) * s) / 2)
+    f = F(w, h, sol); P = [m(p) for p in xy]; f.center(*[P[i] for i in (order or range(len(P)))])
+    if circ: f.circ(m(O), Rr * s, w=1.3)
+    if fill: f.poly([P[i] for i in fill], fill='#9e9e9e', stroke='none', w=0, op=.28)
+    if order: f.poly([P[i] for i in order], w=1.6)
+    for sg in segs:
+        if len(sg) > 2 and not sol: continue
+        f.L(P[sg[0]], P[sg[1]], w=1.4, c=R if len(sg) > 2 else K)
+    for sg in dash:
+        if len(sg) > 2 and not sol: continue
+        f.L(P[sg[0]], P[sg[1]], w=1.1, dash=True, c=R if len(sg) > 2 else GR)
+    for i, j, t in sides:
+        hd = t.startswith('!'); t = t.lstrip('!')
+        if hd and not sol: continue
+        f.lab(P[i], P[j], t, c=R if (sol and (hd or t in hl)) else None)
+    for v, a1, a2, t in angs:
+        hd = t.startswith('!'); t = t.lstrip('!')
+        if hd and not sol: continue
+        angmark(f, P[v], P[a1], P[a2], t, sol=sol, hlt=hd or t in hl)
+    for v, a1, a2 in ras: f.ra(P[v], P[a1], P[a2])
+    for i, (nm, _) in enumerate(pts):
+        if i in hide and not sol: continue
+        if nm: f.pt(P[i], nm, c=R if (sol and i in hide) else K)
+    for p, t in texts:
+        hd = t.startswith('!'); t = t.lstrip('!')
+        if hd and not sol: continue
+        f.T(m(p), t, size=13, c=R if hd else K)
+    return f.out()
+
+
+def T3(a, b, c):
+    """변 BC = a, CA = b, AB = c인 삼각형의 A, B, C 좌표 (B 원점, C는 x축 위)"""
+    x = (c * c + a * a - b * b) / (2 * a); y = math.sqrt(max(c * c - x * x, 0))
+    return (x, y), (0.0, 0.0), (float(a), 0.0)
+
+
+def polar(r, deg, o=(0, 0)):
+    return (o[0] + r * math.cos(math.radians(deg)), o[1] + r * math.sin(math.radians(deg)))

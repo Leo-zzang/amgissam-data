@@ -2,6 +2,7 @@
 문제 글의 a^(m/n) 꼴 지수는 <sup>로 바꾼다(분수 지수는 ⁄로 한 줄)."""
 import sys, os, re, json
 sys.path.insert(0, '/home/claude/w1/al'); sys.path.insert(0, '/home/claude/w1/mx')
+import mxlib; mxlib.NOGEN = True; mxlib.NOGEN_MAX = 2
 from mxlib import build
 C = {'AL1': ['al01', 'al02', 'al03', 'al04'], 'AL2': ['al05', 'al06', 'al07', 'al08', 'al09', 'al10']}
 k = sys.argv[1]; E = os.path.dirname(os.path.abspath(__file__))
