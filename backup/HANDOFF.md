@@ -252,3 +252,8 @@
 - 12-16 01:0x KST 12곡 MJ 20장 제출(경고 0). 12-09(외규장각)만 '시작 중'에서 안 끝남(jobs_s12.txt PENDING) — 재제출하지 말고 끝나면 picker에 추가(img/12-09_N.webp, v 올리기). 고르기 페이지 picker_s12 → 60d8cd15-7845-425c-a854-d534138e0ac6 (https://claude.ai/artifact/CxdJCMJcueDoQhBxjw8qem), db picks/s12. 페이지 MJ 헬퍼: q12c.js 방식(/tmp, 공통 P/M/T + 장면).
 - 12-19 숏츠 화면 구도 v5 확정(형님 OK, 다른 스레드): 다음 숏츠부터 적용. 규칙 /mnt/project-files/shorts_layout/숏츠_구도_v5_규칙.md, 시안 구도정리안_원본화면.jpg, 예시 layout_v5_mock.html. 맨 위 230px 비움 → 노란 딱지·큰 제목·작은 주소, 연도·핵심어 top 520px 한 줄, 가사 자막 bottom 430px 두 줄(핵심어 금색), 1500px 아래 비움.
 - 12-20 19:0x KST 13곡(연대표송) MJ 20장 제출(경고 0, mj_hs1_s13.py, 전쟁 장면은 평화적 상징). jobs_s13.txt. 주의: 스크레이퍼가 같은 계정 다른 사람 작업까지 잡을 수 있음(13-01 후보 4개 중 8e558fa8만 우리 것) → 후보가 여럿이면 받아서 눈으로 확인. 고르기 페이지 picker_s13 → 77dd51bf-97a5-40ea-ae2f-3571a21e2e46 (https://claude.ai/artifact/FoUrSaL1JaFAAJYFjAoAXw), db picks/s13. 형님 선택 대기: 08(picks/s08 비어 있음), 12(02·06만), 13. 12-09는 여전히 없음.
+
+## 2026-12-21 08곡 3단계 주인공으로 다시 (v3)
+- 3단계 기준: char_growth/final_picks.md 하단 참고. 상반신 G9_2_body130, 전신 I11_2_body130(로컬 편집본). MJ oref는 84ce905c idx1(0_1.png, 전신·장화) 사용.
+- 프롬프트 mj_hs1_s08v3.py/json (armor 금지어 → lamellar coat 등, teen/chibi 안 씀). 20장 경고 없이 완료(12-21 새벽). MJ 사용 12-21: 편집 8 + 08곡 80 = 88장(20+2잡)... 잡 기준 22.
+- jobs_s08v3.txt, 고르기 페이지 picker_s08v3: https://claude.ai/artifact/5cyLwmvqVTTLetBucSg4Ar (db picks/s08v3)
