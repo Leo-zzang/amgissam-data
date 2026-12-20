@@ -150,8 +150,8 @@ def urns(sol, boxes, w=None, h=130, names=None):
     bw = []
     for bx in boxes:
         n = sum(c for _, c in bx); bw.append(max(90, min(5, n) * 26 + 24))
-    W = sum(bw) + 30 * len(boxes) + 10; H = h
-    f = F(int(W), H, sol); x0 = 20
+    W0 = sum(bw) + 30 * len(boxes) + 10; H = h; W = max(W0, 300)
+    f = F(int(W), H, sol); x0 = 20 + (W - W0) / 2
     for i, bx in enumerate(boxes):
         bww = bw[i]; f.path('M%.1f,%d L%.1f,%d L%.1f,%d L%.1f,%d' % (x0, 18, x0 + 8, H - 28, x0 + bww - 8, H - 28, x0 + bww, 18), w=1.6)
         balls = [b for b, c in bx for _ in range(c)]
@@ -256,9 +256,48 @@ def coins(sol, faces, w=None, h=70):
     return f.out()
 
 
+def chips(sol, items, w=300, h=64, hl=()):
+    """종류 카드(가운데 정렬)"""
+    ws = [max(50, 15 * len(str(t)) + 18) for t in items]; tot = sum(ws) + 10 * (len(items) - 1)
+    W = max(w, tot + 20); f = F(W, h, sol); x = (W - tot) / 2
+    for i, t in enumerate(items):
+        b = ws[i]; f.poly([(x, 10), (x + b, 10), (x + b, 52), (x, 52)], fill='#fffdf3', w=1.4)
+        f.T((x + b / 2, 37), str(t), size=15, bold=True, c=R if (sol and i in hl) else K); x += b + 10
+    return f.out()
+
+
 def ftable(sol, rows, cw=None, hl=()):
     return table(sol, rows, cw=cw, hl=hl)
 
 
 def build(KEY, mods, out_dir):
     return _mxbuild(KEY, mods, out_dir)
+
+
+def starbar(sol, groups, w=300, h=70, names=None):
+    """○ 와 막대 나열: groups=[2,3,1] → ○○|○○○|○"""
+    n = sum(groups) + len(groups) - 1; step = min(30, (w - 30) / max(1, n)); W = max(w, step * n + 30)
+    f = F(int(W), h, sol); x = (W - step * n) / 2 + step / 2
+    for i, g in enumerate(groups):
+        for _ in range(g):
+            f.circ((x, 30), 11, fill='#fff', w=1.6); x += step
+        if names: f.T((x - step * (g + 1) / 2 if g else x - step / 2, 60), names[i], size=12)
+        if i < len(groups) - 1:
+            f.L((x, 14), (x, 46), c=R if sol else K, w=2.4); x += step
+    return f.out()
+
+
+def arrows_map(sol, X, Y, pairs=(), w=300, h=None, nx='X', ny='Y'):
+    """함수 대응 그림: X, Y 원소 목록, pairs=[(x, y)]"""
+    n = max(len(X), len(Y)); h = h or 56 + 30 * n; f = F(w, h, sol)
+    cx1, cx2 = 80, w - 80
+    f.ell((cx1, h / 2 + 10), 30, 15 * n + 10); f.ell((cx2, h / 2 + 10), 30, 15 * n + 10)
+    f.T((cx1, 16), nx, size=14, bold=True); f.T((cx2, 16), ny, size=14, bold=True)
+    def py(i, m): return h / 2 + 10 + (i - (m - 1) / 2) * 28
+    P1 = {x: (cx1, py(i, len(X))) for i, x in enumerate(X)}; P2 = {y: (cx2, py(i, len(Y))) for i, y in enumerate(Y)}
+    for x, p in P1.items(): f.T((p[0], p[1] + 5), str(x), size=14)
+    for y, p in P2.items(): f.T((p[0], p[1] + 5), str(y), size=14)
+    for x, y in pairs:
+        a, b = P1[x], P2[y]; f.L((a[0] + 12, a[1]), (b[0] - 14, b[1]), w=1.3)
+        f.path('M%.1f,%.1f l-8,-4 l0,8 z' % (b[0] - 12, b[1]), fill=K, w=0.8)
+    return f.out()
