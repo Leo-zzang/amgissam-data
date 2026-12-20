@@ -82,3 +82,41 @@ a('h', '0 < θ < π이고 sin θ + cos θ = 1/3일 때, sin θ − cos θ의 값
   ['제곱: 1 + 2 sin θ cos θ = 1/9 → sin θ cos θ = −4/9', 'sin θ cos θ < 0이고 0 < θ < π → sin θ > 0, cos θ < 0 → sin θ − cos θ > 0', '(sin θ − cos θ)² = 1 − 2 sin θ cos θ = 17/9', 'sin θ − cos θ = √17/3'], None, ans='√17/3', xs=4)
 a('h', '둘레의 길이가 16인 부채꼴의 넓이가 최대일 때, 이 부채꼴의 넓이와 중심각의 크기를 차례로 구하시오.', None,
   ['반지름 r, 호 l = 16 − 2r', 'S = (1/2) r(16 − 2r) = −(r − 4)² + 16 → r = 4일 때 최대 16', 'l = 8 → θ = l/r = 2 (라디안)'], None, ans='넓이 16, 중심각 2 (라디안)', xs=4)
+
+# ---- 기출 보강 (2026-12-20, 학평 1등급 유형 참고해 새로 씀) ----
+def semi_in_sector(sol, R=6, deg=30, w=300, h=190):
+    f = F(w, h, sol); k = (w - 60) / R; O = (24, h - 30)
+    P_ = lambda x, y: (O[0] + x * k, O[1] - y * k)
+    A = P_(R, 0); B = P_(R * math.cos(math.radians(deg)), R * math.sin(math.radians(deg)))
+    f.path(f'M{O[0]:.1f},{O[1]:.1f} L{A[0]:.1f},{A[1]:.1f} A{R*k:.1f},{R*k:.1f} 0 0 0 {B[0]:.1f},{B[1]:.1f} Z', w=1.5, fill='#eeeeee' if sol else 'none')
+    r = R * math.sin(math.radians(deg)) / (1 + math.sin(math.radians(deg))); M = P_(R - r, 0); Pp = P_(R - 2 * r, 0)
+    f.path(f'M{Pp[0]:.1f},{Pp[1]:.1f} A{r*k:.1f},{r*k:.1f} 0 0 1 {A[0]:.1f},{A[1]:.1f} Z', w=1.4, fill='#ffffff' if sol else 'none')
+    if sol:
+        T = (M[0] - r * k * math.sin(math.radians(deg)), M[1] - r * k * math.cos(math.radians(deg)))
+        f.L(M, T, w=1.2, c=R); f.T(((M[0] + T[0]) / 2 + 8, (M[1] + T[1]) / 2 + 2), 'r', it=True, size=13, c=R)
+    for p, n, dx, dy in ((O, 'O', -10, 12), (A, 'A', 10, 12), (B, 'B', 8, -6), (Pp, 'P', 0, 15)): f.dot(p, r=2.5); f.T((p[0] + dx, p[1] + dy), n, it=True, size=13)
+    f.T((O[0] + 38, O[1] - 7), 'π/6', size=12); f.T(((O[0] + B[0]) / 2 - 6, (O[1] + B[1]) / 2 - 10), '6', size=13)
+    return f.out()
+
+
+def roll_tri(sol, s=6, r=1, w=260, h=240):
+    f = F(w, h, sol); k = (w - 70) / (s + 2 * r); ox, oy = 35 + r * k, h - 30 - r * k
+    V = [(ox, oy), (ox + s * k, oy), (ox + s * k / 2, oy - s * k * .866)]
+    f.poly(V, w=1.6, fill='#eeeeee')
+    c = (ox + s * k / 2, oy + r * k); f.circ(c, r * k, w=1.4); f.dot(c, r=2.2)
+    f.T((ox + s * k / 2, oy - 8), '6', size=13); f.T((c[0] + r * k + 14, c[1] + 4), '반지름 1', size=11, anchor='start')
+    if sol:
+        for i in range(3):
+            a_, b_ = V[i], V[(i + 1) % 3]; nx, ny = [(0, 1), (.866, -.5), (-.866, -.5)][i]
+            f.L((a_[0] + nx * r * k, a_[1] + ny * r * k), (b_[0] + nx * r * k, b_[1] + ny * r * k), c=R, w=1.3, dash=True)
+        for i, V0 in enumerate(V):
+            f.circ(V0, r * k, stroke=R, w=.8, dash=True)
+    return f.out()
+
+
+a('h', '그림과 같이 반지름의 길이가 6이고 중심각의 크기가 π/6인 부채꼴 OAB가 있다. 선분 OA 위의 점 P에 대하여 선분 PA를 지름으로 하고 선분 OB에 접하는 반원을 그린다. 부채꼴 OAB의 넓이를 S₁, 반원의 넓이를 S₂라 할 때, S₁ − S₂의 값은?', ['π', '2π', 'π/2', '3π/2', 'π/3'],
+  ['반원의 반지름 r, 중심 M → OM = 6 − r', 'M에서 OB까지의 거리 = OM sin(π/6) = r → (6 − r)/2 = r → r = 2', 'S₁ = (1/2) × 36 × π/6 = 3π, S₂ = (1/2) × π × 2² = 2π', 'S₁ − S₂ = π'],
+  lambda s: semi_in_sector(s), {2: '반원의 넓이를 (1/2)πr²이 아닌 (1/4)πr² = π로 계산했다.'}, xs=5)
+a('e', '그림과 같이 반지름의 길이가 1인 원이 한 변의 길이가 6인 정삼각형의 바깥쪽 둘레를 따라 미끄러지지 않고 한 바퀴 돌아 처음 자리로 돌아왔다. 원의 중심이 움직인 거리는?', ['18 + 2π', '18 + π', '18', '18 + 3π', '20 + 2π'],
+  ['변을 따라갈 때 중심은 변과 평행하게 이동 → 6 × 3 = 18', '꼭짓점에서 중심은 반지름 1인 원호를 그림: 세 꼭짓점의 외각의 합 = 2π → 호의 길이 합 1 × 2π = 2π', '모두 18 + 2π'],
+  lambda s: roll_tri(s), {4: '꼭짓점마다 반 바퀴(π)씩 돈다고 보았다.'}, xs=5)
