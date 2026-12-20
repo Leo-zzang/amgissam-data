@@ -48,8 +48,9 @@ def gr(sol, segs=(), rng=(-3, 3, -3, 3), w=300, h=260, od=(), cd=(), xt=None, yt
         f.T((m(xb, 0)[0] - 2, m(xb, 0)[1] + 13), xl, it=True, size=14)
         f.T((m(0, yb)[0] + 11, m(0, yb)[1] + 4), yl, it=True, size=14)
         f.T((m(0, 0)[0] - 9, m(0, 0)[1] + 12), 'O', it=True, size=13)
-    if xt is None: xt = [(x, _frac_lab(x)) for x in range(math.ceil(xa), math.floor(xb) + 1) if x and x < xb - .01]
-    if yt is None: yt = [(y, _frac_lab(y)) for y in range(math.ceil(ya), math.floor(yb) + 1) if y and y < yb - .01]
+    stx = max(1, math.ceil((xb - xa) / 9)); sty = max(1, math.ceil((yb - ya) / 9))
+    if xt is None: xt = [(x, _frac_lab(x)) for x in range(math.ceil(xa), math.floor(xb) + 1) if x and x < xb - .01 and x % stx == 0]
+    if yt is None: yt = [(y, _frac_lab(y)) for y in range(math.ceil(ya), math.floor(yb) + 1) if y and y < yb - .01 and y % sty == 0]
     for x, t in xt:
         p = m(x, 0); f.L((p[0], p[1] - 3), (p[0], p[1] + 3), w=1); f.T((p[0], p[1] + 13), t, size=12, c='#333')
     for y, t in yt:
