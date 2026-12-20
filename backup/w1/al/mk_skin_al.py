@@ -34,8 +34,11 @@ for k in KEYS:
     eps = [{'n': uid, 'lab': uid[2:], 'u': UG.get(uid, ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
     parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 수학'), J(tt), len(eps), J(eps)))
     parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
-V = {k: {n: [list(x) for x in v] for n, v in VID[k].items()} for k in KEYS}
-parts.append("var VAL=%s;(function w(n){if(window.__amgiVID){for(var k in VAL)window.__amgiVID[k]=VAL[k]}else if(n<200)setTimeout(function(){w(n+1)},300)})(0);" % json.dumps(V, ensure_ascii=False, separators=(',', ':')))
+V = {}
+for k in KEYS:
+    V[k] = {}
+    for n, v in VID[k].items(): V[k][n] = [list(x) for x in v]; V[k]['L' + n] = n  # 단원 번호 라벨이 'L01'로 보일 때도 찾게(문자열이면 같은 목록 참조)
+parts.append("var VAL=%s;for(var k0 in VAL)for(var n0 in VAL[k0])if(typeof VAL[k0][n0]==='string')VAL[k0][n0]=VAL[k0][VAL[k0][n0]];setInterval(function(){var W=window.__amgiVID;if(W)for(var k in VAL)if(W[k]!==VAL[k])W[k]=VAL[k]},700);" % json.dumps(V, ensure_ascii=False, separators=(',', ':')))
 LEG = '<div class="amstarMX" style="margin:6px 0 10px;padding:7px 10px;border:1px dashed #c9a227;border-radius:8px;background:#fffbea;font-size:13px;line-height:1.6;color:#5a4a10"><b>★ 빈출 표시</b> (단원별 유형의 중요도·출제 빈도를 기준으로 정리) &nbsp; ★ 가끔 · ★★★ 자주 · ★★★★★ 매우 자주 · 그림 문제는 새로 그린 것</div>'
 parts.append("var LEGAL=%s,KAL=%s;setInterval(function(){try{var c=window.__amgi&&window.__amgi.cur?window.__amgi.cur():null;if(KAL.indexOf(c)<0)return;var r=document.getElementById('ptq');if(!r||!r.firstElementChild)return;if(!r.querySelector('.amstarMX')){var d=document.createElement('div');d.innerHTML=LEGAL;r.insertBefore(d.firstChild,r.children[1]||null)}}catch(e){}},900);" % (json.dumps(LEG, ensure_ascii=True).replace('</', '<\\/'), J(KEYS)))
 parts.append("var sta=document.createElement('style');sta.textContent='#amgi-home .qt sup,#amgi-home .qc sup,#amgi-home .qx sup{font-size:.68em;vertical-align:.55em;line-height:0}#amgi-home .qt sub,#amgi-home .qc sub{font-size:.68em;vertical-align:-.25em;line-height:0}';document.head.appendChild(sta);")
