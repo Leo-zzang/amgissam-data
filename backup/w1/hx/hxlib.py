@@ -222,7 +222,8 @@ def normal(sol, curves=((0, 1),), shade=(), xt=(), w=320, h=170, rng=(-3.5, 3.5)
 
 def ztab(sol, rows=((0.5, .1915), (1.0, .3413), (1.5, .4332), (2.0, .4772)), hl=()):
     """표준정규분포표 일부"""
-    return table(sol, [['z', 'P(0 ≤ Z ≤ z)']] + [['%.1f' % z, ('%.4f' % p)] for z, p in rows], cw=[60, 120], hl=hl)
+    hl2 = [(c, r) for r, c in hl]  # 가로 배치: (행,열) → (열,행)
+    return table(sol, [['z'] + ['%.1f' % z for z, p in rows], ['P(0 ≤ Z ≤ z)'] + ['%.4f' % p for z, p in rows]], cw=[100] + [56] * len(rows), hl=hl2)
 
 
 def ptable(sol, xs, ps, name='X', tot=True, hl=()):
