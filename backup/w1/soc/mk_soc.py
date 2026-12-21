@@ -14,6 +14,10 @@ def load(u):
             q = m.Q[i]; assert q['q'].startswith(pre), (u, i, pre, q['q'][:30])
             q['ex'] = ex
             if wr: assert set(wr) == set(q.get('wr', {})), (u, i, 'wr 번호 불일치'); q['wr'] = wr
+    lf = f'{BASE}/lv/{u}.py'
+    if os.path.exists(lf):  # 자나기·만틀기·고기 단계 보강 문항(lv='j'|'m'|'g')
+        sp = importlib.util.spec_from_file_location(u + 'lv', lf); x = importlib.util.module_from_spec(sp); sp.loader.exec_module(x)
+        m.Q = list(m.Q) + [dict(q, _new=True) for q in x.Q]  # 맨 뒤에 붙여 기존 문항 id 유지
     return m
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i, s in enumerate(l))
 def sort_fix(ex):
@@ -41,7 +45,7 @@ for u in UNITS:
         txt = q['q'] + ' ' + re.sub(r'<svg.*?</svg>', '', q.get('box') or '') + ' ' + o0 + ' ' + ' '.join(q.get('ex', []) or q.get('ans', []))
         q['_hot'] = lvl(txt)
         if q['_hot'] and not q['q'].startswith('★'): q['q'] = '★' * q['_hot'] + ' ' + q['q']
-    m.Q = sorted(m.Q, key=lambda q: ('beh'.index(q['t']), -q['_hot']))
+    m.Q = sorted(m.Q, key=lambda q: (q.get('_new', False), 'beh'.index(q['t']), -q['_hot']))
     UN.append((key, f'{lab} {title}'))
     NF[key] = [list(x) for x in getattr(m, 'NFIG', [])]
     for x in NF[key]: assert any(l.startswith(x[0]) for l in m.NOTE), (key, '그림 소제목 없음', x[0])
@@ -56,6 +60,7 @@ for u in UNITS:
             ex = '[예시 답안]\n' + '\n'.join(q['ans']) + '\n[채점 기준]\n' + '\n'.join(q['rub'])
             d = dict(t='h', q=q['q'] + ' [서술형]', ex=ex)
             if q.get('box'): d['box'] = q['box']
+            if q.get('lv'): d['lv'] = q['lv']
             Q.append(d); continue
         o = q['o']
         if q.get('wr') and 1 in q['wr']:  # 정답이 맨 앞이 아닌 경우: wr에 없는 번호가 정답
@@ -71,6 +76,7 @@ for u in UNITS:
         d = dict(t=q['t'], q=q['q'], o=o[:], a=1, ex=ex)
         if q.get('box'): d['box'] = q['box']
         if q.get('fix'): d['fix'] = True
+        if q.get('lv'): d['lv'] = q['lv']
         Q.append(d)
     Q = arrange(Q)
     for tier in 'beh':
