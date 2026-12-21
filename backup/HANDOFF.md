@@ -257,3 +257,5 @@
 - 3단계 기준: char_growth/final_picks.md 하단 참고. 상반신 G9_2_body130, 전신 I11_2_body130(로컬 편집본). MJ oref는 84ce905c idx1(0_1.png, 전신·장화) 사용.
 - 프롬프트 mj_hs1_s08v3.py/json (armor 금지어 → lamellar coat 등, teen/chibi 안 씀). 20장 경고 없이 완료(12-21 새벽). MJ 사용 12-21: 편집 8 + 08곡 80 = 88장(20+2잡)... 잡 기준 22.
 - jobs_s08v3.txt, 고르기 페이지 picker_s08v3: https://claude.ai/artifact/5cyLwmvqVTTLetBucSg4Ar (db picks/s08v3)
+- 12-21 형님 지시: MJ 하루 한도 없음(Relax로 천천히). 한 장씩·2분 30초 간격·경고 즉시 중단은 그대로.
+- 12-21 새 그림 설정(형님 OK): 한 장면=외울 단어 하나=동작 하나, 기억 소품 크게, 인물 가운데 표정·몸짓, 주인공은 사건에 직접 참여, 웃음 3~5. 문서 https://claude.ai/artifact/LEvTJ5aBd4RztpHiuBLEVE · 08곡 v4 mj_hs1_s08v4.json
