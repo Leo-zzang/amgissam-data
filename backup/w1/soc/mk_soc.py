@@ -45,7 +45,7 @@ for u in UNITS:
         txt = q['q'] + ' ' + re.sub(r'<svg.*?</svg>', '', q.get('box') or '') + ' ' + o0 + ' ' + ' '.join(q.get('ex', []) or q.get('ans', []))
         q['_hot'] = lvl(txt)
         if q['_hot'] and not q['q'].startswith('★'): q['q'] = '★' * q['_hot'] + ' ' + q['q']
-    m.Q = sorted(m.Q, key=lambda q: (q.get('_new', False), 'beh'.index(q['t']), -q['_hot']))
+    m.Q = sorted(m.Q, key=lambda q: (q.get('_new', False), q.get('_r', 1), 'beh'.index(q['t']), -q['_hot']))
     UN.append((key, f'{lab} {title}'))
     NF[key] = [list(x) for x in getattr(m, 'NFIG', [])]
     for x in NF[key]: assert any(l.startswith(x[0]) for l in m.NOTE), (key, '그림 소제목 없음', x[0])
