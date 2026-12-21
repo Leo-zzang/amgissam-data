@@ -14,3 +14,24 @@
 # event jobs: 02 0e375fab-0f4b-48e1-91c6-8c7250377fbc  07 a0ba0e1e-b07d-4243-8d1b-0ff487d677b9  10 907769dc-61b3-4263-895d-4fb9eca898c3  14 e0f7ba1b-bf2e-4624-bddf-6d96ea45594a
 # edit jobs:  02 e3242fbb-75e6-42e9-a954-93d6dfa1bf64  07 6f7f53fe-674f-4d17-943d-b99c4ad7df11  10 6977627e-f460-4878-8bee-b6f54f6adb41  14 c35c3306-54c3-4a3a-9f1c-95e28430c0a4
 # result: faces consistent; 14 best; 02 duo too big/center; 10 scene changed (pillars, snow lost)
+# v5 final event-only jobs (12-21), picker_s08v5 https://claude.ai/artifact/Juz8b76r98mkFBe3L8vSdX (slug 91113dcb-4efd-40db-b83b-10ab70855462) db picks/s08v5
+01 8a46f9c7-2baa-40fb-9e54-c46c29b81360
+02 0e375fab-0f4b-48e1-91c6-8c7250377fbc
+03 0f72f4d2-73cf-446c-86af-33f86914c972
+04 ba9afee4-3cbb-40d6-b4d4-5de53e3eded0
+05 858bf319-ff2a-4abc-8347-7045cd90ce24
+06 b02d0117-51f5-44eb-94a9-f14bd000ba1a
+07 a0ba0e1e-b07d-4243-8d1b-0ff487d677b9
+08 1b35f3c7-12b5-45fd-baf2-ca737db3ca9f
+09 ab373d9b-f948-4c4a-afe9-cd1f655cffb1
+10 907769dc-61b3-4263-895d-4fb9eca898c3
+11 913b87e1-8629-4748-bd36-f3cd15431430
+12 e28dc369-4b72-4320-b2ef-eafa5d96cb94
+13 b062c01a-3618-4f80-95ca-3101180dd667
+14 e0f7ba1b-bf2e-4624-bddf-6d96ea45594a (5-8 = duo edit c35c3306-54c3-4a3a-9f1c-95e28430c0a4)
+15 1d2c14ab-e079-4d1b-bb81-9720748efa63
+16 02104dc1-5246-4941-91ca-2e1a0bcab5ba
+17 53fcf5f7-ad8a-4dba-a40f-0ba857cbe77e
+18 cb874d36-1efb-4e96-8088-faa6de7440d5
+19 77d96821-db9b-4efc-9242-1ebc4b0791aa
+20 531fc352-39e1-4ad3-8a5e-628a1d3a73cd
