@@ -259,3 +259,8 @@
 - jobs_s08v3.txt, 고르기 페이지 picker_s08v3: https://claude.ai/artifact/5cyLwmvqVTTLetBucSg4Ar (db picks/s08v3)
 - 12-21 형님 지시: MJ 하루 한도 없음(Relax로 천천히). 한 장씩·2분 30초 간격·경고 즉시 중단은 그대로.
 - 12-21 새 그림 설정(형님 OK): 한 장면=외울 단어 하나=동작 하나, 기억 소품 크게, 인물 가운데 표정·몸짓, 주인공은 사건에 직접 참여, 웃음 3~5. 문서 https://claude.ai/artifact/LEvTJ5aBd4RztpHiuBLEVE · 08곡 v4 mj_hs1_s08v4.json
+
+## 12-21 08곡 그림 새 방식 (형님 선택: 사건 먼저, 주인공 나중)
+- oref ow 60/35로 함께 그리면 주인공이 사건을 덮음 → 사건만 먼저 그림(mj_hs1_s08v5_event_test.json, oref 없음, 오른쪽 1/3 비움)
+- 그다음 작업 페이지 편집기 → '추가'(레퍼런스 이미지) 기록 맨 앞의 주인공 전신(backup/chars/stage3_duo_fullbody.jpg = 어깨 넓힌 최종본) 선택 → "add the two young heroes from the reference image, same faces, hair and outfits, at normal adult height, on the right side ..., keep everything else the same"
+- 얼굴이 가장 고르게 나옴. 기록: backup/w1/hs1/jobs_s08v4_test.txt, 그림 /mnt/project-files/hs1_s08v4/

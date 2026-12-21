@@ -10,3 +10,7 @@
 10 506ffbc4-c209-46b2-ab37-d5c0c1eb0a3b
 14 9c7a2061-9ba8-4297-bea4-18547c638f34
 # result: faces/hair drift more, duo still fills frame, event (dam, 3 columns) still weak
+# v5 method (12-21): event-only image (no duo, no oref) -> MJ editor + reference image (stage3_duo_fullbody uploaded, now in ref history) + "add the two young heroes from the reference image ..."
+# event jobs: 02 0e375fab-0f4b-48e1-91c6-8c7250377fbc  07 a0ba0e1e-b07d-4243-8d1b-0ff487d677b9  10 907769dc-61b3-4263-895d-4fb9eca898c3  14 e0f7ba1b-bf2e-4624-bddf-6d96ea45594a
+# edit jobs:  02 e3242fbb-75e6-42e9-a954-93d6dfa1bf64  07 6f7f53fe-674f-4d17-943d-b99c4ad7df11  10 6977627e-f460-4878-8bee-b6f54f6adb41  14 c35c3306-54c3-4a3a-9f1c-95e28430c0a4
+# result: faces consistent; 14 best; 02 duo too big/center; 10 scene changed (pillars, snow lost)
