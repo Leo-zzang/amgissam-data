@@ -1,0 +1,6 @@
+# 08 v4 test (ow60, adult height) 12-21
+02 e3723e45-fb04-4741-8cf0-4a951e2e9ed3
+07 f23199d5-a9ff-46f8-b196-9e5bf6573b80
+10 10d18532-ac7c-4bd8-b41e-882d37f1bb0a
+14 cd68e600-b27e-4bbc-b8d2-c4605f8e499a
+# result: duo too dominant, historical people became cartoon, event weak -> next try ow ~35

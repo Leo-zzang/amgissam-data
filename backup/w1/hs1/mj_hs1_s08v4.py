@@ -1,9 +1,10 @@
 # 08곡 v4 (2026-12-21 형님 OK 새 설정): 한 장면=외울 단어 하나=동작 하나, 기억 소품 크게, 인물 가운데 표정·몸짓,
+# 12-21 형님: 얼굴 고정(ow 60), 키는 어른과 같게.
 # 주인공 둘은 사건에 직접 참여(화면 1/4, 가장자리), 웃음 포인트 3~5, 구도 섞기. 3단계 oref 84ce905c 0_1.
 import json,re,sys
 sys.path.insert(0,'.')
 from build_mj_hs1 import BAN
-REF=" --oref https://cdn.midjourney.com/84ce905c-8c1f-4967-8f0a-feed586b65a3/0_1.png --ow 20 --ar 16:9 --v 7"
+REF=" --oref https://cdn.midjourney.com/84ce905c-8c1f-4967-8f0a-feed586b65a3/0_1.png --ow 60 --ar 16:9 --v 7"
 S=[
 ('01','인트로 지켜 낸 우리 땅','dynamic low angle shot of four Korean heroes of different eras walking together to the camera on a cliff above the east sea at sunrise, a Goguryeo general, a Goryeo diplomat with a scroll, a Goryeo monk and a Joseon admiral, wind blowing their robes, epic sky','striding along with them and pointing ahead excitedly'),
 ('02','을지문덕 살수','the Goguryeo general Eulji Mundeok on a riverbank raising his arm high as a signal, a wooden river dam bursting open and a huge wave of river water rushing down the Salsu river, a crowd of foreign horsemen in the shallow river looking up in panic','pulling hard on the thick rope of the dam gate with all their strength, faces straining'),
@@ -26,7 +27,7 @@ S=[
 ('19','남한산성 주화 주전','King Injo on a wooden throne in snowy Namhansanseong, two ministers arguing in front of him, one pointing to the left with an open palm for peace talks and one pointing to the right with a fist for resistance, cold blue light','split between the two ministers, the girl pointing left and the boy pointing right, arguing with each other'),
 ('20','통신사 피날레','a grand Joseon Tongsinsa envoy procession in colorful robes marching through an Edo town street, Japanese townspeople lining up eagerly to receive calligraphy and paintings from the Joseon scholars, cherry blossoms and Mount Fuji','handing out rolled calligraphy scrolls to the eager crowd'),
 ]
-T=", the historical people of this event are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, two stylized 3D animated young helpers about one quarter of the frame height near the edge of the frame actively taking part in the event, a girl with hot pink bob hair and red scarf and a boy with dark brown hair, green scarf and broad strong shoulders, both in dark steel plate outfits with gold filigree trim and gold round medallions and black leather boots, same faces and outfits as the reference, {a}, life-size scale on the ground, funny and memorable storytelling moment, breathtaking cinematic background with rich detail, real Korean scenery and architecture, dramatic light, no text, no letters"
+T=", the historical people of this event are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, two stylized 3D animated young heroes of normal adult height, as tall as the historical people beside them, at the side of the frame actively taking part in the event, a girl with hot pink bob hair and red scarf and a boy with dark brown hair, green scarf and broad strong shoulders, both in dark steel plate outfits with gold filigree trim and gold round medallions and black leather boots, same faces and outfits as the reference, {a}, life-size scale on the ground, funny and memorable storytelling moment, breathtaking cinematic background with rich detail, real Korean scenery and architecture, dramatic light, no text, no letters"
 out=[]
 B2=r'war|fire|burn|smoke|blood|kill|gun|weapon|slave|bomb|high school|riot|rebel|revolt|flag|spear|sword|army|soldier|military|troop|execut|prison|banner|armor|chibi|child|teen'
 for n,l,sc,a in S:
