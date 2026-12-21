@@ -266,3 +266,4 @@
 - 얼굴이 가장 고르게 나옴. 기록: backup/w1/hs1/jobs_s08v4_test.txt, 그림 /mnt/project-files/hs1_s08v4/
 - 12-21 형님 결정: 주인공은 특별 장면(2~3장)만, 나머지는 가사 장면만. 역사 사실을 찾아보고 실제 모습에 맞춰 그림. 영상은 화면 맨 위에 연대표 이어 붙이기.
 - 08곡 v5 20장면 완료: picker_s08v5 (db picks/s08v5), 프롬프트 mj_hs1_s08v5.json, 작업 ID jobs_s08v4_test.txt
+- 12-21 20:0x KST 08곡 그림 최종 확정(picks_s08v5.txt) → /mnt/project-files/hs1_s08v4/final/08-NN.jpg (16=4칸 글자없음, 17·17b, 18=이순신 정면). 다음: 08 노래(연장 클립 b07957ab/3603aac1 가사 확인·선택·Studio 내보내기) → 롱폼(맨 위 연대표 포함).
