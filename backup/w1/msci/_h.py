@@ -15,9 +15,26 @@ def _q(t, lv, q, o, ex, wr, box=None, **k):
 def J(q, o, ex, wr, box=None, **k): return _q('b', 'j', q, o, ex, wr, box, **k)   # 자나기
 def M(q, o, ex, wr, box=None, **k): return _q('e', 'm', q, o, ex, wr, box, **k)   # 만틀기
 def G(q, o, ex, wr, box=None, **k): return _q('h', 'g', q, o, ex, wr, box, **k)   # 고기
+def KBn(ans, n):
+    """보기 개수(n)에 맞춘 선택지: 없는 기호(ㄹ)는 쓰지 않는다"""
+    from itertools import combinations
+    Lt = 'ㄱㄴㄷㄹ'[:n]; A = set(ans)
+    if n >= 4: return KB(ans)
+    cands = [''.join(c) for k in range(1, n + 1) for c in combinations(Lt, k) if ''.join(c) != ans]
+    cands.sort(key=lambda c: (len(set(c) ^ A), len(c), c))
+    opts = sorted([ans] + cands[:4], key=lambda c: (len(c), c))
+    opts.remove(ans); opts = [ans] + opts
+    wr = {}
+    for i, c in enumerate(opts[1:], 2):
+        bad = [x for x in c if x not in A]; miss = [x for x in ans if x not in c]
+        t = []
+        if bad: t.append(', '.join(bad) + '은(는) 틀린 진술이다')
+        if miss: t.append(', '.join(miss) + '도 옳은 진술인데 빠졌다')
+        wr[i] = ' / '.join(t) + '.'
+    return [', '.join(c) for c in opts], wr
 def KQ(f, q, ans, items, ex, box=''):
     """〈보기〉 고르기: items = ㄱ~ㄹ(또는 ㄱ~ㄷ) 진술, ans = 정답 조합('ㄱㄷ')"""
-    o, wr = KB(ans)
+    o, wr = KBn(ans, len(items))
     return f(q, o, ex, wr, box=box + bogi(items), fix=True)
 def SV(q, ans, rub, box=None):
     """서술형 (고기)"""
