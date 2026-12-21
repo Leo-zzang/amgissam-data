@@ -42,7 +42,8 @@ for k in KEYS:
     d = json.load(open(E + f'sdx_{k}.json'))
     eps = [{'n': uid, 'lab': uid[2:], 'u': UG[g].get(lab.split('-')[0], ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
     parts.append("C.%s={g:%s,name:'과학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 과학'), J(tt), len(eps), J(eps)))
-    parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['과학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
+    parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['과학']=[%s].concat((DATA[%s][%s]['과학']||[]).filter(function(x){return x!==%s}));" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k), J(g), J(ex), J(k)))
+    parts.append("DATA[%s][%s]['과학'].slice(1).forEach(function(x){if(C[x]&&C[x].name==='과학')C[x].name='과학(이전 자료)'});" % (J(g), J(ex)))
 LEG = '<div class="amstarMS" style="margin:6px 0 10px;padding:7px 10px;border:1px dashed #c9a227;border-radius:8px;background:#fffbea;font-size:13px;line-height:1.6;color:#5a4a10"><b>★ 빈출 표시</b> (단원별 유형의 중요도·출제 빈도를 기준으로 정리) &nbsp; ★ 가끔 · ★★★ 자주 · ★★★★★ 매우 자주 · 그림은 새로 그린 것</div>'
 parts.append("var LEGMS=%s,KMS=%s;setInterval(function(){try{var c=window.__amgi&&window.__amgi.cur?window.__amgi.cur():null;if(KMS.indexOf(c)<0)return;var r=document.getElementById('ptq');if(!r||!r.firstElementChild)return;if(!r.querySelector('.amstarMS')){var d=document.createElement('div');d.innerHTML=LEGMS;r.insertBefore(d.firstChild,r.children[1]||null)}}catch(e){}},900);" % (json.dumps(LEG, ensure_ascii=True).replace('</', '<\\/'), J(KEYS)))
 FIG = open(E + 'addfig.js').read().replace('RX', RX)
