@@ -4,7 +4,7 @@
 import json,re,sys
 sys.path.insert(0,'.')
 from build_mj_hs1 import BAN
-REF=" --oref https://cdn.midjourney.com/84ce905c-8c1f-4967-8f0a-feed586b65a3/0_1.png --ow 60 --ar 16:9 --v 7"
+REF=" --oref https://cdn.midjourney.com/84ce905c-8c1f-4967-8f0a-feed586b65a3/0_1.png --ow 35 --ar 16:9 --v 7"
 S=[
 ('01','인트로 지켜 낸 우리 땅','dynamic low angle shot of four Korean heroes of different eras walking together to the camera on a cliff above the east sea at sunrise, a Goguryeo general, a Goryeo diplomat with a scroll, a Goryeo monk and a Joseon admiral, wind blowing their robes, epic sky','striding along with them and pointing ahead excitedly'),
 ('02','을지문덕 살수','the Goguryeo general Eulji Mundeok on a riverbank raising his arm high as a signal, a wooden river dam bursting open and a huge wave of river water rushing down the Salsu river, a crowd of foreign horsemen in the shallow river looking up in panic','pulling hard on the thick rope of the dam gate with all their strength, faces straining'),

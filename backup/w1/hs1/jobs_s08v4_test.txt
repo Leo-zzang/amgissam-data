@@ -4,3 +4,9 @@
 10 10d18532-ac7c-4bd8-b41e-882d37f1bb0a
 14 cd68e600-b27e-4bbc-b8d2-c4605f8e499a
 # result: duo too dominant, historical people became cartoon, event weak -> next try ow ~35
+# ow35 test 12-21
+02 8af9b0f2-16d3-435f-8e1b-621e65b7aba3
+07 a1871ce0-1d61-4ade-97b7-6c6bc4a1f0c6
+10 506ffbc4-c209-46b2-ab37-d5c0c1eb0a3b
+14 9c7a2061-9ba8-4297-bea4-18547c638f34
+# result: faces/hair drift more, duo still fills frame, event (dam, 3 columns) still weak
