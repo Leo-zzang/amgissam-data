@@ -356,3 +356,49 @@ def bimetal(state='bend', top='A', bot='B', W=420):
         o += T(370, 140, top, 15, NAVY, 'start', '800') + T(360, 175, bot, 15, NAVY, 'start', '800') + burner(200, 130, 0.55)
     o += R(40, 70, 22, 50, '#777', INK, 1.5, 2)
     return svg(W, 205, o)
+
+
+# ---------- 중2 물질 ----------
+def pmix(x, y, w=120, h=110, groups=((BLU, 8, 1),), seed=1, label=None, r=7):
+    """입자 모형 상자. groups=[(색, 개수, 원자수(1: 원자, 2: 두 원자 분자, 3: 세 원자 분자), 둘째 색)]"""
+    import random
+    rnd = random.Random(seed)
+    o = R(x, y, w, h, '#fff', GLASS, 2, 4); pts = []
+    for g in groups:
+        c, n, k = g[:3]; c2 = g[3] if len(g) > 3 else c
+        for _ in range(n):
+            ok = False
+            for t in range(3000):
+                px = x + 6 + 2 * r + rnd.random() * (w - 12 - 4 * r); py = y + 6 + 2 * r + rnd.random() * (h - 12 - 4 * r)
+                if all((px - a) ** 2 + (py - b) ** 2 >= (4.4 * r) ** 2 for a, b in pts): ok = True; break
+            if not ok: continue
+            pts.append((px, py))
+            if k == 1: o += C(px, py, r, c, INK, 1.1)
+            elif k == 2: o += C(px - r * 0.8, py, r, c, INK, 1.1) + C(px + r * 0.8, py, r, c2, INK, 1.1)
+            else: o += C(px, py - r * 0.4, r * 1.1, c, INK, 1.1) + C(px - r * 1.2, py + r * 0.6, r * 0.75, c2, INK, 1.1) + C(px + r * 1.2, py + r * 0.6, r * 0.75, c2, INK, 1.1)
+    if label: o += T(x + w / 2, y + h + 18, esc(label), 15, INK, w='800')
+    return o
+
+
+def mvgraph(lines, xmax=40, ymax=80, names=None, xlab='부피(cm³)', ylab='질량(g)', W=420, H=300, marks=()):
+    """질량-부피 그래프. lines=[밀도,...] → 원점을 지나는 직선"""
+    ser = []
+    for d in lines:
+        x2 = min(xmax, ymax / d); ser.append([(0, 0), (x2, d * x2)])
+    return lgraph(ser, xlab, ylab, xmax, ymax, names=names, W=W, H=H, marks=marks)
+
+
+def cylinder(x, y, w=44, h=170, lv=0.5, liq=WATER, label=None, ticks=True, obj=None):
+    """눈금실린더 (x,y)=왼쪽 위"""
+    o = ''
+    ly = y + h * (1 - lv)
+    if lv > 0: o += R(x + 2, ly, w - 4, h * lv - 2, liq, 'none', 0, 0)
+    if obj: o += obj
+    o += P(f'M{x - 4},{y} L{x},{y + 4} L{x},{y + h} M{x + w},{y + 4} L{x + w},{y + h}', GLASS, 2.2)
+    o += R(x - 14, y + h, w + 28, 8, '#dfe6ee', GLASS, 1.8, 2)
+    if ticks:
+        for i in range(1, 10):
+            yy = y + h * i / 10; o += L(x, yy, x + (14 if i % 2 == 0 else 8), yy, GLASS, 1)
+    if lv > 0: o += P(f'M{x + 2},{ly} Q{x + w / 2},{ly + 6} {x + w - 2},{ly}', '#3a6ea8', 1.6)
+    if label: o += T(x + w / 2, y + h + 26, esc(label), 15, INK, w='800')
+    return o
