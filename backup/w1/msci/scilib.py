@@ -206,7 +206,7 @@ def states3(labels=('고체', '액체', '기체'), W=460, tags=None):
     return svg(W, 160, o)
 
 
-def cycle6(names=('융해', '응고', '기화', '액화', '승화(고→기)', '승화(기→고)'), W=460, hide=()):
+def cycle6(names=('융해', '응고', '기화', '액화', '승화(고→기)', '승화(기→고)'), W=460, hide=(), mono=False):
     """상태 변화 삼각형: 고체(아래 왼쪽)·액체(아래 오른쪽)·기체(위). names 순서: 고→액, 액→고, 액→기, 기→액, 고→기, 기→고"""
     H = 300
     G_ = (W / 2, 46); So = (80, 250); Li = (W - 80, 250)
@@ -219,7 +219,7 @@ def cycle6(names=('융해', '응고', '기화', '액화', '승화(고→기)', '
         x1, y1 = ax + ux * 42 + nx, ay + uy * 42 + ny; x2, y2 = bx_ - ux * 42 + nx, by - uy * 42 + ny
         mx, my = (x1 + x2) / 2 + nx * 1.9, (y1 + y2) / 2 + ny * 1.9
         lbl = '?' if i in hide else s
-        return L(x1, y1, x2, y2, RED if i % 2 == 0 else BLU, 2.4, 'r' if i % 2 == 0 else 'k') + T(mx, my, esc(lbl), 15, INK, w='800')
+        return L(x1, y1, x2, y2, INK if mono else (RED if i % 2 == 0 else BLU), 2.4, 'k' if mono else ('r' if i % 2 == 0 else 'k')) + T(mx, my, esc(lbl), 15, INK, w='800')
     o += arr(So, Li, 12, names[0], 0) + arr(Li, So, 12, names[1], 1)
     o += arr(Li, G_, 12, names[2], 2) + arr(G_, Li, 12, names[3], 3)
     o += arr(So, G_, -12, names[4], 4) + arr(G_, So, -12, names[5], 5)
