@@ -19,10 +19,15 @@ CFG = {
          {'PS01': I + ' 경우의 수', 'PS02': I + ' 경우의 수', 'PS03': I + ' 경우의 수', 'PS04': II + ' 확률'}),
  'PS2': ('고2', '2-2', '확률과 통계 2회고사 (조건부확률 · 독립시행 · 확률분포 · 통계적 추정) · 고2 2학기 / 고3 1학기',
          {'PS05': II + ' 확률', 'PS06': II + ' 확률', 'PS07': III + ' 통계', 'PS08': III + ' 통계', 'PS09': III + ' 통계'}),
+ 'CM1': ('고1', '1-1', '고1 공통수학1 1학기 1회고사 (다항식의 연산 · 나머지정리 · 인수분해 · 복소수 · 이차방정식)',
+         {'CM01': I + ' 다항식', 'CM02': I + ' 다항식', 'CM03': I + ' 다항식', 'CM04': II + ' 방정식과 부등식', 'CM05': II + ' 방정식과 부등식'}),
+ 'CM2': ('고1', '1-2', '고1 공통수학1 1학기 2회고사 (이차함수 · 여러 가지 방정식·부등식 · 경우의 수 · 순열과 조합 · 행렬)',
+         {'CM06': II + ' 방정식과 부등식', 'CM07': II + ' 방정식과 부등식', 'CM08': II + ' 방정식과 부등식', 'CM09': III + ' 경우의 수', 'CM10': III + ' 경우의 수', 'CM11': 'Ⅳ 행렬'}),
 }
 # 과목 버튼 이름과 놓을 자리(학년, 시험). 확통은 학교마다 고2 2학기 또는 고3 1학기에 배워 두 곳에 모두 둔다(형님 질문 2026-12-20)
 PLACE = {'CA1': ('수학', [('고2', '2-1')]), 'CA2': ('수학', [('고2', '2-2')]),
-         'PS1': ('확률과 통계', [('고2', '2-1'), ('고3', '1-1')]), 'PS2': ('확률과 통계', [('고2', '2-2'), ('고3', '1-2')])}
+         'PS1': ('확률과 통계', [('고2', '2-1'), ('고3', '1-1')]), 'PS2': ('확률과 통계', [('고2', '2-2'), ('고3', '1-2')]),
+         'CM1': ('수학', [('고1', '1-1')]), 'CM2': ('수학', [('고1', '1-2')])}
 KEYS = [k for k in CFG if os.path.exists(E + f'tqd_{k}.js')]
 J = lambda x: json.dumps(x, ensure_ascii=False)
 if sys.argv[1] == 'data':
@@ -64,7 +69,7 @@ c.sdx=0;if(!has('/sdx_hx.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{4
 KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
 c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
 c.blk=0;if(has('/*AMGI-HX*/')){const i0=v.indexOf('/*AMGI-HX*/');const T="console.log('amgi HX',e)}})();";const i1=v.indexOf(T,i0);if(i1>i0){let e1=i1+T.length;if(v[e1]==='\\n')e1++;v=v.slice(0,i0)+EB+v.slice(e1);c.blk=2}}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;const LX='/^(CA|PS)[12]$/.test(cur)||';if(!has(LX)){const i=v.indexOf('.test(cur)?n[0].slice(2)');if(i>0){const j=v.lastIndexOf('/^',i);if(j>0&&i-j<60){v=v.slice(0,j)+LX+v.slice(j);c.lab=1}}}else c.lab=-1;
+c.lab=0;const LX='/^(CA|PS|CM)[12]$/.test(cur)||';const LX0='/^(CA|PS)[12]$/.test(cur)||';if(has(LX0)){v=v.split(LX0).join(LX);c.lab=3}else if(!has(LX)){const i=v.indexOf('.test(cur)?n[0].slice(2)');if(i>0){const j=v.lastIndexOf('/^',i);if(j>0&&i-j<60){v=v.slice(0,j)+LX+v.slice(j);c.lab=1}}}else c.lab=-1;
 c.ch=0;if(!has("sak:['수악중독'")){v=v.replace("sel:['설레는 수학',",()=>{c.ch++;return "sak:['수악중독','https://www.youtube.com/@SAJD'],sel:['설레는 수학',"})}else c.ch=-1;
 c.xi=(v.match(/자이스토리/g)||[]).length;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
