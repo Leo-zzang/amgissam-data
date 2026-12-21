@@ -36,3 +36,22 @@ VID = {
  '09': [('ycX3S5Zkpjw', '모집단과 표본', S), ('jwhIxaTGe-4', '모평균과 표본평균', S), ('TRYaLb6cViY', '표본평균의 분포', S), ('PgXerQWVmwE', '모평균의 추정', S), ('_UrFlm1mZ74', '모비율과 표본비율', S), ('JU62NS3y40Y', '모비율의 추정', S),
         ('s_hmpArC3qw', '표본평균의 분포', L), ('RQskAuRYey4', '모평균의 추정', L), ('04bPmpNhNd4', '모비율의 추정', L)]}}
 CH = {'sak': ['수악중독', 'https://www.youtube.com/@SAJD']}
+
+# 고1 공통수학1 (CM1·CM2): 고1 동영상 강의 목록(hmv_data의 Q1·Q2)을 그대로 씀 — EBSi·수학 훈련소·설레는 수학
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..', 'hmv'))
+from hmv_data import COURSES as _HC
+for _k, _src in (('CM1', 'Q1'), ('CM2', 'Q2')):
+    _c = [c for c in _HC if c[0] == _src][0]
+    VID[_k] = {u[0]: [tuple(v) for v in u[4]] for u in _c[4]}
+
+# 고1 공통수학2 (CN1·CN2): hmv_data의 Q3·Q4. Q4는 단원 묶음이 달라 제목으로 나눔
+_q3 = [c for c in _HC if c[0] == 'Q3'][0]
+VID['CN1'] = {u[0]: [tuple(v) for v in u[4]] for u in _q3[4]}
+_q4 = {u[0]: [tuple(v) for v in u[4]] for u in [c for c in _HC if c[0] == 'Q4'][0][4]}
+_s5 = _q4['05']; _s8 = _q4['08']
+VID['CN2'] = {'05': [v for v in _s5 if any(w in v[1] for w in ('뜻', '부분집합', '포함', '한 번에'))],
+              '06': [v for v in _s5 if any(w in v[1] for w in ('연산', '합집합', '원소의 개수', '한 번에'))],
+              '07': _q4['06'], '08': _q4['07'],
+              '09': [v for v in _s8 if '유리' in v[1]],
+              '10': [v for v in _s8 if '무리' in v[1]]}

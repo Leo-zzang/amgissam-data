@@ -54,6 +54,8 @@ def split_num(x):
     return (float(m.group(1)),m.group(2) or '') if m else None
 def fmtn(v,dec):
     return str(int(round(v))) if abs(v-round(v))<1e-9 else f'{v:.{dec}f}'.rstrip('0').rstrip('.')
+NOGEN=False  # True면 오답 보기를 새로 만들지 않음(고2 대수)
+NOGEN_MAX=1
 TCNT=collections.defaultdict(lambda:{i:0 for i in range(1,6)})
 def rebal(o,wr,key,seed):
     sp=[split_num(x) for x in o]
@@ -66,6 +68,12 @@ def rebal(o,wr,key,seed):
     for tgt in order:
         ns=tgt-1;nl=5-tgt
         sm=sorted([d for d in ds if d<a],reverse=True)[:ns];lg=sorted([d for d in ds if d>a])[:nl]
+        if NOGEN:
+            if (ns-len(sm))+(nl-len(lg))>NOGEN_MAX: continue
+            vs=sorted(set([a]+ds));gaps=[y-x for x,y in zip(vs,vs[1:]) if y-x>0]
+            step=min(gaps) if gaps else step
+            if dec==0: step=max(1,round(step))
+        elif ('π' in unit or '°' in unit) and (len(sm)<ns or len(lg)<nl): continue
         k=1;guard=0
         while len(sm)<ns and guard<50:
             c=round((min(sm+[a]))-step*k,dec);k+=1;guard+=1
@@ -76,7 +84,7 @@ def rebal(o,wr,key,seed):
             if c not in lg: lg.append(c)
         if len(sm)==ns:
             cnt[tgt]+=1
-            vals=[a]+sm+lg; nw=[fmtn(v,dec)+unit for v in vals]
+            vals=[a]+sm+lg; nw=[re.sub(r'^(-?)1(?=[π√a-zA-Z])',r'\1',fmtn(v,dec)+unit) for v in vals]
             keep={x for x in nw}
             wr2={}
             for kk,v in (wr or {}).items():
