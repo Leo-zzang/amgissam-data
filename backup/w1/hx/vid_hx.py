@@ -44,3 +44,14 @@ from hmv_data import COURSES as _HC
 for _k, _src in (('CM1', 'Q1'), ('CM2', 'Q2')):
     _c = [c for c in _HC if c[0] == _src][0]
     VID[_k] = {u[0]: [tuple(v) for v in u[4]] for u in _c[4]}
+
+# 고1 공통수학2 (CN1·CN2): hmv_data의 Q3·Q4. Q4는 단원 묶음이 달라 제목으로 나눔
+_q3 = [c for c in _HC if c[0] == 'Q3'][0]
+VID['CN1'] = {u[0]: [tuple(v) for v in u[4]] for u in _q3[4]}
+_q4 = {u[0]: [tuple(v) for v in u[4]] for u in [c for c in _HC if c[0] == 'Q4'][0][4]}
+_s5 = _q4['05']; _s8 = _q4['08']
+VID['CN2'] = {'05': [v for v in _s5 if any(w in v[1] for w in ('뜻', '부분집합', '포함', '한 번에'))],
+              '06': [v for v in _s5 if any(w in v[1] for w in ('연산', '합집합', '원소의 개수', '한 번에'))],
+              '07': _q4['06'], '08': _q4['07'],
+              '09': [v for v in _s8 if '유리' in v[1]],
+              '10': [v for v in _s8 if '무리' in v[1]]}

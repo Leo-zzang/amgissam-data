@@ -1,9 +1,9 @@
 #!/bin/bash
-# 사용: bash publish.sh "메시지" → 빌드된 CA·PS·CM 데이터를 루트로, 소스 커밋, 데이터 전용 커밋 + ours 병합(jsDelivr 50MB 회피), 스킨 스크립트, 푸시
+# 사용: bash publish.sh "메시지" → 빌드된 CA·PS·CM·CN 데이터를 루트로, 소스 커밋, 데이터 전용 커밋 + ours 병합(jsDelivr 50MB 회피), 스킨 스크립트, 푸시
 set -e
-cd /home/user/amgissam-data/backup/w1/hx && for k in CA1 CA2 PS1 PS2 CM1 CM2; do python3 build.py $k >/dev/null; done && python3 mk_skin_hx.py data
+cd /home/user/amgissam-data/backup/w1/hx && for k in CA1 CA2 PS1 PS2 CM1 CM2 CN1 CN2; do python3 build.py $k >/dev/null; done && python3 mk_skin_hx.py data
 cd /home/user/amgissam-data
-FILES="sdx_hx.js $(ls tqd_CA[12].js tqd_PS[12].js tqd_CM[12].js)"
+FILES="sdx_hx.js $(ls tqd_CA[12].js tqd_PS[12].js tqd_CM[12].js tqd_CN[12].js)"
 git add backup/w1/hx $FILES
 git commit -qm "$1
 
