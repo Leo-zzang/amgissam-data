@@ -24,13 +24,13 @@ h1{font-size:20px;margin:14px;color:#f3c24b}
 #zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
 .zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
 </style></head><body>
-<h1>고1 한국사1 1회고사 08곡 · 장면 고르기 (가사 장면 중심, 14번 5~8은 주인공 넣은 그림, 16·18번은 1~4가 새 그림, 5~8이 지난 그림)</h1>
+<h1>고1 한국사1 1회고사 08곡 · 장면 고르기 (가사 장면 중심, 14번 5~8은 주인공 넣은 그림, 16번은 4칸 그림(1 글자 있음, 2 글자 없음), 18번은 1~4가 새 이순신 그림)</h1>
 <div class="note">쓸 그림을 체크하세요(장면당 여러 장 가능). 🔍 누르면 크게 보기. 마음에 안 들면 '다시 만들기' 체크 후 메모. 자동 저장됩니다.</div>
 <div id="list"></div>
 <div id="zoom"><img id="zi" alt=""></div>
 <div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
 <script>
-const SC=[["01", "인트로 지켜 낸 우리 땅"], ["02", "을지문덕 살수"], ["03", "당 태종 안시성"], ["04", "나당 동맹·당항성"], ["05", "장보고 청해진"], ["06", "발해 무왕·문왕"], ["07", "서희 담판 강동 6주"], ["08", "강감찬 귀주 대첩"], ["09", "천리장성·나성"], ["10", "윤관 별무반"], ["11", "이자겸 금 사대"], ["12", "최우 강화도 천도"], ["13", "김윤후 처인성"], ["14", "팔만대장경"], ["15", "삼별초 강화 진도 제주"], ["16", "사대교린 사군 육진"], ["17", "삼포 개항"], ["18", "임진왜란 이순신·행주"], ["19", "남한산성 주화 주전"], ["20", "통신사 피날레"]];const NN={"14":8,"16":8,"18":8};
+const SC=[["01", "인트로 지켜 낸 우리 땅"], ["02", "을지문덕 살수"], ["03", "당 태종 안시성"], ["04", "나당 동맹·당항성"], ["05", "장보고 청해진"], ["06", "발해 무왕·문왕"], ["07", "서희 담판 강동 6주"], ["08", "강감찬 귀주 대첩"], ["09", "천리장성·나성"], ["10", "윤관 별무반"], ["11", "이자겸 금 사대"], ["12", "최우 강화도 천도"], ["13", "김윤후 처인성"], ["14", "팔만대장경"], ["15", "삼별초 강화 진도 제주"], ["16", "사대교린 사군 육진"], ["17", "삼포 개항"], ["18", "임진왜란 이순신·행주"], ["19", "남한산성 주화 주전"], ["20", "통신사 피날레"]];const NN={"14":8,"16":2,"18":8};
 const SHOW=[];const state={};let db=null,ready=false,tmr=null;
 const $=id=>document.getElementById(id);
 function render(){const L=$('list');L.textContent='';
@@ -39,7 +39,7 @@ const d=document.createElement('div');d.className='sc';
 const h=document.createElement('h2');h.textContent='08-'+n+' · '+l;d.appendChild(h);
 const g=document.createElement('div');g.className='grid';
 for(let i=0;i<(NN[n]||4);i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
-const im=document.createElement('img');im.loading='lazy';im.src='img/08-'+n+'_'+i+'.webp?v=7';im.alt='';
+const im=document.createElement('img');im.loading='lazy';im.src='img/08-'+n+'_'+i+'.webp?v=8';im.alt='';
 const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
 lb.append(cb,' '+(i+1));
 const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
