@@ -1,0 +1,33 @@
+// 시작 화면: 과목 + 제목만 크게 (유튜브 썸네일 글씨). C.intro5={style:1|2|3, subj:'고1 한국사1'}
+(function(){
+const C=window.CFG;if(!C.intro5)return;const I=C.intro5;const E=C.introEnd;
+const oi=document.getElementById('intro');if(oi)oi.style.display='none';
+const st=document.createElement('style');st.textContent=`
+@font-face{font-family:BHS;src:url(fonts/BlackHanSans.ttf)}@font-face{font-family:DH;src:url(fonts/DoHyeon.ttf)}@font-face{font-family:GA;src:url(fonts/GothicA1Black.ttf)}
+#i5{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#i5 .dim{position:absolute;inset:0}
+#i5 .s,#i5 .t{position:relative;z-index:2}
+#i5.v1 .dim{background:rgba(0,0,0,.45)}
+#i5.v1 .s{font-family:BHS;font-size:78px;color:#fff;background:#E0201B;padding:6px 40px 10px;border-radius:18px;margin-bottom:34px;box-shadow:0 8px 0 #7a0c09}
+#i5.v1 .t{font-family:BHS;font-size:190px;line-height:1.08;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 12px 0 #000}
+#i5.v1 .t span:last-child{color:#FFE14D}
+#i5.v2 .dim{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.6))}
+#i5.v2 .s{font-family:DH;font-size:92px;color:#fff;-webkit-text-stroke:10px #000;paint-order:stroke fill;margin-bottom:8px;letter-spacing:4px}
+#i5.v2 .t{font-family:DH;font-size:210px;line-height:1.0;color:#FFD400;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:10px 12px 0 #000,0 0 40px rgba(0,0,0,.6)}
+#i5.v3 .dim{background:rgba(0,0,0,.25)}
+#i5.v3 .s{font-family:GA;font-size:70px;color:#fff;background:#111;padding:8px 36px 12px;margin-bottom:22px;transform:rotate(-2deg)}
+#i5.v3 .t{font-family:GA;font-size:150px;line-height:1.12}
+#i5.v3 .t span{display:inline-block;background:#FFE600;color:#111;padding:4px 34px 14px;margin:8px 0;transform:rotate(-2deg);box-shadow:12px 12px 0 rgba(0,0,0,.55)}
+#i5.v3 .t span:last-child{background:#fff}
+#i5 .t span{display:block}#i5.v3 .t span{display:inline-block}
+`;document.head.appendChild(st);
+const R=document.createElement('div');R.id='i5';R.className='v'+I.style;
+R.innerHTML=`<div class="dim"></div><div class="s">${I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
+document.body.appendChild(R);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const s=R.querySelector('.s'),t=R.querySelector('.t');
+window.intro5=function(x){R.style.display=x<E+0.3?'flex':'none';if(x>=E+0.3)return;R.style.opacity=x<E?1:1-(x-E)/0.3;
+ const q=cl((x-0.05)/0.35);t.style.transform=`scale(${1.5-0.5*back(q)})`;t.style.opacity=cl(q*3);
+ const k=cl((x-0.35)/0.3);s.style.opacity=cl(k*3);s.style.transform=`translateY(${-60*(1-back(k))}px)`+(I.style==3?' rotate(-2deg)':'');
+ const p=x>0.6?1+0.015*Math.sin((x-0.6)*5):1;if(q>=1)t.style.transform=`scale(${p})`;};
+})();
