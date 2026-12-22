@@ -79,7 +79,7 @@ function tlRender(t){const tl=document.getElementById('tl'),inn=tl.querySelector
  const W=tl.clientWidth,S=inn.scrollWidth;inn.style.left=(S>W?W-S:0)+'px';
  const now=inn.querySelector('.now');if(now){const q=cl((t-TLY[n-1].t0)/0.6);now.style.transform='scale('+(0.6+0.4*back(q))+')';now.style.opacity=cl(q*2)}
  tl.style.opacity=n?1:0}
-window.render=function(t){if(window.intro3)intro3(t);
+window.render=function(t){if(window.intro3)intro3(t);if(window.intro4)intro4(t);
  let i=0;C.scenes.forEach((s,k)=>{if(t>=s.t0)i=k});
  C.scenes.forEach((s,k)=>{const e=document.getElementById('s'+k);let o=0;const u=t-s.t0;
   if(k===i)o=k===0?1:cl(u/F);else if(k===i-1&&t-C.scenes[i].t0<F)o=1;
@@ -100,4 +100,4 @@ window.render=function(t){if(window.intro3)intro3(t);
  tlRender(t);document.getElementById('bar').style.width=(cl(t/C.dur)*100)+'%';
 };
 render(0);
-</script><script src="intro3.js"></script></body></html>
+</script><script src="intro3.js"></script><script src="intro4.js"></script></body></html>
