@@ -271,3 +271,5 @@
 - 12-22 형님: "12번 13번도 주인공이 계속 서있네 주인공없이 가사내용에 맞는 내용으로 기억에 남게 멋있고 재밌는 내용으로 다시 만들어줘" → hs1/mj_hs1_s12v2.py·s13v2.py(08 v5 꼬리말 + 08 고른 그림 sref). 12v2 한 장씩 넣는 중(2분 30초 간격, 경고 확인).
 - 12-22 18:2x 12v2 1차 20장(jobs_s12v2.txt, 경고 0) 실패: 08 고른 그림 2장 sref --sw 100을 붙였더니 20장이 모두 위에서 내려다본 비슷한 군중 그림(소품·장면 구분 안 됨). sref 빼고 08 v5 꼬리말 그대로로 다시(s12v2·s13v2 수정). 화학결합송 스레드가 MJ 10장 넣는 중 → 끝났다는 연락 오면 12 2차 → 13.
 - 08 미리보기(핸드폰용 540p) 아티팩트 https://claude.ai/artifact/RVhBAZnFMJApeY7qpGNkux
+- 12-22 20:0x 다른 스레드 전달: 형님 지시로 앞으로 릴스·숏츠에 ① 첫 화면 학년+훅 문구 ② 친구에게 보내기 ③ 시리즈 번호·다음 편 안내. render_w1v2/v3.html에 들어감(브랜치 claude/project-thread-ngturf, PR 9). cfg 값 grade·hook·series·next·sh_end. 캡션 양식 backup/w1/STYLE_GUIDE.md 맨 아래. 한국사1 숏츠 만들 때 render_v.html에 같은 블록 옮겨 적용.
+- 12-22 20:4x 12곡 2차(sref 없음) 20장 → 고르기 아티팩트 https://claude.ai/artifact/7qRzP1k3CiqkBGHXNvJYT5 (slug 3759eee1-4156-47fa-9833-9fd42c9646dc, db picks/s12v3, jobs_s12v3.txt). 주의: 작업 id 긁을 때 innerText 길이>200 되는 가장 가까운 조상만 봐야 함(멀리 올라가면 옆 작업 글이 섞여 다른 스레드 그림이 잡힘 → 12-03이 화학 그림으로 잘못 들어갔다 고침). 13곡 넣는 중.
