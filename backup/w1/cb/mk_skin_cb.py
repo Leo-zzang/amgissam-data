@@ -65,7 +65,7 @@ c.sdx=0;if(!has('/sdx_cb.js')){v=v.replace(/<script[^>]*amgissam-data@[0-9a-f]{4
 KEYS.forEach(k=>{v=v.replace(new RegExp(k+":'[^']*tqd_"+k+"\\\\.js',",'g'),'')});
 c.tq=0;v=v.replace('const TQ={',()=>{c.tq=1;return 'const TQ={'+TQS+','});
 c.blk=0;if(has('/*AMGI-CB*/')){const i0=v.indexOf('/*AMGI-CB*/');const T="console.log('amgi CB',e)}})();";const i1=v.indexOf(T,i0);if(i1>i0){let e1=i1+T.length;if(v[e1]==='\\n')e1++;v=v.slice(0,i0)+EB+v.slice(e1);c.blk=2}}else if(has('/*AMGI-HOOK*/')){v=v.replace('/*AMGI-HOOK*/',()=>{c.blk=1;return EB+'/*AMGI-HOOK*/'})}
-c.lab=0;const LX='/^CB[12]$/.test(cur)||';if(!has(LX)){const i=v.indexOf('.test(cur)?n[0].slice(2)');if(i>0){let j=v.lastIndexOf('/^',i);while(j>4&&v.slice(j-2,j)==='||'){const k=v.lastIndexOf('/^',j-1);if(k<0||j-k>60)break;j=k}if(j>0&&i-j<260){v=v.slice(0,j)+LX+v.slice(j);c.lab=1}}}else c.lab=-1;
+c.lab=0;const LX='/^(CB)[12]$/.test(cur)||';if(!has(LX)){const i=v.indexOf('.test(cur)?n[0].slice(2)');if(i>0){let j=v.lastIndexOf('/^',i);while(j>4&&v.slice(j-2,j)==='||'){const k=v.lastIndexOf('/^',j-1);if(k<0||j-k>60)break;j=k}if(j>0&&i-j<260){v=v.slice(0,j)+LX+v.slice(j);c.lab=1}}}else c.lab=-1;
 c.ch=0;const SEL="sel:['설레는 수학',";const add=t=>{if(!has(t)){v=v.replace(SEL,()=>{c.ch++;return t+SEL})}};if(!has("sak:['수악중독'"))add("sak:['수악중독','https://www.youtube.com/@SAJD'],");add("mkg:['수학대왕','https://www.youtube.com/@mathking_official'],");
 c.xi=(v.match(/자이스토리/g)||[]).length;
 return JSON.stringify({c,len:v.length,apply:(window.__ok=v,1)});})()
