@@ -63,6 +63,7 @@ def conv_new(q, u):
         ex = '[예시 답안]\n' + '\n'.join(q['ans']) + '\n[채점 기준]\n' + '\n'.join(q['rub'])
         d = dict(t='h', q=q['q'] + ' [서술형]', ex=ex)
         if q.get('box'): d['box'] = q['box']
+        if q.get('lv'): d['lv'] = q['lv']
         return d
     o = q['o']; wr = q.get('wr') or {}
     if wr and 1 in wr:
@@ -77,6 +78,7 @@ def conv_new(q, u):
     d = dict(t=q['t'], q=q['q'], o=list(o), a=1, ex=ex)
     if q.get('box'): d['box'] = q['box']
     if q.get('fix'): d['fix'] = True
+    if q.get('lv'): d['lv'] = q['lv']
     return d
 
 
@@ -91,6 +93,8 @@ def load(u):
         f = f'{BASE}/{pre}{u}.py'
         if not os.path.exists(f): continue
         sp = importlib.util.spec_from_file_location(pre + u, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        if pre == 'z_':   # 단계(j 자나기·m 만틀기·g 고기)를 직접 정한다. 안 정하면 별 적은 새 문항이 lv_block에서 숨겨진다.
+            for q in m.Q: q.setdefault('lv', 'g' if 'ans' in q or q['t'] == 'h' else 'm' if q['t'] == 'e' and '<보기>' in q['q'] else 'j')
         Q += m.Q; NF += getattr(m, 'NFIG', []); ADD.setdefault(u, []).extend(getattr(m, 'ADD', []))
     return Q, NF
 
