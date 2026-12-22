@@ -273,3 +273,9 @@
 - 08 미리보기(핸드폰용 540p) 아티팩트 https://claude.ai/artifact/RVhBAZnFMJApeY7qpGNkux
 - 12-22 20:0x 다른 스레드 전달: 형님 지시로 앞으로 릴스·숏츠에 ① 첫 화면 학년+훅 문구 ② 친구에게 보내기 ③ 시리즈 번호·다음 편 안내. render_w1v2/v3.html에 들어감(브랜치 claude/project-thread-ngturf, PR 9). cfg 값 grade·hook·series·next·sh_end. 캡션 양식 backup/w1/STYLE_GUIDE.md 맨 아래. 한국사1 숏츠 만들 때 render_v.html에 같은 블록 옮겨 적용.
 - 12-22 20:4x 12곡 2차(sref 없음) 20장 → 고르기 아티팩트 https://claude.ai/artifact/7qRzP1k3CiqkBGHXNvJYT5 (slug 3759eee1-4156-47fa-9833-9fd42c9646dc, db picks/s12v3, jobs_s12v3.txt). 주의: 작업 id 긁을 때 innerText 길이>200 되는 가장 가까운 조상만 봐야 함(멀리 올라가면 옆 작업 글이 섞여 다른 스레드 그림이 잡힘 → 12-03이 화학 그림으로 잘못 들어갔다 고침). 13곡 넣는 중.
+
+## 2026-12-22 12곡 3차(v4) 완료
+- 17장(02~17,20) MJ 제출, 경고 없음. 잡 ID: backup/w1/hs1/jobs_s12v4.txt
+- 고르기 페이지 3차: https://claude.ai/artifact/CpRXcFCpbFqWvHuuKsPj8R (slug 5fb39923-34a2-480a-a2a8-0983b8cd6866, db picks/s12v4), 01·18·19는 2차 선택 유지
+- 스크랩 팁: 프롬프트 본문 60~100자 구간으로 매칭(_scr), 앞부분은 공통 접두라 안 맞음
+- 13곡 v3(mj_hs1_s13v3.json) 제출 중: 13-01~03 완료
