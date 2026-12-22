@@ -78,7 +78,7 @@ def ionbeaker(groups, W=560, H=190, title=None):
         k = 0; cols = max(3, int((bw - 16) / 24))
         for sym, cnt, c in ions:
             for _ in range(cnt):
-                px = x + 16 + (k % cols) * ((bw - 26) / (cols - 1 if cols > 1 else 1)); py = y + 30 + (k // cols) * 26
+                px = x + 18 + (k % cols) * ((bw - 36) / (cols - 1 if cols > 1 else 1)); py = y + 30 + (k // cols) * 26
                 b += C(px, py, 10.5, c, '#555', 1) + T(px, py + 0.5, esc(sym), 9 if len(sym) > 2 else 10, '#fff' if c not in ('#fff', '#ffe08a') else INK, w='800')
                 k += 1
         b += T(cx, top, esc(lab), 13, NAVY, w='800')

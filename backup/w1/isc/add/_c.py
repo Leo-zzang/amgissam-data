@@ -32,3 +32,10 @@ def tree(start, q1, a, q2, b_, c, W=540):
     b += L(x1, 130, x1, 148, INK, 2, 'k') + T(x1 + 28, 140, '아니요', 12.5, BLU, w='800') + dia(x2, 186, q2) + L(x2 + 104, 186, W - 112, 186, INK, 2, 'k') + T(x2 + 126, 174, '예', 12.5, RED, w='800') + leaf(W - 60, 186, b_)
     b += L(x2, 220, x2, 226, INK, 2) + L(x2, 230, W - 112, 230, INK, 2, 'k') + T(x2 + 30, 238, '아니요', 12.5, BLU, w='800') + leaf(W - 60, 230, c)
     return svg(W, 250, b)
+
+
+def K(ans, q, box, st, ex, t='e'):
+    """<보기> 문항 줄여 쓰기: st=[ㄱ, ㄴ, ㄷ 문장], ex=[각 해설]."""
+    L = 'ㄱㄴㄷ'
+    return kg(ans, [f'{L[i]}. {s}' for i, s in enumerate(ex)], box=(box or '') + bogi(*[f'{L[i]}. {s}' for i, s in enumerate(st)]), t=t,
+              q=q + ' 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?' + (' (그림 참고)' if box and '<svg' in box else ''))
