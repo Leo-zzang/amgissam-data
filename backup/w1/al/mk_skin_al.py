@@ -32,8 +32,8 @@ for k in KEYS:
     g, ex, tt, UG = CFG[k]
     d = json.load(open(E + f'sdx_{k}.json'))
     eps = [{'n': uid, 'lab': uid[2:], 'u': UG.get(uid, ''), 't': lab.split(' ', 1)[1], 'd': '', 'img': None, 'url': None} for uid, lab in d['units']]
-    parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 수학'), J(tt), len(eps), J(eps)))
-    parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['수학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
+    parts.append("C.%s={g:%s,name:'수학',short:%s,title:%s,total:%d,nosong:1,eps:%s};" % (k, J(g), J(g + ' · 대수학'), J(tt), len(eps), J(eps)))
+    parts.append("DATA[%s]=DATA[%s]||{};DATA[%s][%s]=DATA[%s][%s]||{};DATA[%s][%s]['대수학']=[%s];" % (J(g), J(g), J(g), J(ex), J(g), J(ex), J(g), J(ex), J(k)))
 V = {}
 for k in KEYS:
     V[k] = {}
