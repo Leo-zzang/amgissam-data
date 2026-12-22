@@ -84,15 +84,22 @@ ADD = {}
 
 
 def load(u):
-    """x_{u}.py(자이스토리 보강) + y_{u}.py(2026-12-17 학교 기말 읽기자료 보강). y의 ADD = 요점·빈칸 끝에 붙일 줄"""
+    """x_{u}.py(자이스토리 보강) + y_{u}.py(2026-12-17 학교 기말 읽기자료 보강). y의 ADD = 요점·빈칸 끝에 붙일 줄
+    z_{u}.py(2026-12-22 받은 자료와 비교해 빠진 내용 보강)도 같은 모양"""
     Q, NF = [], []
-    for pre in ('x_', 'y_'):
+    for pre in ('x_', 'y_', 'z_'):
         f = f'{BASE}/{pre}{u}.py'
         if not os.path.exists(f): continue
         sp = importlib.util.spec_from_file_location(pre + u, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
         Q += m.Q; NF += getattr(m, 'NFIG', []); ADD.setdefault(u, []).extend(getattr(m, 'ADD', []))
     return Q, NF
 
+
+# 이미 올린 문항의 id는 그대로 둔다(학생 기록·별표가 id에 묶여 있음). ids_{KEY}.json = {문제 열쇠: id}
+IDF = f'{BASE}/ids_{KEY}.json'
+def idkey(q, u):
+    return u + '|' + re.sub(r'^★+\s*', '', q['q']) + '|' + (q['o'][q['a'] - 1] if q.get('o') else '') + '|' + str(zlib.crc32((q.get('box') or '').encode()))
+IDS = json.load(open(IDF)) if os.path.exists(IDF) else {}
 
 D = []; UN = []; NOTES = []; LYX = {}; SQ = []; NF = {}; bad = []; rep = []
 for u in SRC[2]:
@@ -138,8 +145,13 @@ for u in SRC[2]:
             for i, x in enumerate(q['o']): no[mp[i]] = x
             q['o'] = no; q['a'] = tgt; c[tgt] += 1
             q['ex'] = remap(q['ex'], mp)
-    for i, q in enumerate(Q):
-        q['ex'] = sort_fix(q['ex']); q['id'] = f'{u}_{q["t"]}{i}'; q['u'] = u; q.pop('fix', None); q.pop('_hot', None)
+    used = {v for k, v in IDS.items() if k.startswith(u + '|')}; nx = 0
+    for q in Q:
+        k = idkey(q, u)
+        if k not in IDS:
+            while f'{u}_{q["t"]}x{nx}' in used: nx += 1
+            IDS[k] = f'{u}_{q["t"]}x{nx}'; used.add(IDS[k])
+        q['ex'] = sort_fix(q['ex']); q['id'] = IDS[k]; q['u'] = u; q.pop('fix', None); q.pop('_hot', None)
         if q.get('o'):
             mm = re.search(r'\[정답 ([①②③④⑤])', q['ex'])
             if not mm or CIR.index(mm.group(1)) + 1 != q['a']: bad.append(q['id'] + ' 정답표시')
@@ -149,6 +161,9 @@ for u in SRC[2]:
     for q in [q for q in Q if q['t'] == 'e'][:5]:
         SQ.append([u, re.sub(r'</?[a-zA-Z][^>]*>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
 bad += [f"그림 없음: {d['id']}" for d in D if re.search(r'그림|지도|포스터|사진', d['q']) and '<' not in (d.get('box') or '') and d['id'].split('_')[0] and d.get('_new')]
+json.dump(IDS, open(IDF, 'w'), ensure_ascii=False, indent=0)
+dup = [k for k, v in collections.Counter(q['id'] for q in D).items() if v > 1]
+bad += [f'id 겹침 {x}' for x in dup]
 print('\n'.join(rep))
 dist = collections.Counter((q['t'], q['a']) for q in D if q.get('o'))
 print('총', len(D), '오류', bad); print('정답 분포', sorted(dist.items()))
