@@ -279,3 +279,6 @@
 - 고르기 페이지 3차: https://claude.ai/artifact/CpRXcFCpbFqWvHuuKsPj8R (slug 5fb39923-34a2-480a-a2a8-0983b8cd6866, db picks/s12v4), 01·18·19는 2차 선택 유지
 - 스크랩 팁: 프롬프트 본문 60~100자 구간으로 매칭(_scr), 앞부분은 공통 접두라 안 맞음
 - 13곡 v3(mj_hs1_s13v3.json) 제출 중: 13-01~03 완료
+- 13곡 v3 20장 제출 완료(경고 없음). 잡 ID: backup/w1/hs1/jobs_s13v3.txt
+- 13곡 고르기 페이지 3차: https://claude.ai/artifact/3Mz4bjjEJ3Ra9gooJWZ9pX (slug 13205186-73f4-4b20-9a8e-a9072f7ba0d4, db picks/s13v3)
+- 다음: 형님 선택 받으면 12·13 cfg/롱폼. 척화비는 실제 문구 PIL 덧씌우기.
