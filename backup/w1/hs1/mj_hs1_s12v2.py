@@ -1,7 +1,7 @@
 # 12곡 흥선 대원군과 개항 v2 (12-22 형님: 주인공 빼고 가사 장면 위주, 기억에 남게 멋있고 재밌게). 08 v5 방식 + 08 고른 그림 sref
 import json,re
-TAIL=", the historical people are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, stylized 3D animated feature film look, wide cinematic shot, breathtaking background with rich detail, real Korean scenery and architecture, dramatic light, painterly cinematic illustration, rich golden colors, no text, no letters"
-REF=" --sref https://cdn.midjourney.com/858bf319-ff2a-4abc-8347-7045cd90ce24/0_0.png https://cdn.midjourney.com/53fcf5f7-ad8a-4dba-a40f-0ba857cbe77e/0_0.png --sw 100 --ar 16:9 --v 7"
+TAIL=", the historical people are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, stylized 3D animated feature film look, wide cinematic shot, breathtaking background with rich detail, real Korean scenery and architecture, dramatic light, no text, no letters"
+REF=" --ar 16:9 --v 7"  # 12-22: 08 고른 그림 sref(sw100)를 쓰면 모든 장면이 비슷한 군중 그림이 되어 뺌
 S=[
 ('01','인트로 문이 열린다','low angle shot of a giant old wooden palace gate of Joseon slowly swinging open onto a bright sea at sunrise, an older regent in a dark silk robe and wide black gat standing in the gateway with arms crossed, foreign steamships small on the horizon'),
 ('02','대원군 왕권 강화 의정부 삼군부','an older regent in a dark silk robe and wide black gat raising a large golden royal seal high in a grand council hall, rows of officials bowing deeply, two signboard pavilions behind him, strong confident posture'),

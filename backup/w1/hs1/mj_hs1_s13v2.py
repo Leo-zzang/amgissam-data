@@ -1,7 +1,7 @@
 # 13곡 1회고사 연대표송 v2 (12-22 형님: 주인공 빼고 가사 장면 위주, 기억에 남게 멋있고 재밌게). 시대별 한 장면 = 외울 사건 하나
 import json,re
-TAIL=", the historical people are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, stylized 3D animated feature film look, wide cinematic shot, breathtaking background with rich detail, real Korean scenery and architecture, dramatic light, painterly cinematic illustration, rich golden colors, no text, no letters"
-REF=" --sref https://cdn.midjourney.com/858bf319-ff2a-4abc-8347-7045cd90ce24/0_0.png https://cdn.midjourney.com/53fcf5f7-ad8a-4dba-a40f-0ba857cbe77e/0_0.png --sw 100 --ar 16:9 --v 7"
+TAIL=", the historical people are the main subject in the center with lively expressions and dynamic gestures, realistic humans in historically accurate costumes, stylized 3D animated feature film look, wide cinematic shot, breathtaking background with rich detail, real Korean scenery and architecture, dramatic light, no text, no letters"
+REF=" --ar 16:9 --v 7"  # 12-22: 08 고른 그림 sref(sw100)를 쓰면 모든 장면이 비슷한 군중 그림이 되어 뺌
 S=[
 ('01','인트로 연도 따라 쭉','drone shot of a long glowing golden road winding across Korean mountains and rivers from a bronze age village in the distance to a Joseon harbor with steamships in the front, tiny travelers walking along it at sunrise'),
 ('02','고조선 위만 멸망','an ancient Gojoseon king in a bronze crown standing on a hill beside a huge bronze age stone dolmen, holding a bronze mirror that shines, villagers raising their hands below, misty valley'),
