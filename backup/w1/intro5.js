@@ -2,7 +2,7 @@
 (function(){
 const C=window.CFG;if(C.intro5===0||C.intro3||C.intro4)return;
 // 기본값(2026-12-22 형님 확정): 1번 양식, 과목 = kicker의 '·' 앞부분, 첫 가사 직전까지(최소 2.5초, 최대 4초)
-const I=C.intro5||{style:1,subj:(C.kicker||'').split('·')[0].trim()};
+const I=C.intro5||{style:1,border:'2',subj:(C.kicker||'').split('·')[0].trim()};
 const fl=(C.lines&&C.lines.length)?C.lines[0].t0:3.8;const E=C.intro5&&C.intro5.end?C.intro5.end:Math.min(4,Math.max(2.5,fl-0.1));
 const oi=document.getElementById('intro');if(oi)oi.style.display='none';
 const st=document.createElement('style');st.textContent=`
@@ -22,9 +22,18 @@ const st=document.createElement('style');st.textContent=`
 #i5.v3 .t{font-family:GA;font-size:150px;line-height:1.12}
 #i5.v3 .t span{display:inline-block;background:#FFE600;color:#111;padding:4px 34px 14px;margin:8px 0;transform:rotate(-2deg);box-shadow:12px 12px 0 rgba(0,0,0,.55)}
 #i5.v3 .t span:last-child{background:#fff}
+#i5.ba .t{-webkit-text-stroke:0!important;text-shadow:0 6px 16px rgba(0,0,0,.95),0 0 46px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.6)!important}
+#i5.bb .t{-webkit-text-stroke:6px #111!important;text-shadow:0 5px 0 rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.5)!important}
+#i5.bc .t{-webkit-text-stroke:0!important;text-shadow:0 4px 10px rgba(0,0,0,.6)!important;background:rgba(0,0,0,.62);padding:18px 0 28px;width:100%;box-shadow:0 0 0 0 transparent}
+#i5.bc .dim{background:rgba(0,0,0,.25)!important}
+#i5.b1 .s,#i5.b2 .s,#i5.b3 .s{background:none!important;box-shadow:none!important;padding:0!important;-webkit-text-stroke:0!important;text-shadow:0 5px 14px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.8)!important;margin-bottom:6px!important}
+#i5.b1 .t,#i5.b2 .t,#i5.b3 .t{-webkit-text-stroke:0!important;text-shadow:0 6px 16px rgba(0,0,0,.95),0 0 46px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.6)!important}
+#i5.b1 .s{color:#FFE14D!important;font-size:130px!important}#i5.b1 .t span{color:#fff!important}
+#i5.b2 .s{color:#fff!important;font-size:130px!important}#i5.b2 .t span{color:#FFE14D!important}
+#i5.b3 .s{color:#fff!important;font-size:150px!important;opacity:.92}#i5.b3 .t{font-size:150px!important}#i5.b3 .t span{color:#fff!important}
 #i5 .t span{display:block}#i5.v3 .t span{display:inline-block}
 `;document.head.appendChild(st);
-const R=document.createElement('div');R.id='i5';R.className='v'+I.style;
+const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'');
 R.innerHTML=`<div class="dim"></div><div class="s">${I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
 document.body.appendChild(R);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
