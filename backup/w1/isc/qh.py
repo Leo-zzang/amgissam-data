@@ -32,5 +32,12 @@ def kg(ans, ex, why=None, box=None, t='e', q=None):
     """<보기> ㄱㄴㄷ 고르기: ans='ㄱ, ㄷ' → 보기 5개(정답 + 오답 4) 자동 구성."""
     pool = [x for x in ['ㄱ', 'ㄷ', 'ㄱ, ㄴ', 'ㄴ, ㄷ', 'ㄱ, ㄴ, ㄷ', 'ㄴ', 'ㄱ, ㄷ'] if x != ans]
     o = [ans] + pool[:4]
-    wr = {i + 2: (why or '옳은 보기만 고른 조합이 아니다.') for i in range(4)}
+    A = set(ans.split(', '))
+
+    def reason(x):
+        X = set(x.split(', ')); p = []
+        if X - A: p.append(f"{', '.join(sorted(X - A))}은 옳지 않다")
+        if A - X: p.append(f"{', '.join(sorted(A - X))}도 옳다")
+        return '. '.join(p) + '.'
+    wr = {i + 2: (why or reason(x)) for i, x in enumerate(pool[:4])}
     return _d(t, q or '이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?', o, ex, wr, box, True)
