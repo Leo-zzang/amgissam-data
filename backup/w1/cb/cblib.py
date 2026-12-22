@@ -100,7 +100,7 @@ def _cv(s, mode):
         if s.startswith('\\f{', i):
             a, i = _arg(s, i + 2); b, i = _arg(s, i)
             A, B_ = _cv(a, mode), _cv(b, mode)
-            if h: out.append('<span class="amfr"><span class="n">%s</span><span class="d">%s</span></span>' % (A, B_))
+            if h: out.append('<span class="amfr cbf"><span class="n">%s</span><span class="d">%s</span></span>' % (A, B_))
             elif v: out.append('((%s)/(%s))' % (A, B_))
             else:
                 pa = lambda t: t if re.fullmatch(r"[\w.πθ√²³⁴ⁿˣ′₀-₉₊ₙ]+(\([^()]*\))?", t) else '(' + t + ')'
@@ -112,7 +112,7 @@ def _cv(s, mode):
             elif s[i + 1] == '−': a = s[i + 1:i + 3]; i += 3
             else: a = s[i + 1]; i += 2
             if h:
-                t = 'sup' if c == '^' else 'sub'; out.append('<%s>%s</%s>' % (t, _cv(a, mode), t))
+                t = 'sup' if c == '^' else 'sub'; out.append('<%s class="cbp">%s</%s>' % (t, _cv(a, mode), t))
             elif v: out.append('**(%s)' % _cv(a, mode) if c == '^' else '_' + a)
             else:
                 U = SUPU if c == '^' else SUBU; A = _cv(a, mode)
@@ -123,7 +123,7 @@ def _cv(s, mode):
             elif s[i + 1] == '(': j = _close(s, i + 1); a = s[i + 2:j]; i = j + 1
             else: m = re.match(r'[0-9.]+|[A-Za-zπ]', s[i + 1:]); a = m.group(0); i += 1 + len(a)
             A = _cv(a, mode)
-            if h: out.append('<span class="amsq">%s<span class="rc">%s</span></span>' % (RS, A))
+            if h: out.append('<span class="amsq cbr">%s<span class="rc">%s</span></span>' % (RS, A))
             elif v: out.append('sqrt(%s)' % A)
             else: out.append('√' + (A if re.fullmatch(r'[0-9.]+|[a-zA-Zπ]', A) else '(' + A + ')'))
             continue
@@ -144,7 +144,7 @@ def _cv(s, mode):
                 elif m.group(3) == '∑': out.append('<span class="cbsg"><span class="u">%s</span><span class="g">∑</span><span class="u">%s</span></span>' % (b, a))
                 else: out.append('<span class="cbit"><span class="g">∫</span><span class="l"><span>%s</span><span>%s</span></span></span>' % (b, a))
             continue
-        out.append(c); i += 1
+        out.append('<span class="cbg">%s</span>' % c if h and c in 'πθαβ′″' else c); i += 1   # 홈피 글꼴에서 넓거나 굵게 보이는 글자
     return ''.join(out)
 def val(s):
     """보기 글 → 값(수로 못 바꾸면 None)"""
@@ -173,6 +173,15 @@ def mk():
     return P, a
 
 CIR = '①②③④⑤'
+def svgfix(h):
+    """그림 글자의 위·아래 첨자와 ′·그리스 문자는 Times 글꼴로(홈피 글꼴에서는 칸이 넓게 벌어짐)"""
+    def f(m):
+        t = m.group(2)
+        if '√' in t or '/' in t: return m.group(0)
+        return m.group(1) + re.sub(r'[²³⁰¹⁴-⁹⁺⁻ⁿˣᵗᵏ₀-₉₊₋ₙₓₖ′πθαβ]+', lambda k: '<tspan font-family="Times New Roman,serif">%s</tspan>' % k.group(0), t) + '</text>'
+    return re.sub(r'(<text[^>]*>)([^<]*)</text>', f, h)
+_tb = tb
+tb = lambda x: svgfix(_tb(x))
 def build(KEY, mods, out):
     Dt = []; units = []; SD = {'notes': [], 'qs': [], 'lyx': {}, 'units': []}; bad = []; nock = []; cnt = collections.Counter(); NF = {}; tot = {}
     for mn in mods:
@@ -305,7 +314,7 @@ def pl(s, rng, items, w=300, h=250, ax=True, eq=False, xt=(), yt=(), xl='x', yl=
             q = m(z[1]); an = z[3] if len(z) > 3 else 'middle'; tw = len(z[2]) * 7
             if an == 'start' and q[0] + tw > w: q = (w - 2, q[1]); an = 'end'
             if an == 'end' and q[0] - tw < 0: q = (2, q[1]); an = 'start'
-            f.T(q, z[2], size=13, anchor=an, it=(len(z[2]) <= 2 or z[2][:2] == 'y ') and z[2] < '가', c=R if (s and z[2][:1] == '=') else K)
+            f.T(q, z[2], size=13, anchor=an, it=(len(z[2]) <= 2 or z[2][:2] in ('y ', 'v ')) and z[2] < '가' and not z[2].isdigit(), c=R if (s and z[2][:1] == '=') else K)
         elif k == 'n': q = m(z[1]); f.T((q[0] + z[3], q[1] - z[4]), z[2], size=14, it=z[2] < '가')
         elif k == 'ang':
             V, P_, Q_ = m(z[1]), m(z[2]), m(z[3]); r = z[5] if len(z) > 5 else 20
