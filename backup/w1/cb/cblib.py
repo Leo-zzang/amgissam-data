@@ -112,6 +112,8 @@ def _cv(s, mode):
             elif s[i + 1] == '−': a = s[i + 1:i + 3]; i += 3
             else: a = s[i + 1]; i += 2
             if h:
+                w = lambda t, r=r'−?[\wπθ]+': t if re.fullmatch(r, t) else '(' + t + ')'
+                a = re.sub(r'\\f\{([^{}]*)\}\{([^{}]*)\}', lambda k: w(k.group(1)) + '∕' + w(k.group(2), r'\d+|[a-zπθ]'), a)   # 지수 속 분수는 옆으로 눕혀 쓴다
                 t = 'sup' if c == '^' else 'sub'; out.append('<%s class="cbp">%s</%s>' % (t, _cv(a, mode), t))
             elif v: out.append('**(%s)' % _cv(a, mode) if c == '^' else '_' + a)
             else:
@@ -138,13 +140,13 @@ def _cv(s, mode):
             if m.group(1):
                 a = _cv(m.group(2), mode); out.append('<span class="cblm"><span>lim</span><span class="u">%s</span></span>' % a if h else 'lim(%s)' % a)
             else:
-                sl = lambda t: re.sub(r'\\f\{([^{}]*)\}\{([^{}]*)\}', '\\1⁄\\2', t) if h and m.group(3) == '∫' else t   # 적분 구간의 분수는 옆으로 눕혀 쓴다(π⁄2)
+                sl = lambda t: re.sub(r'\\f\{([^{}]*)\}\{([^{}]*)\}', '\\1∕\\2', t) if h and m.group(3) == '∫' else t   # 적분 구간의 분수는 옆으로 눕혀 쓴다(π⁄2)
                 a, b = _cv(sl(m.group(4)), mode), _cv(sl(m.group(5)), mode)
                 if not h: out.append('%s(%s → %s)' % (m.group(3).replace('∑', 'Σ'), a, b) if m.group(3) == '∑' else '∫(%s → %s)' % (a, b))
                 elif m.group(3) == '∑': out.append('<span class="cbsg"><span class="u">%s</span><span class="g">∑</span><span class="u">%s</span></span>' % (b, a))
                 else: out.append('<span class="cbit"><span class="g">∫</span><span class="l"><span>%s</span><span>%s</span></span></span>' % (b, a))
             continue
-        out.append('<span class="cbg">%s</span>' % c if h and c in 'πθαβ′″' else c); i += 1   # 홈피 글꼴에서 넓거나 굵게 보이는 글자
+        out.append('<span class="cbg">%s</span>' % c.replace('∕', '/') if h and c in 'πθαβ′″∕' else c); i += 1   # 홈피 글꼴에서 넓거나 굵게 보이는 글자
     return ''.join(out)
 def val(s):
     """보기 글 → 값(수로 못 바꾸면 None)"""
@@ -178,7 +180,7 @@ def svgfix(h):
     def f(m):
         t = m.group(2)
         if '√' in t or '/' in t: return m.group(0)
-        return m.group(1) + re.sub(r'[²³⁰¹⁴-⁹⁺⁻ⁿˣᵗᵏ₀-₉₊₋ₙₓₖ′πθαβ]+', lambda k: '<tspan font-family="Times New Roman,serif">%s</tspan>' % k.group(0), t) + '</text>'
+        return m.group(1) + re.sub(r'[²³⁰¹⁴-⁹⁺⁻ⁿˣᵗᵏ₀-₉₊₋ₙₓₖ′πθαβ]+', lambda k: '<tspan style="font-family:\'Times New Roman\',Times,serif!important">%s</tspan>' % k.group(0), t) + '</text>'
     return re.sub(r'(<text[^>]*>)([^<]*)</text>', f, h)
 _tb = tb
 tb = lambda x: svgfix(_tb(x))
