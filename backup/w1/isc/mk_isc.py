@@ -131,6 +131,8 @@ print('총', len(D), '오류', bad); print('정답 분포', sorted(dist.items())
 def term(s):
     s = re.sub(r'@([^@\s"<>]{2,12})@', lambda m: m.group(1)[0] + '\x01' + m.group(1)[1:], s)
     s = s.replace('미토콘드리아', '마이토콘드리아').replace('리보솜', '라이보솜').replace('리보스', '라이보스')
+    # 스킨이 그림 글자를 모두 검게 바꾸므로(시험지 모양), 어두운 바탕 위 밝은 글자는 style로 색을 지킨다.
+    s = re.sub(r"(<text [^>]*?fill='(#fff|#ffd23a|#ff9a6a|#9dffb0|#ffe58a|#9db5ff|#cfd8ff)')", r"\1 style='fill:\2'", s)
     return s.replace('\x01', '')
 js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D': D}, ensure_ascii=False) + ';'
 open(f'{BASE}/tqd_{KEY}.js', 'w').write(term(js).replace('</', '<\\/'))
