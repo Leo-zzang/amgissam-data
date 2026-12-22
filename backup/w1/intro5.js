@@ -1,6 +1,9 @@
 // 시작 화면: 과목 + 제목만 크게 (유튜브 썸네일 글씨). C.intro5={style:1|2|3, subj:'고1 한국사1'}
 (function(){
-const C=window.CFG;if(!C.intro5)return;const I=C.intro5;const E=C.introEnd;
+const C=window.CFG;if(C.intro5===0||C.intro3||C.intro4)return;
+// 기본값(2026-12-22 형님 확정): 1번 양식, 과목 = kicker의 '·' 앞부분, 첫 가사 직전까지(최소 2.5초, 최대 4초)
+const I=C.intro5||{style:1,subj:(C.kicker||'').split('·')[0].trim()};
+const fl=(C.lines&&C.lines.length)?C.lines[0].t0:3.8;const E=C.intro5&&C.intro5.end?C.intro5.end:Math.min(4,Math.max(2.5,fl-0.1));
 const oi=document.getElementById('intro');if(oi)oi.style.display='none';
 const st=document.createElement('style');st.textContent=`
 @font-face{font-family:BHS;src:url(fonts/BlackHanSans.ttf)}@font-face{font-family:DH;src:url(fonts/DoHyeon.ttf)}@font-face{font-family:GA;src:url(fonts/GothicA1Black.ttf)}
@@ -8,7 +11,7 @@ const st=document.createElement('style');st.textContent=`
 #i5 .dim{position:absolute;inset:0}
 #i5 .s,#i5 .t{position:relative;z-index:2}
 #i5.v1 .dim{background:rgba(0,0,0,.45)}
-#i5.v1 .s{font-family:BHS;font-size:78px;color:#fff;background:#E0201B;padding:6px 40px 10px;border-radius:18px;margin-bottom:34px;box-shadow:0 8px 0 #7a0c09}
+#i5.v1 .s{font-family:BHS;font-size:116px;color:#fff;background:#E0201B;padding:4px 54px 14px;border-radius:24px;margin-bottom:30px;box-shadow:0 8px 0 #7a0c09}
 #i5.v1 .t{font-family:BHS;font-size:190px;line-height:1.08;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 12px 0 #000}
 #i5.v1 .t span:last-child{color:#FFE14D}
 #i5.v2 .dim{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.6))}
