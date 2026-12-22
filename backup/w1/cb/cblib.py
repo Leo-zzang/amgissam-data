@@ -91,7 +91,7 @@ def H(s, mode='h'):
     return _cv(s, mode)
 def _arg(s, i):
     j = _close(s, i, '{', '}'); return s[i + 1:j], j + 1
-SUPU = dict(zip('0123456789+−()nx', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ⁿˣ'))
+SUPU = dict(zip('0123456789+−()nx', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ⁿˣ'), t='ᵗ', k='ᵏ')
 SUBU = dict(zip('0123456789+−()nxk', '₀₁₂₃₄₅₆₇₈₉₊₋₍₎ₙₓₖ'))
 def _cv(s, mode):
     out = []; i = 0; h = mode == 'h'; v = mode == 'v'
@@ -138,7 +138,8 @@ def _cv(s, mode):
             if m.group(1):
                 a = _cv(m.group(2), mode); out.append('<span class="cblm"><span>lim</span><span class="u">%s</span></span>' % a if h else 'lim(%s)' % a)
             else:
-                a, b = _cv(m.group(4), mode), _cv(m.group(5), mode)
+                sl = lambda t: re.sub(r'\\f\{([^{}]*)\}\{([^{}]*)\}', '\\1⁄\\2', t) if h and m.group(3) == '∫' else t   # 적분 구간의 분수는 옆으로 눕혀 쓴다(π⁄2)
+                a, b = _cv(sl(m.group(4)), mode), _cv(sl(m.group(5)), mode)
                 if not h: out.append('%s(%s → %s)' % (m.group(3).replace('∑', 'Σ'), a, b) if m.group(3) == '∑' else '∫(%s → %s)' % (a, b))
                 elif m.group(3) == '∑': out.append('<span class="cbsg"><span class="u">%s</span><span class="g">∑</span><span class="u">%s</span></span>' % (b, a))
                 else: out.append('<span class="cbit"><span class="g">∫</span><span class="l"><span>%s</span><span>%s</span></span></span>' % (b, a))
@@ -238,7 +239,7 @@ def build(KEY, mods, out):
         N = m.NOTE; pl = [H(re.sub(r'\{\{(.*?)\}\}', r'\1', l), 'p') for l in N['L']]
         SD['notes'].append([uk, un.split(' ', 1)[1], H(N['flow'], 'p'), pl, [H(N['kw'], 'p')]])
         SD['lyx'][uk] = ['📌 ' + un] + pl
-        NF[uk] = [[k, tb(fn(True)), c] for k, fn, c in m.NF]
+        NF[uk] = [[k, tb(fn(True)), H(c)] for k, fn, c in m.NF]
         c = collections.Counter(q['t'] for q in Q); tot[uk] = (len(Q), dict(c), sum(1 for q in Q if q.get('extra')))
     js = 'window.TQD=window.TQD||{};TQD["%s"]=' % KEY + json.dumps({'units': units, 'D': Dt, 'math': True}, ensure_ascii=False) + ';'
     open('%s/tqd_%s.js' % (out, KEY), 'w').write(js.replace('</', '<\\/'))
@@ -345,7 +346,7 @@ def solid(s, f, g, a, b, t, shape='sq', lab='', xt=(), w=320, h=230, rng=None):
     gm = max(g(x) for x in xs); fm = min(f(x) for x in xs); hm = max((g(x) - f(x)) * H_ for x in xs)
     # 화면: X = x·k + y·.5·q, Y = -y·.45·q (안쪽) ; z 위로
     ky = 1.0; W = (b - a); top = hm + .45 * gm; low = min(0, .45 * fm); k = min((w - 70) / (W + .5 * (gm - min(0, fm))), (h - 50) / (top - low))
-    ox = 30 - a * k - .5 * min(0, fm) * k; oy = h - 26 + low * k
+    h = int((top - low) * k + 62); ox = 30 - a * k - .5 * min(0, fm) * k; oy = h - 26 + low * k
     m = lambda x, y, z: (ox + x * k + y * .5 * k, oy - y * .45 * k - z * k)
     fg = F(w, h, s)
     poly = lambda pts, c=K, ww=1.6, dash=False: fg.el.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s"%s/>' % (' '.join('%.1f,%.1f' % p for p in pts), c, ww, ' stroke-dasharray="4 4"' if dash else ''))
@@ -355,7 +356,7 @@ def solid(s, f, g, a, b, t, shape='sq', lab='', xt=(), w=320, h=230, rng=None):
         if shape == 'tri': return [m(x, y0, 0), m(x, y1, 0), m(x, (y0 + y1) / 2, d * H_)]
         return [m(x, y0, 0), m(x, y1, 0)] + [m(x, (y0 + y1) / 2 + d / 2 * math.cos(u * math.pi / 20), d / 2 * math.sin(u * math.pi / 20)) for u in range(1, 20)]
     fg.L(m(a - .12 * W, 0, 0), m(b + .16 * W, 0, 0), w=1.1); fg.T((m(b + .16 * W, 0, 0)[0] + 8, m(b, 0, 0)[1] + 4), 'x', it=True, size=14)
-    yy = gm * 1.25; fg.L(m(0, 0, 0), m(0, yy, 0), w=1.1); fg.T((m(0, yy, 0)[0] + 8, m(0, yy, 0)[1] - 4), 'y', it=True, size=14); fg.T((m(0, 0, 0)[0] - 9, m(0, 0, 0)[1] + 11), 'O', it=True, size=13)
+    if a <= 0: fg.T((m(0, 0, 0)[0] - 9, m(0, 0, 0)[1] + 11), 'O', it=True, size=13)
     poly([m(x, g(x), 0) for x in xs], dash=True); poly([m(x, f(x), 0) for x in xs])
     for x in (a, b):
         c = sec_(x)
