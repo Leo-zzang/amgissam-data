@@ -282,3 +282,9 @@
 - 13곡 v3 20장 제출 완료(경고 없음). 잡 ID: backup/w1/hs1/jobs_s13v3.txt
 - 13곡 고르기 페이지 3차: https://claude.ai/artifact/3Mz4bjjEJ3Ra9gooJWZ9pX (slug 13205186-73f4-4b20-9a8e-a9072f7ba0d4, db picks/s13v3)
 - 다음: 형님 선택 받으면 12·13 cfg/롱폼. 척화비는 실제 문구 PIL 덧씌우기.
+
+## 2026-12-23 16:xx KST 13곡 롱폼 + 시작 화면 붓글씨
+- 13곡 롱폼 완성: 교훈 연장 b6cfab5a(제목 '한국사1 연대표송 13 교훈 A') → Studio 내보내기 a63b63b3 → aud/shs1_13.mp3 = orig 193.24s + 연장(40ms). al_hs1_13.json, hs1/build_cfg_hs1_13.py(25장면, 가사 연도마다 tlx 49개), 퀴즈 job13 '반려견 유산소 퍼스널 트레이너→개 산책 알바'. out/hs1_13_longform.mp4 219.4s, 미리보기 아티팩트 KDKH79fyC1r4Jo7xJ8Dv1V에 추가.
+- 13 고른 그림: 14=d4a24bab k3, 16e=5fa578c5 k1(거북선), 16w=3cca0242 k2(아타케부네). 14c 태조 즉위는 형님 '어좌는 궁 안' → 근정전 안 어좌·일월오봉도로 다시 그리는 중(나오면 105.3s 장면에 추가).
+- MJ 이미지 프롬프트에 위키미디어 근정전 사진(원본·썸네일) 넣으면 '올바르지 않은 이미지 링크'로 실패. 어진 --oref는 됨. Gemini 무료 이미지 한도 소진(12-23).
+- 시작 화면 새 시안(형님 선택 진행 중): 과목 = 조선궁서체(@noonnu/chosun-gs, 영상·UCC 사용 가능) 금빛 입체 + 빨간 붓칠(stroke.png, 글자 길이 맞춤), 제목 = East Sea Dokdo 진한 검정 입체 + 흰 빛, 둘 다 -4도. 목업 /tmp/bf/t5.html, 시안 https://claude.ai/artifact/3hAzqfHf5KaD8oG7C5uPFh. 형님 OK 후 07곡부터 적용.
