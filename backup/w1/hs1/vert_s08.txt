@@ -1,0 +1,1 @@
+08 vert (12-23, new-area-only prompt): 01 15be42aa-7aa6-4e63-84f0-6e39e0dd17cf #2, 02 c157d5e4-ddb7-4474-8343-6afe8572501d #1, 03 c864255e-42df-4b75-bb71-ac28f906e538 #1, 04 9968288c-43be-4b64-b3af-e58869d84b4e #1, 05 0033b00f-cd62-4168-bb93-6fef9d416089 #1, 06 8fecdcd9-a857-4985-bb0a-68aa778cbe63 #2 -> project hanguksa1/songs/s08_vert/

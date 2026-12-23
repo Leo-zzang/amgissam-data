@@ -1,0 +1,6 @@
+__pycache__/
+backup/w1/img/
+backup/w1/seg/
+backup/w1/out/
+backup/w1/aud/
+backup/w1/seg_old/

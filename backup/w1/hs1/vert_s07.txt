@@ -1,0 +1,7 @@
+07 vert v1: 07-01 55c5b05b 07-02 92d79078 07-03 8e46812a 07-04 3c8e4760 07-05r dc8d8815 07-06 292b0572 (02~06 duo duplicated at bottom)
+07 vert v2 (p2 no-dup prompt): 07-02 b4369593-ace2-4282-8720-23dae67d0f50
+07 vert v2 results: 05r 3f357463(pick 2 ok) 04 a72ab6f4(dup) 03 af6cf806(dup) 02 b4369593(pick 1,2 ok) 08v1 e8e48461(dup); 06v2 pending
+v3 idea: prompt describes only the new areas (sky above, empty ground below)
+v3 (new-area-only prompt): 04 f1d896ac-bfa3-45b9-89fc-3885810b3284, 03 ab22b7d8-7309-4f05-af24-d18eb42754c2, 08 2a2d5bf8-89e4-4648-a0f2-bb145ba394d8; 06v2 e9030bf1-c26b-44e7-9251-28c425e41c09
+FINAL picks: 01=55c5b05b-6e2e-46c1-a9a8-cbb394555a25 #1, 02=b4369593 #1, 03=ab22b7d8 #3, 04=f1d896ac #1, 05r=3f357463-0a57-4553-84e7-16181e584f7b #2, 06=e9030bf1 #1, 08=2a2d5bf8 #1 -> project hanguksa1/songs/s07_vert/
+LESSON: reframe prompt must describe only the new areas (sky above / empty ground below, nobody there); repeating the scene prompt duplicates the duo.

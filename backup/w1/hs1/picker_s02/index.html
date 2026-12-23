@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사1 02곡 장면 고르기</title>
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#0f1a2e;color:#eee;padding-bottom:90px}
+h1{font-size:20px;margin:14px;color:#f3c24b}
+.note{margin:0 14px 10px;font-size:13px;color:#aab}
+.sc{background:#17243d;margin:12px;border-radius:12px;padding:10px}
+.sc h2{font-size:16px;margin:4px 4px 8px;color:#f3c24b}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+#list{max-width:1400px;margin:0 auto}
+.pic{position:relative;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.pic.on{border-color:#f3c24b}
+.pic img{width:100%;display:block}
+.pic label{position:absolute;left:8px;top:8px;background:#000b;padding:6px 12px;border-radius:8px;font-size:20px}
+.pic input{width:26px;height:26px;vertical-align:middle}
+.re{margin-top:8px;font-size:15px}.re input{width:20px;height:20px;vertical-align:middle}
+.re textarea{display:none;width:100%;box-sizing:border-box;margin-top:6px;min-height:50px;font-size:14px}
+.re.on textarea{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1322;padding:10px;display:flex;gap:8px;align-items:center;border-top:1px solid #334}
+.bar button{background:#f3c24b;border:0;padding:12px 16px;border-radius:8px;font-size:16px;font-weight:700}
+#st{font-size:13px;color:#9ab}
+#zoom{display:none;position:fixed;inset:0;background:#000e;z-index:9;align-items:center;justify-content:center}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
+.zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
+</style></head><body>
+<h1>고1 한국사1 1회고사 02곡 · 장면 고르기 (주인공 버전)</h1>
+<div class="note">쓸 그림을 체크하세요(장면당 여러 장 가능). 🔍 누르면 크게 보기. 마음에 안 들면 '다시 만들기' 체크 후 메모. 자동 저장됩니다.</div>
+<div id="list"></div>
+<div id="zoom"><img id="zi" alt=""></div>
+<div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
+<script>
+const SC=[["01", "소수림왕 불교 태학 율령"], ["02", "광개토 대왕 영락"], ["03", "장수왕 평양 천도"], ["04", "근초고왕 왜와 교류"], ["05", "무령왕릉 벽돌무덤"], ["06", "성왕 사비 천도"], ["07", "지증왕 우산국"], ["08", "법흥왕 불교 공인"], ["09", "진흥왕 화랑도 순수비"], ["10", "가야 철"], ["11", "나당 동맹"], ["12", "백강 왜 배"], ["13", "매소성 기벌포"], ["14", "문무왕 대왕암"], ["15", "신문왕 관료전 녹읍 폐지"], ["16", "9서당"], ["17", "국학 집사부"], ["18", "발해 해동성국"], ["19", "신라 말 호족"], ["20", "후삼국 통일"]];
+const SHOW=[];const state={};let db=null,ready=false,tmr=null;
+const $=id=>document.getElementById(id);
+function render(){const L=$('list');L.textContent='';
+for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
+const d=document.createElement('div');d.className='sc';
+const h=document.createElement('h2');h.textContent='02-'+n+' · '+l;d.appendChild(h);
+const g=document.createElement('div');g.className='grid';
+for(let i=0;i<4;i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
+const im=document.createElement('img');im.loading='lazy';im.src='img/02-'+n+'_'+i+'.webp?v=6';im.alt='';
+const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
+lb.append(cb,' '+(i+1));
+const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
+zb.onclick=e=>{e.stopPropagation();$('zi').src=im.src;$('zoom').classList.add('on')};
+const tog=()=>{const k=i+1;if(s.p.includes(k))s.p=s.p.filter(x=>x!==k);else{s.p.push(k);s.p.sort()}cb.checked=s.p.includes(k);p.classList.toggle('on',cb.checked);save()};
+p.onclick=e=>{if(e.target===cb)return;tog()};cb.onclick=e=>{e.stopPropagation();cb.checked=!cb.checked;tog()};
+p.append(im,lb,zb);g.appendChild(p)}
+d.appendChild(g);
+const r=document.createElement('div');r.className='re'+(s.re?' on':'');
+const rl=document.createElement('label');const rc=document.createElement('input');rc.type='checkbox';rc.checked=s.re;rl.append(rc,' 다시 만들기');
+const ta=document.createElement('textarea');ta.placeholder='어떻게 다시 그릴지 적어 주세요';ta.value=s.msg;
+rc.onchange=()=>{s.re=rc.checked;r.classList.toggle('on',s.re);save()};
+ta.oninput=()=>{s.msg=ta.value;save()};
+r.append(rl,ta);d.appendChild(r);L.appendChild(d)}}
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='02-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
+function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
+clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s02').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
+render();
+const to=setTimeout(()=>{$('st').textContent='저장 기능 없음(복사 버튼 사용)'},10000);
+(async()=>{db=await claude.use('db');if(!db){clearTimeout(to);$('st').textContent='저장 기능 없음(복사 버튼 사용)';return}
+try{const snap=await db.doc('picks/s02').get();clearTimeout(to);
+if(snap.exists){const v=JSON.parse(snap.data().state||'{}');for(const k in v){if(SC.some(x=>x[0]===k))state[k]={p:(v[k].p||[]).filter(x=>[1,2,3,4].includes(x)),re:!!v[k].re,msg:String(v[k].msg||'')}}render()}
+ready=true;$('st').textContent='불러옴 · 자동 저장'}catch(e){clearTimeout(to);$('st').textContent='불러오기 실패(복사 버튼 사용)'}})();
+</script></body></html>

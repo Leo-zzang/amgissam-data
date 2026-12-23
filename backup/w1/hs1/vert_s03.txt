@@ -1,0 +1,14 @@
+vjobs 03: 03-01_3 submitted 10:3x
+03-02_2 03-03_3 03-04_1 03-05_3 submitted (no warn)
+03-06_2 03-07_0 03-08_0 submitted (no warn)
+03-09_3 03-10_0 submitted (no warn) -> 03 all 10 done
+vjobs 04: 04-01_0 04-02_0 04-03_3 submitted (no warn)
+04-04_0 04-05_2 04-06_3 submitted (no warn)
+04-08_2 submitted -> 04 all 7 done
+redo 03-03 (140% scale, duo text removed): fc24a1bb-e9e5-4005-802b-ab3ac240100a
+redo 03-06, 03-10 submitted
+redo 04-02, 04-03 submitted
+redo 04-04, 04-05 submitted
+redo 04-08 submitted -> all 8 redos done
+redo jobs: 03-03 fc24a1bb-e9e5-4005-802b-ab3ac240100a, 03-06 e4755a0f-7abc-4bfc-a1f6-7236f3ad263b, 03-10 304161e7-c857-41f1-89a8-2efc909c97a0, 04-02 7aa0f85d-0342-4679-bcde-07ad638811cb, 04-03 c84f94e8-31a9-4d10-a5ed-7be0200c6d91, 04-04 cd8b82fa-5e64-4665-abaf-2e24e6382b24, 04-05 c6aebb84-3e8e-4f47-8502-f3b131e67c5c, 04-08 d7f9ebda-57b3-4cc9-a1ef-89760c3a6e82
+redo 03-09: bef34cc4-cc41-45d2-8a94-3d14a5a452cd (pick 0)

@@ -1,12 +1,20 @@
 """역사 단원 데이터(hist/W??.py) → TQD 파일 + SDX notes/qs + LYX + 확인 리포트
 사용: python3 mk_hist.py W W09 W10 ...  (첫 인자 = 과목 키)"""
-import sys, json, re, zlib, importlib.util, collections
+import os, sys, json, re, zlib, importlib.util, collections
 sys.path.insert(0, '/home/claude/w1/tq')
 from sfix import arrange
 CIR = '①②③④⑤'
 KEY = sys.argv[1]; UNITS = sys.argv[2:]
 def load(u):
-    spec = importlib.util.spec_from_file_location(u, f'/home/claude/w1/hist/{u}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+    spec = importlib.util.spec_from_file_location(u, f'/home/claude/w1/hist/{u}.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    xf = f'/home/claude/w1/hist/exp/{u}.py'
+    if os.path.exists(xf):  # 자세한 해설 덮어쓰기: EXP = {번호: (문제 앞부분, ex 목록, wr 사전)}
+        sp = importlib.util.spec_from_file_location(u + 'x', xf); x = importlib.util.module_from_spec(sp); sp.loader.exec_module(x)
+        for i, (pre, ex, wr) in x.EXP.items():
+            q = m.Q[i]; assert q['q'].startswith(pre), (u, i, pre, q['q'][:30])
+            q['ex'] = ex
+            if wr: assert set(wr) == set(q.get('wr', {})), (u, i, 'wr 번호 불일치'); q['wr'] = wr
+    return m
 def steps(l): return '\n'.join(f'{i+1}) {s}' for i, s in enumerate(l))
 def sort_fix(ex):
     L = ex.split('\n'); out = []; buf = []
@@ -20,6 +28,19 @@ D = []; UN = []; NOTES = []; LYX = {}; SQ = []
 bad = []
 for u in UNITS:
     m = load(u); key, lab, title, flow = m.U
+    HOT = json.load(open('/home/claude/w1/hist/hot.json'))['kw'] if __import__('os').path.exists('/home/claude/w1/hist/hot.json') else {}
+    _nz = lambda t: re.sub(r'[\s·ㆍ]', '', t)
+    _HN = {_nz(k): v for k, v in HOT.items()}
+    def lvl(t):
+        t = _nz(re.sub(r'<[^>]+>', '', t)); c = max([v for k, v in _HN.items() if k in t] or [0])
+        return 5 if c >= 9 else 4 if c >= 7 else 3 if c >= 5 else 2 if c >= 3 else 1 if c >= 1 else 0
+    m.NOTE = [(('★' * lvl(l) + ' ') if (not l.startswith(('▶', '★', '[헷갈림]')) and lvl(l)) else '') + l for l in m.NOTE]
+    for q in m.Q:
+        o0 = q['o'][0] if q.get('o') and not (q.get('wr') and 1 in q['wr']) else ' '.join(q.get('o', []))
+        txt = q['q'] + ' ' + re.sub(r'<svg.*?</svg>', '', q.get('box') or '') + ' ' + o0 + ' ' + ' '.join(q.get('ex', []) or q.get('ans', []))
+        q['_hot'] = lvl(txt)
+        if q['_hot'] and not q['q'].startswith('★'): q['q'] = '★' * q['_hot'] + ' ' + q['q']
+    m.Q = sorted(m.Q, key=lambda q: ('beh'.index(q['t']), -q['_hot']))
     UN.append((key, f'{key[1:]} {title}'))
     clean = [re.sub(r'\{\{(.*?)\}\}', r'\1', l) for l in m.NOTE]
     NOTES.append([key, title, flow, [l for l in clean], m.MEMO])
@@ -67,7 +88,7 @@ for u in UNITS:
         D.append(q)
     # SDX qs (빈칸·오늘의 문제용): 예상기출 앞 5개
     for q in [q for q in Q if q['t'] == 'e'][:5]:
-        SQ.append([key, re.sub(r'<[^>]+>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
+        SQ.append([key, re.sub(r'</?[a-zA-Z][^>]*>', ' ', q['q']), q['o'], q['a'] - 1, q['ex'].split('\n[오답')[0]])
 dist = collections.Counter((q['t'], q['a']) for q in D if q.get('o'))
 print('총', len(D), '오류', bad); print('정답 분포', sorted(dist.items()))
 js = f'window.TQD=window.TQD||{{}};TQD["{KEY}"]=' + json.dumps({'units': UN, 'D': D}, ensure_ascii=False) + ';'

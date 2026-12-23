@@ -1,0 +1,40 @@
+# 08 v4 test (ow60, adult height) 12-21
+02 e3723e45-fb04-4741-8cf0-4a951e2e9ed3
+07 f23199d5-a9ff-46f8-b196-9e5bf6573b80
+10 10d18532-ac7c-4bd8-b41e-882d37f1bb0a
+14 cd68e600-b27e-4bbc-b8d2-c4605f8e499a
+# result: duo too dominant, historical people became cartoon, event weak -> next try ow ~35
+# ow35 test 12-21
+02 8af9b0f2-16d3-435f-8e1b-621e65b7aba3
+07 a1871ce0-1d61-4ade-97b7-6c6bc4a1f0c6
+10 506ffbc4-c209-46b2-ab37-d5c0c1eb0a3b
+14 9c7a2061-9ba8-4297-bea4-18547c638f34
+# result: faces/hair drift more, duo still fills frame, event (dam, 3 columns) still weak
+# v5 method (12-21): event-only image (no duo, no oref) -> MJ editor + reference image (stage3_duo_fullbody uploaded, now in ref history) + "add the two young heroes from the reference image ..."
+# event jobs: 02 0e375fab-0f4b-48e1-91c6-8c7250377fbc  07 a0ba0e1e-b07d-4243-8d1b-0ff487d677b9  10 907769dc-61b3-4263-895d-4fb9eca898c3  14 e0f7ba1b-bf2e-4624-bddf-6d96ea45594a
+# edit jobs:  02 e3242fbb-75e6-42e9-a954-93d6dfa1bf64  07 6f7f53fe-674f-4d17-943d-b99c4ad7df11  10 6977627e-f460-4878-8bee-b6f54f6adb41  14 c35c3306-54c3-4a3a-9f1c-95e28430c0a4
+# result: faces consistent; 14 best; 02 duo too big/center; 10 scene changed (pillars, snow lost)
+# v5 final event-only jobs (12-21), picker_s08v5 https://claude.ai/artifact/Juz8b76r98mkFBe3L8vSdX (slug 91113dcb-4efd-40db-b83b-10ab70855462) db picks/s08v5
+01 8a46f9c7-2baa-40fb-9e54-c46c29b81360
+02 0e375fab-0f4b-48e1-91c6-8c7250377fbc
+03 0f72f4d2-73cf-446c-86af-33f86914c972
+04 ba9afee4-3cbb-40d6-b4d4-5de53e3eded0
+05 858bf319-ff2a-4abc-8347-7045cd90ce24
+06 b02d0117-51f5-44eb-94a9-f14bd000ba1a
+07 a0ba0e1e-b07d-4243-8d1b-0ff487d677b9
+08 1b35f3c7-12b5-45fd-baf2-ca737db3ca9f
+09 ab373d9b-f948-4c4a-afe9-cd1f655cffb1
+10 907769dc-61b3-4263-895d-4fb9eca898c3
+11 913b87e1-8629-4748-bd36-f3cd15431430
+12 e28dc369-4b72-4320-b2ef-eafa5d96cb94
+13 b062c01a-3618-4f80-95ca-3101180dd667
+14 e0f7ba1b-bf2e-4624-bddf-6d96ea45594a (5-8 = duo edit c35c3306-54c3-4a3a-9f1c-95e28430c0a4)
+15 1d2c14ab-e079-4d1b-bb81-9720748efa63
+16 02104dc1-5246-4941-91ca-2e1a0bcab5ba
+17 53fcf5f7-ad8a-4dba-a40f-0ba857cbe77e
+18 cb874d36-1efb-4e96-8088-faa6de7440d5
+19 77d96821-db9b-4efc-9242-1ebc4b0791aa
+20 531fc352-39e1-4ad3-8a5e-628a1d3a73cd
+# redo 16/18 (12-21): r1 16 62e80b66-c84e-4a19-9163-186d7c5f03ce 18 66fcbea6-b5a0-443b-9b16-a50145da9ffb ; r2 16 9500aaaa-ae64-481c-a2bd-f7e22aed000e 18 d83ac8d2-cc4b-4bb1-88c5-3183ef246d3f
+# r3 16 71b12650-24c8-41e9-9e23-8e9b72b288a9 18 d7bd8127-bcdb-43ea-a69e-6ef6f52efa6c ; r4 (sref 05+17 picks) 16 150517b5-3fed-429f-ac89-c47b09e0d3ec 18 072533d7-2cee-43eb-841a-951f237706d8
+# 16 4panel (A 7f715acf-0de6-4781-a689-64fb277aa6c3 #2, B d95da700-a514-4803-917a-4b0f93dafb97 #2, C 4d81e2e3-398c-4727-b8c4-ea4101ba4f3c #3, D a8b13780-585d-4671-9477-eaab5788a7b5 #2) -> /mnt/project-files/hs1_s08v4/s08_16_4panel(_label).jpg ; 18 r5 533938a3-1a46-44ec-93cd-2dafa8ba1692

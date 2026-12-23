@@ -1,0 +1,16 @@
+<html><head><style>
+@font-face{font-family:E;src:url(esd.woff)}@font-face{font-family:CG;src:url(chosungs-normal.woff)}@font-face{font-family:IK;src:url(kccimkwontaek-normal.woff)}
+body{margin:0;width:1920px;height:1080px;background:url(bg.jpg) center/cover;overflow:hidden}
+.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sw{display:inline-block;padding:62px 160px 70px;background:url(stroke.png) center/100% 100% no-repeat;margin-bottom:10px}
+.s{font-size:104px;line-height:1;background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
+.t{font-family:E;font-size:300px;color:#000;line-height:1.0;transform:skewX(-12deg);margin-top:-10px;text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
+
+.tag{position:absolute;left:30px;top:24px;font:bold 40px sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:6px 18px;border-radius:10px}
+.s{transform:skewX(-12deg)}
+.wh .s{background:none;color:#fff;-webkit-background-clip:border-box;background-clip:border-box;filter:drop-shadow(1px 1px 0 #555) drop-shadow(2px 2px 0 #444) drop-shadow(3px 3px 0 #333) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
+</style></head><body><div class=tag id=tag></div><div class=w><div class=sw><div class=s id=s></div></div><div class=t id=t></div></div>
+<script>const q=new URLSearchParams(location.search);const f=q.get('f'),sub=q.get('s');
+document.getElementById('s').style.fontFamily=f;if(f=='E'){document.getElementById('s').style.fontSize='150px';document.getElementById('s').style.lineHeight='0.95'}document.getElementById('s').innerHTML=sub.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>');
+document.getElementById('t').innerHTML=sub.includes('통합')?'인권 보장과<br>헌법':'신분제와<br>사회 구조';
+document.getElementById('tag').textContent=q.get('tag');if(q.get('c')=='w')document.body.classList.add('wh')</script></body></html>
