@@ -294,3 +294,5 @@
 - 12-23 07 숏츠 완성: hs1_07_shorts_1223.mp4(57.2초 = 2.3~50.3초 + 세로 퀴즈 엘리베이터 안내원) → project video/1223/, PC yt1223. 새 틀 hs1/shorts/render_hs1v5.html(v5 구도: 노란 딱지·큰 제목·주소/친구 보내기 6초 교대, 훅 첫 4초, 다음 편 카드 끝 6초, 유물 카드 top 660) + build_vcfg_v5.py(번호 시작 길이 훅 다음편) + rend.js(RHTML 환경변수). 세로 그림 hs1/vert_s07.txt.
 - 중요(세로 그림): 프레임 재구성 프롬프트에 원래 장면 문장을 넣으면 아래쪽에 주인공이 한 번 더 그려짐. "keep the original scene unchanged in the middle, the new area above is ..., the new area below is empty ... with nobody standing there" 처럼 새로 생기는 부분만 쓰기.
 - 12-24 00:0x KST 08 숏츠 완성: hs1_08_shorts_1223.mp4(57.2초 = 2.2~50.2초 + 세로 퀴즈 라면) → project video/1223/, PC yt1223. 세로 그림 hs1/vert_s08.txt. 오늘 MJ 약 34장 사용 → 09~13 숏츠(세로 약 32장)는 다음 날부터. 장면 목록: 09(01_0,17_0,02_0,02_2,03_3) 10(01~08b) 11(01~06) 12(01,15,02~06) 13(01~06).
+- 주의(12-23): /mnt/project-files에 mp4를 복사하면 컨테이너 구조가 바뀜(크기 +5875바이트, MD5 다름). 영상·소리 스트림 해시는 같으니 내용은 같음. 조각 나눌 때는 원본(/home/claude/w1/out)에서 split, MD5 비교도 원본 기준으로.
+- 12-24 PC yt1223에 09·10 롱폼 합침(원본 MD5 일치: 09 8dead0ca…, 10 dd43633c…). 11~13 조각은 parts/에 준비됨.
