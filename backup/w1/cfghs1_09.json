@@ -8,35 +8,42 @@
  "scenes": [
   {
    "t0": 0,
-   "img": "img/hs1_09/09-01_1.jpg",
+   "img": "img/hs1_09v2/09-01_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 10.9,
-   "img": "img/hs1_09/09-17_0.jpg",
+   "img": "img/hs1_09v2/09-17_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 21.4,
-   "img": "img/hs1_09/09-02_2.jpg",
+   "img": "img/hs1_09v2/09-02_0.jpg",
+   "yr": "",
+   "card": null,
+   "gag": ""
+  },
+  {
+   "t0": 28.0,
+   "img": "img/hs1_09v2/09-02_2.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 34.5,
-   "img": "img/hs1_09/09-03_2.jpg",
+   "img": "img/hs1_09v2/09-03_3.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 49.3,
-   "img": "img/hs1_09/09-04_1.jpg",
+   "img": "img/hs1_09v2/09-04_2.jpg",
    "yr": "689",
    "card": null,
    "gag": "",
@@ -44,7 +51,7 @@
   },
   {
    "t0": 56.3,
-   "img": "img/hs1_09/09-05_3.jpg",
+   "img": "img/hs1_09v2/09-05_2.jpg",
    "yr": "976",
    "card": null,
    "gag": "",
@@ -52,28 +59,28 @@
   },
   {
    "t0": 66.3,
-   "img": "img/hs1_09/09-08_2.jpg",
+   "img": "img/hs1_09v2/09-08_1.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 83.2,
-   "img": "img/hs1_09/09-04_1.jpg",
+   "img": "img/hs1_09v2/09-04_2.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 89.9,
-   "img": "img/hs1_09/09-06_1.jpg",
+   "img": "img/hs1_09v2/09-06_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 94.4,
-   "img": "img/hs1_09/09-07_3.jpg",
+   "img": "img/hs1_09v2/09-07_1.jpg",
    "yr": "996",
    "card": null,
    "gag": "",
@@ -81,35 +88,35 @@
   },
   {
    "t0": 99.2,
-   "img": "img/hs1_09/09-08_2.jpg",
+   "img": "img/hs1_09v2/09-08_1.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 105.0,
-   "img": "img/hs1_09/09-09_3.jpg",
+   "img": "img/hs1_09v2/09-09_v3.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 116.3,
-   "img": "img/hs1_09/09-10_3.jpg",
+   "img": "img/hs1_09v2/09-10_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 120.8,
-   "img": "img/hs1_09/09-11_2.jpg",
+   "img": "img/hs1_09v2/09-11_2.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 132.8,
-   "img": "img/hs1_09/09-12_2.jpg",
+   "img": "img/hs1_09v2/09-12_v3.jpg",
    "yr": "1750",
    "card": null,
    "gag": "",
@@ -117,35 +124,35 @@
   },
   {
    "t0": 145.8,
-   "img": "img/hs1_09/09-13_3.jpg",
+   "img": "img/hs1_09v2/09-13_3.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 156.6,
-   "img": "img/hs1_09/09-14_0.jpg",
+   "img": "img/hs1_09v2/09-14_2.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 165.5,
-   "img": "img/hs1_09/09-15_2.jpg",
+   "img": "img/hs1_09v2/09-15_2.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 170.0,
-   "img": "img/hs1_09/09-16_2.jpg",
+   "img": "img/hs1_09v2/09-16_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 174.5,
-   "img": "img/hs1_09/09-17_0.jpg",
+   "img": "img/hs1_09v2/09-17_0.jpg",
    "yr": "1791",
    "card": null,
    "gag": "",
@@ -153,28 +160,28 @@
   },
   {
    "t0": 180.5,
-   "img": "img/hs1_09/09-18_0.jpg",
+   "img": "img/hs1_09v2/09-18_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 185.0,
-   "img": "img/hs1_09/09-19_2.jpg",
+   "img": "img/hs1_09v2/09-19_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 189.5,
-   "img": "img/hs1_09/09-20_1.jpg",
+   "img": "img/hs1_09v2/09-20_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
   },
   {
    "t0": 198.0,
-   "img": "img/hs1_09/09-20_2.jpg",
+   "img": "img/hs1_09v2/09-01_0.jpg",
    "yr": "",
    "card": null,
    "gag": ""
