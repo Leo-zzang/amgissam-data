@@ -288,3 +288,5 @@
 - 13 고른 그림: 14=d4a24bab k3, 16e=5fa578c5 k1(거북선), 16w=3cca0242 k2(아타케부네). 14c 태조 즉위는 형님 '어좌는 궁 안' → 근정전 안 어좌·일월오봉도로 다시 그리는 중(나오면 105.3s 장면에 추가).
 - MJ 이미지 프롬프트에 위키미디어 근정전 사진(원본·썸네일) 넣으면 '올바르지 않은 이미지 링크'로 실패. 어진 --oref는 됨. Gemini 무료 이미지 한도 소진(12-23).
 - 시작 화면 새 시안(형님 선택 진행 중): 과목 = 조선궁서체(@noonnu/chosun-gs, 영상·UCC 사용 가능) 금빛 입체 + 빨간 붓칠(stroke.png, 글자 길이 맞춤), 제목 = East Sea Dokdo 진한 검정 입체 + 흰 빛, 둘 다 -4도. 목업 /tmp/bf/t5.html, 시안 https://claude.ai/artifact/3hAzqfHf5KaD8oG7C5uPFh. 형님 OK 후 07곡부터 적용.
+- 12-23 17:3x 시작 화면 확정 = 6-나(형님 "앞으로 2번째 내용으로 시작"): intro5.js 기본값 style 4(과목·제목 East Sea Dokdo, 과목 금빛 입체+빨간 붓칠 fonts/stroke.png, 제목 진한 검정 입체+흰 빛, skewX -12도, 숫자 앞 .14em). 01~06 cfg는 intro5 지정이 없어서 다시 렌더하면 새 화면이 됨 → 01~06을 옛 모습으로 다시 뽑을 일 있으면 cfg에 intro5:{style:1,border:'2'} 넣기. 공용 설정 /mnt/project-files/title_style/(README·intro5.js·글꼴·붓칠). 07~13 seg 000만 다시 렌더.
+- 13곡: 1392 태조 즉위 = 형님 Gemini 그림(img/hs1_13v3/13-14g.jpg, 왕 쪽 줌인 zin), 바로 뒤 한양 건설 14_3, 1414는 15_1. render_hs1.html에 장면 zin=[origin,배율] 추가.

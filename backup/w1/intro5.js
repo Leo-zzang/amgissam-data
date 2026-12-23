@@ -2,7 +2,8 @@
 (function(){
 const C=window.CFG;if(C.intro5===0||C.intro3||C.intro4)return;
 // 기본값(2026-12-22 형님 확정): 1번 양식, 과목 = kicker의 '·' 앞부분, 첫 가사 직전까지(최소 2.5초, 최대 4초)
-const I=C.intro5||{style:1,border:'2',subj:(C.kicker||'').split('·')[0].trim()};
+// 2026-12-23 형님 확정 '앞으로 2번째(6-나)': style 4 = 과목·제목 모두 East Sea Dokdo, 과목 금빛 입체 + 빨간 붓칠, 제목 진한 검정 입체 + 흰 빛, 글자만 기울임꼴, 숫자 살짝 띄움
+const I=C.intro5||{style:4,subj:(C.kicker||'').split('·')[0].trim()};
 const fl=(C.lines&&C.lines.length)?C.lines[0].t0:3.8;const E=C.intro5&&C.intro5.end?C.intro5.end:Math.min(4,Math.max(2.5,fl-0.1));
 const oi=document.getElementById('intro');if(oi)oi.style.display='none';
 const st=document.createElement('style');st.textContent=`
@@ -32,13 +33,20 @@ const st=document.createElement('style');st.textContent=`
 #i5.b2 .s{color:#fff!important;font-size:130px!important}#i5.b2 .t span{color:#FFE14D!important}
 #i5.b3 .s{color:#fff!important;font-size:150px!important;opacity:.92}#i5.b3 .t{font-size:150px!important}#i5.b3 .t span{color:#fff!important}
 #i5 .t span{display:block}#i5.v3 .t span{display:inline-block}
+
+@font-face{font-family:ESD;src:url(fonts/esd.woff)}
+#i5.v4 .dim{background:none}
+#i5.v4 .s{display:inline-block;padding:62px 160px 70px;background:url(fonts/stroke.png) center/100% 100% no-repeat;margin-bottom:10px}
+#i5.v4 .s i{display:inline-block;font-style:normal;font-family:ESD;font-size:150px;line-height:.95;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
+#i5.v4 .t{margin-top:-10px}
+#i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
 const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'');
-R.innerHTML=`<div class="dim"></div><div class="s">${I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
+R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
 document.body.appendChild(R);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const s=R.querySelector('.s'),t=R.querySelector('.t');
-window.intro5=function(x){R.style.display=x<E+0.3?'flex':'none';if(x>=E+0.3)return;R.style.opacity=x<E?1:1-(x-E)/0.3;
+window.intro5=function(x){if(I.style==4)t.querySelectorAll('span').forEach(sp=>{const w=sp.scrollWidth;if(w>1780)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*1780/w)+'px'});R.style.display=x<E+0.3?'flex':'none';if(x>=E+0.3)return;R.style.opacity=x<E?1:1-(x-E)/0.3;
  const q=cl((x-0.05)/0.35);t.style.transform=`scale(${1.5-0.5*back(q)})`;t.style.opacity=cl(q*3);
  const k=cl((x-0.35)/0.3);s.style.opacity=cl(k*3);s.style.transform=`translateY(${-60*(1-back(k))}px)`+(I.style==3?' rotate(-2deg)':'');
  const p=x>0.6?1+0.015*Math.sin((x-0.6)*5):1;if(q>=1)t.style.transform=`scale(${p})`;};
