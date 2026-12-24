@@ -13,3 +13,10 @@
 - 문제 원본: `backup/w1/hist/{키}??.py` → `python3 mk_hist.py {과목키} 단원...` → tqd_{키}.js + sdx_{키}.json → 저장소 루트에 커밋, sdx8.js에 SDX·LYX 병합.
 - 홈페이지 로그: `backup/w1/tskin/README_data.md`.
 - 저장소 루트 파일은 jsDelivr `@커밋해시`로 서비스.
+
+## 2026-12-24 고1 통합사회1 암기송 준비 (브랜치 claude/project-thread-oe8lf7)
+- 형님 지시: "그다움 고1 통합사회1 만들준비 해야지", "내용을 기출문제위주로 꼼꼼히 넣어줘". 순서는 한국사1 암기송 다음.
+- 18곡 가사 초안: `backup/w1/ts1/v2/` (lyrics_a.txt 01~09 = 1회고사 Ⅰ~Ⅲ, lyrics_b.txt 10~18 = 2회고사 Ⅳ~Ⅴ, 09·18은 문답송). `python3 build_ts1.py` → 기출 개념 43항목 대조·형식 검사 + suno_ts1.json·lyrics_ts1.md. `python3 mk_docx.py 출력.docx` → 검토용 문서.
+- 옛 초안 `backup/w1/ts1/suno_t01~03.md`(12-07 이전)는 01번 한 곡으로 합쳐 대신함.
+- 검토 문서: https://claude.ai/artifact/E6361KwDqF8if1rGd9xSkq
+- 다음: 형님 검토 → Suno(곡 길이 3:45 설정, 곡마다 2버전) → 좋아요 → 이미지. 아직 Suno·Midjourney는 시작하지 않음.
