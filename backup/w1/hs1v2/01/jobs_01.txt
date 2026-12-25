@@ -1,0 +1,4 @@
+02	02c febf559c-3d9c-41af-b88f-616eb8ed5859	pick 2
+08	08c 94d8d3b2-84c1-4332-9eae-8884dbca4689	pick 1
+11	11b 71ba3fb0-c9e0-43a4-881b-726bead37fb8	pick 0
+19	44c6fdbb-2e03-4bfa-ba2c-afbdc19b8af5	pick 1

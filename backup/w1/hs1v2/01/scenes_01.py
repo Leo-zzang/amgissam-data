@@ -1,0 +1,36 @@
+# 01곡 새 장면: 주인공 없음, 사실적인 역사 재현, 오른쪽 1/3은 실제 자료 사진 자리로 비움
+import json,re
+T=", Korean people with black hair and East Asian faces, empty calm background on the right side of the frame, bright natural sunlight, vivid clear colors, sharp rich detail, museum accurate historical reconstruction --ar 16:9 --style raw --v 7"
+HIDE="wearing simple rough animal hide clothing"
+HEMP="wearing simple undyed woven hemp tunics and trousers"
+S=[
+("01","인트로 / 뗀석기에서 고조선까지","sweeping aerial drone shot at sunrise over a wide Korean river valley with a huge table shaped stone dolmen on a grassy hill on the left, a village of low thatched pit houses along the river, morning mist",None),
+("02","뗀석기 주먹도끼","cinematic film still, medium shot at bright midday, a Korean stone age man with an East Asian face and long messy black hair in a deer hide garment, sitting on a sunny white pebble river bank on the left side, holding up a big rough pointed teardrop shaped stone in his left hand and chipping its edge with a round pebble held in his right hand, sharp stone flakes flying off, many stone flakes on the ground, tall columnar basalt cliff and sparkling blue river behind","주먹도끼"),
+("03","슴베찌르개 창끝","side view shot, three Paleolithic hunters "+HIDE+" running through golden steppe grass throwing long wooden shafts tipped with small stone points, a herd of deer leaping away, dust and backlight","슴베찌르개"),
+("04","동굴·막집, 이동 생활","wide shot, a small Paleolithic family group "+HIDE+" on the move carrying bundles on their backs, walking away from a simple tent shaped hut of branches covered with hides beside a limestone cave mouth, river and autumn hills",None),
+("05","간석기, 갈돌과 갈판","top down shot from above, a Neolithic woman "+HEMP+" kneeling and grinding acorns and millet by pushing a long stone roller back and forth on a flat saddle shaped grinding stone, flour piling up, polished stone axe beside her","갈돌과 갈판"),
+("06","빗살무늬 토기","close shot, a Neolithic potter "+HEMP+" pressing slanted comb lines with a toothed tool into a tall V shaped clay pot with a pointed bottom, other pointed bottom pots standing half buried in river sand, riverside sunlight","빗살무늬 토기"),
+("07","농경과 목축 시작","eye level wide shot, Neolithic villagers "+HEMP+" digging a small millet field with long stone bladed hoes, a woman scattering seeds, two pigs and a dog in a wooden fence pen, spring light","돌괭이·돌보습"),
+("08","움집, 정착 생활","cinematic film still, eye level wide shot of a Korean Neolithic riverside village, four squat dome shaped pit houses sunk into the ground, wide and low like haystacks, only a little taller than a person, golden straw thatch lying directly on the sandy ground all around, a small pointed straw cap on top, a low tunnel shaped thatched entrance, in front a black haired family "+HEMP+" drying fish on a wooden rack and setting clay pots with pointed bottoms into the sand, wide blue river behind","암사동 움집"),
+("09","가락바퀴, 평등 사회","warmly lit interior of a Neolithic pit house, a woman "+HEMP+" spinning thread with a drop spindle with a round stone whorl, family sitting in an equal circle around a stone ringed hearth in the middle of the floor sharing fish, light falling from the smoke hole","가락바퀴"),
+("10","벼농사, 빈부와 계급","split level view, a Bronze Age village at rice harvest, on the left a rich man in a fine dyed hemp robe with a jade necklace standing before a raised storehouse full of rice jars, below him tired farmers in plain rags carrying heavy sacks of rice up to him",None),
+("11","고인돌은 지배자의 무덤","cinematic film still, dramatic side view, Bronze Age Korean dolmen construction, dozens of black haired villagers "+HEMP+" leaning hard and pulling thick straw ropes, hauling one gigantic flat slab of rock on log rollers up a gentle packed earth slope, at the top of the slope the tops of two thick upright stone slabs stick out of the earth ready to hold it, a chieftain in a white robe shouting with raised arm, dust glowing in the sun, green hills","강화 고인돌"),
+("12","군장, 청동 검과 청동 거울","heroic low angle shot, a Bronze Age Korean chieftain in a dyed hemp robe with curved green jade necklace, a round bronze mirror with geometric lines hanging on the chest flashing bright sunlight, both arms open to the sky in a ritual on a hill, villagers bowing below","비파형 동검"),
+("13","반달 돌칼, 민무늬 토기","close shot, hands of a Bronze Age farmer holding a half moon shaped flat stone reaping tool with two small holes and a cord loop, cutting ripe rice ears, golden rice field, plain undecorated brown clay jars full of rice behind","반달 돌칼"),
+("14","환웅, 풍백·우사·운사","epic wide shot, a noble heavenly prince in flowing white ancient Korean robes descending through sunlit clouds onto a sacred mountain with a giant old tree, three attendants beside him, one bringing wind, one bringing rain, one gathering clouds, green farm fields below",None),
+("15","곰과 호랑이","inside a dark cave lit by one shaft of sunlight, a real Asian black bear sitting patiently before a heap of garlic bulbs and green mugwort, a real Korean tiger walking out of the cave mouth looking back, cinematic",None),
+("16","단군왕검 제정일치","wide symmetrical shot from behind the crowd, the founder king of Gojoseon with a long black beard in a simple white and brown ancient robe standing before a stone altar on a mountain top at dawn, raising bronze bells, thousands of people kneeling","팔주령"),
+("17","고조선, 상·대부·장군, 연과 대립","high angle shot from an earthen fortress wall, the king of Gojoseon in council with three ministers in ancient Korean robes and topknots pointing at a frontier river, across the river the distant camp of a rival kingdom with tents","고조선 문화 범위 지도"),
+("18","위만, 철기와 중계 무역","busy ancient river port market, a king of Gojoseon with a topknot and ancient Korean robe watching merchants load shiny new iron hoe blades and iron axe heads into baskets, horses, boats and silk rolls, southern traders on one side and Chinese merchants on the other","명도전"),
+("19","8조법: 사형, 곡식, 노비, 50만 전","cinematic film still, eye level shot of a village trial in ancient Gojoseon, on the left a guilty man with a topknot kneeling with his head bowed low while his wife pours a big straw sack of golden grain into a heap in front of an injured farmer with a bandaged arm, a stern old judge with a white beard and topknot in a plain cream robe standing between them pointing at the grain, villagers in undyed hemp clothes watching, earthen wall and thatched houses behind",None),
+("20","왕검성 함락, 한 군현","wide cinematic shot at dusk, an ancient earthen and stone walled Korean capital by a wide river, its great wooden gate standing open and empty, a long column of foreign troops with banners entering far in the distance, a last Gojoseon guard looking back in sorrow",None),
+]
+BAN=r'war|battle|attack|invad|conquer|gun|rifle|cannon|sword|bayonet|weapon|blood|kill|dead|death|corpse|slave|chain|whip|opium|drug|smok|burn|fire|bomb|riot|loot|dagger|naked|nude|hwarang|execut'
+out=[]
+for i,d,p,rel in S:
+    p=p.replace('warmly lit ','softly lit ').replace('the smoke hole','a hole in the roof')
+    f=p+T
+    b=re.findall(BAN,f,re.I)
+    if b: print('BAN',i,b)
+    out.append({'id':'v2-01-'+i,'desc':d,'relic':rel,'prompt':f})
+json.dump(out,open('mj_01.json','w'),ensure_ascii=False,indent=1);print(len(out))
