@@ -19,4 +19,5 @@
 - 18곡 가사 초안: `backup/w1/ts1/v2/` (lyrics_a.txt 01~09 = 1회고사 Ⅰ~Ⅲ, lyrics_b.txt 10~18 = 2회고사 Ⅳ~Ⅴ, 09·18은 문답송). `python3 build_ts1.py` → 기출 개념 43항목 대조·형식 검사 + suno_ts1.json·lyrics_ts1.md. `python3 mk_docx.py 출력.docx` → 검토용 문서.
 - 옛 초안 `backup/w1/ts1/suno_t01~03.md`(12-07 이전)는 01번 한 곡으로 합쳐 대신함.
 - 검토 문서: https://claude.ai/artifact/E6361KwDqF8if1rGd9xSkq
-- 다음: 형님 검토 → Suno(곡 길이 3:45 설정, 곡마다 2버전) → 좋아요 → 이미지. 아직 Suno·Midjourney는 시작하지 않음.
+- **제작 순서 (2026-12-25 형님 지시, 저장)**: "앞으로는 영상 먼저 만들고 영상에 알맞게 노래를 만들도록". 예전의 노래 → 이미지 순서를 대신한다.
+- 다음: 형님 가사 검토 → 가사 장면대로 영상 먼저 → 영상 길이·흐름에 맞춰 Suno 곡. 아직 영상·Suno·Midjourney는 시작하지 않음.
