@@ -3,6 +3,10 @@ import sys
 from PIL import Image,ImageDraw,ImageFont,ImageEnhance,ImageFilter
 F='/tmp/w/fonts/'
 fo=lambda n,s:ImageFont.truetype(F+n+'.ttf',s)
+SUB=80 # 12-25 형님: 자막 더 크게(예전 58). 새 20곡 모두 80px, 1760px 넘으면 두 줄
+def wrap(d,t,f):
+    w=t.split(' ');k=min(range(1,len(w)),key=lambda i:abs(d.textlength(' '.join(w[:i]),font=f)-d.textlength(' '.join(w[i:]),font=f)))
+    return [' '.join(w[:k]),' '.join(w[k:])]
 def make(src,out,lyr,rel=None,name='',cap='',kind='실제 유물',bright=1.12,flip=False,w=430,h=400,table=None):
     im=Image.open(src).convert('RGB')
     if flip: im=im.transpose(Image.FLIP_LEFT_RIGHT)
@@ -11,7 +15,7 @@ def make(src,out,lyr,rel=None,name='',cap='',kind='실제 유물',bright=1.12,fl
     im=ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(bright)).enhance(1.1)
     if rel:
         p=Image.open(rel).convert('RGB');k=min(w/p.width,h/p.height);p=p.resize((round(p.width*k),round(p.height*k)),Image.LANCZOS)
-        cw=max(p.width,360)+32;ch=p.height+32+100;X=1920-56-cw;Y=48
+        cw=max(p.width,360,int(ImageDraw.Draw(im).textlength(cap,font=fo('GothicA1Black',19)))+8)+32;ch=p.height+32+100;X=1920-56-cw;Y=48
         sh=Image.new('L',im.size,0);ImageDraw.Draw(sh).rounded_rectangle((X,Y+10,X+cw,Y+ch+10),20,fill=150)
         im.paste((0,0,0),mask=sh.filter(ImageFilter.GaussianBlur(16)))
         d=ImageDraw.Draw(im);d.rounded_rectangle((X,Y,X+cw,Y+ch),20,fill='#FFFDF5',outline='#E3B341',width=4)
@@ -28,7 +32,9 @@ def make(src,out,lyr,rel=None,name='',cap='',kind='실제 유물',bright=1.12,fl
             if i==hi: d.rounded_rectangle((X+16,y-23,X+cw-16,y+23),10,fill='#FFE08A')
             d.text((X+30,y),l.replace('→',':').replace(' :',':'),font=fo('GothicA1Black',29),fill='#222',anchor='lm')
         d.text((X+cw/2,Y+ch-26),sr,font=fo('GothicA1Black',19),fill='#666',anchor='mm')
-    d=ImageDraw.Draw(im);d.text((960,985),lyr,font=fo('GothicA1Black',58),fill='white',stroke_width=7,stroke_fill='#111',anchor='mm')
+    d=ImageDraw.Draw(im);f=fo('GothicA1Black',SUB)
+    ls=[lyr] if d.textlength(lyr,font=f)<=1760 else wrap(d,lyr,f)
+    for i,l in enumerate(ls): d.text((960,1080-78-(len(ls)-1-i)*96),l,font=f,fill='white',stroke_width=9,stroke_fill='#111',anchor='mm')
     im.save(out,quality=92)
 if __name__=='__main__':
     M='/tmp/w/mj/';O='/mnt/project-files/hanguksa1/songs_v2/01/'
