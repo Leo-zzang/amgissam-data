@@ -85,7 +85,7 @@ ADD = {}
 def load(u):
     """x_{u}.py(자이스토리 보강) + y_{u}.py(2026-12-17 기출 보강: 직전문제·수능·학교 평가지에서 빠진 개념). y의 ADD = 요점·빈칸 끝에 붙일 줄"""
     Q, NF = [], []
-    for pre in ('x_', 'y_'):
+    for pre in ('x_', 'y_', 'z_'):
         f = f'{BASE}/{pre}{u}.py'
         if not os.path.exists(f): continue
         sp = importlib.util.spec_from_file_location(pre + u, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
