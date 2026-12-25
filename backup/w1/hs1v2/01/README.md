@@ -7,3 +7,5 @@
 - 고르기 페이지: https://claude.ai/artifact/8FSuT4CUDmijjCZTxDrSY1 (slug 3ab458f5-1d99-473d-bf1f-bc082ac9c4d2, db picks/s01new). build_picker.py → mkpage.py로 다시 만듦. picker/img는 올리지 않음(작업 ID로 다시 받기).
 - 다음: 형님 선택 → 영상 → 노래.
 - 노래 스타일(형님 선택 12-26): B. 국악 힙합 — 거문고·대금+808 베이스, 100bpm, 남자 랩+여자 후렴. 문구는 project-files/hanguksa1/songs_v2/01/01곡_Suno입력_국악힙합.md. 영상 완성 뒤 최신 가사로 생성.
+- 12-26 6장(06~10·14) 다시 그림: scenes_01r.py, 이유 redo_why.json, 고르기 https://claude.ai/artifact/KmzzrdXyvBWfwwrAFFiMCJ (slug 980cf6c8-7848-4283-8ee5-341e005ecc27, db picks/s01redo). 나머지 14장 확정(12번만 2번 그림).
+- 영상: ../video/ (build_01.py → cfg_01.json → rend.js, 틀 render.html). 노래 전이라 한 줄 4.8초. 노래가 나오면 줄마다 시작 시각을 al_01.json(46개 배열)로 넣고 다시 뽑는다. 미리보기 project-files/hanguksa1/songs_v2/01/영상/.
