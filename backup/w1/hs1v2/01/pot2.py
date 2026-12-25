@@ -1,27 +1,22 @@
-# 06 장면: MJ 그림(06b_0)의 항아리 자리에 실제 빗살무늬 토기 사진(국립중앙박물관, 공공누리 1유형)을 합성해 모양을 정확히 맞춤
-import cv2,numpy as np
-im=cv2.imread('/tmp/w/mj/06b_0.png');H,W=im.shape[:2];s=W/800
-# 1) 배경: 오른쪽 빈 배경(710~798)을 거울처럼 이어 붙여 항아리 자리를 메움
-x0,x1=int(270*s),int(712*s);src=im[:,int(712*s):W-2]
-w=src.shape[1];t=[]
-while sum(a.shape[1] for a in t)<x1-x0: t.append(src[:,::-1] if len(t)%2==0 else src)
-fill=np.hstack(t[::-1])[:,-(x1-x0):]
-bg=im.copy();bg[:,x0:x1]=fill
-# 하늘은 줄마다 좌우 색을 이어 매끈하게
-L=cv2.GaussianBlur(im,(0,0),6).astype(float);yy0=int(236*s)
-l=L[:yy0,int(338*s)];r=L[:yy0,int(740*s)];l[int(130*s):]=l[int(125*s):int(130*s)].mean(0)+(r[int(130*s):]-r[int(125*s):int(130*s)].mean(0))
-tx=np.linspace(0,1,int(712*s)-int(330*s))[None,:,None];sky=l[:,None]*(1-tx)+r[:,None]*tx+np.random.default_rng(1).normal(0,1.2,(yy0,tx.shape[1],1))
-f=np.clip((yy0-np.arange(yy0))/40.,0,1)[:,None,None]
-xa,xb=int(330*s),int(712*s);bg[:yy0,xa:xb]=np.clip(sky*f+bg[:yy0,xa:xb]*(1-f),0,255).astype(np.uint8)
-# 2) 원래 항아리 두 개의 마스크(타원 + 목)
-m=np.zeros((H,W),np.uint8);p=lambda x,y:(int(x*s),int(y*s))
-cv2.ellipse(m,p(422,287),p(141,136),0,0,360,255,-1);cv2.rectangle(m,p(350,130),p(494,190),255,-1)
-cv2.ellipse(m,p(622,292),p(90,88),0,0,360,255,-1);cv2.rectangle(m,p(534,205),p(660,250),255,-1);cv2.rectangle(m,p(520,340),p(800,384),255,-1);cv2.rectangle(m,p(330,395),p(520,424),255,-1)
-hand=np.zeros_like(m);cv2.fillPoly(hand,[np.array([p(200,235),p(262,228),p(296,226),p(300,240),p(314,246),p(313,272),p(302,288),p(262,284),p(200,275)])],255)
-arm=np.zeros_like(m);cv2.fillPoly(arm,[np.array([p(200,90),p(300,120),p(314,180),p(306,214),p(296,228),p(200,235)])],255)
-m=cv2.dilate(m,np.ones((9,9)));m[(hand>0)|(arm>0)]=0
-a=cv2.GaussianBlur(m,(0,0),5)[...,None]/255.
-out=(im*(1-a)+bg*a)
+# 06 장면(2차): 강가에서 도토리를 담는 그림(06e_0)의 항아리를 실제 빗살무늬 토기 사진(국립중앙박물관, 공공누리 1유형)으로 바꿈. 크기는 실제 높이 약 38cm에 맞춤
+import cv2,numpy as np,sys
+im=cv2.imread('/tmp/w/mj/06e_0.png');H,W=im.shape[:2];s=W/800
+p=lambda x,y:(int(x*s),int(y*s))
+# 색은 장면에 맞게 조금 차분하게
+# 1) 원래 항아리 지우기: 위는 같은 높이의 물결(왼쪽 0~130), 아래는 자갈(700~800)을 옮겨 덮음
+m=np.zeros((H,W),np.uint8)
+cv2.ellipse(m,p(202,338),p(76,80),0,0,360,255,-1);cv2.rectangle(m,p(158,256),p(254,300),255,-1)
+cv2.ellipse(m,p(326,358),p(46,52),0,0,360,255,-1);cv2.ellipse(m,p(269,398),p(46,50),0,0,360,255,-1)
+cv2.rectangle(m,p(376,300),p(480,460),0,-1)
+bg=im.copy();dx=int(262*s)
+for x0,x1 in((126,256),(256,378)):
+    w=int((x1-x0)*s);src=im[:int(392*s),2:2+w];bg[:int(392*s),int(x0*s):int(x0*s)+w]=src[:,::-1] if x0==126 else src
+g0=im[int(392*s):,int(0*s):int(130*s)];w=g0.shape[1];x=int(120*s)
+for t in range(2): 
+    q=g0[:,::-1] if t==0 else g0
+    e=min(x+w,int(380*s));bg[int(392*s):,x:e]=q[:,:e-x];x=e
+m=cv2.dilate(m,np.ones((9,9)));m[H-14:]=0;ys_,xs_=np.where(m>0);cen=((int(xs_.min())+int(xs_.max()))//2,(int(ys_.min())+int(ys_.max()))//2)
+mix=cv2.seamlessClone(bg,im,m,cen,cv2.NORMAL_CLONE);out=mix.astype(float)
 # 3) 실제 토기 오려 내기
 ph=cv2.imread('relics/06_comb.jpg');g=np.full(ph.shape[:2],cv2.GC_BGD,np.uint8)
 lab=np.zeros(ph.shape[:2],np.uint8);hsv=cv2.cvtColor(ph,cv2.COLOR_BGR2HSV);lab[118:165,700:790]=((hsv[118:165,700:790,2]>170)&(hsv[118:165,700:790,1]<90))*255
@@ -36,6 +31,7 @@ ell=np.zeros_like(k);cv2.ellipse(ell,(638,143),(209,20),0,0,360,255,-1);low=np.z
 k=cv2.erode(cv2.bitwise_and(cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((15,15))),cv2.bitwise_or(ell,low)),np.ones((5,5)))
 ys2,xs2=np.mgrid[0:h0,0:w0];pm=np.zeros((h0,w0),np.float32);cv2.ellipse(pm,(638,141),(196,16),0,0,360,1,-1);pm[:,:680]=0;pm=cv2.GaussianBlur(pm,(0,0),2)[...,None]
 mir=cv2.warpAffine(ph,np.float32([[-1,0,1276],[0,1,0]]),(w0,h0));ph=(ph*(1-pm)+mir*pm).astype(np.uint8)
+gy=ph.mean(2,keepdims=True);ph=(ph*.62+gy*.38*np.array([.92,1.0,1.08])).clip(0,255).astype(np.uint8)
 pot=ph[b[1]:b[3],b[0]:b[2]].astype(float);k=k[b[1]:b[3],b[0]:b[2]]
 def put(out,cx,top,height,blur=0,dark=1):
     r=height*s/pot.shape[0];P=cv2.resize(pot,None,fx=r,fy=r,interpolation=cv2.INTER_AREA if r<1 else cv2.INTER_CUBIC);K=cv2.resize(k,(P.shape[1],P.shape[0]))
@@ -53,7 +49,6 @@ def put(out,cx,top,height,blur=0,dark=1):
     out=out*(1-S)
     out[y:y+P.shape[0],x:x+n]=out[y:y+P.shape[0],x:x+n]*(1-K[...,None])+P*K[...,None]
     return out
-out=put(out,628,254,205,2.2,.95)
-out=put(out,418,186,352)
-A=cv2.GaussianBlur(hand,(0,0),1.5)[...,None]/255.;out=out*(1-A)+im*A
+out=put(out,312,312,132,.6,.92)
+out=put(out,214,296,180,.3,1.0)
 cv2.imwrite('/tmp/w/mj/06r_0.png',np.clip(out,0,255).astype(np.uint8))
