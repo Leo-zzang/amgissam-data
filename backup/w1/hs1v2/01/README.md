@@ -6,3 +6,4 @@
 - 자막 80px(형님 확정, 새 20곡 모두). 빗살무늬 토기는 MJ가 모양을 못 그려 pot.py로 실제 사진을 합성.
 - 고르기 페이지: https://claude.ai/artifact/8FSuT4CUDmijjCZTxDrSY1 (slug 3ab458f5-1d99-473d-bf1f-bc082ac9c4d2, db picks/s01new). build_picker.py → mkpage.py로 다시 만듦. picker/img는 올리지 않음(작업 ID로 다시 받기).
 - 다음: 형님 선택 → 영상 → 노래.
+- 노래 스타일(형님 선택 12-26): B. 국악 힙합 — 거문고·대금+808 베이스, 100bpm, 남자 랩+여자 후렴. 문구는 project-files/hanguksa1/songs_v2/01/01곡_Suno입력_국악힙합.md. 영상 완성 뒤 최신 가사로 생성.
