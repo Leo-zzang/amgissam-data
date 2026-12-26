@@ -6,7 +6,8 @@ GO="wearing a short belted coat with bold polka dots and a thick black border on
 GK="wearing a white silk crown cap with thin gold trim and a short belted red coat with a thick black border on collar and cuffs, gold plated leather belt"
 GR="Goguryeo horsemen in small iron plate lamellar armor and round iron helmets with a feather on top, horses also in lamellar armor, like Goguryeo tomb murals"
 BK="wearing a wide sleeved deep purple silk coat, blue silk trousers, white leather belt and a small black silk cap with two flame shaped gold flower ornaments standing at the sides"
-BO="wearing wide sleeved knee length silk coats in purple, red and blue with matching belts, small black silk caps with a silver flower ornament"
+# 12-26: 예전 문구는 조선 관복·갓처럼 나와 바꿈(양직공도 백제 사신: 무릎 길이 저고리, 넓은 바지, 작은 관)
+BO="wearing short knee length wrap jackets in purple, red or blue with a broad dark contrasting border on collar cuffs and hem, wide baggy trousers gathered at the ankles, black boots, tiny soft round black caps with one silver leaf flower, like the Baekje envoy in the 6th century Liang dynasty portrait scroll"
 PE="wearing simple undyed hemp wrapped jackets, loose trousers and rope belts, small topknots, bare heads"
 S=[
 ('01','왕위 계승, 중앙 집권 국가',f"close up of an ancient Goguryeo coronation, a proud old king placing a white silk crown cap on the head of his strikingly handsome son in his twenties who kneels with shining eyes, {GO}, plain wooden hall, sunbeams"),
