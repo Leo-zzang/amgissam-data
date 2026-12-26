@@ -1,6 +1,6 @@
 """고1 한국사1 (기존 문제 + 자이스토리 내신 한국사1 e북 보고 만든 그림 문제) → tqd_{키}.js + sdx_{키}.json + efig_{키}.js
-사용: python3 mk_hs1.py A1   (1학기 1회, A01~A09, 기존 old_A.js = 루트 tqd_A.js@0572cbe)
-      python3 mk_hs1.py B1   (1학기 2회, B10~B12, 기존 old_B.js)
+사용: python3 mk_hs1.py A1   (1학기 1회, A01~A06)
+      python3 mk_hs1.py B1   (1학기 2회, A07~A09·B10~B12) — 기존 문제 old_A.js(루트 tqd_A.js@0572cbe)·old_B.js
 새 문제: x_{단원}.py (Q, NFIG). 기존 요점·빈칸: ab_sdx.json(sdx8.js@0572cbe의 SDX A/B, LYX) — 기존 별(9개교 기출 빈도)은 그대로 둔다.
 새 문제 빈출 ★: hot_counts.json (e북 단원 쪽 범위에서 요점 {{핵심어}} 횟수, mk_hot.py로 만듦)"""
 import os, sys, json, re, zlib, importlib.util, collections
@@ -9,8 +9,9 @@ sys.path.insert(0, BASE); sys.path.insert(0, W1 + '/eth')
 from sfix import arrange, ordered
 CIR = '①②③④⑤'
 KEY = sys.argv[1]
-SRC = {'A1': (BASE + '/old_A.js', 'A', ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09']),
-       'B1': (BASE + '/old_B.js', 'B', ['B10', 'B11', 'B12'])}[KEY]
+# 2026-12-26 형님 결정: 6·6 나눔(학교 중간고사 대부분 Ⅰ~조선 후기까지). 1회 01~06 / 2회 07~12
+SRC = {'A1': (None, None, ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']),
+       'B1': (None, None, ['A07', 'A08', 'A09', 'B10', 'B11', 'B12'])}[KEY]
 
 
 def jsobj(path):
@@ -20,11 +21,12 @@ def jsobj(path):
     return json.loads(s)
 
 
-OLD = jsobj(SRC[0]); OD = collections.defaultdict(list)
-for q in OLD['D']: OD[q['u']].append(q)
-TITLES = dict(OLD['units'])
+OLDS = [jsobj(BASE + '/old_A.js'), jsobj(BASE + '/old_B.js')]; OD = collections.defaultdict(list)
+for O in OLDS:
+    for q in O['D']: OD[q['u']].append(q)
+TITLES = {k: v for O in OLDS for k, v in O['units']}
 JK = json.load(open(BASE + '/ab_sdx.json'))
-NOTES0 = {n[0]: n for n in JK['SDX'][SRC[1]]['notes']}
+NOTES0 = {n[0]: n for k in ('A', 'B') for n in JK['SDX'][k]['notes']}
 HOT = json.load(open(BASE + '/hot_counts.json')) if os.path.exists(BASE + '/hot_counts.json') else {}
 _nz = lambda t: re.sub(r'[\s·ㆍ]', '', t)
 
@@ -114,7 +116,7 @@ for u in SRC[2]:
     lyx2 = list(lyx) + [star(l) for l in ADD.get(u, [])]   # 기존 별 유지, 기출 보강 줄 추가
     clean = [re.sub(r'\{\{(.*?)\}\}', r'\1', l) for l in lyx2[1:]]
     NOTES.append([u, n0[1], n0[2], clean, n0[4]]); LYX[u] = lyx2
-    UN.append((u, dict(OLD['units'])[u]))
+    UN.append((u, TITLES[u]))
     NF[u] = [list(x) for x in nfig]
     for x in NF[u]: assert any(l.startswith(x[0]) for l in clean), (u, '그림 소제목 없음', x[0])
     Q = arrange(Q)
