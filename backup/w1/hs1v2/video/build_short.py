@@ -18,4 +18,7 @@ for i,s in enumerate(src):
 S[0]['t0']=min(S[0]['t0'],a)
 C={'dur':b,'st':a,'sh_end':b,'hook':hook,'next':nxt,'introEnd':0,'tag':'','kicker':c['kicker'],'title':c['title'],'scenes':S,
  'lines':[l for l in c['lines'] if l['t1']>a and l['t0']<b]}
+# 자막은 한 줄: 세로 화면 폭을 넘는 가사는 노래 박자에 맞춰 둘로 나눈다. split_NN.json = {줄:[앞, 뒤, 뒤 시작 시각]}
+if os.path.exists(f'split_{n}.json'):
+    P=json.load(open(f'split_{n}.json'));C['lines']=[y for x in C['lines'] for y in ([dict(x,t1=P[x['text']][2]-.05,text=P[x['text']][0]),dict(x,t0=P[x['text']][2],text=P[x['text']][1])] if x['text'] in P else [x])]
 json.dump(C,open(f'scfg_{n}.json','w'),ensure_ascii=False,indent=1);print(len(S),'장면',len(C['lines']),'줄',round(b-a,1),'초')

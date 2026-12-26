@@ -53,4 +53,8 @@ at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 C={'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 01','title':'선사 시대와<br>고조선','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at('기원전 이천'),'y':'B.C.2333','e':'고조선 건국'},{'t0':at('진나라 한나라'),'y':'B.C.194','e':'위만 집권'},{'t0':at('한 무제가'),'y':'B.C.108','e':'고조선 멸망'}],
  'lines':[{'t0':round(t,2),'t1':round((T[i+1] if i+1<len(T) else min(END,t+7))-.15,2),'text':l[0]} for i,(t,l) in enumerate(zip(T,L))]}
+# 자막은 항상 한 줄: 긴 가사는 노래에서 쉬는 곳에 맞춰 둘로 나눠 차례로 띄운다 {원래 줄:(앞, 뒤, 뒤가 시작하는 시각)}
+SPLIT={'철기 문화 본격 수용, 철제 농기구로 수확이 쑥쑥':('철기 문화 본격 수용','철제 농기구로 수확이 쑥쑥',132.55),
+ '한나라와 남쪽 진 사이에서 중계 무역으로 이득 쏙쏙':('한나라와 남쪽 진 사이에서','중계 무역으로 이득 쏙쏙',138.7)}
+C['lines']=[y for x in C['lines'] for y in ([dict(x,t1=SPLIT[x['text']][2]-.05,text=SPLIT[x['text']][0]),dict(x,t0=SPLIT[x['text']][2],text=SPLIT[x['text']][1])] if x['text'] in SPLIT else [x])]
 json.dump(C,open('cfg_01.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초')

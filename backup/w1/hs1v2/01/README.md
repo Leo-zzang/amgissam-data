@@ -15,3 +15,9 @@
 - 자막 시각: video/al_01.json. 렌더: `DUR=216.4 python3 build_01.py` 후 rend.js 4구간 병렬(1080p 약 5분), concat -c copy, 노래 합치기.
 - 검수: 음성 인식(faster-whisper medium)으로 전체 가사와 줄 시작 시각 대조.
 - Suno 요령: 스타일 칸은 타이핑하면 글자가 빠지므로 form_input, 옵션 '지속' 3:40, 86bpm, 첫 줄을 [Verse 1] 안에 두면 긴 앞 연주가 준다.
+
+## 화면 확정 (2026-12-26 형님)
+- 홈피 문구 두 줄(www.amgissam.com / 무료기출문제)은 오른쪽 위, 43·48px. 자료 카드가 뜨면 문구는 숨기고 카드가 사라지면 다시 나온다(render.html 끝 스크립트).
+- 연대표: 배경 진하기 25%, 노란 연도 68px(지난 연도 50), 흰 사건 이름 50px(지난 것 38), 검은 테두리.
+- 가사 자막: 80px, 아래에서 60px, 항상 한 줄. 긴 가사는 build의 SPLIT, 숏츠는 split_NN.json으로 노래 박자에 맞춰 둘로 나눈다.
+- PC로 보내는 파일은 하나 25MB까지: 롱폼은 `ffmpeg -c:v libsvtav1 -preset 6 -b:v 725k -pix_fmt yuv420p10le -c:a aac -b:a 160k`(3분 36초 = 24MB, 4코어 약 10분).
