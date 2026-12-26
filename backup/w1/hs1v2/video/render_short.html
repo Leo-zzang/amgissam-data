@@ -3,7 +3,7 @@
 <style>
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Noto Sans CJK KR",sans-serif}
 .sc{position:absolute;inset:0;opacity:0}
-.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.sc img,.sc canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
 #yr{position:absolute;top:46px;left:60px;font-size:92px;font-weight:900;color:#FFD84D;-webkit-text-stroke:5px #3B1F00;paint-order:stroke fill;text-shadow:0 9px 0 #3B1F00,0 16px 28px rgba(0,0,0,.4);transform-origin:left center;z-index:5;letter-spacing:2px}
 #ly{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:5}
 #ly .box{display:inline-block;max-width:1700px;font-size:58px;font-weight:700;background:#FFFDF5;color:#2B2B2B;border:7px solid #2B2B2B;border-radius:50px;box-shadow:0 10px 0 #2B2B2B;padding:6px 46px 10px;line-height:1.3}
@@ -103,6 +103,18 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 .sc.low .note{top:950px!important}.ending .rel,.ending .note{visibility:hidden}
 #snext{position:absolute;left:70px;right:70px;top:820px;z-index:10;text-align:center;background:rgba(0,0,0,.72);color:#fff;font:900 46px 'Noto Sans CJK KR';border:4px solid #FFD84D;border-radius:28px;padding:18px 10px;opacity:0;line-height:1.45}
 #snext b{color:#FFD84D}
+</style><style>
+/* v6 2026-12-26 형님: 유물 사진·표는 오른쪽 위(제목은 카드가 뜬 동안 숨김), 가사 자막은 더 아래로. 위 200px(재생 버튼)·아래 280px(채널·제목)은 유튜브 화면이 덮으므로 비움 */
+#stitle{top:205px!important}
+#stitle .pill{font-size:32px!important;padding:4px 24px!important;margin-bottom:8px!important}
+#stitle .addr{margin-top:6px!important;font-size:36px!important}
+#stitle .hook{font-size:42px!important;margin-bottom:2px!important}
+#tl{top:470px!important}
+.rel,.sc.low .rel{top:215px!important;right:36px!important;width:440px!important}
+.sc.low .rel .ph{height:330px!important}
+.note,.sc.low .note{top:205px!important;right:36px!important;background:rgba(12,16,30,.55)!important}
+#ly{bottom:285px!important;left:40px!important;right:40px!important}
+#ly .box{max-width:1000px!important;font-size:72px!important}
 </style></head><body>
 <div id="st"></div>
 <script>
@@ -111,10 +123,10 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=x=>{const c1=1.70158*1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 function hl(t){return t.replace(/(\d[\d·.]*(?:년대|년|월|일|호|차|도선|만인|억|저|국|대|개년)?|[A-Z]{2,}[ A-Z]*)/g,'<b>$1</b>')}
 function chars(html){let n=0;const t=document.createElement('div');t.innerHTML=html;const walk=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const i=document.createElement('i');i.textContent=ch===' '?' ':ch;i.dataset.n=n++;f.appendChild(i)});c.replaceWith(f)}else walk(c)})};walk(t);return t.innerHTML}
-document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc'+(s.low?" low":"")+'" id="s'+i+'"><img src="'+s.img+'">'+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+(s.relic?'<div class="rel"><span class="k">'+(s.relic.kind||'실제 유물')+'</span><div class="ph" style="background-image:url('+s.relic.img+')"></div><div class="cap">'+s.relic.cap+'</div><div class="src">'+s.relic.src+'</div></div>':'')+'</div>').join('')+
+document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc'+(s.low?" low":"")+'" id="s'+i+'">'+(s.vf?'<canvas class="vf" width="1080" height="1920"></canvas>':'<img src="'+s.img+'">')+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+(s.relic?'<div class="rel"><span class="k">'+(s.relic.kind||'실제 유물')+'</span><div class="ph" style="background-image:url('+s.relic.img+')"></div><div class="cap">'+s.relic.cap+'</div><div class="src">'+s.relic.src+'</div></div>':'')+'</div>').join('')+
  '<div id="yr"></div><div id="ly"><span class="box" style="display:none"></span></div><div id="tg">'+C.tag+'</div><div id="bar"></div><div id="intro"><div class="k">'+C.kicker+'</div><div class="t">'+C.title+'</div></div>';
 C.lines.forEach(l=>l.h=chars(hl(l.text)));
-let lastL=-2,lastS=-1;const F=0.8;
+const VF={};C.scenes.forEach((s,k)=>{if(s.vf)VF[k]=[...Array(s.vf.n)].map((_,j)=>{const i=new Image();i.src=s.vf.dir+'/'+String(j+1).padStart(4,'0')+'.jpg';return i})});let lastL=-2,lastS=-1;const F=0.8;
 function wrapW(root){const els=[root,...root.querySelectorAll('b,span:not(.w)')];els.forEach(par=>{let run=[];const flush=()=>{if(run.length>1){const w=document.createElement('span');w.className='w';w.style.whiteSpace='nowrap';run[0].before(w);run.forEach(x=>w.appendChild(x))}run=[]};[...par.childNodes].forEach(c=>{if(c.nodeName==='I'&&c.textContent.trim())run.push(c);else flush()});flush()})}
 const TLY=[];C.scenes.forEach(s=>{const ev=(s.ev||(s.card&&s.card.t)||'').replace(/<[^>]+>/g,'');if(s.yr&&(!TLY.length||TLY[TLY.length-1].y!==s.yr))TLY.push({y:s.yr,e:ev,t0:s.t0});else if(s.yr&&TLY.length&&!TLY[TLY.length-1].e&&ev)TLY[TLY.length-1].e=ev});
 (function(){const d=document.createElement('div');d.id='tl';d.innerHTML='<div class="in"></div>';document.body.appendChild(d)})();let lastTL=-2;
@@ -128,9 +140,9 @@ window.render=function(t){
  C.scenes.forEach((s,k)=>{const e=document.getElementById('s'+k);let o=0;const u=t-s.t0;
   if(k===i)o=k===0?1:cl(u/F);else if(k===i-1&&t-C.scenes[i].t0<F)o=1;
   e.style.opacity=o;e.style.zIndex=k===i?2:1;
-  if(o>0){const dur=(C.scenes[k+1]?C.scenes[k+1].t0:C.dur)-s.t0+F;const p=cl(u/dur);const img=e.querySelector('img');
-   img.style.transform=k%2?'scale('+(1.06-0.06*p)+') translate(0,'+(0.8*(1-p))+'%)':'scale('+(1+0.06*p)+') translate(0,'+(-0.8*p)+'%)';
-   const g=e.querySelector('.gag');if(g){const q=cl((u-0.9)/0.6);const out=Math.min(cl((dur-F-u-0.2)/0.4),cl((4.4-u)/0.5));g.style.opacity=cl(q*3)*out;g.style.transform='rotate(-2deg) scale('+(q>0?back(q)*0.7+0.3:0.3)+')'}const fu=e.querySelector('.fun');if(fu){const q=cl((u-2.0)/0.5);const out=cl((dur-F-u-0.2)/0.4);fu.style.opacity=q*out;fu.style.transform='translateX('+(-40*(1-q))+'px)'}const rl=e.querySelector('.rel');if(rl){const q=cl((u-1.0)/0.6);const out=cl((dur-F-u-0.3)/0.5);rl.style.opacity=cl(q*3)*out;rl.style.transform='scale('+(q>0?back(q)*0.5+0.5:0.5)+')'}const n=e.querySelector('.note');if(n){const q=cl((u-1.2)/0.7);const out=cl((dur-F-u-0.3)/0.5);n.style.opacity=cl(q*3)*out;n.style.transform='scale('+(q>0?back(q)*0.6+0.4:0.4)+')'}}
+  if(o>0){const dur=(C.scenes[k+1]?C.scenes[k+1].t0:C.dur)-s.t0+F;const p=cl(u/dur);const img=e.querySelector('img,canvas');if(s.vf){const im=VF[k][Math.min(s.vf.n-1,Math.max(0,Math.floor((u+(s.vf.off||0))*s.vf.fps*(s.vf.sp||1))))];if(im){const g=img.getContext('2d');const r=Math.max(1080/im.width,1920/im.height);g.drawImage(im,(1080-im.width*r)/2,(1920-im.height*r)/2,im.width*r,im.height*r)}}
+   img.style.transform=s.vf?'none':k%2?'scale('+(1.06-0.06*p)+') translate(0,'+(0.8*(1-p))+'%)':'scale('+(1+0.06*p)+') translate(0,'+(-0.8*p)+'%)';
+   const g=e.querySelector('.gag');if(g){const q=cl((u-0.9)/0.6);const out=Math.min(cl((dur-F-u-0.2)/0.4),cl((4.4-u)/0.5));g.style.opacity=cl(q*3)*out;g.style.transform='rotate(-2deg) scale('+(q>0?back(q)*0.7+0.3:0.3)+')'}const fu=e.querySelector('.fun');if(fu){const q=cl((u-2.0)/0.5);const out=cl((dur-F-u-0.2)/0.4);fu.style.opacity=q*out;fu.style.transform='translateX('+(-40*(1-q))+'px)'}const rl=e.querySelector('.rel');if(rl){const q=cl((u-0.5)/0.5);const out=cl((dur-F-u-0.3)/0.5);rl.style.opacity=cl(q*3)*out;rl.style.transform='scale('+(q>0?back(q)*0.5+0.5:0.5)+')'}const n=e.querySelector('.note');if(n){const q=cl((u-0.5)/0.5);const out=cl((dur-F-u-0.3)/0.5);n.style.opacity=cl(q*3)*out;n.style.transform='scale('+(q>0?back(q)*0.6+0.4:0.4)+')'}}
  });
  const s=C.scenes[i];const yr=document.getElementById('yr');
  if(i!==lastS){yr.textContent=s.yr||'';lastS=i}
@@ -156,6 +168,6 @@ document.body.insertAdjacentHTML('beforeend','<div id="stitle">'+C.kicker+'<br>'
  window.render=function(t){R(t);const u=t-(C.st||0);
   ad.innerHTML=(Math.floor(u/6)%2)?'시험 범위 같은 친구한테 <b>보내기 ▶</b>':'www.amgissam.com · <b>무료기출문제</b>';
   if(hk)hk.style.opacity=u<4?1:0;
-  const z=C.sh_end;document.body.classList.toggle('ending',!!z&&t>z-6);nx.style.opacity=z?Math.max(0,Math.min(1,(t-(z-6))/0.5)):0};
+  let up=0;document.querySelectorAll('.rel,.note').forEach(x=>{if(+x.parentNode.style.opacity>0)up=Math.max(up,+x.style.opacity||0)});if(C.sh_end&&t>C.sh_end-6)up=0;e.style.opacity=1-up;const z=C.sh_end;document.body.classList.toggle('ending',!!z&&t>z-6);nx.style.opacity=z?Math.max(0,Math.min(1,(t-(z-6))/0.5)):0};
  render(C.st||0)})();
 </script></body></html>

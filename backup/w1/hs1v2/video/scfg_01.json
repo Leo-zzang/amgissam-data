@@ -22,7 +22,6 @@
   {
    "t0": 62.8,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
-   "low": 1,
    "relic": {
     "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
     "cap": "비파형 동검 · 청동 거울",
@@ -45,7 +44,6 @@
   {
    "t0": 68.2,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/19.jpg",
-   "low": 1,
    "card": {
     "t": "8조법",
     "l": [
@@ -59,7 +57,6 @@
   {
    "t0": 73.1,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
-   "low": 1,
    "relic": {
     "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
     "cap": "비파형 동검 · 청동 거울",
@@ -102,7 +99,6 @@
   {
    "t0": 98.2,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
-   "low": 1,
    "relic": {
     "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
     "cap": "비파형 동검 · 청동 거울",
@@ -125,7 +121,6 @@
   {
    "t0": 103.6,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/19.jpg",
-   "low": 1,
    "card": {
     "t": "8조법",
     "l": [

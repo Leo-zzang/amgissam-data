@@ -9,6 +9,8 @@ for i,s in enumerate(src):
     k=os.path.basename(s['img']);v=f'vert{n}/{k}'
     if not os.path.exists(v): print('세로 그림 없음',v)
     x={'t0':s['t0'],'img':f'{H}/{v}'}
+    vd=f'clip{n}/{k[:2]}'
+    if os.path.isdir(vd): x['vf']={'dir':f'{H}/{vd}','n':len(os.listdir(vd)),'fps':24}  # 움직이는 장면(프레임 폴더)
     if k[:2] in os.environ.get('LOW','').split(','): x['low']=1  # 얼굴을 가리는 장면은 카드를 아래로
     if s.get('relic'):
         r=s['relic'];x['relic']={'img':f"{H}/{r['img']}",'cap':r['cap'],'src':r['src'],'kind':r.get('kind')}
