@@ -31,3 +31,4 @@
 - 숏츠 썸네일: 말 달리는 장면이나 행사 장면 그림 + 남색, 학년 글씨 크게. `node thumb_short.js 그림 학년 제목1 제목2 한마디 출력.jpg`
 - 숏츠 뽑기: `mk_short.sh 번호 시작 끝 노래.mp3 출력.mp4`
 - 롱폼마다 움직이는 멋진 영상 장면을 하나 이상 넣는다. 프레임은 `video/clip번호/장면/0001.jpg…`(24fps).
+- 03 고르기 페이지: https://claude.ai/artifact/4cs9o9DTmthGpVzDeHC6FX (slug 1d4d5ae0-0536-431a-bd24-09234f2b6556, db picks/s03new). 그림은 one.html 안에 들어 있음

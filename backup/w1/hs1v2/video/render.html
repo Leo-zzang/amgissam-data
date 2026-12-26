@@ -3,6 +3,7 @@
 <style>
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Noto Sans CJK KR",sans-serif}
 .sc{position:absolute;inset:0;opacity:0}
+.sc canvas.vf{position:absolute;inset:0;width:100%;height:100%}
 .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
 #yr{position:absolute;top:46px;left:60px;font-size:92px;font-weight:900;color:#FFD84D;-webkit-text-stroke:5px #3B1F00;paint-order:stroke fill;text-shadow:0 9px 0 #3B1F00,0 16px 28px rgba(0,0,0,.4);transform-origin:left center;z-index:5;letter-spacing:2px}
 #ly{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:5}
@@ -88,10 +89,12 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=x=>{const c1=1.70158*1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 function hl(t){return t.replace(/(\d[\d·.]*(?:년대|년|월|일|호|차|도선|만인|억|저|국|대|개년)?|[A-Z]{2,}[ A-Z]*)/g,'<b>$1</b>')}
 function chars(html){let n=0;const t=document.createElement('div');t.innerHTML=html;const walk=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const i=document.createElement('i');i.textContent=ch===' '?' ':ch;i.dataset.n=n++;f.appendChild(i)});c.replaceWith(f)}else walk(c)})};walk(t);return t.innerHTML}
-document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc" id="s'+i+'"><img src="'+s.img+'">'+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+(s.relic?'<div class="rel"><span class="k">'+(s.relic.kind||'실제 유물')+'</span><img class="ph" style="width:'+s.relic.w+'px" src="'+s.relic.img+'"><div class="cap">'+s.relic.cap+'</div><div class="src">'+s.relic.src+'</div></div>':'')+(s.table?'<div class="rel tb"><h4>'+s.table.t+'</h4>'+s.table.l.map((x,j)=>'<p class="'+(j===s.table.h?'h':'')+'">'+x+'</p>').join('')+'<div class="src">'+s.table.src+'</div></div>':'')+'</div>').join('')+
+document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc" id="s'+i+'"">'+(s.vf?'<canvas class="vf" width="1920" height="1080"></canvas>':'<img src="'+s.img+'">')+(s.card?'<div class="note"><div class="nt">'+s.card.t+'</div>'+s.card.l.map(x=>'<div class="'+(x.startsWith('!')?'hl':'')+'">'+x.replace(/^!/,'')+'</div>').join('')+'</div>':'')+(s.gag?'<div class="gag"><span class="tag">아재개그</span>'+s.gag+'</div>':'')+(s.fun?'<div class="fun">웃음 포인트: '+s.fun+'</div>':'')+(s.relic?'<div class="rel"><span class="k">'+(s.relic.kind||'실제 유물')+'</span><img class="ph" style="width:'+s.relic.w+'px" src="'+s.relic.img+'"><div class="cap">'+s.relic.cap+'</div><div class="src">'+s.relic.src+'</div></div>':'')+(s.table?'<div class="rel tb"><h4>'+s.table.t+'</h4>'+s.table.l.map((x,j)=>'<p class="'+(j===s.table.h?'h':'')+'">'+x+'</p>').join('')+'<div class="src">'+s.table.src+'</div></div>':'')+'</div>').join('')+
  '<div id="yr"></div><div id="ly"><span class="box" style="display:none"></span></div><div id="tg">'+C.tag+'</div><div id="bar"></div><div id="intro"><div class="k">'+C.kicker+'</div><div class="t">'+C.title+'</div></div>';
 C.lines.forEach(l=>l.h=chars(hl(l.text)));
 let lastL=-2,lastS=-1;const F=0.8;
+// 움직이는 장면: scene.vf={dir,n,fps,off,sp} 프레임을 캔버스에 그린다
+const VF={};C.scenes.forEach((s,k)=>{if(s.vf)VF[k]=[...Array(s.vf.n)].map((_,j)=>{const i=new Image();i.src=s.vf.dir+'/'+String(j+1).padStart(4,'0')+'.jpg';return i})});
 const TLY=[];C.scenes.forEach(s=>{const ev=(s.ev||(s.card&&s.card.t)||'').replace(/<[^>]+>/g,'');if(s.yr&&(!TLY.length||TLY[TLY.length-1].y!==s.yr))TLY.push({y:s.yr,e:ev,t0:s.t0});else if(s.yr&&TLY.length&&!TLY[TLY.length-1].e&&ev)TLY[TLY.length-1].e=ev});(C.tlx||[]).forEach(x=>TLY.push(x));TLY.sort((a,b)=>a.t0-b.t0);
 (function(){const d=document.createElement('div');d.id='tl';d.innerHTML='<div class="in"></div>';document.body.appendChild(d)})();let lastTL=-2;
 function tlRender(t){const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});
@@ -104,8 +107,8 @@ window.render=function(t){if(window.intro3)intro3(t);if(window.intro4)intro4(t);
  C.scenes.forEach((s,k)=>{const e=document.getElementById('s'+k);let o=0;const u=t-s.t0;
   if(k===i)o=k===0?1:cl(u/F);else if(k===i-1&&t-C.scenes[i].t0<F)o=1;
   e.style.opacity=o;e.style.zIndex=k===i?2:1;
-  if(o>0){const dur=(C.scenes[k+1]?C.scenes[k+1].t0:C.dur)-s.t0+F;const p=cl(u/dur);const img=e.querySelector('img');
-   img.style.transform=k%2?'scale('+(1.14-0.14*p)+') translate('+(1.2*(1-p))+'%,0)':'scale('+(1+0.14*p)+') translate('+(-1.2*p)+'%,'+(-0.8*p)+'%)';if(s.zin){const q=p*p*(3-2*p);img.style.transformOrigin=s.zin[0];img.style.transform='scale('+(1+s.zin[1]*q)+')'}
+  if(o>0){const dur=(C.scenes[k+1]?C.scenes[k+1].t0:C.dur)-s.t0+F;const p=cl(u/dur);const img=e.querySelector('img,canvas');if(s.vf){const im=VF[k][Math.min(s.vf.n-1,Math.max(0,Math.floor((u+(s.vf.off||0))*s.vf.fps*(s.vf.sp||1))))];if(im&&im.width){const g=img.getContext('2d'),r=Math.max(1920/im.width,1080/im.height);g.drawImage(im,(1920-im.width*r)/2,(1080-im.height*r)/2,im.width*r,im.height*r)}}
+   img.style.transform=k%2?'scale('+(1.14-0.14*p)+') translate('+(1.2*(1-p))+'%,0)':'scale('+(1+0.14*p)+') translate('+(-1.2*p)+'%,'+(-0.8*p)+'%)';if(s.zin){const q=p*p*(3-2*p);img.style.transformOrigin=s.zin[0];img.style.transform='scale('+(1+s.zin[1]*q)+')'}if(s.vf)img.style.transform='none'
    const g=e.querySelector('.gag');if(g){const q=cl((u-0.9)/0.6);const out=Math.min(cl((dur-F-u-0.2)/0.4),cl((4.4-u)/0.5));g.style.opacity=cl(q*3)*out;g.style.transform='rotate(-2deg) scale('+(q>0?back(q)*0.7+0.3:0.3)+')'}const fu=e.querySelector('.fun');if(fu){const q=cl((u-2.0)/0.5);const out=cl((dur-F-u-0.2)/0.4);fu.style.opacity=q*out;fu.style.transform='translateX('+(-40*(1-q))+'px)'}const rl=e.querySelector('.rel');if(rl){const q=cl((u-1.0)/0.6);const out=cl((dur-F-u-0.3)/0.5);rl.style.opacity=cl(q*3)*out;rl.style.transform='scale('+(q>0?back(q)*0.5+0.5:0.5)+')'}const n=e.querySelector('.note');if(n){const q=cl((u-1.2)/0.7);const out=cl((dur-F-u-0.3)/0.5);n.style.opacity=cl(q*3)*out;n.style.transform='scale('+(q>0?back(q)*0.6+0.4:0.4)+')'}}
  });
  const s=C.scenes[i];const yr=document.getElementById('yr');
