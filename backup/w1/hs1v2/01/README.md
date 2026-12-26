@@ -9,3 +9,9 @@
 - 노래 스타일(형님 선택 12-26): B. 국악 힙합 — 거문고·대금+808 베이스, 100bpm, 남자 랩+여자 후렴. 문구는 project-files/hanguksa1/songs_v2/01/01곡_Suno입력_국악힙합.md. 영상 완성 뒤 최신 가사로 생성.
 - 12-26 6장(06~10·14) 다시 그림: scenes_01r.py, 이유 redo_why.json, 고르기 https://claude.ai/artifact/KmzzrdXyvBWfwwrAFFiMCJ (slug 980cf6c8-7848-4283-8ee5-341e005ecc27, db picks/s01redo). 나머지 14장 확정(12번만 2번 그림).
 - 영상: ../video/ (build_01.py → cfg_01.json → rend.js, 틀 render.html). 노래 전이라 한 줄 4.8초. 노래가 나오면 줄마다 시작 시각을 al_01.json(46개 배열)로 넣고 다시 뽑는다. 미리보기 project-files/hanguksa1/songs_v2/01/영상/.
+
+## 노래와 완성본 (2026-12-26)
+- 형님 선택: 후보 1 (suno a8f4b87d, 3:36, 좋아요 확인). Studio 내보내기 8ba8b175 → 01곡_노래_국악힙합.mp3
+- 자막 시각: video/al_01.json. 렌더: `DUR=216.4 python3 build_01.py` 후 rend.js 4구간 병렬(1080p 약 5분), concat -c copy, 노래 합치기.
+- 검수: 음성 인식(faster-whisper medium)으로 전체 가사와 줄 시작 시각 대조.
+- Suno 요령: 스타일 칸은 타이핑하면 글자가 빠지므로 form_input, 옵션 '지속' 3:40, 86bpm, 첫 줄을 [Verse 1] 안에 두면 긴 앞 연주가 준다.
