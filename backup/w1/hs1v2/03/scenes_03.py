@@ -9,7 +9,7 @@ BK="wearing a wide sleeved deep purple silk coat, blue silk trousers, white leat
 BO="wearing wide sleeved knee length silk coats in purple, red and blue with matching belts, small black silk caps with a silver flower ornament"
 PE="wearing simple undyed hemp wrapped jackets, loose trousers and rope belts, small topknots, bare heads"
 S=[
-('01','왕위 계승, 중앙 집권 국가',f"close up of an ancient Goguryeo coronation, a proud old king placing a white silk crown cap on the head of his strikingly handsome son in his twenties who kneels with shining eyes, {GO}, red pillars with painted cloud patterns, sunbeams"),
+('01','왕위 계승, 중앙 집권 국가',f"close up of an ancient Goguryeo coronation, a proud old king placing a white silk crown cap on the head of his strikingly handsome son in his twenties who kneels with shining eyes, {GO}, plain wooden hall, sunbeams"),
 ('02','태조왕의 옥저 정복',f"sweeping drone shot of hundreds of galloping {GR}, pouring down a green mountain pass to a blue east coast bay with a small thatched fishing village, dust and sea spray"),
 ('03','고국천왕의 진대법',f"warm spring scene at a raised log granary, a kind minister pouring golden grain from a wooden measure into the open sack of a grateful young mother, men passing heavy grain sacks down a ladder hand to hand, long line of smiling poor farmers, the minister {GO}, farmers {PE}"),
 ('04','미천왕, 낙랑군을 몰아냄',f"dynamic low angle shot, {GR} bursting through the broken wooden gate of an earthen walled town, foreign clerks running away with bundles of bamboo scrolls dropping on the road, dust in the sunlight"),
