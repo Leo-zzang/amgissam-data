@@ -1,0 +1,227 @@
+{
+ "dur": 108.4,
+ "st": 59.9,
+ "sh_end": 108.4,
+ "hook": "고조선, 이 후렴만 외우면 끝!",
+ "next": "여러 나라의 성장과 가야",
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 01",
+ "title": "선사 시대와<br>고조선",
+ "scenes": [
+  {
+   "t0": 59.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/11.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/11_dolmen.jpg",
+    "cap": "탁자식 고인돌",
+    "src": "인천 강화 · CC BY-SA 4.0",
+    "kind": "실제 유적"
+   }
+  },
+  {
+   "t0": 62.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
+   "low": 1,
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
+    "cap": "비파형 동검 · 청동 거울",
+    "src": "국립중앙박물관 · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 65.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/18.jpg",
+   "card": {
+    "t": "위만의 고조선",
+    "l": [
+     "준왕을 몰아내고 왕이 됨",
+     "철기 문화 본격 수용",
+     "!한과 진 사이 중계 무역"
+    ]
+   }
+  },
+  {
+   "t0": 68.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/19.jpg",
+   "low": 1,
+   "card": {
+    "t": "8조법",
+    "l": [
+     "사람을 죽이면: 사형",
+     "다치게 하면: 곡식으로 배상",
+     "도둑질하면: 노비",
+     "용서받으려면: 50만 전"
+    ]
+   }
+  },
+  {
+   "t0": 73.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
+   "low": 1,
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
+    "cap": "비파형 동검 · 청동 거울",
+    "src": "국립중앙박물관 · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 75.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/13.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/13_knife.jpg",
+    "cap": "반달 돌칼",
+    "src": "부여 송국리 · 공공누리 1유형",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 83.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/14.jpg"
+  },
+  {
+   "t0": 89.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/15.jpg"
+  },
+  {
+   "t0": 91.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/16.jpg"
+  },
+  {
+   "t0": 95.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/11.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/11_dolmen.jpg",
+    "cap": "탁자식 고인돌",
+    "src": "인천 강화 · CC BY-SA 4.0",
+    "kind": "실제 유적"
+   }
+  },
+  {
+   "t0": 98.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/12.jpg",
+   "low": 1,
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_both.jpg",
+    "cap": "비파형 동검 · 청동 거울",
+    "src": "국립중앙박물관 · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 101.0,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/18.jpg",
+   "card": {
+    "t": "위만의 고조선",
+    "l": [
+     "준왕을 몰아내고 왕이 됨",
+     "철기 문화 본격 수용",
+     "!한과 진 사이 중계 무역"
+    ]
+   }
+  },
+  {
+   "t0": 103.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert01/19.jpg",
+   "low": 1,
+   "card": {
+    "t": "8조법",
+    "l": [
+     "사람을 죽이면: 사형",
+     "다치게 하면: 곡식으로 배상",
+     "도둑질하면: 노비",
+     "용서받으려면: 50만 전"
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 54.9,
+   "t1": 60.15,
+   "text": "빈부가 생기고 계급이 생겨"
+  },
+  {
+   "t0": 60.3,
+   "t1": 62.95,
+   "text": "고인돌은 지배자의 무덤"
+  },
+  {
+   "t0": 63.1,
+   "t1": 65.65,
+   "text": "비파형 동검은 고조선"
+  },
+  {
+   "t0": 65.8,
+   "t1": 68.35,
+   "text": "위만은 철기와 중계 무역"
+  },
+  {
+   "t0": 68.5,
+   "t1": 73.25,
+   "text": "사회 질서는 8조법"
+  },
+  {
+   "t0": 73.4,
+   "t1": 75.85,
+   "text": "군장은 청동 검과 청동 거울"
+  },
+  {
+   "t0": 76.0,
+   "t1": 78.65,
+   "text": "농사는 그대로 돌로 짓지"
+  },
+  {
+   "t0": 78.8,
+   "t1": 81.65,
+   "text": "반달 돌칼로 벼 이삭 따고"
+  },
+  {
+   "t0": 81.8,
+   "t1": 84.05,
+   "text": "민무늬 토기에 가득 담아"
+  },
+  {
+   "t0": 84.2,
+   "t1": 87.15,
+   "text": "하늘에서 내려온 환웅, 선민사상"
+  },
+  {
+   "t0": 87.3,
+   "t1": 89.75,
+   "text": "풍백 우사 운사는 농경 사회"
+  },
+  {
+   "t0": 89.9,
+   "t1": 92.05,
+   "text": "곰은 사람 되고 호랑이는 떠나고"
+  },
+  {
+   "t0": 92.2,
+   "t1": 95.65,
+   "text": "단군왕검은 제사장이자 왕, 제정일치"
+  },
+  {
+   "t0": 95.8,
+   "t1": 98.35,
+   "text": "고인돌은 지배자의 무덤"
+  },
+  {
+   "t0": 98.5,
+   "t1": 101.15,
+   "text": "비파형 동검은 고조선"
+  },
+  {
+   "t0": 101.3,
+   "t1": 103.75,
+   "text": "위만은 철기와 중계 무역"
+  },
+  {
+   "t0": 103.9,
+   "t1": 108.55,
+   "text": "사회 질서는 8조법"
+  }
+ ]
+}

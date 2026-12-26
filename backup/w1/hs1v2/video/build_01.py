@@ -50,7 +50,7 @@ for t,l in zip(T,L):
         a=d['table'];x['table']={'t':a[0],'l':[re.sub(' → ',': ',q) for q in a[1]],'h':h if h is not None else a[2],'src':a[3]}
     sc.append(x);prev=k
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
-C={'dur':END,'tag':'www.amgissam.com 암기쌤<br>고1 한국사1 01','kicker':'고1 한국사1 · 01','title':'선사 시대와<br>고조선','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 01','title':'선사 시대와<br>고조선','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at('기원전 이천'),'y':'B.C.2333','e':'고조선 건국'},{'t0':at('진나라 한나라'),'y':'B.C.194','e':'위만 집권'},{'t0':at('한 무제가'),'y':'B.C.108','e':'고조선 멸망'}],
  'lines':[{'t0':round(t,2),'t1':round((T[i+1] if i+1<len(T) else min(END,t+7))-.15,2),'text':l[0]} for i,(t,l) in enumerate(zip(T,L))]}
 json.dump(C,open('cfg_01.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초')
