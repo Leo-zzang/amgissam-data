@@ -1,0 +1,154 @@
+{
+ "dur": 75.0,
+ "st": 35.4,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 02",
+ "title": "여러 나라의<br>성장과 가야",
+ "scenes": [
+  {
+   "t0": 35.34,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/08.jpg"
+  },
+  {
+   "t0": 40.46,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/12.jpg",
+   "card": {
+    "t": "옥저와 동예",
+    "l": [
+     "!왕이 없음: 읍군·삼로가 다스림",
+     "옥저: 민며느리제, 공동 무덤",
+     "동예: 책화, 족외혼, 무천"
+    ]
+   }
+  },
+  {
+   "t0": 44.84,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/17.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/02_17_bells.jpg",
+    "cap": "팔주령(여덟 방울)",
+    "src": "제사장의 청동 방울 · 사진 Leedkmn · CC BY-SA 3.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 49.88,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/19.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/02_19_iron.jpg",
+    "cap": "변한 지역의 쇠도끼",
+    "src": "김해·창원 · 국립중앙박물관 · Ismoon · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 54.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/07.jpg",
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip02/07",
+    "n": 180,
+    "fps": 24
+   },
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/02_07_wunu.jpg",
+    "cap": "오녀산성(졸본)",
+    "src": "중국 환런 · 사진 Ndpy007 · CC BY-SA 3.0",
+    "kind": "실제 유적"
+   }
+  },
+  {
+   "t0": 59.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/08.jpg"
+  },
+  {
+   "t0": 64.78,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/09.jpg"
+  },
+  {
+   "t0": 66.0,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/09b.jpg"
+  },
+  {
+   "t0": 67.22,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/10.jpg"
+  },
+  {
+   "t0": 69.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/11.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/02_08_suryeop.jpg",
+    "cap": "무용총 수렵도",
+    "src": "고구려 고분 벽화 · 공공누리 1유형",
+    "kind": "실제 유물"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 32.84,
+   "t1": 35.49,
+   "text": "왕을 바꾸기도 했지"
+  },
+  {
+   "t0": 35.64,
+   "t1": 40.61,
+   "text": "부여는 사출도, 고구려 제가 회의"
+  },
+  {
+   "t0": 40.76,
+   "t1": 44.99,
+   "text": "옥저 동예 읍군 삼로"
+  },
+  {
+   "t0": 45.14,
+   "t1": 50.03,
+   "text": "삼한은 천군과 소도"
+  },
+  {
+   "t0": 50.18,
+   "t1": 54.85,
+   "text": "변한의 철은 가야로"
+  },
+  {
+   "t0": 55.0,
+   "t1": 57.57,
+   "text": "부여에서 내려온 주몽"
+  },
+  {
+   "t0": 57.72,
+   "t1": 60.05,
+   "text": "졸본에 세운 나라 고구려"
+  },
+  {
+   "t0": 60.2,
+   "t1": 62.71,
+   "text": "다섯 부가 뭉친 오부 연맹"
+  },
+  {
+   "t0": 62.86,
+   "t1": 64.93,
+   "text": "나라 큰일은 제가 회의"
+  },
+  {
+   "t0": 65.08,
+   "t1": 67.37,
+   "text": "신랑이 처갓집에 사는 서옥제"
+  },
+  {
+   "t0": 67.52,
+   "t1": 69.95,
+   "text": "시월 제천 행사는 동맹"
+  },
+  {
+   "t0": 70.1,
+   "t1": 72.17,
+   "text": "산이 많아 이웃 땅을 정복해"
+  },
+  {
+   "t0": 72.32,
+   "t1": 74.89,
+   "text": "창고 부경에 곡식을 채워"
+  }
+ ]
+}

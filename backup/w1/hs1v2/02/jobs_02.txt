@@ -54,3 +54,10 @@
 10w 842da79e-8881-4fa7-ac2f-ae67856e3b8c (10z_2를 그림 참고로 군중 추가)
 10v 73745fcc-02d2-4581-8491-53f2a80843f0 (군중을 크게, iw 0.5)
 # 10v_0은 바위의 엉터리 글자를 지워 씀 → 10v_clean.png (h02_10v_9.png)
+s07 1def205d-1845-4da4-85d5-127fb35f0c76 (숏츠 세로)
+s10 c51daba2-c921-4d86-8663-760968e0ec86
+s08 b82cfba4-4647-422d-860d-9d3ed8ddf79b
+s17 b7feba53-788b-4eb7-9eb3-f1c584ba816d (십자가처럼 보여 버림, 다시)
+s12 30c155ec-e0eb-4a63-84d2-0282c3cf95ac (추천 _2)
+s19 72ae0b47-ebd9-4cae-aff5-f6d3ced03e7d
+s09 9cf633d2-72ee-4bbe-8cde-735fd9c5bd6c

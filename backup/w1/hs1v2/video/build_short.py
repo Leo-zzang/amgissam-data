@@ -1,7 +1,7 @@
-# 숏츠 설정: 롱폼 cfg의 한 구간 + 세로 그림(vert/NN.jpg). python3 build_short.py 번호 시작 끝 "훅" "다음 편"
+# 숏츠 설정: 롱폼 cfg의 한 구간 + 세로 그림(vert/NN.jpg). python3 build_short.py 번호 시작 끝 
 import json,os,sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)));H=os.getcwd()
-n,a,b,hook,nxt=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),sys.argv[4],sys.argv[5]
+n,a,b=sys.argv[1],float(sys.argv[2]),float(sys.argv[3])
 c=json.load(open(f'cfg_{n}.json'));S=[];src=c['scenes']
 for i,s in enumerate(src):
     e=src[i+1]['t0'] if i+1<len(src) else c['dur']
@@ -18,7 +18,7 @@ for i,s in enumerate(src):
         t=s['table'];x['card']={'t':t['t'],'l':[('!' if j==t['h'] else '')+q for j,q in enumerate(t['l'])]}
     S.append(x)
 S[0]['t0']=min(S[0]['t0'],a)
-C={'dur':b,'st':a,'sh_end':b,'hook':hook,'next':nxt,'introEnd':0,'tag':'','kicker':c['kicker'],'title':c['title'],'scenes':S,
+C={'dur':b,'st':a,'introEnd':0,'tag':'','kicker':c['kicker'],'title':c['title'],'scenes':S,
  'lines':[l for l in c['lines'] if l['t1']>a and l['t0']<b]}
 # 자막은 한 줄: 세로 화면 폭을 넘는 가사는 노래 박자에 맞춰 둘로 나눈다. split_NN.json = {줄:[앞, 뒤, 뒤 시작 시각]}
 if os.path.exists(f'split_{n}.json'):

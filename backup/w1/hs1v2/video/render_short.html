@@ -104,16 +104,20 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 #snext{position:absolute;left:70px;right:70px;top:820px;z-index:10;text-align:center;background:rgba(0,0,0,.72);color:#fff;font:900 46px 'Noto Sans CJK KR';border:4px solid #FFD84D;border-radius:28px;padding:18px 10px;opacity:0;line-height:1.45}
 #snext b{color:#FFD84D}
 </style><style>
-/* v6 2026-12-26 형님: 유물 사진·표는 오른쪽 위(제목은 카드가 뜬 동안 숨김), 가사 자막은 더 아래로. 위 200px(재생 버튼)·아래 280px(채널·제목)은 유튜브 화면이 덮으므로 비움 */
-#stitle{top:205px!important}
-#stitle .pill{font-size:32px!important;padding:4px 24px!important;margin-bottom:8px!important}
-#stitle .addr{margin-top:6px!important;font-size:36px!important}
-#stitle .hook{font-size:42px!important;margin-bottom:2px!important}
-#tl{top:470px!important}
-.rel,.sc.low .rel{top:215px!important;right:36px!important;width:440px!important}
-.sc.low .rel .ph{height:330px!important}
-.note,.sc.low .note{top:205px!important;right:36px!important;background:rgba(12,16,30,.55)!important}
-#ly{bottom:285px!important;left:40px!important;right:40px!important}
+/* v6 2026-12-26 형님: 숏츠 문구는 v5 원래대로(딱지·큰 제목 68px·"amgissam.com · 예상기출·심화문제 무료") 항상 보이게.
+   유물 사진·표는 그 바로 아래 오른쪽 위(그림을 가려도 됨), 가사 자막은 더 아래로. 위 200px·아래 280px는 유튜브 화면이 덮으므로 비움 */
+/* 12-26 16:54 형님: 화면을 넓게. 문구는 맨 위, 자막은 맨 아래, 유물 카드는 오른쪽 맨 위(문구와 겹쳐도 됨) */
+/* 16:55 형님: 화면을 최대한 넓게 → 문구 왼쪽 맨 위, 카드 오른쪽 맨 위, 자막 맨 아래 */
+#stitle{top:130px!important;left:32px!important;text-align:left!important;z-index:13!important}
+#stitle .pill{margin-bottom:2px!important;line-height:1.2!important}
+#stitle .big{line-height:1.15!important}
+#stitle .addr{margin-top:2px!important;font-size:30px!important;line-height:1.2!important}
+#tl{top:226px!important}
+.rel,.sc.low .rel{top:142px!important;right:20px!important;width:360px!important}
+.rel .ph,.sc.low .rel .ph{height:250px!important}
+.note,.sc.low .note{top:130px!important;right:20px!important;font-size:32px!important;background:rgba(12,16,30,.82)!important}
+.rel,.note{z-index:12!important}.sc{z-index:auto}
+#ly{bottom:235px!important;left:40px!important;right:40px!important}
 #ly .box{max-width:1000px!important;font-size:72px!important}
 </style></head><body>
 <div id="st"></div>
@@ -160,14 +164,7 @@ document.body.insertAdjacentHTML('beforeend','<div id="stitle">'+C.kicker+'<br>'
 ;(function(){const g=document.getElementById('tg');if(g)g.innerHTML='www.amgissam.com <span style="color:#FFD84D">무료기출문제</span>'})();
 </script><script>
 (function(){const e=document.getElementById('stitle');
- const big=C.title.replace(/<br>/g,' ');
- e.innerHTML='<span class="pill">'+C.kicker+'</span>'+(C.hook?'<span class="hook">'+C.hook+'</span>':'')+'<span class="big">'+big+'</span><span class="addr"></span>';
- const b=e.querySelector('.big');let f=68;while(b.offsetWidth>1000&&f>44){f-=2;b.style.fontSize=f+'px'}
- document.body.insertAdjacentHTML('beforeend','<div id="snext">'+(C.next?'다음 편: <b>'+C.next+'</b><br>문제 풀고 점수 확인 ▶ <b>amgissam.com</b>':'이 단원 무료 문제 풀기<br>▶ <b>amgissam.com</b>')+'</div>');
- const ad=e.querySelector('.addr'),hk=e.querySelector('.hook'),nx=document.getElementById('snext');const R=window.render;
- window.render=function(t){R(t);const u=t-(C.st||0);
-  ad.innerHTML=(Math.floor(u/6)%2)?'시험 범위 같은 친구한테 <b>보내기 ▶</b>':'www.amgissam.com · <b>무료기출문제</b>';
-  if(hk)hk.style.opacity=u<4?1:0;
-  let up=0;document.querySelectorAll('.rel,.note').forEach(x=>{if(+x.parentNode.style.opacity>0)up=Math.max(up,+x.style.opacity||0)});if(C.sh_end&&t>C.sh_end-6)up=0;e.style.opacity=1-up;const z=C.sh_end;document.body.classList.toggle('ending',!!z&&t>z-6);nx.style.opacity=z?Math.max(0,Math.min(1,(t-(z-6))/0.5)):0};
+ e.innerHTML='<span class="pill">'+C.kicker+'</span><span class="big"><span>'+C.title.replace(/<br>/g,' ')+'</span></span><span class="addr">amgissam.com · <b>예상기출·심화문제 무료</b></span>';
+ const b=e.querySelector('.big'),w=b.firstChild;let f=68;while(w.offsetWidth>1000&&f>44){f-=2;b.style.fontSize=f+'px'}
  render(C.st||0)})();
 </script></body></html>

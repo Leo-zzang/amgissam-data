@@ -1,13 +1,13 @@
 <!DOCTYPE html><meta charset="utf-8"><style>
 @font-face{font-family:N;src:url(fonts/NotoSansKR.ttf);font-weight:100 900}
-/* 숏츠 썸네일: 그림이 화면 전체, 위는 남색 그늘 + 학년 크게, 아래는 제목. ?img=&g=&t1=&t2=&h= */
+/* 숏츠 썸네일: 그림이 화면 전체, 위는 남색 그늘 + 학년 크게, 아래는 '노래로 외우는'(빨간 띠) + 제목 두 줄 모두 흰색(12-26 형님). ?img=&g=&t1=&t2=&h= */
 body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:N;text-align:center}
 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.a{position:absolute;inset:0;background:linear-gradient(rgba(8,18,52,.96) 0,rgba(8,18,52,.86) 13%,rgba(8,18,52,0) 25%,rgba(8,18,52,0) 58%,rgba(8,18,52,.88) 76%,rgba(8,18,52,.97) 100%)}
+.a{position:absolute;inset:0;background:linear-gradient(rgba(8,18,52,.96) 0,rgba(8,18,52,.86) 13%,rgba(8,18,52,0) 25%,rgba(8,18,52,0) 62%,rgba(8,18,52,.85) 80%,rgba(8,18,52,.97) 100%)}
 .g{position:absolute;top:120px;left:0;right:0;font-weight:900;font-size:150px;line-height:1.1;color:#FFD84D;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);letter-spacing:-2px;white-space:nowrap}
-.t{position:absolute;bottom:330px;left:0;right:0;font-weight:900;color:#fff;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);line-height:1.14;letter-spacing:-3px}
+.t{position:absolute;bottom:70px;left:0;right:0;font-weight:900;color:#fff;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);line-height:1.14;letter-spacing:-3px}
 .t div{white-space:nowrap}
-.h{display:inline-block;margin-top:26px;background:#E3342F;-webkit-text-stroke:0;font-size:58px;letter-spacing:0;border-radius:999px;padding:12px 44px 16px}
-</style><img id="i"><div class="a"></div><div class="g" id="g"></div><div class="t"><div id="t1"></div><div id="t2" style="color:#FFD84D"></div><span class="h" id="h"></span></div>
+.h{display:inline-block;margin-bottom:22px;background:#E3342F;-webkit-text-stroke:0;font-size:74px;letter-spacing:0;border-radius:999px;padding:12px 44px 16px}
+</style><img id="i"><div class="a"></div><div class="g" id="g"></div><div class="t"><span class="h" id="h"></span><div id="t1"></div><div id="t2"></div></div>
 <script>const q=new URLSearchParams(location.search);i.src=q.get('img');for(const k of['g','t1','t2','h'])document.getElementById(k).textContent=q.get(k);
 document.fonts.ready.then(()=>{for(const k of['t1','t2']){const e=document.getElementById(k);e.style.display='inline-block';let f=190;do{f-=4;e.style.fontSize=f+'px'}while(e.offsetWidth>980&&f>60);e.style.display='block'}document.title='ok'})</script>
