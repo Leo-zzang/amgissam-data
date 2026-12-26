@@ -36,3 +36,5 @@
 - 움직이는 장면 프레임은 `video/clip번호/장면/0001.jpg…`(24fps). 틀(render.html, render_short.html)은 scene.vf를 지원한다.
 - 수노: 노래 크레딧과 영상 크레딧은 따로다(12-26 노래 11,386 / 영상 600 / 받기 59).
 - 03 고르기 페이지: https://claude.ai/artifact/4cs9o9DTmthGpVzDeHC6FX (slug 1d4d5ae0-0536-431a-bd24-09234f2b6556, db picks/s03new). 그림은 one.html 안에 들어 있음
+- 형님이 파일을 안 골라도 썸네일 거는 법(12-27): 크롬 MJ 그림 주소에서 `thumb_browser.js`(글자 윤곽은 `python3 video/thumb_paths.py 학년 문구 제목1 제목2`)를 실행 → tile(0~2)마다 screenshot → 스튜디오 페이지에 임시 file input을 만들어 upload_image → 캔버스로 합쳐 #file-loader에 넣기. 롱폼은 watch 화면 2.6초를 캔버스로 띄워 screenshot. 01 숏츠 그림 = MJ 0fccf9e9-…/0_1.png, 170px 내림.
+- 유튜브 맞춤 썸네일은 하루 한도가 있다(12-27 새벽 1시 27분에 걸림). 01 숏츠는 썸네일을 건 뒤 공개(형님 카드).
