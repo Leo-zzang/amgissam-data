@@ -7,13 +7,22 @@ SUB=80 # 12-25 형님: 자막 더 크게(예전 58). 새 20곡 모두 80px, 1760
 def wrap(d,t,f):
     w=t.split(' ');k=min(range(1,len(w)),key=lambda i:abs(d.textlength(' '.join(w[:i]),font=f)-d.textlength(' '.join(w[i:]),font=f)))
     return [' '.join(w[:k]),' '.join(w[k:])]
+def lower(im,down):
+    a=im.crop((700,0,1220,6)).resize((1920,40+down),Image.BICUBIC).filter(ImageFilter.GaussianBlur(45))
+    n=Image.new('RGB',im.size)
+    n.paste(im,(0,down))
+    g=Image.linear_gradient('L').rotate(180).resize((1920,40))
+    k=Image.new('L',a.size,255)
+    k.paste(g,(0,down))
+    n.paste(a,(0,0),k)
+    return n
 def make(src,out,lyr,rel=None,name='',cap='',kind='실제 유물',bright=1.12,flip=False,w=430,h=400,table=None,down=0):
     im=Image.open(src).convert('RGB')
     if flip: im=im.transpose(Image.FLIP_LEFT_RIGHT)
     r=max(1920/im.width,1080/im.height);im=im.resize((round(im.width*r),round(im.height*r)),Image.LANCZOS)
     x=(im.width-1920)//2;y=(im.height-1080)//2;im=im.crop((x,y,x+1920,y+1080))
     if down:  # 카드가 얼굴을 가릴 때: 맨 위 하늘만 늘려 그림을 아래로 내림
-        a=im.crop((700,0,1220,6)).resize((1920,40+down),Image.BICUBIC).filter(ImageFilter.GaussianBlur(45));n=Image.new('RGB',im.size);n.paste(im,(0,down));g=Image.linear_gradient('L').rotate(180).resize((1920,40));k=Image.new('L',a.size,255);k.paste(g,(0,down));n.paste(a,(0,0),k);im=n
+        im=lower(im,down)
     im=ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(bright)).enhance(1.1)
     if rel:
         p=Image.open(rel).convert('RGB');k=min(w/p.width,h/p.height);p=p.resize((round(p.width*k),round(p.height*k)),Image.LANCZOS)
