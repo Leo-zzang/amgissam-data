@@ -96,7 +96,7 @@ const TLY=[];C.scenes.forEach(s=>{const ev=(s.ev||(s.card&&s.card.t)||'').replac
 (function(){const d=document.createElement('div');d.id='tl';d.innerHTML='<div class="in"></div>';document.body.appendChild(d)})();let lastTL=-2;
 function tlRender(t){const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});
  if(n!==lastTL){inn.innerHTML=TLY.slice(0,n).map((e,k)=>(k?'<span class="a"></span>':'')+'<span class="c'+(k===n-1?' now':'')+'"><b>'+e.y+'</b>'+(e.e?'<small>'+e.e+'</small>':'')+'</span>').join('');lastTL=n}
- const W=tl.clientWidth,S=inn.scrollWidth;inn.style.left=(S>W?W-S:0)+'px';
+ if(C.tlw){tl.style.setProperty('width',C.tlw+'px','important');while(inn.scrollWidth>tl.clientWidth&&inn.children.length>2){inn.firstChild.remove();inn.firstChild.remove()}}const W=tl.clientWidth,S=inn.scrollWidth;inn.style.left=(S>W?W-S:0)+'px';
  const now=inn.querySelector('.now');if(now){const q=cl((t-TLY[n-1].t0)/0.6);now.style.transform='scale('+(0.6+0.4*back(q))+')';now.style.opacity=cl(q*2)}
  tl.style.opacity=n?1:0}
 window.render=function(t){if(window.intro3)intro3(t);if(window.intro4)intro4(t);if(window.intro5)intro5(t);

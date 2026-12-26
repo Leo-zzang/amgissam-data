@@ -63,6 +63,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 02','title':'여러 나라의<br>성장과 가야','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 02','title':'여러 나라의<br>성장과 가야','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at('부여에서 내려온'),'y':'B.C.37','e':'고구려 건국'},{'t0':at('김수로가'),'y':'42','e':'금관가야 건국'},{'t0':at('광개토'),'y':'400','e':'광개토 대왕 원정'},{'t0':at('법흥왕'),'y':'532','e':'금관가야 멸망'},{'t0':at('진흥왕'),'y':'562','e':'대가야 멸망'}],'lines':ln}
 json.dump(C,open('cfg_02.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
