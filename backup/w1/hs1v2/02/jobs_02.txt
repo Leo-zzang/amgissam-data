@@ -44,3 +44,8 @@
 15x 1f2ffcf7-9462-4676-8cb2-60c611801bd3
 16x a515129a-dac2-4da1-a478-a276a5d948ac
 18x e83b41a9-11a9-41c9-9173-c25ad464b11e
+20x 9566ff92-47a3-4bfd-8d2d-683a67080c23
+23x bedf87f0-ce0e-4be3-b427-17424404edba
+23y 70310f6e-4726-4b8f-8deb-3d08fa25d7f7
+# 20x_0은 황금 알이 8개라 6개로 고침 → 20x_six_eggs.png (작업 폴더 이름 h02_20x_6.png)
+# 23x_3은 깃발의 엉터리 글자를 지워 씀 → 23x_clean_banner.png (h02_23x_9.png)
