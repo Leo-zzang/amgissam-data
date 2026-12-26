@@ -45,11 +45,6 @@
   {
    "t0": 54.7,
    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert02/07.jpg",
-   "vf": {
-    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip02/07",
-    "n": 180,
-    "fps": 24
-   },
    "relic": {
     "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/02_07_wunu.jpg",
     "cap": "오녀산성(졸본)",
@@ -92,8 +87,13 @@
   },
   {
    "t0": 35.64,
+   "t1": 37.81,
+   "text": "부여는 사출도"
+  },
+  {
+   "t0": 37.86,
    "t1": 40.61,
-   "text": "부여는 사출도, 고구려 제가 회의"
+   "text": "고구려 제가 회의"
   },
   {
    "t0": 40.76,

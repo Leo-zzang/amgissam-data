@@ -61,3 +61,5 @@ s17 b7feba53-788b-4eb7-9eb3-f1c584ba816d (십자가처럼 보여 버림, 다시)
 s12 30c155ec-e0eb-4a63-84d2-0282c3cf95ac (추천 _2)
 s19 72ae0b47-ebd9-4cae-aff5-f6d3ced03e7d
 s09 9cf633d2-72ee-4bbe-8cde-735fd9c5bd6c
+s17 5b5f3abd-b6f4-44a5-bae7-2377338c3d4a (오리 솟대 소도, 추천 _1)
+s11 3ec1c2b6-cc35-4682-9742-a7d8a3cf0eb7
