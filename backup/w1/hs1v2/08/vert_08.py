@@ -18,7 +18,8 @@ V=[('25_0',"a stern Korean general in dark lamellar armor and iron helmet and a 
 ('18_3',"a lone Korean general in dark armor standing on a snowy cliff by the northern sea, a long line of soldiers marching to a wooden fort with a tiled pavilion among pine trees, blue banners"),
 ('21_3',"a big Jurchen envoy in golden silk and fur holding out a white scroll to the viewer in a red pillared throne hall, unhappy Korean officials in purple and crimson robes with black gauze caps around him"),
 ('20_0',"a laughing Jurchen chief in a golden robe and white fur spreading both arms wide before cheering people, tall torches and yellow banners"),
-('28_0',"a Korean monk with a completely shaven head in a dark grey robe and an official in a golden brown robe pointing with a wooden staff at the green mountains above a river town, officials in crimson robes and black caps around them")]
+('28_0',"a Korean monk with a completely shaven head in a dark grey robe and an official in a golden brown robe pointing with a wooden staff at the green mountains above a river town, officials in crimson robes and black caps around them"),
+('29ts_2',"a cheering Korean monk with a completely shaven head in a dark red robe raising both arms and a laughing young Korean king with a black topknot in a golden yellow silk robe holding a black imperial crown with hanging strings of beads, smiling soldiers in lamellar armor behind them, palace steps")]
 N=", full bodies visible from head to foot, open calm sky or background in the upper third, vivid clear colors, sharp rich detail, museum accurate reconstruction, 11th century Goryeo Korea, East Asian faces"
 D={}
 for i,(k,t) in enumerate(V,1):

@@ -65,9 +65,9 @@ for i,x in enumerate(sc):
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 노래 시작 전 반주가 길면(03은 18초) 멋진 그림을 차례로 보여 준다
 if T[0]>8:
-    # 전주: 제목(이자겸의 난, 썸네일 그림) → 귀주 대첩 강감찬(움직이는 장면, clip08/00)
+    # 전주: 제목(이자겸의 난, 썸네일 그림) → 귀주 벌판의 고려군(움직이는 장면, clip08/00)
     B={'yr':'','card':None,'gag':'','hl':[]};d1=4.2;sc[0]['t0']=round(T[0]-.4,2)
-    sc[0:0]=[{'t0':0,'k':'00','img':'img08/title.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('09','09_2'),'more':[],'vf':1,**B}]
+    sc[0:0]=[{'t0':0,'k':'00','img':'img08/title.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('10','10_2'),'more':[],'vf':1,**B}]
 for x in sc:
     if x.get('vf')==1: x['vf']={'dir':os.path.abspath('clip08/00'),'n':len(os.listdir('clip08/00')),'fps':24} if os.path.isdir('clip08/00') else None
     if not x.get('vf',1): x.pop('vf')
