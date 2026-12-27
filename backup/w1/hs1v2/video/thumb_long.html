@@ -5,13 +5,17 @@ body{margin:0;width:1920px;height:1080px;position:relative;overflow:hidden}
 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 55%,rgba(255,250,235,.0) 60%,rgba(255,250,235,.35) 100%)}
 #c{position:absolute;inset:0}
-.s{position:absolute;left:24px;top:22px;padding:34px 96px 40px;background:url(fonts/stroke.png) center/100% 100% no-repeat}
+.s{position:absolute;left:6px;top:8px;padding:44px 170px 52px 78px;background:url(fonts/brush.png) center/100% 100% no-repeat}
 .s i{display:inline-block;font:normal 116px/.95 ESD;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
 .t{position:absolute;bottom:-4px;left:50%;font:300px/1 ESD;color:#000;white-space:nowrap;transform:translateX(-50%) skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}
 .side .t{bottom:auto;left:44px;transform:skewX(-12deg);transform-origin:0 100%}
 .h{position:absolute;font:900 74px/1 N;color:#fff;background:#E3342F;border-radius:999px;padding:14px 46px 20px;letter-spacing:-1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+/* 12-27 형님 "안 어울리네" → 제목과 같은 붓글씨. ?hs=1 진한 빨강, hs=2 흰 글씨+검은 먹 테, hs=0 예전 둥근 딱지 */
+.h.b{background:none;box-shadow:none;border-radius:0;padding:0;font:150px/1 ESD;letter-spacing:0;transform:skewX(-12deg);transform-origin:0 100%}
+.h.b1{color:#C40D1C;text-shadow:1px 1px 0 #7d0610,3px 3px 0 #6a040d,4px 5px 4px rgba(0,0,0,.45),0 0 8px #fff,0 0 16px #fff,0 0 28px #fff,0 0 46px #fff,0 0 70px rgba(255,255,255,.9)}
+.h.b2{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;text-shadow:5px 6px 5px rgba(0,0,0,.6)}
 @font-face{font-family:N;src:url(fonts/GothicA1Black.ttf)}
 </style><img id="i"><div class="g"></div><div id="c"><div class="s"><i id="s"></i></div></div>
 <script>const q=new URLSearchParams(location.search);i.src=q.get('img');if(q.get('flip'))i.style.transform='scaleX(-1)';s.innerHTML=q.get('s').replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>');
 const SD=q.get('side')*1;if(SD)c.className='side';q.get('t').split('|').forEach(x=>{const e=document.createElement('span');e.className='t';e.textContent=x;c.append(e)});
-document.fonts.load('300px ESD','가').then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=380;do{f-=6;e.style.fontSize=f+'px'}while(e.offsetWidth>(SD||1800)&&f>120)});const H=document.createElement('span');H.className='h';H.textContent=q.get('h')||'노래로 외우는';c.append(H);if(SD){H.style.cssText='left:60px;top:'+(q.get('y')*1||250)+'px';const T=[...document.querySelectorAll('.t')],f=Math.min(...T.map(e=>parseInt(e.style.fontSize)));T.forEach((e,k)=>{e.style.fontSize=f+'px';e.style.top=((q.get('y')*1||250)+116+k*f*.84)+'px'})};document.title='ok'})</script>
+document.fonts.load('300px ESD','가').then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=380;do{f-=6;e.style.fontSize=f+'px'}while(e.offsetWidth>(SD||1800)&&f>120)});const H=document.createElement('span');const hs=q.get('hs')??'1';H.className='h'+(hs*1?' b b'+hs:'');H.textContent=q.get('h')||'노래로 외우는';c.append(H);if(SD){H.style.cssText='left:'+(hs*1?50:60)+'px;top:'+((q.get('y')*1||250)-(hs*1?22:0))+'px';const T=[...document.querySelectorAll('.t')],f=Math.min(...T.map(e=>parseInt(e.style.fontSize)));T.forEach((e,k)=>{e.style.fontSize=f+'px';e.style.top=((q.get('y')*1||250)+116+k*f*.84)+'px'})};document.title='ok'})</script>
