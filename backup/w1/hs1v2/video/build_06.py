@@ -67,7 +67,7 @@ for i,x in enumerate(sc):
 if T[0]>8:
     # 전주: 제목(경애왕의 왕비, 썸네일 그림) → 움직이는 대조영(수노 Kling 5초, clip06/02) → 왕건
     e=round(T[0]-.3,2);d1=3.9;d2=8.7;sc[0]['t0']=e if e-d2>1.2 else d2;B={'yr':'','card':None,'gag':'','hl':[]}
-    sc[0:0]=[{'t0':0,'k':'00','img':img('25','25_3'),'more':[],**B},{'t0':d1,'k':'0v','img':img('02','02_0'),'more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_2'),'more':[],**B}] if e-d2>1.2 else [])
+    sc[0:0]=[{'t0':0,'k':'00','img':'img06/25_3t.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('02','02_0'),'more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_2'),'more':[],**B}] if e-d2>1.2 else [])
 for x in sc:
     if x.get('vf')==1: x['vf']={'dir':os.path.abspath('clip06/02'),'n':len(os.listdir('clip06/02')),'fps':24} if os.path.isdir('clip06/02') else None
     if not x.get('vf',1): x.pop('vf')
@@ -81,6 +81,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 06','title':'발해와 후삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 06','title':'발해와<br>후삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at(q) if isinstance(q,str) else q,'y':y,'e':e} for q,y,e in (('대조영이','698','발해 건국'),('무왕은','732','장문휴, 산둥 공격'),('신라는 혜공왕','780','혜공왕 피살'),('아버지가','822','김헌창의 난'),('원종과','889','원종·애노의 난'),('견훤은','900','후백제'),('궁예는','901','후고구려'),('왕건은','918','고려 건국'),('공산에서','927','공산 전투'),(round(at('공산에서')+2.6,2),'930','고창 전투'),('신라 경순왕','935','신라 항복'),('일리천','936','후삼국 통일'))],'lines':ln}
 json.dump(C,open('cfg_06.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')

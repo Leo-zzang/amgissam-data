@@ -9,13 +9,13 @@
  "dur": 201.7,
  "tag": "www.amgissam.com<br><b>무료기출문제</b>",
  "kicker": "고1 한국사1 · 06",
- "title": "발해와 후삼국 통일",
+ "title": "발해와<br>후삼국 통일",
  "introEnd": 4.8,
  "scenes": [
   {
    "t0": 0,
    "k": "00",
-   "img": "img06/25_3.jpg",
+   "img": "img06/25_3t.jpg",
    "more": [],
    "yr": "",
    "card": null,
@@ -27,6 +27,11 @@
    "k": "0v",
    "img": "img06/02_0.jpg",
    "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip06/02",
+    "n": 121,
+    "fps": 24
+   },
    "yr": "",
    "card": null,
    "gag": "",
