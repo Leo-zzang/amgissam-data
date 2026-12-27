@@ -8,6 +8,9 @@ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t{position:absolute;bottom:70px;left:0;right:0;font-weight:900;color:#fff;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);line-height:1.14;letter-spacing:-3px}
 .t div{white-space:nowrap}
 .h{display:inline-block;margin-bottom:22px;background:#E3342F;-webkit-text-stroke:0;font-size:74px;letter-spacing:0;border-radius:999px;padding:12px 44px 16px}
+.one .t{bottom:64px}.one .h{margin-bottom:10px;font-size:66px}.one #i{transform:translateY(-70px)}
+.one .a{background:linear-gradient(rgba(8,18,52,.96) 0,rgba(8,18,52,.86) 12%,rgba(8,18,52,0) 22%,rgba(8,18,52,0) 80%,rgba(8,18,52,.8) 90%,rgba(8,18,52,1) 96.4%)}
+/* .one = 제목 한 줄(제목2를 비우면): 말 다리까지 보이게 그늘·글씨를 아래로(12-27 형님) */
 </style><img id="i"><div class="a"></div><div class="g" id="g"></div><div class="t"><span class="h" id="h"></span><div id="t1"></div><div id="t2"></div></div>
-<script>const q=new URLSearchParams(location.search);i.src=q.get('img');for(const k of['g','t1','t2','h'])document.getElementById(k).textContent=q.get(k);
+<script>const q=new URLSearchParams(location.search);i.src=q.get('img');if(!q.get('t2'))document.body.className='one';for(const k of['g','t1','t2','h'])document.getElementById(k).textContent=q.get(k);
 document.fonts.ready.then(()=>{for(const k of['t1','t2']){const e=document.getElementById(k);e.style.display='inline-block';let f=190;do{f-=4;e.style.fontSize=f+'px'}while(e.offsetWidth>980&&f>60);e.style.display='block'}document.title='ok'})</script>
