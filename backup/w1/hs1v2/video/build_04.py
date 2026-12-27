@@ -81,6 +81,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 04','title':'신라의 성장과<br>삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 04','title':'신라의 성장과<br>삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at(s),'y':y,'e':e} for s,y,e in (('대가야를','562','대가야 정복'),('수나라 백만','612','살수 대첩'),('안시성은','645','안시성 싸움'),('사비성이','660','백제 멸망'),('평양성도','668','고구려 멸망'),('기벌포에서','676','삼국 통일'))],'lines':ln}
 json.dump(C,open('cfg_04.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')

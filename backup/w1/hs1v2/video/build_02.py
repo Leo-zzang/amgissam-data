@@ -66,6 +66,6 @@ for i,(t,l) in enumerate(zip(T,L)):
 # 움직이는 장면: 주몽 말 달리기(수노 Kling 5초 → 6초 30fps, clip02/07_src.mp4)
 for x in sc:
     if x['img'].endswith('/07.jpg'): x['vf']={'dir':os.path.abspath('clip02/07'),'n':180,'fps':30}
-C={'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 02','title':'여러 나라의<br>성장과 가야','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 02','title':'여러 나라의<br>성장과 가야','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at('부여에서 내려온'),'y':'B.C.37','e':'고구려 건국'},{'t0':at('김수로가'),'y':'42','e':'금관가야 건국'},{'t0':at('광개토'),'y':'400','e':'광개토 대왕 원정'},{'t0':at('법흥왕'),'y':'532','e':'금관가야 멸망'},{'t0':at('진흥왕'),'y':'562','e':'대가야 멸망'}],'lines':ln}
 json.dump(C,open('cfg_02.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')

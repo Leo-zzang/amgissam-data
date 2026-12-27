@@ -81,6 +81,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 06','title':'발해와<br>후삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 06','title':'발해와<br>후삼국 통일','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at(q) if isinstance(q,str) else q,'y':y,'e':e} for q,y,e in (('대조영이','698','발해 건국'),('무왕은','732','장문휴, 산둥 공격'),('신라는 혜공왕','780','혜공왕 피살'),('아버지가','822','김헌창의 난'),('원종과','889','원종·애노의 난'),('견훤은','900','후백제'),('궁예는','901','후고구려'),('왕건은','918','고려 건국'),('공산에서','927','공산 전투'),(round(at('공산에서')+2.6,2),'930','고창 전투'),('신라 경순왕','935','신라 항복'),('일리천','936','후삼국 통일'))],'lines':ln}
 json.dump(C,open('cfg_06.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
