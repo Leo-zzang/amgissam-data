@@ -69,7 +69,7 @@ R={
 # '멀리서, 카메라 안 봄' 앞말을 빼고 인물 둘의 행동을 가까이 쓰니 훨씬 좋았음(03r)
 import re
 def fix(p):  # 왕은 모자와 한국인임을 꼭 적는다(07번에서 서양인·맨머리로 나옴)
-    p=p.replace('a handsome','a strikingly handsome')
+    p=p.replace('a handsome','a strikingly handsome').replace('Goryeo general','Korean general').replace('Goryeo diplomat','Korean diplomat').replace('white bearded old','white bearded old Korean').replace('young worried king','young worried Korean king').replace('powerful proud noble','powerful proud Korean noble').replace('Goryeo people','Korean people')
     p=re.sub(r'((?:gentle |kind |worried |tiny |loving |strikingly |handsome )*young) king',r'\1 Korean king',p)
     return re.sub(r'golden yellow(?! silk| and black)( robe)?',r'golden yellow silk robe and black gauze cap',p)
 NIGHT=('25','26','27','31')
