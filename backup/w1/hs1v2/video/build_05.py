@@ -51,22 +51,27 @@ for t,k,h in ev:
         a=d['table'];x['table']={'t':a[0],'l':[re.sub(' → ',': ',q) for q in a[1]],'h':h if h is not None else a[2],'src':a[3]}
     sc.append(x);prev=k
 # 여러 장: 장면 시간을 고르게 나눈다. 다시 나오는 장면(후렴)은 앞에서 안 쓴 그림부터 돌려 쓴다. 한 장은 1.3초 이상.
+# 노래가 짧아(2:55) 못 넣은 그림을 다시 나오는 줄에 넣는다: (장면, 몇 번째 나옴)→그림 목록
+EX={('09',0):['09r_0','13_1'],('10',2):['10_3','20_3'],('15b',1):['15_0','17_2'],('23',1):['23_0','18_0'],('26c',0):['19_3','25_1','26_1','26_2']};cnt={}
 use={};fast=[]
 for i,x in enumerate(sc):
     k=x['k'];P=PK[k];e=(sc[i+1]['t0'] if i+1<len(sc) else END);d=e-x['t0'];o=use.get(k,0)
     m=len(P) if k not in use else max(1,min(len(P),int(d/2.2)))
     m=max(1,min(m,int(d/1.3)));Q=[P[(o+j)%len(P)] for j in range(m)];use[k]=o+m
+    c=cnt.get(k,0);cnt[k]=c+1
+    if (k,c) in EX: Q=EX[k,c];m=len(Q)
     if d/m<1.7: fast.append((k,round(d/m,1)))
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 노래 시작 전 반주가 길면(03은 18초) 멋진 그림을 차례로 보여 준다
 if T[0]>8:
     # 전주: 제목(매소성 장군, 썸네일 그림) → 움직이는 매소성 장군(수노 Kling 5초, clip05/05) → 그림
     e=round(T[0]-.3,2);d1=3.9;d2=8.7;sc[0]['t0']=e if e-d2>1.2 else d2;B={'yr':'','card':None,'gag':'','hl':[]}
-    sc[0:0]=[{'t0':0,'k':'00','img':'thumbL/hs1_05.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('05','05r_3'),'more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_1'),'more':[],**B}] if e-d2>1.2 else [])
+    sc[0:0]=[{'t0':0,'k':'00','img':'thumbL/hs1_05.jpg','more':[],**B},{'t0':d1,'k':'0v','img':'img05/05r_3f.jpg','more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_1'),'more':[],**B}] if e-d2>1.2 else [])
 for x in sc:
     if x.get('vf')==1: x['vf']={'dir':os.path.abspath('clip05/05'),'n':len(os.listdir('clip05/05')),'fps':24} if os.path.isdir('clip05/05') else None
     if not x.get('vf',1): x.pop('vf')
-print('못 넣은 그림',[q for k,P in PK.items() if len(k)==2 for q in P[use.get(k,0):]],'빠른 장면',fast)
+SEEN={im[6:-4] for x in sc for im in [x['img']]+[y['img'] for y in x['more']]}
+print('못 넣은 그림',[q for k,P in PK.items() if len(k)==2 for q in P if q not in SEEN],'빠른 장면',fast)
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[]
 for i,(t,l) in enumerate(zip(T,L)):
