@@ -1,0 +1,191 @@
+{
+ "dur": 158.2,
+ "st": 109.3,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 03",
+ "title": "고구려와<br>백제",
+ "scenes": [
+  {
+   "t0": 109.3,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/11_0.jpg",
+   "card": {
+    "t": "장수왕",
+    "l": [
+     "!평양 천도 (427): 남진 정책",
+     "한성 함락 (475)",
+     "충주 고구려비"
+    ]
+   }
+  },
+  {
+   "t0": 113.14,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/21_2.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/03_21_gwansik.jpg",
+    "cap": "무령왕 금제 관식",
+    "src": "국립중앙박물관 · 공공누리 1유형",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 118.56,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/22_3.jpg",
+   "card": {
+    "t": "성왕",
+    "l": [
+     "!사비(부여) 천도 (538)",
+     "나라 이름: 남부여",
+     "관산성에서 전사 (554)"
+    ]
+   }
+  },
+  {
+   "t0": 123.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/12_1.jpg"
+  },
+  {
+   "t0": 128.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/19_1.jpg"
+  },
+  {
+   "t0": 133.56,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/20_3.jpg"
+  },
+  {
+   "t0": 138.28,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/21b.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/03_21_gwansik.jpg",
+    "cap": "무령왕 금제 관식",
+    "src": "국립중앙박물관 · 공공누리 1유형",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 143.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/23_0.jpg"
+  },
+  {
+   "t0": 147.94,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/24_1.jpg",
+   "card": {
+    "t": "귀족 회의",
+    "l": [
+     "고구려: 제가 회의",
+     "!백제: 정사암 회의",
+     "신라: 화백 회의"
+    ]
+   }
+  },
+  {
+   "t0": 152.86,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert03/24_0.jpg",
+   "card": {
+    "t": "지방 행정",
+    "l": [
+     "고구려: 5부",
+     "백제: 5방",
+     "신라: 5주"
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 104.6,
+   "t1": 109.45,
+   "text": "침류왕은 불교를 받아들여"
+  },
+  {
+   "t0": 109.6,
+   "t1": 113.29,
+   "text": "장수왕은 평양 천도, 한성 함락"
+  },
+  {
+   "t0": 113.44,
+   "t1": 118.71,
+   "text": "무령왕은 이십이 담로"
+  },
+  {
+   "t0": 118.86,
+   "t1": 123.75,
+   "text": "성왕은 사비 천도, 남부여"
+  },
+  {
+   "t0": 123.9,
+   "t1": 128.95,
+   "text": "한강을 잡는 나라가 전성기"
+  },
+  {
+   "t0": 129.1,
+   "t1": 131.35,
+   "text": "장수왕이 내려오자 나제 동맹"
+  },
+  {
+   "t0": 131.4,
+   "t1": 133.71,
+   "text": "신라와 백제가 손을 잡았지"
+  },
+  {
+   "t0": 133.86,
+   "t1": 136.17,
+   "text": "한성을 빼앗기고 웅진 천도"
+  },
+  {
+   "t0": 136.22,
+   "t1": 138.43,
+   "text": "지금의 공주로 옮겨 갔지"
+  },
+  {
+   "t0": 138.58,
+   "t1": 141.06,
+   "text": "무령왕은 담로에 왕족을 보내고"
+  },
+  {
+   "t0": 141.11,
+   "t1": 143.25,
+   "text": "중국 남조와 교류했지"
+  },
+  {
+   "t0": 143.4,
+   "t1": 145.87,
+   "text": "성왕은 신라에게 한강을 뺏기고"
+  },
+  {
+   "t0": 145.92,
+   "t1": 148.09,
+   "text": "관산성에서 전사했지"
+  },
+  {
+   "t0": 148.24,
+   "t1": 150.49,
+   "text": "나라 큰일은 귀족 회의"
+  },
+  {
+   "t0": 150.64,
+   "t1": 152.39,
+   "text": "고구려 제가, 백제 정사암"
+  },
+  {
+   "t0": 152.44,
+   "t1": 153.01,
+   "text": "신라 화백"
+  },
+  {
+   "t0": 153.16,
+   "t1": 154.5,
+   "text": "고구려 오부, 백제 오방"
+  },
+  {
+   "t0": 154.55,
+   "t1": 155.25,
+   "text": "신라 오주"
+  },
+  {
+   "t0": 155.4,
+   "t1": 158.27,
+   "text": "지방관이 군대까지 지휘했지"
+  }
+ ]
+}
