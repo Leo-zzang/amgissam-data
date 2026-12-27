@@ -33,6 +33,7 @@ S={
 '22':('spectacular high drone view of a sea channel with wide grey mud flats, hundreds of wooden boats crossing to a green island, a big boat with a young king in a golden yellow robe in the middle, other boats piled high with furniture, cows, chickens and families, gulls',DAY),
 '23':(f'funny clear scene at the seashore, in the foreground {KH} stopped at the edge of the water, one horse stepping back from a wave and one big warrior up to his knees in mud scratching his head, across the narrow sea a green island with a long low stone wall and tiny people waving happily',DAY),
 '24':('striking heroic action shot, a strikingly handsome Korean Buddhist monk in his thirties with a completely shaven head and fierce calm eyes looking straight at the viewer, dark grey robe with a crimson kasaya flying in the wind, drawing a big wooden bow on top of a low earthen fort wall, villagers with banners behind him, golden sunlight breaking through storm clouds, dust and leaves flying','D*'),
+'24s':('low angle heroic action shot, a strikingly handsome Korean Buddhist monk in his thirties, his head completely shaven and smooth all around, fierce calm eyes looking past the camera, plain dark grey robe with a crimson kasaya flying in the wind, drawing a big wooden bow on top of a low earthen fort wall, far behind him farmers in white hemp clothes with farm tools, pine forest and mountains, golden sunlight breaking through storm clouds, dust and leaves flying',DAY),
 '25':('joyful scene on a small earthen fort among pine trees, cheering Korean villagers in hemp clothes lifting a laughing monk with a completely shaven head in a grey robe high on their shoulders, straw hats and leaves thrown into the air, far away horsemen riding off in the dust',DAY),
 '26':('moving scene at dusk in a snowy yard in front of a wooden gate pavilion with a grey tiled roof and a low rough stone wall, a general with a kind strong face in lamellar armor throwing a big stack of papers into a tall bronze brazier with orange flames, around him servants in ragged hemp clothes crying with joy and hugging each other, sparks rising',NIGHT),
 '27':('breathtaking sad scene at night, a gigantic nine story wooden pagoda glowing orange from inside with a huge column of smoke rising to the stars, tiny Korean monks with shaven heads and townspeople kneeling in tears in front of it, the glow reflected in a pond',NIGHT),
@@ -50,6 +51,7 @@ S={
 D={}
 for k,(t,l) in S.items():
     st=l in('N*','D*');D['h09_'+k]=(REF if st else '')+C+t+T%({'N*':NIGHT,'D*':DAY}.get(l,l),' --iw 0.35 --s 250' if st else '',', selfie' if st else '')
+for w in ('24s',): D['h09_'+w]=D['h09_'+w].replace('ancient Korean men with long black hair tied up in a topknot, ','').replace('--no ','--no ponytail, topknot, long hair on monk, red flags, writing, ')
 json.dump(D,open('mj_09.json','w'),indent=1)
 b='war |battle|kill|blood|sword|weapon|burn|attack|enemy|conquer|invad|child|boys|explosi|slave'.split('|')
 print(len(D),[(k,x) for k,v in D.items() for x in b if x in v.lower()])
