@@ -58,6 +58,8 @@ BAN=['war ','warship','blood','kill','dead','corpse','slave','sword','attack','b
 R1='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 # 01·03·04 첫 문장은 서 있는 사람만 나와서 짧게 다시 씀
 R={
+'01s':f"cheerful side view of two men face to face on a sunny harbor pier exchanging gifts, on the left a strikingly handsome Korean envoy in his thirties in a red round collar robe with a black leather belt and a soft black official cap holding out a slender pale jade green celadon ewer with both hands, on the right a smiling Song Chinese scholar in a sky blue robe and black scholar cap handing him a tall stack of thread bound books, a big wooden junk with tan sails and busy porters behind",
+'04s':f"dramatic side view of two men outside a felt tent on a windy hill, on the left a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap pointing far away at an ancient stone mountain fortress shining in the sun, on the right a huge Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears and a fur collar staring at it with his mouth wide open, dropping his tea cup",
 '01':f"close lively side view on a sunny wooden pier, a strikingly handsome clean shaven Goryeo envoy in his thirties in a red round collar robe lifting a green celadon vase out of a straw packed chest, a delighted Song Chinese merchant opposite him unrolling a shining bolt of blue silk, porters running past with stacks of books, a big red sailed wooden junk behind, a seagull stealing bread, motion and laughter",
 '03':f"dramatic side view of two men face to face across a low table in a felt tent, on the left a strikingly handsome clean shaven Korean diplomat in his thirties in a purple round collar robe and black cap smiling calmly and holding up one finger, on the right a huge angry Khitan general with the top of his head completely shaved and two long black hair locks hanging in front of his ears and a fur collar slamming the table with his fist, the tea cups jumping into the air",
 '04':f"dramatic view from inside a dark felt tent toward its bright open door, a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap standing with his arm stretched out pointing at a big ancient stone mountain fortress shining in the sun outside, a Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears dropping his tea cup in astonishment",
@@ -70,5 +72,5 @@ if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
         if b: print(k,b)
-    D={'h08_'+k:v for k,v in P.items()};D.update({f'h08_{k}r':'cinematic film still, '+p+N.replace('calm empty background on the right side of the frame, ','') for k,p in R.items()})
+    D={'h08_'+k:v for k,v in P.items()};D.update({'h08_'+(k if k[-1] in 'rs' else k+'r'):'cinematic film still, '+p+N.replace('calm empty background on the right side of the frame, ','') for k,p in R.items()})
     json.dump(D,open('08/mj_08.json','w'),indent=1,ensure_ascii=False);print(len(P),max(map(len,P.values())))
