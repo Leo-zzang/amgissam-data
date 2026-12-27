@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사1 04곡 장면 고르기</title>
+<meta name="claude:search" content="고1 한국사1 04곡 신라의 성장과 삼국 통일 암기송의 장면 27개를 고르는 페이지. 장면마다 자막과 유물 사진이 들어간 추천 화면을 먼저 보고, 후보 그림을 체크하거나 다시 만들기 메모를 남긴다.">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#0f1a2e;color:#eee;padding-bottom:90px}
+h1{font-size:20px;margin:14px;color:#f3c24b}
+.note{margin:0 14px 10px;font-size:13px;color:#aab}
+.sc{background:#17243d;margin:12px;border-radius:12px;padding:10px}
+.sc h2{font-size:16px;margin:4px 4px 8px;color:#f3c24b}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+#list{max-width:1400px;margin:0 auto}
+.pic{position:relative;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.pic.on{border-color:#f3c24b}
+.pic img{width:100%;display:block}
+.pic label{position:absolute;left:8px;top:8px;background:#000b;padding:6px 12px;border-radius:8px;font-size:20px}
+.pic input{width:26px;height:26px;vertical-align:middle}
+.re{margin-top:8px;font-size:15px}.re input{width:20px;height:20px;vertical-align:middle}
+.re textarea{display:none;width:100%;box-sizing:border-box;margin-top:6px;min-height:50px;font-size:14px}
+.re.on textarea{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1322;padding:10px;display:flex;gap:8px;align-items:center;border-top:1px solid #334}
+.bar button{background:#f3c24b;border:0;padding:12px 16px;border-radius:8px;font-size:16px;font-weight:700}
+#st{font-size:13px;color:#9ab}
+#zoom{display:none;position:fixed;inset:0;background:#000e;z-index:9;align-items:center;justify-content:center}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
+.zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
+.rv{width:100%;display:block;border-radius:8px;margin-bottom:10px;cursor:zoom-in}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pic label{font-size:16px;padding:5px 9px}.pic label{pointer-events:none}.pic input{width:22px;height:22px}
+#list{max-width:1000px}</style></head><body>
+<h1>한국사1 04곡 신라의 성장과 삼국 통일 · 장면 고르기</h1>
+<div class="note">장면마다 맨 위는 제가 추천하는 그림으로 만든 화면이에요(1번 그림). 쓸 그림을 아래에서 체크해 주세요. 체크하지 않은 장면은 추천 그림으로 만들게요. 마음에 안 들면 '다시 만들기'에 적어 주세요. 자동으로 저장돼요.</div>
+<div id="list"></div>
+<div id="zoom"><img id="zi" alt=""></div>
+<div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
+<script>
+const SC=[["01", "동쪽의 작은 나라 신라 · 동쪽 끝 작은 나라, 천 년을 꿈꾼다!"], ["02", "왕의 이름이 바뀌다 · 거서간 차차웅 이사금 마립간 그리고 왕"], ["03", "내물왕, 김씨와 마립간 · 내물왕은 김씨가 왕위를 이어"], ["04", "지증왕, 나라 이름 신라 · 지증왕은 나라 이름 신라"], ["05", "이사부의 우산국 정복 · 이사부가 우산국을 정복했지"], ["06", "법흥왕의 율령 반포 · 법흥왕은 율령 반포, 불교 공인"], ["07", "병부와 상대등 · 법흥왕은 병부를 두고 상대등을 세워"], ["08", "이차돈과 불교 공인 · 이차돈의 순교로 불교를 공인해"], ["09", "절을 짓는 사람들 · 불교 공인"], ["10", "진흥왕의 화랑도 · 진흥왕은 화랑도, 한강 차지"], ["11", "화랑의 우정과 풍류 · 진흥왕은 화랑도를 고쳐 인재를 길러"], ["12", "진흥왕, 한강을 차지 · 한강을 차지하고"], ["13", "대가야 정복 · 대가야를 정복해"], ["14", "단양 적성비 · 단양 적성비"], ["15", "북한산 순수비 · 네 곳의 순수비"], ["16", "임신서기석의 맹세 · 임신서기석에 새긴 두 청년의 맹세"], ["17", "골품제의 벽 · 골품제는 관등부터 집과 수레까지 막아"], ["18", "설계두, 신라를 떠나다 · 설계두는 신라를 떠나갔지"], ["19", "을지문덕의 살수 대첩 · 을지문덕 살수 대첩"], ["20", "연개소문과 천리장성 · 연개소문이 천리장성을 쌓아 당나라를 막아"], ["21", "안시성 싸움 · 안시성은 끝까지 버텨 냈지"], ["22", "김춘추, 나당 동맹 · 김춘추는 당으로 건너가 나당 동맹"], ["23", "황산벌의 계백 · 황산벌에 선 계백의 오천 결사대"], ["24", "백제 부흥 운동과 백강 · 왜의 배와 함께 백강에서 졌지"], ["25", "고구려 부흥 운동 · 검모잠과 안승이 부흥 운동"], ["26", "매소성의 승리 (썸네일 후보) · 매소성에서 이기고"], ["27", "기벌포, 삼국 통일 · 기벌포에서 이겨 삼국 통일"]];
+const NN={"01": 4, "02": 4, "03": 4, "04": 4, "05": 4, "06": 4, "07": 4, "08": 4, "09": 4, "10": 4, "11": 4, "12": 4, "13": 4, "14": 4, "15": 4, "16": 4, "17": 4, "18": 4, "19": 4, "20": 4, "21": 4, "22": 4, "23": 4, "24": 4, "25": 4, "26": 4, "27": 4};
+const SHOW=[];const state={};let db=null,ready=false,tmr=null;
+const $=id=>document.getElementById(id);
+function render(){const L=$('list');L.textContent='';
+for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
+const d=document.createElement('div');d.className='sc';
+const h=document.createElement('h2');h.textContent='04-'+n+' · '+l;d.appendChild(h);
+const rv=document.createElement('img');rv.src='img/'+n+'_r.webp';rv.alt='추천 화면';rv.loading='lazy';rv.className='rv';rv.onclick=()=>{$('zi').src=rv.src;$('zoom').classList.add('on')};d.appendChild(rv);
+const g=document.createElement('div');g.className='grid';
+for(let i=0;i<(NN[n]||4);i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
+const im=document.createElement('img');im.loading='lazy';im.src='img/'+n+'_'+i+'.webp';im.alt='';
+const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
+lb.append(cb,' '+(i+1)+(i===0?' 추천':''));
+const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
+zb.onclick=e=>{e.stopPropagation();$('zi').src=im.src;$('zoom').classList.add('on')};
+const tog=()=>{const k=i+1;if(s.p.includes(k))s.p=s.p.filter(x=>x!==k);else{s.p.push(k);s.p.sort()}cb.checked=s.p.includes(k);p.classList.toggle('on',cb.checked);save()};
+p.onclick=e=>{if(e.target===cb)return;tog()};cb.onclick=e=>{e.stopPropagation();cb.checked=!cb.checked;tog()};
+p.append(im,lb,zb);g.appendChild(p)}
+d.appendChild(g);
+const r=document.createElement('div');r.className='re'+(s.re?' on':'');
+const rl=document.createElement('label');const rc=document.createElement('input');rc.type='checkbox';rc.checked=s.re;rl.append(rc,' 다시 만들기');
+const ta=document.createElement('textarea');ta.placeholder='어떻게 다시 그릴지 적어 주세요';ta.value=s.msg;
+rc.onchange=()=>{s.re=rc.checked;r.classList.toggle('on',s.re);save()};
+ta.oninput=()=>{s.msg=ta.value;save()};
+r.append(rl,ta);d.appendChild(r);L.appendChild(d)}}
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='04-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
+function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
+clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s04new').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
+render();
+const to=setTimeout(()=>{$('st').textContent='저장 기능 없음(복사 버튼 사용)'},10000);
+(async()=>{db=await claude.use('db');if(!db){clearTimeout(to);$('st').textContent='저장 기능 없음(복사 버튼 사용)';return}
+try{const snap=await db.doc('picks/s04new').get();clearTimeout(to);
+if(snap.exists){const v=JSON.parse(snap.data().state||'{}');for(const k in v){if(SC.some(x=>x[0]===k))state[k]={p:(v[k].p||[]).filter(x=>x>=1&&x<=8),re:!!v[k].re,msg:String(v[k].msg||'')}}render()}
+ready=true;$('st').textContent='불러옴 · 자동 저장'}catch(e){clearTimeout(to);$('st').textContent='불러오기 실패(복사 버튼 사용)'}})();
+</script></body></html>
