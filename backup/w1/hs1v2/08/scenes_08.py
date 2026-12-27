@@ -3,7 +3,7 @@
 # 여진 근거: 앞머리를 밀고 뒤로 땋은 머리, 털옷. 고려 옷은 07과 같다. 척경입비도(북관유적도첩), 의천 진영(선암사), 안동 이천동 석불, 황비창천 배 거울 참고.
 import json
 BL='plain wooden halls with simple vermilion pillars, white plaster walls and wide grey tiled roofs, '
-T=", everyone caught in the middle of the action, ancient Korean people with black hair, light skin and East Asian faces, bright sunlight, vivid clear colors, sharp rich detail, "+BL+"museum accurate reconstruction, 11th century Goryeo dynasty Korea --ar 16:9 --style raw --v 7 --no text, letters, brimmed hat, hanbok skirt, colorful painted eaves, european castle, round tower, turret"
+T=", everyone caught in the middle of the action, ancient Korean men with long black hair tied up in a topknot, light skin and East Asian faces, bright sunlight, vivid clear colors, sharp rich detail, "+BL+"museum accurate reconstruction, 11th century Goryeo dynasty Korea --ar 16:9 --style raw --v 7 --no text, letters, brimmed hat, hanbok skirt, colorful painted eaves, european castle, round tower, turret, short hair, bowl cut, bangs, modern haircut"
 N=T.replace(BL,'')
 H=N.replace("calm empty background on the right side of the frame, ","").replace("--v 7","--v 7 --iw 0.35 --s 250")+', selfie'
 OF="officials in round collar long robes in purple, red, scarlet and green with black leather belts and soft round brimless black cloth caps tied at the back"
