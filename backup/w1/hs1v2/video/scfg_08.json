@@ -1,0 +1,237 @@
+{
+ "dur": 63.2,
+ "st": 9.5,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 08",
+ "title": "거란·여진과<br>문벌",
+ "scenes": [
+  {
+   "t0": 9.4,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/01s_2.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/08_ship.jpg",
+    "cap": "고려 배 무늬 청동 거울",
+    "src": "사진 SpeakingArch · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 15.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/02_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/08_khitan.jpg",
+    "cap": "거란 사람들",
+    "src": "사진 BabelStone · CC BY-SA 3.0",
+    "kind": "무덤 벽화"
+   }
+  },
+  {
+   "t0": 20.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/03r_2.jpg"
+  },
+  {
+   "t0": 25.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/04s_1.jpg"
+  },
+  {
+   "t0": 29.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/05s_0.jpg",
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "!1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   }
+  },
+  {
+   "t0": 34.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/06s_1.jpg",
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "1차: 서희, 강동 6주",
+     "!2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "1차: 서희, 강동 6주",
+     "!2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   },
+   "t0": 35.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/07ls_2.jpg"
+  },
+  {
+   "t0": 36.3,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/08_0.jpg",
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "!3차: 강감찬, 귀주 대첩"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "!3차: 강감찬, 귀주 대첩"
+    ]
+   },
+   "t0": 37.85,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/10_2.jpg"
+  },
+  {
+   "t0": 39.4,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/12s_1.jpg"
+  },
+  {
+   "t0": 42.4,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/03r_2.jpg",
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "!1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "!1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   },
+   "t0": 44.23,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/09_2.jpg"
+  },
+  {
+   "card": {
+    "t": "거란의 세 번 침입",
+    "l": [
+     "!1차: 서희, 강동 6주",
+     "2차: 현종의 나주 피란",
+     "3차: 강감찬, 귀주 대첩"
+    ]
+   },
+   "t0": 46.07,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/11s_1.jpg"
+  },
+  {
+   "t0": 47.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/13_0.jpg",
+   "card": {
+    "t": "별무반",
+    "l": [
+     "!신기군: 말 타는 부대",
+     "신보군: 걷는 부대",
+     "항마군: 스님 부대"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "별무반",
+    "l": [
+     "!신기군: 말 타는 부대",
+     "신보군: 걷는 부대",
+     "항마군: 스님 부대"
+    ]
+   },
+   "t0": 50.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/18_3.jpg"
+  },
+  {
+   "t0": 52.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/21_3.jpg"
+  },
+  {
+   "t0": 55.25,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/20_0.jpg"
+  },
+  {
+   "t0": 58.0,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert08/28_0.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 9.8,
+   "t1": 15.95,
+   "text": "송나라와 가까이, 거란은 멀리하자"
+  },
+  {
+   "t0": 16.1,
+   "t1": 20.75,
+   "text": "화가 난 거란이 고려로 내려왔네"
+  },
+  {
+   "t0": 20.9,
+   "t1": 25.85,
+   "text": "소손녕 앞에 당당히 앉은 서희"
+  },
+  {
+   "t0": 26.0,
+   "t1": 29.85,
+   "text": "고구려를 이은 나라가 바로 고려다"
+  },
+  {
+   "t0": 30.0,
+   "t1": 34.25,
+   "text": "말로 얻은 강동 육주, 싸움 없이 이겼네"
+  },
+  {
+   "t0": 34.4,
+   "t1": 36.45,
+   "text": "두 번째 거란에 현종은 나주로"
+  },
+  {
+   "t0": 36.6,
+   "t1": 39.55,
+   "text": "세 번째 거란엔 강감찬의 귀주 대첩"
+  },
+  {
+   "t0": 39.7,
+   "t1": 42.55,
+   "text": "압록강에서 동해까지 천리장성"
+  },
+  {
+   "t0": 42.7,
+   "t1": 48.05,
+   "text": "서희는 강동 육주, 강감찬은 귀주 대첩"
+  },
+  {
+   "t0": 48.2,
+   "t1": 52.65,
+   "text": "윤관은 별무반, 동북 구성"
+  },
+  {
+   "t0": 52.8,
+   "t1": 58.15,
+   "text": "금나라의 군신 관계 받아들이고"
+  },
+  {
+   "t0": 58.3,
+   "t1": 63.35,
+   "text": "묘청은 서경으로 옮기자 했네"
+  }
+ ],
+ "v7": 1
+}
