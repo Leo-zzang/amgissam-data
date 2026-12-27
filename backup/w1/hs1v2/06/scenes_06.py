@@ -53,6 +53,12 @@ P['07']=P['07'].replace('9th century Korea --ar','18th century Joseon Korea --ar
 P['05']=P['05'].replace('9th century Korea --ar','8th century Japan --ar').replace('ancient Korean people with black hair','people with black hair')
 BL='buildings with plain red pillars, white walls, dark grey tiled roofs and unpainted eaves, '
 for k in '03 04 08 16 18 19 20 22 23 24 27 28 29 31'.split(): P[k]=P[k].replace(BL,'')
+T2=T.replace(BL,'')
+P['06r']='cinematic film still, dynamic close up of two strong clay covered hands pulling a palm sized round roof tile with a bold six petal lotus pattern out of a wooden mold, a delighted young tile maker face right behind it, dozens of small wet clay tiles drying on boards in the sun, smoke of a kiln, wood shavings, '+SP+T2
+P['10r']='cinematic film still, spectacular drone shot in winter sunlight over a newly built 8th century northern capital city in the style of Tang dynasty Changan, an extremely wide straight avenue lined with willow trees and small houses, at its end a long palace gate hall standing on a very high dark basalt stone base with two arched passages, deep green glazed roof tiles, thousands of tiny people, ox carts and riders in a royal procession, flat snowy plain and a winding river around the city'+T2
+BL2='plain wooden halls like 8th century Nara Toshodaiji and Tang dynasty Foguang temple with simple vermilion pillars, white plaster walls, wide grey tiled roofs, '
+for k in '15 17 21 25 26 30 32'.split(): P[k]=P[k].replace(BL,BL2)
+P['13r']='cinematic film still, lively golden age street market at golden hour in a northern capital city of the 9th century, laughing fur merchants throwing soft sable pelts, a trader showing big shining pearls, piles of ginseng roots and honey jars, a handsome horse seller leading a proud white horse, foreign visitors from Japan and Central Asia with wide amazed eyes, silk banners, dust in sunbeams, crowd wearing Tang style round collar robes and black cloth caps, '+BL2.strip(', ')+' far behind'+T2
 if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
