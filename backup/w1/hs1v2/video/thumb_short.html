@@ -1,4 +1,5 @@
 <!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:ESD;src:url(fonts/esd.woff)}
 @font-face{font-family:N;src:url(fonts/NotoSansKR.ttf);font-weight:100 900}
 /* 숏츠 썸네일: 그림이 화면 전체, 위는 남색 그늘 + 학년 크게, 아래는 '노래로 외우는'(빨간 띠) + 제목 두 줄 모두 흰색(12-26 형님). ?img=&g=&t1=&t2=&h= */
 body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:N;text-align:center}
@@ -7,10 +8,12 @@ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .g{position:absolute;top:120px;left:0;right:0;font-weight:900;font-size:150px;line-height:1.1;color:#FFD84D;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);letter-spacing:-2px;white-space:nowrap}
 .t{position:absolute;bottom:70px;left:0;right:0;font-weight:900;color:#fff;-webkit-text-stroke:14px #0a1230;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6);line-height:1.14;letter-spacing:-3px}
 .t div{white-space:nowrap}
-.h{display:inline-block;margin-bottom:22px;background:#E3342F;-webkit-text-stroke:0;font-size:74px;letter-spacing:0;border-radius:999px;padding:12px 44px 16px}
-.one .t{bottom:64px}.one .h{margin-bottom:10px;font-size:66px}.one #i{transform:translateY(-70px)}
+/* 12-28 형님: 둥근 빨간 띠 대신 롱폼 썸네일과 같은 빨간 붓칠 + 금빛 붓글씨 */
+.h{display:inline-block;margin-bottom:10px;padding:28px 160px 34px 104px;background:url(fonts/brush2.png) center/100% 100% no-repeat;-webkit-text-stroke:0;text-shadow:none;letter-spacing:0;line-height:1}
+.h i{display:inline-block;font:normal 160px/.95 ESD;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
+.one .t{bottom:64px}.one .h{margin-bottom:0;padding:26px 150px 32px 96px}.one .h i{font-size:148px}.one #i{transform:translateY(-70px)}
 .one .a{background:linear-gradient(rgba(8,18,52,.96) 0,rgba(8,18,52,.86) 12%,rgba(8,18,52,0) 22%,rgba(8,18,52,0) 80%,rgba(8,18,52,.8) 90%,rgba(8,18,52,1) 96.4%)}
 /* .one = 제목 한 줄(제목2를 비우면): 말 다리까지 보이게 그늘·글씨를 아래로(12-27 형님) */
-</style><img id="i"><div class="a"></div><div class="g" id="g"></div><div class="t"><span class="h" id="h"></span><div id="t1"></div><div id="t2"></div></div>
+</style><img id="i"><div class="a"></div><div class="g" id="g"></div><div class="t"><span class="h"><i id="h"></i></span><div id="t1"></div><div id="t2"></div></div>
 <script>const q=new URLSearchParams(location.search);i.src=q.get('img');if(!q.get('t2'))document.body.className='one';for(const k of['g','t1','t2','h'])document.getElementById(k).textContent=q.get(k);
-document.fonts.ready.then(()=>{for(const k of['t1','t2']){const e=document.getElementById(k);e.style.display='inline-block';let f=q.get("t2")?190:264;do{f-=4;e.style.fontSize=f+'px'}while(e.offsetWidth>980&&f>60);e.style.display='block'}document.title='ok'})</script>
+document.fonts.load('100px ESD','노래로 외우는').then(()=>document.fonts.ready).then(()=>{for(const k of['t1','t2']){const e=document.getElementById(k);e.style.display='inline-block';let f=q.get("t2")?190:264;do{f-=4;e.style.fontSize=f+'px'}while(e.offsetWidth>980&&f>60);e.style.display='block'}document.title='ok'})</script>
