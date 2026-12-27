@@ -64,6 +64,7 @@ for w in ('22','28','29'): D['h10_'+w]=D['h10_'+w].replace('--no ','--no ponytai
 for w in ('01','04','08','11','14','15','16','17'): D['h10_'+w]=D['h10_'+w].replace('ancient Korean men with long black hair tied up in a topknot','ancient Korean men with long black hair in a topknot')
 for w in ('15s','15t'): D['h10_'+w]=D['h10_'+w].replace('ancient Korean men with long black hair tied up in a topknot, ','').replace('--no ','--no crown, tiara, gold crown, ')
 for w in ('02s','03s','34s'): D['h10_'+w]=D['h10_'+w].replace('--no ','--no western galleon, rope ladder, rigging, tall masts, ')
+D['h10_15t']=D['h10_15t'].replace('short hair, bowl cut, bangs, modern haircut','modern haircut, bald head')
 json.dump(D,open('mj_10.json','w'),indent=1)
 b='war |battle|kill|blood|sword|weapon|burn|attack|enemy|conquer|invad|child|boys|explosi|slave'.split('|')
 print(len(D),[(k,x) for k,v in D.items() for x in b if x in v.lower()])
