@@ -1,0 +1,135 @@
+{
+ "dur": 55.04,
+ "st": 10.04,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 06",
+ "title": "발해와<br>후삼국 통일",
+ "scenes": [
+  {
+   "t0": 10.04,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/01_0.jpg"
+  },
+  {
+   "t0": 13.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/02_0.jpg"
+  },
+  {
+   "t0": 16.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/03_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/06_helmets.jpg",
+    "cap": "발해 투구",
+    "src": "상경성 출토 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/06_helmets.jpg",
+    "cap": "발해 투구",
+    "src": "상경성 출토 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   },
+   "t0": 17.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/04_0.jpg"
+  },
+  {
+   "t0": 21.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/05_2.jpg"
+  },
+  {
+   "t0": 24.42,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/06r_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/06_dragon.jpg",
+    "cap": "발해 용머리 석상",
+    "src": "사진 tjfriese · CC BY-SA 2.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 27.38,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/07_0.jpg"
+  },
+  {
+   "t0": 32.52,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/08_0.jpg"
+  },
+  {
+   "t0": 38.0,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/10r_0.jpg"
+  },
+  {
+   "t0": 41.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/11_0.jpg"
+  },
+  {
+   "t0": 43.4,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/13s_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/06_bisang.jpg",
+    "cap": "발해 함화 4년명 비상",
+    "src": "사진 pressapochista · CC BY-SA 4.0",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 49.04,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert06/20_0.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 10.34,
+   "t1": 13.25,
+   "text": "바다 동쪽의 강한 나라, 발해!"
+  },
+  {
+   "t0": 13.4,
+   "t1": 16.25,
+   "text": "대조영이 동모산에 나라를 세워"
+  },
+  {
+   "t0": 16.4,
+   "t1": 21.35,
+   "text": "고구려 유민과 말갈이 함께했지"
+  },
+  {
+   "t0": 21.5,
+   "t1": 24.57,
+   "text": "일본에 보낸 편지엔 고려 국왕"
+  },
+  {
+   "t0": 24.72,
+   "t1": 27.53,
+   "text": "고구려를 이은 나라라 밝혔지"
+  },
+  {
+   "t0": 27.68,
+   "t1": 32.67,
+   "text": "유득공은 발해고에 남북국이라 썼네"
+  },
+  {
+   "t0": 32.82,
+   "t1": 38.15,
+   "text": "무왕은 인안, 장문휴는 산둥으로"
+  },
+  {
+   "t0": 38.3,
+   "t1": 43.55,
+   "text": "문왕은 상경 천도, 주자감"
+  },
+  {
+   "t0": 43.7,
+   "t1": 49.19,
+   "text": "선왕 때는 해동성국"
+  },
+  {
+   "t0": 49.34,
+   "t1": 54.97,
+   "text": "신라 말은 호족의 시대"
+  }
+ ],
+ "v7": 1
+}
