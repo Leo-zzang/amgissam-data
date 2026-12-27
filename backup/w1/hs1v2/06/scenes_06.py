@@ -51,6 +51,8 @@ X={'02':R1,'08':R2,'27':R1}
 P={k:X.get(k,'')+'cinematic film still, '+p+(H if k in X else T) for k,_,p in S}
 P['07']=P['07'].replace('9th century Korea --ar','18th century Joseon Korea --ar').replace('ancient Korean people with','Korean people with')
 P['05']=P['05'].replace('9th century Korea --ar','8th century Japan --ar').replace('ancient Korean people with black hair','people with black hair')
+BL='buildings with plain red pillars, white walls, dark grey tiled roofs and unpainted eaves, '
+for k in '03 04 08 16 18 19 20 22 23 24 27 28 29 31'.split(): P[k]=P[k].replace(BL,'')
 if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
