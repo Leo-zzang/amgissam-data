@@ -17,6 +17,9 @@ for i,s in enumerate(src):
     if s.get('table'):
         t=s['table'];x['card']={'t':t['t'],'l':[('!' if j==t['h'] else '')+q for j,q in enumerate(t['l'])]}
     S.append(x)
+    for m in s.get('more',[]):  # 같은 장면의 다음 그림도 세로 그림이 있으면 이어서
+        q=os.path.basename(m['img'] if isinstance(m,dict) else m)
+        if isinstance(m,dict) and m['t0']<b-.5 and os.path.exists(f'vert{n}/{q}'): S.append({**{k2:x[k2] for k2 in ('relic','card','low') if k2 in x},'t0':m['t0'],'img':f'{H}/vert{n}/{q}'})
 S[0]['t0']=min(S[0]['t0'],a)
 C={'dur':b,'st':a,'introEnd':0,'tag':'','kicker':c['kicker'],'title':c['title'],'scenes':S,
  'lines':[l for l in c['lines'] if l['t1']>a and l['t0']<b]}

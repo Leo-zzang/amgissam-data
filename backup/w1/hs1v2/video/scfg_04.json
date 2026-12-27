@@ -1,0 +1,147 @@
+{
+ "dur": 129.6,
+ "st": 90.3,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 04",
+ "title": "신라의 성장과<br>삼국 통일",
+ "scenes": [
+  {
+   "t0": 90.3,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/09_0.jpg"
+  },
+  {
+   "t0": 92.95,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/09_2.jpg"
+  },
+  {
+   "t0": 95.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/12_2.jpg"
+  },
+  {
+   "t0": 97.96,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/12_1.jpg"
+  },
+  {
+   "t0": 100.42,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/19_0.jpg"
+  },
+  {
+   "t0": 102.82,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/19_3.jpg"
+  },
+  {
+   "t0": 105.22,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/27_3.jpg"
+  },
+  {
+   "t0": 107.07,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/27_0.jpg"
+  },
+  {
+   "t0": 110.78,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/19_1.jpg"
+  },
+  {
+   "t0": 113.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/19_0.jpg"
+  },
+  {
+   "t0": 116.23,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/20c_3.jpg"
+  },
+  {
+   "t0": 118.21,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/20c_0.jpg"
+  },
+  {
+   "t0": 120.18,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/21_3.jpg"
+  },
+  {
+   "t0": 122.44,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/22_1.jpg"
+  },
+  {
+   "t0": 126.02,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert04/22_3.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 84.52,
+   "t1": 90.55,
+   "text": "설계두는 신라를 떠나갔지"
+  },
+  {
+   "t0": 90.7,
+   "t1": 95.65,
+   "text": "법흥왕은 율령 반포, 불교 공인"
+  },
+  {
+   "t0": 95.8,
+   "t1": 100.57,
+   "text": "진흥왕은 화랑도, 한강 차지"
+  },
+  {
+   "t0": 100.72,
+   "t1": 105.37,
+   "text": "을지문덕 살수 대첩"
+  },
+  {
+   "t0": 105.52,
+   "t1": 110.93,
+   "text": "매소성 기벌포, 삼국 통일"
+  },
+  {
+   "t0": 111.08,
+   "t1": 112.15,
+   "text": "수나라 백만 대군"
+  },
+  {
+   "t0": 112.3,
+   "t1": 112.99000000000001,
+   "text": "우중문에게"
+  },
+  {
+   "t0": 113.04,
+   "t1": 114.35,
+   "text": "시를 보낸 을지문덕"
+  },
+  {
+   "t0": 114.5,
+   "t1": 116.38,
+   "text": "살수에서 크게 이겼지"
+  },
+  {
+   "t0": 116.53,
+   "t1": 118.05,
+   "text": "연개소문이 권력을 잡고"
+  },
+  {
+   "t0": 118.2,
+   "t1": 120.33,
+   "text": "천리장성을 쌓아 당나라를 막아"
+  },
+  {
+   "t0": 120.48,
+   "t1": 122.59,
+   "text": "안시성은 끝까지 버텨 냈지"
+  },
+  {
+   "t0": 122.74,
+   "t1": 125.15,
+   "text": "백제 의자왕, 대야성 함락"
+  },
+  {
+   "t0": 125.3,
+   "t1": 126.93,
+   "text": "김춘추는 당으로 건너가"
+  },
+  {
+   "t0": 126.98,
+   "t1": 129.75,
+   "text": "나당 동맹"
+  }
+ ]
+}
