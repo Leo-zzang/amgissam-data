@@ -1,13 +1,14 @@
 <!DOCTYPE html><meta charset="utf-8"><style>
-/* 롱폼 썸네일: 멋진 그림(인물은 오른쪽) + 왼쪽에 6-나 붓글씨 제목(12-27 형님). ?img=&s=과목&t=줄|줄&flip=1 */
+/* 롱폼 썸네일: 멋진 그림 얼굴은 가운데 크게, 과목은 왼쪽 위, 제목은 아래 한 줄 6-나 붓글씨(12-27). ?img=&s=과목&t=줄|줄&flip=1 */
 @font-face{font-family:ESD;src:url(fonts/esd.woff)}
 body{margin:0;width:1920px;height:1080px;position:relative;overflow:hidden}
 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#c{position:absolute;left:26px;top:0;bottom:0;width:1060px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.s{padding:46px 130px 54px;background:url(fonts/stroke.png) center/100% 100% no-repeat;margin-bottom:26px}
-.s i{display:inline-block;font:normal 150px/.95 ESD;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
-.t{display:block;font:300px/1 ESD;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
-</style><img id="i"><div id="c"><div class="s"><i id="s"></i></div></div>
+.g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 55%,rgba(255,250,235,.0) 60%,rgba(255,250,235,.35) 100%)}
+#c{position:absolute;inset:0}
+.s{position:absolute;left:24px;top:22px;padding:34px 96px 40px;background:url(fonts/stroke.png) center/100% 100% no-repeat}
+.s i{display:inline-block;font:normal 116px/.95 ESD;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
+.t{position:absolute;bottom:-4px;left:50%;font:300px/1 ESD;color:#000;white-space:nowrap;transform:translateX(-50%) skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}
+</style><img id="i"><div class="g"></div><div id="c"><div class="s"><i id="s"></i></div></div>
 <script>const q=new URLSearchParams(location.search);i.src=q.get('img');if(q.get('flip'))i.style.transform='scaleX(-1)';s.innerHTML=q.get('s').replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>');
 q.get('t').split('|').forEach(x=>{const e=document.createElement('span');e.className='t';e.textContent=x;c.append(e)});
-document.fonts.load('300px ESD','가').then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=k?400:346;do{f-=6;e.style.fontSize=f+'px'}while(e.scrollWidth>1040&&f>120)});document.title='ok'})</script>
+document.fonts.load('300px ESD','가').then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=380;do{f-=6;e.style.fontSize=f+'px'}while(e.offsetWidth>1800&&f>120)});document.title='ok'})</script>
