@@ -32,7 +32,8 @@ A*=1-np.clip((g-1.35+0*t)*1.4,0,1)*(.10+.75*t)
 for _ in range(5):
     px,py,q=r.uniform(1150,1480),H/2+r.normal(0,95),r.uniform(1,2.6)
     A=np.maximum(A,np.clip(q+.6-np.hypot((x[None,:]-px)/1.5,Y-py),0,1))
-S=gaussian_filter(S,(.8,5));S/=np.percentile(S,97)+1e-9;L=np.clip(.62+.42*S+gaussian_filter(r.standard_normal((H,W)),(1.1,60))*2.2,.45,1.15)
-edge=np.clip(np.abs(Y-cy[None,:])/half[None,:],0,1)**6;L*=1-.22*edge  # 가장자리에 물감이 고여 진함
-C=np.stack([np.clip(188*L,0,255),np.clip(20*L,0,255),np.clip(30*L,0,255),A*255],-1).astype('uint8')
+S=gaussian_filter(S,(.8,5));S/=np.percentile(S,97)+1e-9;b=gaussian_filter(r.standard_normal((H,W)),(26,90));b/=b.std();L=np.clip(.86+.13*S+.075*b+gaussian_filter(r.standard_normal((H,W)),(1.6,70))*1.3,.6,1.1)  # 먹이 번진 얼룩+약한 결
+edge=np.clip(np.abs(Y-cy[None,:])/half[None,:],0,1)**6;L*=1-.16*edge  # 가장자리에 물감이 고여 진함
+A=gaussian_filter(A,(.9,1.3));A=np.clip(A*1.08,0,1)*(.93+.03*np.clip(b,-2,2))
+C=np.stack([np.clip(172*L,0,255),np.clip(16*L,0,255),np.clip(24*L,0,255),A*255],-1).astype('uint8')
 Image.fromarray(C).save(sys.argv[1])
