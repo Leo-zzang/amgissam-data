@@ -12,7 +12,7 @@ SP="wearing simple undyed hemp hip length wrapped jackets, loose trousers and ro
 GR="Goryeo horsemen in iron lamellar armor and round iron helmets"
 PAL="a grand Goryeo palace on high stepped stone terraces with four wide stone staircases, pine covered rocky mountain right behind it"
 BEAUTY="a breathtakingly beautiful elegant Korean woman in her late twenties with flawless luminous skin, large calm eyes and a noble gentle expression"
-KH="Khitan men with shaved crowns and long hair locks hanging only at the temples, wearing round collar narrow sleeved long robes in dark green, brown and grey blue with leather belts and high riding boots"
+KH="Khitan warriors, the top of the head completely shaved with two long black hair locks hanging in front of the ears, fur collars, dark green narrow sleeved robes and high boots"
 JU="Jurchen men with shaved foreheads and long braided hair at the back, wearing fur trimmed hide coats, leather belts and tall boots"
 MK="Korean Buddhist monks with completely shaven heads in plain grey robes"
 S=[
@@ -56,6 +56,12 @@ S=[
 ]
 BAN=['war ','warship','blood','kill','dead','corpse','slave','sword','attack','battle','weapon','burn','invad','conquer','enemy','shooting','child','boys','girls']
 R1='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
+# 01·03·04 첫 문장은 서 있는 사람만 나와서 짧게 다시 씀
+R={
+'01':f"close lively side view on a sunny wooden pier, a strikingly handsome clean shaven Goryeo envoy in his thirties in a red round collar robe lifting a green celadon vase out of a straw packed chest, a delighted Song Chinese merchant opposite him unrolling a shining bolt of blue silk, porters running past with stacks of books, a big red sailed wooden junk behind, a seagull stealing bread, motion and laughter",
+'03':f"dramatic side view of two men face to face across a low table in a felt tent, on the left a strikingly handsome clean shaven Korean diplomat in his thirties in a purple round collar robe and black cap smiling calmly and holding up one finger, on the right a huge angry Khitan general with the top of his head completely shaved and two long black hair locks hanging in front of his ears and a fur collar slamming the table with his fist, the tea cups jumping into the air",
+'04':f"dramatic view from inside a dark felt tent toward its bright open door, a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap standing with his arm stretched out pointing at a big ancient stone mountain fortress shining in the sun outside, a Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears dropping his tea cup in astonishment",
+}
 W='wide shot from a distance, everyone absorbed in the action and not facing the camera, '  # 기념사진처럼 나와서 04번부터 넣음
 NIGHT=('25','26','27','31')
 P={k:(R1 if t is H else '')+'cinematic film still, '+('' if t is H or k<'03' else W)+p+(t.replace('bright sunlight','luminous warm light with clear visible faces') if k in NIGHT else t) for k,_,p,t in S}
@@ -64,4 +70,5 @@ if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
         if b: print(k,b)
-    json.dump({'h08_'+k:v for k,v in P.items()},open('08/mj_08.json','w'),indent=1,ensure_ascii=False);print(len(P),max(map(len,P.values())))
+    D={'h08_'+k:v for k,v in P.items()};D.update({f'h08_{k}r':'cinematic film still, '+p+N.replace('calm empty background on the right side of the frame, ','') for k,p in R.items()})
+    json.dump(D,open('08/mj_08.json','w'),indent=1,ensure_ascii=False);print(len(P),max(map(len,P.values())))
