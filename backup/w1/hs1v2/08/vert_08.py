@@ -8,7 +8,7 @@ V=[('25_0',"a stern Korean general in dark lamellar armor and iron helmet and a 
 ('04s_1',"a Korean diplomat in a purple silk robe and black gauze cap pointing proudly to the north, a surprised Khitan general in fur beside him, an old stone wall on a mountain behind"),
 ('05s_0',"a laughing Korean official in a purple silk robe and black cap waving, happy officials and soldiers streaming out of an old stone fortress gate with a grey tiled roof on a green hill, a wide blue river behind"),
 ('06s_1',"a handsome frightened Korean king in a golden yellow silk robe and black gauze cap galloping on a brown horse toward the viewer through snow with loyal soldiers, a palace glowing orange under smoke behind them"),
-('07ts_1',"a tired Korean king in a golden yellow silk robe sitting in a small wooden ferry boat on an icy river, soldiers rowing hard, dark horsemen stopped on the shore behind them"),
+('07ls_2',"a young Korean king in a golden yellow silk robe and black gauze cap sitting alone high in a small red lacquered palanquin with golden curtains, open sides and a small flat roof, carried on long poles on the shoulders of soldiers and bearers in white hemp clothes walking through snow toward the viewer, a long line of soldiers and snowy hills behind"),
 ('08_0',"a white bearded old Korean general in lamellar armor riding a black horse through a shallow mountain river, water spraying, his horsemen behind him"),
 ('09_2',"a white bearded old Korean general in lamellar armor and a crimson cape galloping on a white horse straight at the viewer, crimson banners and horsemen behind him"),
 ('10_2',"high view of thousands of Korean horsemen with blue banners crossing a wide golden plain toward mountains, sunbeams through dark clouds"),
