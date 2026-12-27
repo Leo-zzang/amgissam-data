@@ -6,7 +6,7 @@ BL='plain wooden halls with simple vermilion pillars, white plaster walls and wi
 T=", ancient Korean people with black hair, light skin and East Asian faces, calm empty background on the right side of the frame, bright sunlight, vivid clear colors, sharp rich detail, "+BL+"museum accurate reconstruction, 10th century Goryeo dynasty Korea --ar 16:9 --style raw --v 7 --no text, letters, brimmed hat, hanbok skirt, colorful painted eaves"
 N=T.replace(BL,'')
 H=N.replace("calm empty background on the right side of the frame, ","").replace("--v 7","--v 7 --iw 0.35 --s 250")+', selfie'
-OF="officials in round collar long robes in purple, red, scarlet and green with leather belts and stiff black flat topped hats with two long thin straight horizontal strips at the back"
+OF="officials in round collar long robes in purple, red, scarlet and green with black leather belts and soft round brimless black cloth caps tied at the back"
 GK="wearing a round collar golden yellow silk robe, a jade plaque belt, black boots and a soft black gauze cap"
 SP="wearing simple undyed hemp hip length wrapped jackets, loose trousers and rope belts, small topknots, bare heads"
 GR="Goryeo horsemen in iron lamellar armor and round iron helmets"
@@ -26,7 +26,7 @@ S=[
 ('11','노비안검법',f"powerful emotional scene in a sunny government yard, an official smashing old wooden tally tags and tossing them into the orange flames of a big bronze brazier, freed men and women hugging, laughing and crying and throwing down their heavy carrying frames, {SP}, a stern young official announcing with a scroll, angry rich nobles in purple behind the gate",T),
 ('12','쌍기의 말을 듣고',f"intimate bright scene in a palace library, a handsome learned foreign scholar from China in his forties in a dark green robe explaining excitedly with both hands over an open scroll, a young king in golden yellow leaning forward with shining eyes, piles of scrolls, a cat sleeping on one of them, {GK}",T),
 ('13','과거제를 시작해',f"impressive high angle shot, hundreds of handsome young scholars in white robes sitting on straw mats in neat rows in a huge sunny palace courtyard writing with brushes, one biting his brush in panic, one asleep, one raising his finished paper with both arms, an examiner in red walking between, {PAL}",N),
-('14','관리들 옷 색깔, 공복',f"spectacular colourful symmetrical shot, rows of officials lined up on palace stone steps by colour, purple at the top, then deep red, then scarlet, then green at the bottom, everyone lifting ivory tablets together, one late official in green running up while holding his hat, {OF}, {PAL}",N),
+('14','관리들 옷 색깔, 공복',f"spectacular colourful symmetrical shot, rows of officials lined up on palace stone steps by colour, purple at the top, then deep red, then scarlet, then green at the bottom, everyone lifting ivory tablets together, one late official in green running up while holding his cap, {OF}, {PAL}",N),
 ('15','광덕, 준풍',f"grand majestic scene, a handsome young king standing high on the palace terrace with arms open wide in front of a rising sun, crowds of officials and soldiers cheering with raised arms, giant bronze bell being struck by four men, golden banners without any marks flying, {GK}, {PAL}, wide shot from behind the crowd",N),
 ('16','최승로의 시무 28조',f"dramatic scene in a bright throne hall, a white haired loyal old minister in a red round collar robe with fearless eyes unrolling an enormously long scroll that runs down the steps and across the whole floor, a young gentle king in golden yellow standing up from his throne in admiration, {OF}",T),
 ('17','십이목에 지방관',f"exciting drone shot, twelve governors in red round collar robes on galloping horses leaving the palace gate and spreading out on twelve roads in all directions like the rays of the sun, dust trails, green valleys and mountains, morning light",N),
@@ -43,7 +43,7 @@ S=[
 ('28','향, 부곡, 소',f"moving scene at a mountain pottery village, tired strong craftsmen and farmers carrying heavy loads of celadon bowls, paper and salt up a steep path toward a tax collector, a young couple looking longingly at a far away town across a wooden barrier with a guard, {SP}, sunset light",N),
 ('29','향나무 묻는 향도',f"beautiful spiritual scene on a wide shining mud flat by the sea at sunrise, a hundred villagers and grey robed shaven headed monks pulling and lowering huge fragrant juniper logs into the mud together with ropes and singing, in front {BEAUTY} in a simple clean white hemp dress with sleeves tied back and mud on her cheek smiling and holding incense",N),
 ('30','백정은 일반 농민',f"cheerful top down shot, a happy farming family and neighbours planting barley in curving terraced fields, an ox pulling a plough, a woman bringing lunch baskets on her head, a dog running along the ridge, {SP}, fresh green spring",N),
-('31','향리도 과거 보면',f"exciting joyful scene, a handsome young man in his twenties in a green official robe with a flower in his black hat riding home on a decorated horse, his country clerk father running out barefoot in tears, villagers dancing and throwing petals, drums and flutes",N),
+('31','향리도 과거 보면',f"exciting joyful scene, a handsome young man in his twenties in a green official robe with a flower in his black cap riding home on a decorated horse, his country clerk father running out barefoot in tears, villagers dancing and throwing petals, drums and flutes",N),
 ('32','이군 육위',f"magnificent symmetrical low angle, eight perfect blocks of royal guard soldiers in polished iron lamellar armor with different coloured banners stamping their spears together in a huge palace square, dust rising, a general raising his arm, {PAL}, golden light",N),
 ('33','시험 없이 음서',f"funny contrast scene at a government office gate, a lazy smiling young nobleman in fine purple silk being carried straight through the gate on a chair by servants while eating grapes, beside him a long line of exhausted poor scholars with books waiting outside staring in disbelief",T),
 ('34','제술과, 명경과, 잡과',f"lively three part scene in one sunny exam yard, on the left a poet scholar writing with a flying brush, in the middle a scholar reciting a thick classic book from memory with closed eyes, on the right a medical and astronomy student examining herbs and a bronze star globe, examiner watching, {OF}",T),
@@ -52,7 +52,7 @@ S=[
 BAN=['war ','warship','blood','kill','dead','corpse','slave','sword','attack','battle','weapon','burn','invad','conquer','enemy','shooting','child','boys','girls']
 R1='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 W='wide shot from a distance, everyone absorbed in the action and not facing the camera, '  # 기념사진처럼 나와서 04번부터 넣음
-P={k:(R1 if t is H else '')+'cinematic film still, '+('' if t is H or k<'04' else W)+p+t for k,_,p,t in S}
+P={k:(R1 if t is H else '')+'cinematic film still, '+('' if t is H or k<'03' else W)+p+t for k,_,p,t in S}
 if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
