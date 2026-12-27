@@ -3,7 +3,7 @@
 # 여진 근거: 앞머리를 밀고 뒤로 땋은 머리, 털옷. 고려 옷은 07과 같다. 척경입비도(북관유적도첩), 의천 진영(선암사), 안동 이천동 석불, 황비창천 배 거울 참고.
 import json
 BL='plain wooden halls with simple vermilion pillars, white plaster walls and wide grey tiled roofs, '
-T=", ancient Korean people with black hair, light skin and East Asian faces, calm empty background on the right side of the frame, bright sunlight, vivid clear colors, sharp rich detail, "+BL+"museum accurate reconstruction, 11th century Goryeo dynasty Korea --ar 16:9 --style raw --v 7 --no text, letters, brimmed hat, hanbok skirt, colorful painted eaves"
+T=", everyone caught in the middle of the action, ancient Korean people with black hair, light skin and East Asian faces, bright sunlight, vivid clear colors, sharp rich detail, "+BL+"museum accurate reconstruction, 11th century Goryeo dynasty Korea --ar 16:9 --style raw --v 7 --no text, letters, brimmed hat, hanbok skirt, colorful painted eaves"
 N=T.replace(BL,'')
 H=N.replace("calm empty background on the right side of the frame, ","").replace("--v 7","--v 7 --iw 0.35 --s 250")+', selfie'
 OF="officials in round collar long robes in purple, red, scarlet and green with black leather belts and soft round brimless black cloth caps tied at the back"
@@ -62,9 +62,9 @@ R={
 '03':f"dramatic side view of two men face to face across a low table in a felt tent, on the left a strikingly handsome clean shaven Korean diplomat in his thirties in a purple round collar robe and black cap smiling calmly and holding up one finger, on the right a huge angry Khitan general with the top of his head completely shaved and two long black hair locks hanging in front of his ears and a fur collar slamming the table with his fist, the tea cups jumping into the air",
 '04':f"dramatic view from inside a dark felt tent toward its bright open door, a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap standing with his arm stretched out pointing at a big ancient stone mountain fortress shining in the sun outside, a Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears dropping his tea cup in astonishment",
 }
-W='wide shot from a distance, everyone absorbed in the action and not facing the camera, '  # 기념사진처럼 나와서 04번부터 넣음
+# '멀리서, 카메라 안 봄' 앞말을 빼고 인물 둘의 행동을 가까이 쓰니 훨씬 좋았음(03r)
 NIGHT=('25','26','27','31')
-P={k:(R1 if t is H else '')+'cinematic film still, '+('' if t is H or k<'03' else W)+p+(t.replace('bright sunlight','luminous warm light with clear visible faces') if k in NIGHT else t) for k,_,p,t in S}
+P={k:(R1 if t is H else '')+'cinematic film still, '+p.replace('a handsome','a strikingly handsome clean shaven')+(t.replace('bright sunlight','luminous warm light with clear visible faces') if k in NIGHT else t) for k,_,p,t in S}
 
 if __name__=='__main__':
     for k,p in P.items():
