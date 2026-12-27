@@ -25,6 +25,7 @@ L=[('나라의 힘을 왕에게로! 고구려 백제 출발!','01'),('왕위는 
 ('장수왕은 평양 천도, 한성 함락','11'),('무령왕은 이십이 담로','21'),('성왕은 사비 천도, 남부여','22',0),('한강을 잡는 나라가 전성기','12'),
 ('무너져도 다시 일어난 나라처럼','08'),('오늘 틀린 문제가 내일은 내 실력','07')]
 CUT={0:'왕에게로!',5:'진대법,',31:'나제 동맹,',32:'웅진 천도,',33:'보내고,',34:'뺏기고,',36:'정사암,'}
+MID={}
 INTRO=3.0
 T=json.load(open('al_03.json')) if os.path.exists('al_03.json') else [INTRO+i*STEP for i in range(len(L))]
 SP=json.load(open('split_03l.json')) if os.path.exists('split_03l.json') else {}
@@ -61,6 +62,11 @@ for i,x in enumerate(sc):
     m=max(1,min(m,int(d/1.3)));Q=[P[(o+j)%len(P)] for j in range(m)];use[k]=o+m
     if d/m<1.7: fast.append((k,round(d/m,1)))
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
+# 노래 시작 전 반주가 길면(03은 18초) 멋진 그림을 차례로 보여 준다
+if T[0]>8:
+    P=['23_0','08k_2','16_1','09_0','12_0'];e=round(T[0]-.3,2);sc[0]['t0']=e;d=e/len(P)
+    sc[0]['more']=[{**m,'t0':round(e+(sc[1]['t0']-e)*(j+1)/(len(sc[0]['more'])+1),2)} for j,m in enumerate(sc[0]['more'])]
+    sc.insert(0,{'t0':0,'k':'00','yr':'','card':None,'gag':'','hl':[],'img':'thumbL/hs1_03.jpg','more':[{'img':img(q[:2],q),'t0':round(d*(j+1),2)} for j,q in enumerate(P[1:])]})
 print('못 넣은 그림',[q for k,P in PK.items() if len(k)==2 for q in P[use.get(k,0):]],'빠른 장면',fast)
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[]
@@ -70,6 +76,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 03','title':'고구려와<br>백제','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':930,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 03','title':'고구려와<br>백제','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at(s),'y':y,'e':e} for s,y,e in (('소수림왕이','372','불교 수용'),('광개토','400','신라에 구원군'),('장수왕은 평양으로','427','평양 천도'),('백제의 수도','475','한성 함락'),('성왕은 신라에게','554','관산성'))],'lines':ln}
 json.dump(C,open('cfg_03.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
