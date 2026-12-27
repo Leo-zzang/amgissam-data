@@ -53,11 +53,13 @@ S={
 '43':('hopeful quiet scene at sunrise on a hill, a Korean farmer family of grown ups in white cotton clothes planting a young green pine tree together in the middle of their own small field, an old stone marker beside it, a wide old city with grey tiled roofs in golden mist below',DAY)}
 S['02s']=('wide high view of a sunny southern seaside shipyard, a row of big flat bottomed wooden Korean boats without masts standing on the beach half built with bare planks, hundreds of tired Korean workers in white hemp clothes carrying long logs on their shoulders in lines, in the foreground a Mongol officer in a fur hat pointing with a whip, blue bay and green islands behind',DAY)
 S['03s']=('epic high drone view of a wild typhoon sea, giant turquoise and white waves rolling over a fleet of flat bottomed wooden East Asian junk boats with tan bamboo ribbed square sails, some boats tipping over, tiny soldiers in fur hats holding on to the sides, dark clouds with one bright gap of light',DAY)
+S['15s']=('lively colourful wedding on a market street, on the right a breathtakingly beautiful Korean bride in her twenties in a red silk robe wearing a small round black satin cap with a few jade beads on top of her neatly tied hair, on the left her laughing groom with the top of his head shaved smooth, a small tuft of hair on his forehead and two long thin braids hanging behind his ears in a blue Mongol robe, old neighbours pointing at his head and laughing',DAY)
 D={}
 for k,(t,l) in S.items():
     st=l in('N*','D*');D['h10_'+k]=(REF if st else '')+C+t+T%({'N*':NIGHT,'D*':DAY}.get(l,l),' --iw 0.35 --s 250' if st else '',', selfie' if st else '')
 for w in ('22','28','29'): D['h10_'+w]=D['h10_'+w].replace('--no ','--no ponytail, topknot on monk, ')
 for w in ('01','04','08','11','14','15','16','17'): D['h10_'+w]=D['h10_'+w].replace('ancient Korean men with long black hair tied up in a topknot','ancient Korean men with long black hair in a topknot')
+D['h10_15s']=D['h10_15s'].replace('ancient Korean men with long black hair tied up in a topknot, ','').replace('--no ','--no crown, tiara, gold crown, ')
 for w in ('02s','03s'): D['h10_'+w]=D['h10_'+w].replace('--no ','--no western galleon, rope ladder, rigging, tall masts, ')
 json.dump(D,open('mj_10.json','w'),indent=1)
 b='war |battle|kill|blood|sword|weapon|burn|attack|enemy|conquer|invad|child|boys|explosi|slave'.split('|')
