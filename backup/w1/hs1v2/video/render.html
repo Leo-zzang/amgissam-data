@@ -83,6 +83,15 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 .sc .rel img.ph{position:static;object-fit:contain;transform:none!important}
 .rel .k{font-family:GAB;font-size:25px;top:-22px}.rel .cap{font-family:GAB;font-size:36px;color:#222}.rel .src{font-family:GAB;font-size:19px;color:#666;white-space:nowrap}
 .tb{width:438px}.tb h4{margin:0 0 12px;font:42px GAB;color:#C0392B;text-align:center}.tb p{margin:0;font:29px/48px GAB;color:#222;padding:0 14px;border-radius:10px;white-space:nowrap}.tb p.h{background:#FFE08A}
+/* 12-27 형님: 연대표는 왼쪽에서 아래로 내려온다. 글씨 크기는 곡마다 처음부터 끝까지 같고, 사건 이름을 지우지 않는다 */
+#tl.v{top:18px!important;left:26px!important;width:auto!important;height:auto!important;overflow:visible!important}
+#tl.v .in{position:static;display:flex;flex-direction:column;align-items:flex-start;height:auto;gap:0;background:rgba(8,14,32,.25);border-radius:18px;padding:8px 26px 8px 14px}
+#tl.v .r{display:flex;align-items:center;height:1.46em;font:900 var(--f)/1 GAB,sans-serif;color:#fff;-webkit-text-stroke:.16em rgba(0,0,0,.82);paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap;transform-origin:left center;position:relative;padding-left:.78em}
+#tl.v .r b{color:#FFE27A;font-weight:900;min-width:var(--yw);margin-right:.32em}
+#tl.v .r.now{color:#fff}#tl.v .r.now b{color:#FFD02E}#tl.v .r.now::before{background:#FF5A3C;transform:scale(1.35)}
+#tl.v .r::before{content:"";position:absolute;left:.12em;top:.56em;width:.34em;height:.34em;border-radius:50%;background:#FFD84D;box-shadow:0 0 0 3px rgba(0,0,0,.6);z-index:2}
+#tl.v .r+.r::after{content:"";position:absolute;left:.12em;top:-.02em;border:.17em solid transparent;border-top:.24em solid #FFD84D;border-bottom:0;filter:drop-shadow(0 0 2px #000)}
+#tl.v .r+.r i{position:absolute;left:.255em;top:-.56em;width:.07em;height:.62em;background:#FFD84D;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
 </style></head><body>
 <div id="st"></div>
 <script>
@@ -99,7 +108,11 @@ let lastL=-2,lastS=-1;const F=0.8;
 const VF={};C.scenes.forEach((s,k)=>{if(s.vf)VF[k]=[...Array(s.vf.n)].map((_,j)=>{const i=new Image();i.src=s.vf.dir+'/'+String(j+1).padStart(4,'0')+'.jpg';return i})});
 const TLY=[];C.scenes.forEach(s=>{const ev=(s.ev||(s.card&&s.card.t)||'').replace(/<[^>]+>/g,'');if(s.yr&&(!TLY.length||TLY[TLY.length-1].y!==s.yr))TLY.push({y:s.yr,e:ev,t0:s.t0});else if(s.yr&&TLY.length&&!TLY[TLY.length-1].e&&ev)TLY[TLY.length-1].e=ev});(C.tlx||[]).forEach(x=>TLY.push(x));TLY.sort((a,b)=>a.t0-b.t0);
 (function(){const d=document.createElement('div');d.id='tl';d.innerHTML='<div class="in"></div>';document.body.appendChild(d)})();let lastTL=-2;
-function tlRender(t){const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});
+function tlV(t){const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});
+ if(n!==lastTL){const f=Math.min(60,Math.floor(880/TLY.length/1.46)),y=Math.max(...TLY.map(e=>e.y.replace(/B\.C\./,'BC').length));tl.className='v';tl.style.setProperty('--f',f+'px');tl.style.setProperty('--yw',(y*.6)+'em');inn.innerHTML=TLY.slice(0,n).map((e,k)=>'<div class="r'+(k===n-1?' now':'')+'">'+(k?'<i></i>':'')+'<b>'+e.y+'</b><span>'+e.e+'</span></div>').join('');lastTL=n}
+ const now=inn.querySelector('.now');if(now){const q=cl((t-TLY[n-1].t0)/0.6);now.style.transform='translateY('+(-40*(1-q))+'px) scale('+(0.7+0.3*back(q))+')';now.style.opacity=cl(q*2)}
+ tl.style.opacity=n?1:0}
+function tlRender(t){if(C.tlw)return tlV(t);const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});
  if(n!==lastTL){inn.innerHTML=TLY.slice(0,n).map((e,k)=>(k?'<span class="a"></span>':'')+'<span class="c'+(k===n-1?' now':'')+'"><b>'+e.y+'</b>'+(e.e?'<small>'+e.e+'</small>':'')+'</span>').join('');lastTL=n}
  if(C.tlw){tl.style.setProperty('width',C.tlw+'px','important');/*12-27 형님: 지난 연도도 지우지 않고 처음부터 쭉 이어 보이게. 자리가 모자라면 오래된 것부터 연도만 작게*/if(t>=0&&inn.dataset.fit!=n){inn.dataset.fit=n;inn.className='in';const cs=[...inn.querySelectorAll('.c')];for(let k=0;k<cs.length-1&&inn.scrollWidth>tl.clientWidth;k++)cs[k].classList.add('y');for(const q of['s1','s2','s3'])if(inn.scrollWidth>tl.clientWidth)inn.classList.add(q)}}const W=tl.clientWidth,S=inn.scrollWidth;inn.style.left=(S>W?W-S:0)+'px';
  const now=inn.querySelector('.now');if(now){const q=cl((t-TLY[n-1].t0)/0.6);now.style.transform='scale('+(0.6+0.4*back(q))+')';now.style.opacity=cl(q*2)}

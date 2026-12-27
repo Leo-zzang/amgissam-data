@@ -81,5 +81,5 @@ for i,(t,l) in enumerate(zip(T,L)):
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
 C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 03','title':'고구려와<br>백제','introEnd':min(4.8,T[0]-.6),'scenes':sc,
- 'tlx':[{'t0':at(s),'y':y,'e':e} for s,y,e in (('소수림왕이','372','불교 수용'),('광개토','400','신라에 구원군'),('장수왕은 평양으로','427','평양 천도'),('백제의 수도','475','한성 함락'),('성왕은 신라에게','554','관산성'))],'lines':ln}
+ 'tlx':[{'t0':at(s),'y':y,'e':e} for s,y,e in (('소수림왕이','372','불교 수용'),('광개토','400','신라에 구원군'),('장수왕은 평양으로','427','평양 천도'),('백제의 수도','475','한성 함락'),('성왕은 신라에게','554','관산성 전투'))],'lines':ln}
 json.dump(C,open('cfg_03.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
