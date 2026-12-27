@@ -26,4 +26,5 @@ C={'dur':b,'st':a,'introEnd':0,'tag':'','kicker':c['kicker'],'title':c['title'],
 # 자막은 한 줄: 세로 화면 폭을 넘는 가사는 노래 박자에 맞춰 둘로 나눈다. split_NN.json = {줄:[앞, 뒤, 뒤 시작 시각]}
 if os.path.exists(f'split_{n}.json'):
     P=json.load(open(f'split_{n}.json'));C['lines']=[y for x in C['lines'] for y in ([dict(x,t1=P[x['text']][2]-.05,text=P[x['text']][0]),dict(x,t0=P[x['text']][2],text=P[x['text']][1])] if x['text'] in P else [x])]
+if os.environ.get('V7','1')=='1': C['v7']=1  # 자막을 앱 아이디·설명글 위로(12-27)
 json.dump(C,open(f'scfg_{n}.json','w'),ensure_ascii=False,indent=1);print(len(S),'장면',len(C['lines']),'줄',round(b-a,1),'초')

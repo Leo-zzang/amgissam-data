@@ -1,0 +1,164 @@
+{
+ "dur": 49.45,
+ "st": 11.3,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 05",
+ "title": "통일 신라",
+ "scenes": [
+  {
+   "t0": 11.18,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/01_0.jpg"
+  },
+  {
+   "t0": 16.04,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/02_0.jpg"
+  },
+  {
+   "t0": 20.14,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/03_1.jpg"
+  },
+  {
+   "t0": 23.95,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/04r_1.jpg"
+  },
+  {
+   "t0": 28.02,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/05r_3.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/05_daewangam.jpg",
+    "cap": "경주 대왕암",
+    "src": "사진 편성재 · CC BY-SA 3.0",
+    "kind": "실제 유적"
+   }
+  },
+  {
+   "t0": 32.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/08_0.jpg",
+   "card": {
+    "t": "신문왕",
+    "l": [
+     "관료전 지급 (687)",
+     "!녹읍 폐지 (689)",
+     "국학 설립 (682)"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "신문왕",
+    "l": [
+     "관료전 지급 (687)",
+     "!녹읍 폐지 (689)",
+     "국학 설립 (682)"
+    ]
+   },
+   "t0": 34.75,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/08_3.jpg"
+  },
+  {
+   "t0": 36.8,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/10_2.jpg"
+  },
+  {
+   "t0": 39.15,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/10_3.jpg"
+  },
+  {
+   "t0": 41.5,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/15_0.jpg",
+   "card": {
+    "t": "9주 5소경",
+    "l": [
+     "!9주: 전국을 아홉 주로",
+     "5소경: 수도가 치우친 점 보완",
+     "주요 귀족을 옮겨 살게 함"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "9주 5소경",
+    "l": [
+     "!9주: 전국을 아홉 주로",
+     "5소경: 수도가 치우친 점 보완",
+     "주요 귀족을 옮겨 살게 함"
+    ]
+   },
+   "t0": 43.64,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/15_3.jpg"
+  },
+  {
+   "t0": 45.78,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/16_1.jpg",
+   "card": {
+    "t": "통일 신라의 군대",
+    "l": [
+     "!중앙군: 9서당",
+     "신라·백제·고구려·말갈인",
+     "지방군: 10정"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "통일 신라의 군대",
+    "l": [
+     "!중앙군: 9서당",
+     "신라·백제·고구려·말갈인",
+     "지방군: 10정"
+    ]
+   },
+   "t0": 47.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert05/16_3.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 11.48,
+   "t1": 16.19,
+   "text": "동해의 용이 된 왕, 나라를 지킨다!"
+  },
+  {
+   "t0": 16.34,
+   "t1": 20.29,
+   "text": "무열왕은 진골 출신 첫 임금"
+  },
+  {
+   "t0": 20.44,
+   "t1": 24.1,
+   "text": "문무왕은 삼국 통일을 이루고"
+  },
+  {
+   "t0": 24.25,
+   "t1": 28.17,
+   "text": "외사정을 보내 지방관을 살폈지"
+  },
+  {
+   "t0": 28.32,
+   "t1": 32.85,
+   "text": "동해 바다 대왕암에 잠들었네"
+  },
+  {
+   "t0": 33.0,
+   "t1": 36.95,
+   "text": "신문왕은 녹읍 폐지, 관료전 주고"
+  },
+  {
+   "t0": 37.1,
+   "t1": 41.65,
+   "text": "국학을 세워 인재를 길러"
+  },
+  {
+   "t0": 41.8,
+   "t1": 45.93,
+   "text": "전국은 구주 오소경"
+  },
+  {
+   "t0": 46.08,
+   "t1": 49.45,
+   "text": "중앙군은 구서당"
+  }
+ ],
+ "v7": 1
+}

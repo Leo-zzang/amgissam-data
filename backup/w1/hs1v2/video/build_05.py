@@ -46,7 +46,7 @@ for t,k,h in ev:
     if 'rel' in d:
         b=os.path.basename(d['rel']);w,hh=Image.open(A+d['rel']).size;z=min(d.get('w',430)/w,d.get('h',400)/hh)
         Image.open(A+d['rel']).convert('RGB').save('rel/05_'+b,quality=93)
-        x['relic']={'img':'rel/05_'+b,'w':round(w*z),'cap':d['name'],'src':d['cap'],'kind':d.get('kind','실제 유물')}
+        x['relic']={'img':'rel/05_'+b,'w':round(w*z),'cap':d['name'],'src':d['cap'],'kind':d.get('kind','실제 유적' if any(q in d['name'] for q in ('대왕암','청해진','다보탑')) else '실제 유물')}
     if 'table' in d:
         a=d['table'];x['table']={'t':a[0],'l':[re.sub(' → ',': ',q) for q in a[1]],'h':h if h is not None else a[2],'src':a[3]}
     sc.append(x);prev=k
@@ -66,7 +66,7 @@ for i,x in enumerate(sc):
 if T[0]>8:
     # 전주: 제목(매소성 장군, 썸네일 그림) → 움직이는 매소성 장군(수노 Kling 5초, clip05/05) → 그림
     e=round(T[0]-.3,2);d1=3.9;d2=8.7;sc[0]['t0']=e if e-d2>1.2 else d2;B={'yr':'','card':None,'gag':'','hl':[]}
-    sc[0:0]=[{'t0':0,'k':'00','img':'thumbL/hs1_05.jpg','more':[],**B},{'t0':d1,'k':'0v','img':'img05/05r_3f.jpg','more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_1'),'more':[],**B}] if e-d2>1.2 else [])
+    sc[0:0]=[{'t0':0,'k':'00','img':'img05/05r_3f.jpg','more':[],**B},{'t0':d1,'k':'0v','img':'img05/05r_3f.jpg','more':[],'vf':1,**B}]+([{'t0':d2,'k':'0c','img':img('27','27_1'),'more':[],**B}] if e-d2>1.2 else [])
 for x in sc:
     if x.get('vf')==1: x['vf']={'dir':os.path.abspath('clip05/05'),'n':len(os.listdir('clip05/05')),'fps':24} if os.path.isdir('clip05/05') else None
     if not x.get('vf',1): x.pop('vf')

@@ -15,7 +15,7 @@
   {
    "t0": 0,
    "k": "00",
-   "img": "thumbL/hs1_05.jpg",
+   "img": "img05/05r_3f.jpg",
    "more": [],
    "yr": "",
    "card": null,
@@ -27,6 +27,11 @@
    "k": "0v",
    "img": "img05/05r_3f.jpg",
    "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip05/05",
+    "n": 121,
+    "fps": 24
+   },
    "yr": "",
    "card": null,
    "gag": "",
@@ -99,7 +104,7 @@
     "w": 430,
     "cap": "경주 대왕암",
     "src": "사진 편성재 · CC BY-SA 3.0",
-    "kind": "실제 유물"
+    "kind": "실제 유적"
    },
    "img": "img05/05r_3.jpg",
    "more": []
@@ -490,7 +495,7 @@
     "w": 278,
     "cap": "불국사 다보탑",
     "src": "사진 Bernard Gagnon · CC0",
-    "kind": "실제 유물"
+    "kind": "실제 유적"
    },
    "img": "img05/25_2.jpg",
    "more": []
@@ -529,7 +534,7 @@
     "w": 430,
     "cap": "완도 청해진 유적",
     "src": "완도군청 · CC BY-SA 2.0 KR",
-    "kind": "실제 유물"
+    "kind": "실제 유적"
    },
    "img": "img05/27_2.jpg",
    "more": [

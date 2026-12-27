@@ -119,10 +119,13 @@ text-shadow:0 1px 0 #e6e6e6,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a3a3a3,0 5p
 .rel,.note{z-index:12!important}.sc{z-index:auto}
 #ly{bottom:235px!important;left:40px!important;right:40px!important}
 #ly .box{max-width:1000px!important;font-size:72px!important}
+/* v7 2026-12-27 형님 "아래부분이 복잡해 보여": 자막을 앱 아이디·설명글(아래 420px)과 오른쪽 단추(150px) 밖으로. cfg.v7=1일 때만 */
+body.v7 #ly{bottom:430px!important;left:36px!important;right:150px!important}
+body.v7 #ly .box{max-width:none!important;padding:10px 0 14px!important}
 </style></head><body>
 <div id="st"></div>
 <script>
-const C=window.CFG;
+const C=window.CFG;if(C.v7)document.body.classList.add('v7');
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const back=x=>{const c1=1.70158*1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 function hl(t){return t.replace(/(\d[\d·.]*(?:년대|년|월|일|호|차|도선|만인|억|저|국|대|개년)?|[A-Z]{2,}[ A-Z]*)/g,'<b>$1</b>')}
@@ -153,7 +156,7 @@ window.render=function(t){
  const yu=t-s.t0;yr.style.transform='rotate(-4deg) scale('+back(cl(yu/0.7))+')';yr.style.opacity=s.yr?1:0;
  let li=-1;C.lines.forEach((l,k)=>{if(t>=l.t0&&t<l.t1)li=k});
  const box=document.querySelector('#ly .box');
- if(li!==lastL){if(li<0){box.style.display='none'}else{box.style.display='inline-block';box.innerHTML=C.lines[li].h;wrapW(box)}lastL=li}
+ if(li!==lastL){if(li<0){box.style.display='none'}else{box.style.display='inline-block';box.innerHTML=C.lines[li].h;wrapW(box);if(C.v7){let f=72;box.style.setProperty('font-size',f+'px','important');while(box.offsetWidth>894&&f>44){f-=2;box.style.setProperty('font-size',f+'px','important')}}}lastL=li}
  if(li>=0){const lu=t-C.lines[li].t0;box.querySelectorAll('i').forEach(el=>{const q=cl((lu-el.dataset.n*0.03)/0.4);el.style.opacity=cl(q*2);el.style.transform='translateY('+((1-back(q))*0.5)+'em) scale('+(0.5+0.5*back(q))+')'})}
  const it=document.getElementById('intro');const iq=t<C.introEnd?cl(t/0.6)*cl((C.introEnd-t)/0.6):0;it.style.opacity=iq;
  it.querySelector('.t').style.transform='scale('+(0.85+0.15*back(cl(t/0.8)))+')';
