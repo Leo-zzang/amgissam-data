@@ -51,7 +51,8 @@ S=[
 ]
 BAN=['war ','warship','blood','kill','dead','corpse','slave','sword','attack','battle','weapon','burn','invad','conquer','enemy','shooting','child','boys','girls']
 R1='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
-P={k:(R1 if t is H else '')+'cinematic film still, '+p+t for k,_,p,t in S}
+W='wide shot from a distance, everyone absorbed in the action and not facing the camera, '  # 기념사진처럼 나와서 04번부터 넣음
+P={k:(R1 if t is H else '')+'cinematic film still, '+('' if t is H or k<'04' else W)+p+t for k,_,p,t in S}
 if __name__=='__main__':
     for k,p in P.items():
         b=[w for w in BAN if w in p.lower()]
