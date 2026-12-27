@@ -54,6 +54,7 @@ S={
 '42':(f'clear symmetrical view from above in a throne hall, a powerful Korean king {K} at the top and six ministers in red robes in one straight line each holding a rope of red silk that leads directly to his hand',DAY),
 '43':(f'clear symmetrical scene, a gentle handsome Korean king in his forties {K} and three old white bearded ministers in red robes sitting around one round table together holding one big sheet of paper, six younger ministers in blue waiting behind them',DAY),
 '44':(f'touching scene on a village road, a gentle handsome Korean king in his forties {K} squatting down low to listen with his hand at his ear to a tiny old grandmother in white cotton clothes, his officials standing behind him in surprise, golden evening light',DAY)}
+S['02s']=(f'dynamic scene in a bright hall, {TJ} standing over a giant sheet of white paper on the floor and writing one huge black brush stroke with a very big ink brush held in both hands, black ink drops flying, {OF} around the paper leaning in with excited wide eyes and clapping',DAY)
 REF='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 D={}
 for k,(t,l) in S.items():
