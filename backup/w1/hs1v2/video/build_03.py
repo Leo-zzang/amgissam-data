@@ -64,9 +64,13 @@ for i,x in enumerate(sc):
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 노래 시작 전 반주가 길면(03은 18초) 멋진 그림을 차례로 보여 준다
 if T[0]>8:
-    P=['23_0','08k_2','16_1','09_0','12_0'];e=round(T[0]-.3,2);sc[0]['t0']=e;d=e/len(P)
+    # 말 그림(제목) → 움직이는 광개토 대왕(수노 Kling 5초, clip03/08_src.mp4) → 그림 3장
+    e=round(T[0]-.3,2);d1=3.9;d2=8.7;P=['16_1','09_0','12_0'];d=(e-d2)/len(P);sc[0]['t0']=e;B={'yr':'','card':None,'gag':'','hl':[]}
     sc[0]['more']=[{**m,'t0':round(e+(sc[1]['t0']-e)*(j+1)/(len(sc[0]['more'])+1),2)} for j,m in enumerate(sc[0]['more'])]
-    sc.insert(0,{'t0':0,'k':'00','yr':'','card':None,'gag':'','hl':[],'img':'thumbL/hs1_03.jpg','more':[{'img':img(q[:2],q),'t0':round(d*(j+1),2)} for j,q in enumerate(P[1:])]})
+    sc[0:0]=[{'t0':0,'k':'00','img':'thumbL/hs1_03.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('08','08k_2'),'more':[],'vf':1,**B},
+     {'t0':d2,'k':'0c','img':img('16',P[0]),'more':[{'img':img(q[:2],q),'t0':round(d2+d*(j+1),2)} for j,q in enumerate(P[1:])],**B}]
+for x in sc:
+    if x['img'].endswith('08k_2.jpg') and not x['more']: x['vf']={'dir':os.path.abspath('clip03/08'),'n':121,'fps':24}
 print('못 넣은 그림',[q for k,P in PK.items() if len(k)==2 for q in P[use.get(k,0):]],'빠른 장면',fast)
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[]

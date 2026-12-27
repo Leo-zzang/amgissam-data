@@ -15,29 +15,46 @@
   {
    "t0": 0,
    "k": "00",
+   "img": "thumbL/hs1_03.jpg",
+   "more": [],
    "yr": "",
    "card": null,
    "gag": "",
-   "hl": [],
-   "img": "thumbL/hs1_03.jpg",
+   "hl": []
+  },
+  {
+   "t0": 3.9,
+   "k": "0v",
+   "img": "img03/08k_2.jpg",
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip03/08",
+    "n": 121,
+    "fps": 24
+   },
+   "yr": "",
+   "card": null,
+   "gag": "",
+   "hl": []
+  },
+  {
+   "t0": 8.7,
+   "k": "0c",
+   "img": "img03/16_1.jpg",
    "more": [
     {
-     "img": "img03/08k_2.jpg",
-     "t0": 3.58
-    },
-    {
-     "img": "img03/16_1.jpg",
-     "t0": 7.15
-    },
-    {
      "img": "img03/09_0.jpg",
-     "t0": 10.73
+     "t0": 11.76
     },
     {
      "img": "img03/12_0.jpg",
-     "t0": 14.3
+     "t0": 14.82
     }
-   ]
+   ],
+   "yr": "",
+   "card": null,
+   "gag": "",
+   "hl": []
   },
   {
    "t0": 17.88,
@@ -270,7 +287,12 @@
    "gag": "",
    "hl": [],
    "img": "img03/08k_2.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip03/08",
+    "n": 121,
+    "fps": 24
+   }
   },
   {
    "t0": 75.97,
