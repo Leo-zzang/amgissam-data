@@ -21,3 +21,9 @@
 - **오케스트라 힙합** ("1번도 좋아 다음에 어울리는 가사에 적용해주고 매학년 암기송으로 제작해줘 저장") 견본 824c5ae4-c238-4dfa-962a-e4562530c99b. 전쟁·통일·건국처럼 웅장한 가사에 어울림.
   `Epic orchestral hip-hop, 92 bpm, vocals start immediately within the first 3 seconds, heroic brass and staccato strings over hard trap drums and deep 808 bass, confident young male rap verses at a relaxed pace with every Korean word clearly pronounced, soaring powerful female sung chorus with a very catchy easy hook, stadium crowd chants, thrilling movie battle feeling but bright and fun, vocals much louder than instrumental, no instrumental breaks between sections`
 - 같은 장르만 이어 쓰지 말고 곡마다 돌아가며 쓴다.
+
+## 역사 암기송 썸네일 확정 모양 (2026-12-27 형님 "좋아")
+- 롱폼: 왼쪽 위 빨간 붓칠 두 줄(첫 줄 "고1 한국사 1", 둘째 줄 "노래로 외우는", 글씨 크기 같게), 그 아래 검은 붓글씨 제목을 크게. 말은 조금 가려도 되고 주인공 얼굴은 가리지 않는다. 제목이 길면 세 줄.
+  `cd w1/hs1v2/video; node thumb_long.js /절대/그림.jpg "고1 한국사1" "줄1|줄2|줄3" 출력.jpg "side=1000&y=160&f=338&lh=.73&v=du"` (두 줄 제목은 `side=850&y=215&v=du`)
+- 숏츠: `thumb_short.js 그림 "고1 한국사1" "한 줄 제목" "" "노래로 외우는" 출력.jpg` (제목 한 줄, 말 다리까지 보이게)
+- 그림은 롱폼에 나오는 것 중 갑옷·기마·눈 마주침처럼 멋진 것으로, 공개 전에 건다. 유튜브 맞춤 썸네일은 하루 개수 한도가 있다.
