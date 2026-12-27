@@ -36,10 +36,10 @@ const st=document.createElement('style');st.textContent=`
 
 @font-face{font-family:ESD;src:url(fonts/esd.woff)}
 #i5.v4 .dim{background:none}
-#i5.v4 .s{display:inline-block;padding:62px 160px 70px;background:url(fonts/stroke.png) center/100% 100% no-repeat;margin-bottom:10px}
+#i5.v4 .s{display:inline-block;padding:62px 230px 74px 110px;background:url(fonts/brush.png) center/100% 100% no-repeat;margin-bottom:10px}
 #i5.v4 .s i{display:inline-block;font-style:normal;font-family:ESD;font-size:150px;line-height:.95;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
 #i5.v4 .t{margin-top:-10px}
-#i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
+#i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}#i5.side .t span{font-size:270px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
 #i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
 const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'');
