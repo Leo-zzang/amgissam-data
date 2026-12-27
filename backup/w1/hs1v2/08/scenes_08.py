@@ -58,6 +58,7 @@ BAN=['war ','warship','blood','kill','dead','corpse','slave','sword','attack','b
 R1='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 # 01·03·04 첫 문장은 서 있는 사람만 나와서 짧게 다시 씀
 R={
+'07s':f"warm side view inside a humble Korean thatched farmhouse, a strikingly handsome Korean king in his twenties in a golden yellow silk robe and black gauze cap sitting on the floor and drinking a bowl of hot soup, a white haired Korean grandmother beside him patting his shoulder and pushing another bowl toward him, smiling Korean farmers peeking in through the door, firelight, steam rising",
 '05s':f"joyful drone shot over green Korean hills along a wide blue river, a Goryeo hilltop town ringed by long low walls of rough grey stone following the ridge with an arched stone gate under a wooden pavilion with a grey tiled roof, five more small walled hilltop towns like it on the ridges behind, settlers with ox carts and soldiers with blue banners walking in through the gate, a handsome Korean diplomat in a purple round collar robe and black cap on a white horse waving to them in the foreground, morning sun",
 '01s':f"cheerful side view of two men face to face on a sunny harbor pier exchanging gifts, on the left a strikingly handsome Korean envoy in his thirties in a red round collar robe with a black leather belt and a soft black official cap holding out a slender pale jade green celadon ewer with both hands, on the right a smiling Song Chinese scholar in a sky blue robe and black scholar cap handing him a tall stack of thread bound books, a big wooden junk with tan sails and busy porters behind",
 '04s':f"dramatic side view of two men outside a felt tent on a windy hill, on the left a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap pointing far away at an old low rough stone wall winding over a mountain ridge shining in the sun, on the right a huge Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears and a fur collar staring at it with his mouth wide open, dropping his tea cup",
@@ -66,8 +67,13 @@ R={
 '04':f"dramatic view from inside a dark felt tent toward its bright open door, a strikingly handsome Korean diplomat in his thirties in a purple round collar robe and black cap standing with his arm stretched out pointing at a big ancient stone mountain fortress shining in the sun outside, a Khitan general with the top of his head completely shaved and two long black hair locks in front of his ears dropping his tea cup in astonishment",
 }
 # '멀리서, 카메라 안 봄' 앞말을 빼고 인물 둘의 행동을 가까이 쓰니 훨씬 좋았음(03r)
+import re
+def fix(p):  # 왕은 모자와 한국인임을 꼭 적는다(07번에서 서양인·맨머리로 나옴)
+    p=p.replace('a handsome','a strikingly handsome')
+    p=re.sub(r'((?:gentle |kind |worried |tiny |loving |strikingly |handsome )*young) king',r'\1 Korean king',p)
+    return re.sub(r'golden yellow(?! silk| and black)( robe)?',r'golden yellow silk robe and black gauze cap',p)
 NIGHT=('25','26','27','31')
-P={k:(R1 if t is H else '')+'cinematic film still, '+p.replace('a handsome','a strikingly handsome clean shaven')+(t.replace('bright sunlight','luminous warm light with clear visible faces') if k in NIGHT else t) for k,_,p,t in S}
+P={k:(R1 if t is H else '')+'cinematic film still, '+fix(p)+(t.replace('bright sunlight','luminous warm light with clear visible faces') if k in NIGHT else t) for k,_,p,t in S}
 
 if __name__=='__main__':
     for k,p in P.items():
