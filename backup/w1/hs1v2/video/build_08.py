@@ -31,8 +31,7 @@ END=float(os.environ.get('DUR',0)) or round(T[-1]+STEP+1,2)
 os.makedirs('img08',exist_ok=True)
 def img(k,n):
     o=f'img08/{n}.jpg'
-    if n=='X': n='11_3';o='img08/25c.jpg'
-    if not os.path.exists(o) or '--img' in sys.argv:
+        if not os.path.exists(o) or '--img' in sys.argv:
         im=Image.open(MJ+n+'.png').convert('RGB')
         if S[k][3].get('flip') and n==S[k][2][0]: im=ImageOps.mirror(im)
         im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
@@ -66,9 +65,9 @@ for i,x in enumerate(sc):
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 노래 시작 전 반주가 길면(03은 18초) 멋진 그림을 차례로 보여 준다
 if T[0]>8:
-    # 전주: 제목(양계 병마사 장군, 썸네일 그림) → 북으로 가는 행렬(수노 Kling 5초, clip08/00)
+    # 전주: 제목(이자겸의 난, 썸네일 그림) → 귀주 대첩 강감찬(움직이는 장면, clip08/00)
     B={'yr':'','card':None,'gag':'','hl':[]};d1=4.2;sc[0]['t0']=round(T[0]-.4,2)
-    sc[0:0]=[{'t0':0,'k':'00','img':'img08/25r_0t.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('08','08_0'),'more':[],'vf':1,**B}]
+    sc[0:0]=[{'t0':0,'k':'00','img':'img08/title.jpg','more':[],**B},{'t0':d1,'k':'0v','img':img('09','09_2'),'more':[],'vf':1,**B}]
 for x in sc:
     if x.get('vf')==1: x['vf']={'dir':os.path.abspath('clip08/00'),'n':len(os.listdir('clip08/00')),'fps':24} if os.path.isdir('clip08/00') else None
     if not x.get('vf',1): x.pop('vf')
