@@ -25,8 +25,13 @@
   {
    "t0": 4.2,
    "k": "0v",
-   "img": "img08/09_2.jpg",
+   "img": "img08/10_2.jpg",
    "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip08/00",
+    "n": 121,
+    "fps": 24
+   },
    "yr": "",
    "card": null,
    "gag": "",
