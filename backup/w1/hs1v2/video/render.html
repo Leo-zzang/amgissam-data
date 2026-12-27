@@ -127,4 +127,7 @@ render(0);
 </script><script src="intro5.js"></script><script>(function(){const R=render;window.render=function(t){R(t);/* 자료 카드가 떠 있는 동안은 홈피 문구를 숨긴다 */
  let m=0;document.querySelectorAll('.rel').forEach(r=>{const p=r.closest('.sc');m=Math.max(m,(+getComputedStyle(r).opacity)*(+getComputedStyle(p).opacity)*(getComputedStyle(p).display==='none'?0:1))});
  document.getElementById('tg').style.setProperty('opacity',Math.max(0,1-m*1.6),'important')}})();
+</script><script>/* scene.more=[{img,t0}]: 한 장면 안에서 그림을 차례로 바꾼다(자료 카드는 그대로) */
+(function(){const M=[];C.scenes.forEach((s,k)=>{(s.more||[]).forEach((m,j)=>{const i=new Image();i.src=m.img;i.className='mi';const f=document.querySelectorAll('#s'+k+'>img');f[f.length-1].after(i);M.push({i,s,k,j,t0:m.t0,t1:(s.more[j+1]||C.scenes[k+1]||{t0:C.dur}).t0})})});
+const R=render;window.render=function(t){R(t);M.forEach(m=>{const u=t-m.t0,p=cl(u/(m.t1-m.t0+.8));m.i.style.opacity=cl(u/.45);m.i.style.transform=(m.k+m.j)%2?'scale('+(1+.1*p)+')':'scale('+(1.1-.1*p)+')'})}})();
 </script></body></html>
