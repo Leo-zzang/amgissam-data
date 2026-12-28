@@ -65,6 +65,8 @@ S={
 '46':(f'close heroic view, {JG} standing in a swirl of big green leaves and golden sunbeams in a palace garden, holding a long white scroll to his chest, looking straight at the viewer with strong shining eyes, robe and leaves flying in the wind','D*'),
 '47':(f'epic wide view, four black storm clouds over an old palace breaking apart and big sunbeams falling on a small group of {SC} standing on a cliff with books and robes in the wind, seen from behind',DAY)}
 S['23s']=('funny clear scene in a palace hall seen from the side, a clerk in a blue robe pulling a big golden medal plate out of the hands of a fat old minister in a red silk robe who holds on to it with all his strength, two more old ministers in red already empty handed and crying behind him, on the wall a long white paper list with thick black lines painted across it',DAY)
+S['35s']=('festive wide scene seen from the side, two carpenters on tall wooden ladders hanging a long dark lacquered wooden nameplate under the tiled roof eaves of a Korean Confucian academy, scholars in white robes and wide black horsehair hats below pointing up and cheering, a royal messenger in a red robe with bundles of old books as gifts in the courtyard, pine trees',DAY)
+S['38s']=('wide scene seen from the side in a palace office, a young official in a blue robe and black winged gauze hat sitting on the floor at a low desk handing an appointment scroll to an official kneeling in front of him, a long line of other hopeful officials in blue robes and black winged gauze hats waiting behind, two of them pushing each other',DAY)
 REF='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 D={}
 for k,(t,l) in S.items():
