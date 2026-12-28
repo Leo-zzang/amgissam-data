@@ -38,3 +38,5 @@ P.update({
 })
 for k in ('10','13'): P.pop(k,0)
 json.dump({'h10_n'+k:v for k,v in P.items()},open('mj_10r.json','w'),indent=0);print(len(P),max(map(len,P.values())))
+
+# 04·05·11은 첫 판이 내용과 안 맞아 문장을 고쳐 다시 그림(04b: 왕을 빼고 짙은 파란 옷 사신, 05b: 짙은 파란 깃발만, 11b: 왕과 붉은 옷 신부가 마주 봄). 고른 순서는 redo_picker.py의 N.
