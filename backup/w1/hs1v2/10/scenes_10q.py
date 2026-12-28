@@ -15,4 +15,10 @@ P={
 '42':T('officials burn a big pile of old land papers in a palace yard and other officials hand new folded land papers to young officials in a line, farmers in white watch from the gate and smile, high angle view',OFF,FOLK),
 '43':T('six Korean villagers and a scholar in a white coat and a black horsehair hat plant a young pine tree on a sunny green hill together, one pours water, one presses the soil, below them a village of thatched roof houses and rice fields, side view',FOLK,l='golden sunrise light'),
 }
+# 새 그림이 있었지만 형님 지적(내용, 상투)에 아직 안 맞는 3장면
+P.update({
+'12':T('two old Korean officials take down two big wooden name boards from two palace office gates side by side and carry them into one small office in the middle, other officials follow with boxes of papers and squeeze through the one door, side view',OFF,B),
+'36':T('on the wooden floor of a sunny Korean tiled roof house an old father in a white coat and a black horsehair hat and an old mother give equal bundles of silk and rice to a grown son in blue and a grown daughter in a pink jacket and red skirt who sit side by side with open hands and smile, side view',B),
+'39':T('in a Korean palace hall an old general with a long white beard points far to the north with his arm over a large map on a low table, facing him a general in his forties with a neat short black beard holds up his open palm and shakes his head, both wear grey iron scale armor over a red coat and a round iron helmet that hides all of their hair, side view',B),
+})
 json.dump({'h10_q'+k:v for k,v in P.items()},open('mj_10q.json','w'),indent=0);print(len(P),max(map(len,P.values())))
