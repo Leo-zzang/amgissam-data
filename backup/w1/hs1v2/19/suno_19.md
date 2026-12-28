@@ -5,3 +5,4 @@ B. City pop rock, 118 bpm, bright driving groove, vocals start immediately withi
 
 고르기 페이지: https://claude.ai/artifact/5uHatcjiPJPQdFaeBXT6f3 (slug 27b1737c-d696-48bf-aa34-4bb7c284c642, 결과 picks/s19new). 37장면만 있음.
 미드저니 필터 거절: 38(의궤 약탈, 서양 얼굴로 고친 문장). 다시 넣지 않는다. 28 29 30 32 33 34 35 36 37 40 41 44는 아직 넣지 않음(형님 답 기다림).
+12-28 21시: 32 33 35 36 44 새로 완성. 41(오페르트 도망)도 필터 거절 → 미드저니 멈춤. 38·41은 다시 넣지 않는다. 28·29는 17곡 그림, 34·40은 옛 그림(fill_19.py). 30·37은 넣지 않음. 페이지는 46장면, 가사 줄은 41(남연군 묘)만 40 그림이 이어진다.
