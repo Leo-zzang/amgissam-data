@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사1 11곡 장면 고르기</title>
+<meta name="claude:search" content="고1 한국사1 11곡 조선 건국과 왕들의 업적 암기송의 장면 44개를 고르는 페이지. 장면마다 자막과 유물 사진이 들어간 추천 화면을 먼저 보고, 후보 그림을 체크하거나 다시 만들기 메모를 남긴다.">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#0f1a2e;color:#eee;padding-bottom:90px}
+h1{font-size:20px;margin:14px;color:#f3c24b}
+.note{margin:0 14px 10px;font-size:13px;color:#aab}
+.sc{background:#17243d;margin:12px;border-radius:12px;padding:10px}
+.sc h2{font-size:16px;margin:4px 4px 8px;color:#f3c24b}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+#list{max-width:1400px;margin:0 auto}
+.pic{position:relative;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.pic.on{border-color:#f3c24b}
+.pic img{width:100%;display:block}
+.pic label{position:absolute;left:8px;top:8px;background:#000b;padding:6px 12px;border-radius:8px;font-size:20px}
+.pic input{width:26px;height:26px;vertical-align:middle}
+.re{margin-top:8px;font-size:15px}.re input{width:20px;height:20px;vertical-align:middle}
+.re textarea{display:none;width:100%;box-sizing:border-box;margin-top:6px;min-height:50px;font-size:14px}
+.re.on textarea{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1322;padding:10px;display:flex;gap:8px;align-items:center;border-top:1px solid #334}
+.bar button{background:#f3c24b;border:0;padding:12px 16px;border-radius:8px;font-size:16px;font-weight:700}
+#st{font-size:13px;color:#9ab}
+#zoom{display:none;position:fixed;inset:0;background:#000e;z-index:9;align-items:center;justify-content:center}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
+.zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
+.rv{width:100%;display:block;border-radius:8px;margin-bottom:10px;cursor:zoom-in}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pic label{font-size:16px;padding:5px 9px}.pic label{pointer-events:none}.pic input{width:22px;height:22px}
+#list{max-width:1000px}</style></head><body>
+<h1>한국사1 11곡 조선 건국과 왕들의 업적 · 장면 고르기</h1>
+<div class="note">장면마다 맨 위는 제가 추천하는 그림으로 만든 화면이에요(1번 그림). 쓸 그림을 아래에서 체크해 주세요. 체크하지 않은 장면은 추천 그림으로 만들게요. 마음에 안 들면 '다시 만들기'에 적어 주세요. 자동으로 저장돼요.</div>
+<div id="list"></div>
+<div id="zoom"><img id="zi" alt=""></div>
+<div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
+<script>
+const SC=[["01", "태조 이성계 · 고려를 무너뜨린 이성계가 태조 되어"], ["02", "나라 이름 조선 · 새 나라의 이름을 조선이라 지었네"], ["03", "한양으로 · 개경을 떠나와서 한양으로 옮기고"], ["04", "종묘 · 왼쪽에는 종묘를, 오른쪽엔 사직을"], ["05", "사직 · 왼쪽에는 종묘를, 오른쪽엔 사직을"], ["06", "정도전과 경복궁 · 정도전은 경복궁 이름까지 지으며"], ["07", "재상이 이끄는 나라 · 재상이 이끄는 나라를 꿈꾸었네"], ["08", "태종 (썸네일 후보) · 태종은 육조 직계, 호패 차고 사병 없애"], ["09", "세종 · 세종은 집현전, 훈민정음 만들고"], ["10", "세조 · 세조는 직전법, 다시 하는 육조 직계"], ["11", "성종 (썸네일 후보) · 성종은 홍문관, 경국대전 완성"], ["12", "왕자의 난 · 이방원은 왕자의 난 두 번이나 일으켜"], ["13", "왕위에 오른 태종 · 형제를 물리치고 왕의 자리 올랐네"], ["14", "사병을 없애다 · 공신들의 사병을 모두 없애 버리고"], ["15", "육조 직계제 · 육조가 의정부 없이 왕에게 바로 보고"], ["16", "호패 · 열여섯 살 넘은 남자 호패 차고 다니고"], ["17", "신문고 · 억울하면 북을 쳐라, 대궐 앞의 신문고"], ["18", "양전 · 논밭을 다시 재는 양전도 했네"], ["19", "의정부 서사제 · 세종은 의정부 서사제, 재상과 의논하고"], ["20", "집현전 · 집현전 학자들과 밤새워 연구했네"], ["21", "훈민정음 · 백성을 가르치는 바른 소리 훈민정음"], ["22", "4군 · 압록강엔 사군, 두만강엔 육진"], ["23", "6진 · 압록강엔 사군, 두만강엔 육진"], ["24", "땅의 질 여섯 등급 · 땅의 질로 여섯 등급, 풍년 흉년 아홉 등급"], ["25", "공법 · 공법으로 세금을 고르게 매겼네"], ["26", "농사직설 · 우리 땅에 맞춘 농사 농사직설"], ["27", "삼강행실도 · 그림으로 배우는 효도 삼강행실도"], ["28", "단종과 세조 · 어린 조카 단종을 몰아낸 세조"], ["29", "집현전 폐지 · 말 많은 집현전과 경연을 없앴네"], ["30", "모자란 땅 · 나눠 줄 땅이 모자라 직전법을 만들어"], ["31", "직전법 · 지금 일하는 관리만 땅을 받게 했네"], ["32", "홍문관과 경연 · 성종은 홍문관 열고 경연도 다시 열어"], ["33", "경국대전 · 세조가 시작한 경국대전 완성했네"], ["34", "관수 관급제 · 나라가 대신 걷어 관리에게 나눠 주는"], ["35", "횡포를 막다 · 관수 관급제로 횡포를 막았네"], ["36", "명나라로 가는 사신 · 명나라엔 사신을 보내는 사대 외교"], ["37", "여진과의 교역 · 여진과 일본에는 달래고 혼내는 교린"], ["38", "대마도 토벌 · 이종무가 대마도를 토벌하고 난 뒤에"], ["39", "세 항구 · 부산포, 제포, 염포, 세 항구 열었네"], ["40", "혼일강리역대국도지도 · 태종 때 그린 세계 지도, 혼일강리역대국도지도"], ["41", "조선왕조실록 · 왕도 함부로 못 본 조선왕조실록"], ["42", "왕에게 바로 보고 · 왕의 힘을 키우면 육조 직계제"], ["43", "재상과 의논 · 신하와 나누면 의정부 서사제"], ["44", "귀 기울이는 왕 · 낮은 목소리를 먼저 들어라"]];
+const NN={"01": 4, "02": 4, "03": 4, "04": 4, "05": 4, "06": 3, "07": 4, "08": 4, "09": 4, "10": 4, "11": 4, "12": 4, "13": 3, "14": 4, "15": 4, "16": 4, "17": 4, "18": 4, "19": 4, "20": 4, "21": 4, "22": 4, "23": 4, "24": 4, "25": 4, "26": 4, "27": 3, "28": 4, "29": 4, "30": 4, "31": 4, "32": 4, "33": 3, "34": 4, "35": 4, "36": 4, "37": 3, "38": 4, "39": 4, "40": 4, "41": 4, "42": 4, "43": 4, "44": 4};
+const SHOW=[];const state={};let db=null,ready=false,tmr=null;
+const $=id=>document.getElementById(id);
+function render(){const L=$('list');L.textContent='';
+for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
+const d=document.createElement('div');d.className='sc';
+const h=document.createElement('h2');h.textContent='11-'+n+' · '+l;d.appendChild(h);
+const rv=document.createElement('img');rv.src='img/'+n+'_r.webp';rv.alt='추천 화면';rv.loading='lazy';rv.className='rv';rv.onclick=()=>{$('zi').src=rv.src;$('zoom').classList.add('on')};d.appendChild(rv);
+const g=document.createElement('div');g.className='grid';
+for(let i=0;i<(NN[n]||4);i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
+const im=document.createElement('img');im.loading='lazy';im.src='img/'+n+'_'+i+'.webp';im.alt='';
+const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
+lb.append(cb,' '+(i+1)+(i===0?' 추천':''));
+const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
+zb.onclick=e=>{e.stopPropagation();$('zi').src=im.src;$('zoom').classList.add('on')};
+const tog=()=>{const k=i+1;if(s.p.includes(k))s.p=s.p.filter(x=>x!==k);else{s.p.push(k);s.p.sort()}cb.checked=s.p.includes(k);p.classList.toggle('on',cb.checked);save()};
+p.onclick=e=>{if(e.target===cb)return;tog()};cb.onclick=e=>{e.stopPropagation();cb.checked=!cb.checked;tog()};
+p.append(im,lb,zb);g.appendChild(p)}
+d.appendChild(g);
+const r=document.createElement('div');r.className='re'+(s.re?' on':'');
+const rl=document.createElement('label');const rc=document.createElement('input');rc.type='checkbox';rc.checked=s.re;rl.append(rc,' 다시 만들기');
+const ta=document.createElement('textarea');ta.placeholder='어떻게 다시 그릴지 적어 주세요';ta.value=s.msg;
+rc.onchange=()=>{s.re=rc.checked;r.classList.toggle('on',s.re);save()};
+ta.oninput=()=>{s.msg=ta.value;save()};
+r.append(rl,ta);d.appendChild(r);L.appendChild(d)}}
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='11-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
+function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
+clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s11new').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
+render();
+const to=setTimeout(()=>{$('st').textContent='저장 기능 없음(복사 버튼 사용)'},10000);
+(async()=>{db=await claude.use('db');if(!db){clearTimeout(to);$('st').textContent='저장 기능 없음(복사 버튼 사용)';return}
+try{const snap=await db.doc('picks/s11new').get();clearTimeout(to);
+if(snap.exists){const v=JSON.parse(snap.data().state||'{}');for(const k in v){if(SC.some(x=>x[0]===k))state[k]={p:(v[k].p||[]).filter(x=>x>=1&&x<=8),re:!!v[k].re,msg:String(v[k].msg||'')}}render()}
+ready=true;$('st').textContent='불러옴 · 자동 저장'}catch(e){clearTimeout(to);$('st').textContent='불러오기 실패(복사 버튼 사용)'}})();
+</script></body></html>

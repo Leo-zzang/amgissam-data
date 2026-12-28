@@ -6,7 +6,7 @@ A='../14/';SRC=os.environ.get('SRC14','/tmp/w/fl14/')
 # (자막, 장면 번호). 같은 번호가 이어지면 한 장면
 L=[('이백 년 동안 큰 전쟁이 없던 나라, 조선','01'),('세 항구의 일본인들이 삼포왜란을 일으키자','02'),('급한 일을 의논하려고 비변사를 만들었지','03'),('그런데 일본을 통일한 도요토미 히데요시가','04'),('바다 건너 조선을 노리고 있었다','05'),('천오백구십이 년 사월, 임진왜란이 시작된다!','05'),
 ('부산진에서 정발이','06'),('동래성에서 송상현이','07'),('끝까지 싸웠으나 성은 무너지고','07'),('신립은 탄금대에서 강을 등지고 싸우다','08'),('크게 졌다','09'),('선조는 궁궐을 떠나 의주로 피란하고','10'),('스무 날 만에 한양을 빼앗겼구나','11'),
-('바로 그때, 남쪽 바다에서','12'),('북소리가 울린다','12'),('둥, 둥, 둥!','12'),
+('바로 그때, 남쪽 바다에서','12'),('북소리가 울린다','12'),('둥, 둥, 둥!','15b'),
 ('옥포에서 첫 승리','14'),('사천에는 거북선','15'),('한산도 앞바다','13'),('학의 날개 펼쳐라','16'),('바닷길 막아 내고','17'),('전라도를 지켰네','18'),
 ('한산도는 학익진, 명량은 열세 척','16b'),('바다를 지켜 낸 이순신 장군','19'),('훈련도감 새로 세워 나라를 지키고','20'),('일본엔 에도 막부, 만주엔 후금','21'),
 ('땅에서는 백성이 스스로 일어났으니','23'),('그 이름 의병이라!','23'),('의령에 곽재우','24'),('나주에 김천일, 옥천에 조헌','25'),('서산 대사, 사명 대사','26'),('김시민은 진주성을 끝까지 지켰네','27'),
@@ -23,8 +23,8 @@ R={'07':('dongnae','동래부 순절도','육군 박물관 소장 · 위키미�
 T=json.load(open('al_14.json')) if os.path.exists('al_14.json') else [2+i*4.3 for i in range(len(L))]
 END=float(os.environ.get('DUR',296.4))
 os.makedirs('img14',exist_ok=True)
-base=lambda k:k.rstrip('bc') if k not in('16b','16c','13b') else k
-FILE={'13':'isunsin','15':'geobukseon','16':'hakikjin_b','16b':'hakikjin_a','16c':'hakikjin_b','13b':'isunsin'}
+base=lambda k:k.rstrip('bc') if k not in('16b','16c','13b','15b') else k
+FILE={'13':'isunsin','15':'geobukseon','15b':'geobukseon','16':'hakikjin_b','16b':'hakikjin_a','16c':'hakikjin_b','13b':'isunsin'}
 miss=[]
 def img(k):
     o=f'img14/{k}.jpg'
@@ -40,7 +40,7 @@ for t,l in zip(T,L):
     if k==prev: continue
     x={'t0':0 if not sc else round(t-.35,2),'k':k,'yr':'','card':None,'gag':'','hl':[],'img':img(k),'more':[]}
     c=f'clip14/{k}'
-    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24}
+    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24,'off':{'15':4}.get(k,0)}
     if k in R:
         f,n,s=R[k];p=next(A+'relics/'+q for q in sorted(os.listdir(A+'relics')) if os.path.splitext(q)[0]==f);w,h=Image.open(p).size;z=min(430/w,400/h)
         Image.open(p).convert('RGB').save(f'rel/14_{f}.jpg',quality=93)

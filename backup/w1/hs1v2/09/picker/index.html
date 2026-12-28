@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사1 09곡 장면 고르기</title>
+<meta name="claude:search" content="고1 한국사1 09곡 무신 정권과 몽골 항쟁 암기송의 장면 38개를 고르는 페이지. 장면마다 자막과 유물 사진이 들어간 추천 화면을 먼저 보고, 후보 그림을 체크하거나 다시 만들기 메모를 남긴다.">
+<style>
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;background:#0f1a2e;color:#eee;padding-bottom:90px}
+h1{font-size:20px;margin:14px;color:#f3c24b}
+.note{margin:0 14px 10px;font-size:13px;color:#aab}
+.sc{background:#17243d;margin:12px;border-radius:12px;padding:10px}
+.sc h2{font-size:16px;margin:4px 4px 8px;color:#f3c24b}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+#list{max-width:1400px;margin:0 auto}
+.pic{position:relative;border:3px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.pic.on{border-color:#f3c24b}
+.pic img{width:100%;display:block}
+.pic label{position:absolute;left:8px;top:8px;background:#000b;padding:6px 12px;border-radius:8px;font-size:20px}
+.pic input{width:26px;height:26px;vertical-align:middle}
+.re{margin-top:8px;font-size:15px}.re input{width:20px;height:20px;vertical-align:middle}
+.re textarea{display:none;width:100%;box-sizing:border-box;margin-top:6px;min-height:50px;font-size:14px}
+.re.on textarea{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b1322;padding:10px;display:flex;gap:8px;align-items:center;border-top:1px solid #334}
+.bar button{background:#f3c24b;border:0;padding:12px 16px;border-radius:8px;font-size:16px;font-weight:700}
+#st{font-size:13px;color:#9ab}
+#zoom{display:none;position:fixed;inset:0;background:#000e;z-index:9;align-items:center;justify-content:center}
+#zoom.on{display:flex}#zoom img{max-width:100%;max-height:100%}
+.zb{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:14px}
+.rv{width:100%;display:block;border-radius:8px;margin-bottom:10px;cursor:zoom-in}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pic label{font-size:16px;padding:5px 9px}.pic label{pointer-events:none}.pic input{width:22px;height:22px}
+#list{max-width:1000px}</style></head><body>
+<h1>한국사1 09곡 무신 정권과 몽골 항쟁 · 장면 고르기</h1>
+<div class="note">장면마다 맨 위는 제가 추천하는 그림으로 만든 화면이에요(1번 그림). 쓸 그림을 아래에서 체크해 주세요. 체크하지 않은 장면은 추천 그림으로 만들게요. 마음에 안 들면 '다시 만들기'에 적어 주세요. 자동으로 저장돼요.</div>
+<div id="list"></div>
+<div id="zoom"><img id="zi" alt=""></div>
+<div class="bar"><button id="cp">선택 결과 복사</button><span id="st">불러오는 중…</span></div>
+<script>
+const SC=[["01", "구경만 하는 무신 · 문신은 높은 자리, 무신은 뒷자리"], ["02", "수염을 태운 문신 · 수염까지 태우며 무신을 놀려 댔네"], ["03", "보현원 가던 길 · 보현원 가던 길에 참던 화가 터졌다"], ["04", "무신 정변 (썸네일 후보) · 정중부와 이의방의 무신 정변"], ["05", "돌고 도는 권력 · 이의방, 정중부, 경대승, 이의민"], ["06", "마지막 최충헌 · 마지막 최충헌, 순서대로 외워 봐"], ["07", "중방 회의 · 높은 무신 모여서 중방에서 회의하고"], ["08", "김보당의 난 · 김보당은 왕을 돌려놓자 일어섰네"], ["09", "봉사 10조 · 최충헌은 나라 고칠 봉사 십 조 올리고"], ["10", "교정도감 · 교정도감 세워서 모든 힘을 쥐었네"], ["11", "정방 · 아들 최우는 자기 집에 정방 두고"], ["12", "도둑 잡는 야별초 · 도둑 잡던 야별초가 좌별초, 우별초"], ["13", "탈출해 온 신의군 · 탈출해 온 신의군 합쳐서 삼별초"], ["14", "삼별초 · 최우는 정방과 삼별초"], ["15", "망이·망소이 · 공주 명학소의 망이와 망소이"], ["16", "소의 무거운 세금 · 소라고 세금 더 내라니 못 참아"], ["17", "김사미와 효심 · 운문의 김사미, 초전의 효심"], ["18", "만적이 외치다 · 왕후장상의 씨가 따로 있으랴"], ["19", "천한 사람 없는 세상 · 천한 사람 없는 세상 만들어 보자"], ["20", "이름은 남았네 · 꿈은 못 이뤘지만 이름은 남았네"], ["21", "몽골이 오다 · 사신이 죽자 그걸 핑계로 몽골이 왔다"], ["22", "강화 천도 · 최우는 물 건너 강화로 도읍을 옮겨"], ["23", "바다 앞의 몽골군 · 강화도로 도읍 옮겨 끝까지 버티고"], ["24", "스님 김윤후 (썸네일 후보) · 처인성에서 이긴 스님 김윤후"], ["25", "처인성의 승리 · 처인성의 김윤후, 살리타를 쓰러뜨려"], ["26", "노비 문서를 태우다 · 충주성에선 노비 문서 태우고 함께 싸웠네"], ["27", "불타는 황룡사 탑 · 황룡사 구층 목탑은 불에 타고"], ["28", "대장경을 새기다 · 부처님 힘 빌려 팔만대장경 새겼네"], ["29", "대장경을 찍어 내다 · 부처님 힘 빌려 팔만대장경 새겼네"], ["30", "개경으로 돌아가자 · 개경으로 돌아가자, 삼별초는 안 된다"], ["31", "진도로 간 삼별초 · 진도에서 제주도로 끝까지 싸웠네"], ["32", "제주에서 끝까지 · 진도에서 제주도로 끝까지 싸웠네"], ["33", "지눌의 수선사 · 지눌은 수선사에서 결사 운동"], ["34", "돈오점수 · 깨닫고도 계속 닦자, 돈오점수"], ["35", "혜심 · 혜심은 유교와 불교가 하나라 하고"], ["36", "요세의 백련 결사 · 요세는 백련사에서 백련 결사"], ["37", "이규보의 동명왕편 · 이규보의 동명왕편, 고구려 세운 영웅 노래"], ["38", "우산을 씌워 주다 · 존중한 마음은 사람을 모은다"]];
+const NN={"01": 3, "02": 4, "03": 4, "04": 4, "05": 4, "06": 4, "07": 4, "08": 4, "09": 4, "10": 4, "11": 4, "12": 4, "13": 4, "14": 4, "15": 4, "16": 4, "17": 4, "18": 4, "19": 4, "20": 4, "21": 4, "22": 4, "23": 4, "24": 4, "25": 4, "26": 4, "27": 4, "28": 4, "29": 4, "30": 4, "31": 4, "32": 4, "33": 4, "34": 4, "35": 4, "36": 4, "37": 4, "38": 4};
+const SHOW=[];const state={};let db=null,ready=false,tmr=null;
+const $=id=>document.getElementById(id);
+function render(){const L=$('list');L.textContent='';
+for(const [n,l] of SC){if(SHOW.length&&!SHOW.includes(n))continue;const s=state[n]||(state[n]={p:[],re:false,msg:''});
+const d=document.createElement('div');d.className='sc';
+const h=document.createElement('h2');h.textContent='09-'+n+' · '+l;d.appendChild(h);
+const rv=document.createElement('img');rv.src='img/'+n+'_r.webp';rv.alt='추천 화면';rv.loading='lazy';rv.className='rv';rv.onclick=()=>{$('zi').src=rv.src;$('zoom').classList.add('on')};d.appendChild(rv);
+const g=document.createElement('div');g.className='grid';
+for(let i=0;i<(NN[n]||4);i++){const p=document.createElement('div');p.className='pic'+(s.p.includes(i+1)?' on':'');
+const im=document.createElement('img');im.loading='lazy';im.src='img/'+n+'_'+i+'.webp';im.alt='';
+const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.p.includes(i+1);
+lb.append(cb,' '+(i+1)+(i===0?' 추천':''));
+const zb=document.createElement('button');zb.className='zb';zb.textContent='🔍';
+zb.onclick=e=>{e.stopPropagation();$('zi').src=im.src;$('zoom').classList.add('on')};
+const tog=()=>{const k=i+1;if(s.p.includes(k))s.p=s.p.filter(x=>x!==k);else{s.p.push(k);s.p.sort()}cb.checked=s.p.includes(k);p.classList.toggle('on',cb.checked);save()};
+p.onclick=e=>{if(e.target===cb)return;tog()};cb.onclick=e=>{e.stopPropagation();cb.checked=!cb.checked;tog()};
+p.append(im,lb,zb);g.appendChild(p)}
+d.appendChild(g);
+const r=document.createElement('div');r.className='re'+(s.re?' on':'');
+const rl=document.createElement('label');const rc=document.createElement('input');rc.type='checkbox';rc.checked=s.re;rl.append(rc,' 다시 만들기');
+const ta=document.createElement('textarea');ta.placeholder='어떻게 다시 그릴지 적어 주세요';ta.value=s.msg;
+rc.onchange=()=>{s.re=rc.checked;r.classList.toggle('on',s.re);save()};
+ta.oninput=()=>{s.msg=ta.value;save()};
+r.append(rl,ta);d.appendChild(r);L.appendChild(d)}}
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+function text(){return SC.map(([n,l])=>{const s=state[n]||{p:[],re:false,msg:''};let t='09-'+n+' '+l+': '+(s.p.length?s.p.join(','):'-');if(s.re)t+=' / 다시 만들기'+(s.msg?' ('+s.msg+')':'');return t}).join('\n')}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다'}catch(e){const t=document.createElement('textarea');t.value=text();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('st').textContent='복사했습니다'}};
+function save(){if(!db||!ready){$('st').textContent='저장 안 됨(복사 버튼 사용)';return}
+clearTimeout(tmr);tmr=setTimeout(async()=>{try{await db.doc('picks/s09new').set({state:JSON.stringify(state),at:Date.now()});$('st').textContent='저장됨'}catch(e){$('st').textContent='저장 실패: 복사 버튼 사용'}},600)}
+render();
+const to=setTimeout(()=>{$('st').textContent='저장 기능 없음(복사 버튼 사용)'},10000);
+(async()=>{db=await claude.use('db');if(!db){clearTimeout(to);$('st').textContent='저장 기능 없음(복사 버튼 사용)';return}
+try{const snap=await db.doc('picks/s09new').get();clearTimeout(to);
+if(snap.exists){const v=JSON.parse(snap.data().state||'{}');for(const k in v){if(SC.some(x=>x[0]===k))state[k]={p:(v[k].p||[]).filter(x=>x>=1&&x<=8),re:!!v[k].re,msg:String(v[k].msg||'')}}render()}
+ready=true;$('st').textContent='불러옴 · 자동 저장'}catch(e){clearTimeout(to);$('st').textContent='불러오기 실패(복사 버튼 사용)'}})();
+</script></body></html>
