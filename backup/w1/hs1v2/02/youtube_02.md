@@ -24,8 +24,9 @@
 #한국사 #고1한국사 #한국사1 #암기송 #삼한 #가야
 
 ## 숏츠 설명
-▶ 이 노래 풀버전: (롱폼 주소)
+▶ 이 노래 풀버전: https://youtu.be/m1qSVOZnLqk
 ▶ 무료 기출문제: https://www.amgissam.com
 부여 사출도, 고구려 제가 회의, 옥저·동예 읍군과 삼로, 삼한 천군과 소도까지 후렴 하나로 외워요.
 #한국사 #고1한국사 #한국사1 #암기송 #shorts
 설정: 공개, 아동용 아님, AI 콘텐츠 표시 예, 관련 동영상=롱폼
+올림 12-28: 롱폼 https://youtu.be/m1qSVOZnLqk 숏츠 https://youtube.com/shorts/47FCoT1gUfY
