@@ -64,6 +64,7 @@ S={
 '45':('hopeful golden scene on a wide wooden floor, a red robed older official and a blue robed younger official who had been arguing now pouring tea for each other and laughing, scholars of both sides sitting together in one big circle, sunbeams',DAY),
 '46':(f'close heroic view, {JG} standing in a swirl of big green leaves and golden sunbeams in a palace garden, holding a long white scroll to his chest, looking straight at the viewer with strong shining eyes, robe and leaves flying in the wind','D*'),
 '47':(f'epic wide view, four black storm clouds over an old palace breaking apart and big sunbeams falling on a small group of {SC} standing on a cliff with books and robes in the wind, seen from behind',DAY)}
+S['23s']=('funny clear scene in a palace hall seen from the side, a clerk in a blue robe pulling a big golden medal plate out of the hands of a fat old minister in a red silk robe who holds on to it with all his strength, two more old ministers in red already empty handed and crying behind him, on the wall a long white paper list with thick black lines painted across it',DAY)
 REF='https://cdn.midjourney.com/0892dd26-1d40-4ee0-8149-6f9c8e678c35/0_3.png '
 D={}
 for k,(t,l) in S.items():
