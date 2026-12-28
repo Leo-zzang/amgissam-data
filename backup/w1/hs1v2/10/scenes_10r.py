@@ -27,4 +27,14 @@ P={
 '39':T('inside an army tent an old Korean general with a long white beard points far to the north with his arm, facing him a Korean general in his forties with a neat short black beard holds up his open palm and shakes his head, a map lies on a low table between them, side view',ARM,l='warm lantern light'),
 '41':T('on an old stone bridge two Korean scholars stand face to face and argue, the left one in a red round collar robe points back at an old palace, the right one in a blue round collar robe points ahead at a new city under a rising sun, side view','both men wear low black gauze hats that hide all of their hair',l='golden sunrise light'),
 }
+# 형님이 고르기 페이지에서 다시 그리라고 하신 장면(12-28 23:18까지)
+P.update({
+'01':T(MON+' rides a big horse through the open gate of a Korean palace with Mongol riders behind him and points ahead proudly, '+KING+' and rows of officials stand in the yard and bow to greet him with worried faces, side view',OFF,B),
+'04':T(MON+' sits on a high seat behind a desk in a Korean government hall and points at a pile of papers with an angry face, '+KING+' and officials stand below the desk and listen with worried faces, seen from the side',OFF,B),
+'05':T('Mongol soldiers in fur hats pull down an old yellow flag and raise a big blue flag on top of a Korean stone fortress gate in snowy northern mountains, Korean villagers with bundles stand outside the gate and look up with sad faces, low angle side view',FOLK),
+'08':T('two servants carry away a high golden royal seat, '+KING+' stands beside a small low wooden seat that is left for him, '+MON+' points down at the small seat with one finger, officials look at the floor, seen from the side',OFF,B),
+'11':T('wedding ceremony in the yard of a Korean palace, '+KING+' and a Mongol princess in a red robe and a tall red felt hat bow to each other across a red table with fruit and candles, rows of Korean officials on one side and Mongol guests in fur hats on the other side, side view',OFF,B),
+'12':T('officials carry desks, books and paper scrolls out of two large office buildings on the left and on the right and squeeze together through the door of one small house in the middle, papers fall on the ground, high angle view, comic',OFF,B),
+})
+for k in ('10','13'): P.pop(k,0)
 json.dump({'h10_n'+k:v for k,v in P.items()},open('mj_10r.json','w'),indent=0);print(len(P),max(map(len,P.values())))
