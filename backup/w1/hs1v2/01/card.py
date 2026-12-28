@@ -35,7 +35,7 @@ def make(src,out,lyr,rel=None,name='',cap='',kind='실제 유물',bright=1.12,fl
         d.text((X+cw/2,Y+p.height+96),cap,font=fo('GothicA1Black',19),fill='#666',anchor='mm')
         t=fo('GothicA1Black',25);tw=d.textlength(kind,font=t);d.rounded_rectangle((X+20,Y-20,X+48+tw,Y+20),16,fill='#C0392B');d.text((X+34,Y),kind,font=t,fill='white',anchor='lm')
     if table:
-        t0,ls,hi,sr=table;cw=470;ch=330;X=1920-50-cw;Y=48;d=ImageDraw.Draw(im)
+        t0,ls,hi,sr=table;cw=470;ch={2:236,5:378}.get(len(ls),330);X=1920-50-cw;Y=48;d=ImageDraw.Draw(im)
         d.rounded_rectangle((X,Y,X+cw,Y+ch),20,fill='#FFFDF5',outline='#E3B341',width=4)
         d.text((X+cw/2,Y+44),t0,font=fo('GothicA1Black',42),fill='#C0392B',anchor='mm')
         for i,l in enumerate(ls):
