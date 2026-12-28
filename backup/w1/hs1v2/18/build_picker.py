@@ -62,7 +62,7 @@ if __name__=='__main__':
         if only and k not in only: continue
         make(M+c[0]+'.webp',O+k+'.jpg',l,bright=1.15,**cd)
         Image.open(O+k+'.jpg').resize((1280,720),Image.LANCZOS).save(f'{P}{k}_r.webp',quality=80)
-        for i,x in enumerate(c): Image.open(M+x+'.webp').convert('RGB').resize((960,538),Image.LANCZOS).save(f'{P}{k}_{i}.webp',quality=78)
+        for i,x in enumerate(c): Image.open(M+x+'.webp').convert('RGB').resize((840,471),Image.LANCZOS).save(f'{P}{k}_{i}.webp',quality=70)
     json.dump({k:v[2] for k,v in S.items()},open('candidates.json','w'),indent=0);json.dump(SC,open('picker/sc.json','w'),ensure_ascii=False)
     t=open('../01/picker/index.html').read()
     a=t.index('const SC=');b=t.index('const SHOW=')
