@@ -1,3 +1,6 @@
 # 09곡 Suno 후보 (12-28, v6.1, 길이 칸 4:10)
 - 댄스 힙합 104bpm: 697aeaf4-dce4-4a62-8329-31cc4e2290ba 3:21 (추천), 7ba5682b-19c8-41e9-aecb-0774e7306957 4:10(길어서 뺌)
 - 아레나 록 힙합 96bpm: 0c4cb743-0253-43a1-a44c-999cd67f6648 3:46, fa0d3915-2e1c-4c5a-9ed9-e654570c7be5 3:47
+## 다시 만들기 (형님 "9번곡다시", 12-28)
+A. Drum and bass K-pop rap, 172 bpm breakbeat with half-time vocals, fast driving energy, vocals start immediately within the first 3 seconds, crisp rolling drums, warm deep sub bass, emotional piano chords and airy synth pads, confident male rapper with every Korean word clearly pronounced at a relaxed pace, powerful bright female sung chorus with a super catchy melody, vocals much louder than the backing, no long breaks, thrilling and heroic, clean modern mix
+B. Eurodance pop rap, 128 bpm, fast driving tempo, vocals start immediately within the first 3 seconds, pumping four on the floor kick, bright lead synth hook, big hand claps, offbeat bass, charismatic male rapper with every Korean word clearly pronounced at a relaxed pace, soaring powerful female sung chorus with a super catchy melody, vocals much louder than the backing, no long breaks, heroic festival energy, clean modern mix
