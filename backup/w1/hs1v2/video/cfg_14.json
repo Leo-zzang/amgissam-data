@@ -470,7 +470,13 @@
    "gag": "",
    "hl": [],
    "img": "img14/38.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/38",
+    "n": 192,
+    "fps": 24,
+    "off": 0
+   }
   },
   {
    "t0": 193.91,
@@ -660,7 +666,13 @@
    "gag": "",
    "hl": [],
    "img": "img14/38b.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/38b",
+    "n": 192,
+    "fps": 24,
+    "off": 0
+   }
   },
   {
    "t0": 272.95,
