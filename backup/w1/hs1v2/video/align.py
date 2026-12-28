@@ -34,6 +34,8 @@ for p,(c,i,k) in enumerate(B): S0.setdefault(i,p)
 al=[at(S0[i]) for i in range(len(L))];sp={}
 for i,c in {**CUT,**{k:None for k in MID if k not in CUT}}.items():
     if c: sp[str(i)]=at(S0[i]+len(J(L[i][:L[i].index(c)+len(c)])))
+for i,c in MID.items():  # 글자면 그 말이 시작하는 시각(장면만 바꿈)
+    if isinstance(c,str): sp[str(i)]=at(S0[i]+len(J(L[i][:L[i].index(c)])))
 ok=[sum(1 for p,b in enumerate(B) if b[1]==i and T.get(p,(0,0))[1])/max(1,len(J(L[i]))) for i in range(len(L))]
 for i,l in enumerate(L): print(i,al[i],f'{ok[i]:.0%}',l,sp.get(str(i),''))
 json.dump(al,open(f'al_{n}.json','w'));json.dump(sp,open(f'split_{n}l.json','w'))
