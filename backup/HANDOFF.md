@@ -64,3 +64,4 @@
 - 09: 형님이 고른 25장면 `09/picks_09.json`, 다시 그린 13장면 고르기 https://claude.ai/artifact/WHhv4bf1wKUGCyBdjnnCSH (picks/s09redo, 후보 이름 `redo_09.json`). 노래 좋아요 기다림.
 - 10: 형님이 고른 7장면 `10/picks_10.json`, 남은 36장면(새 그림 21) 고르기 https://claude.ai/artifact/P4omReY62aFBr3CqXn5oqV (slug b2b11a34-d8d8-4406-8a76-8f1d9b8d2824, picks/s10redo, 후보 이름 `redo_10.json`). 노래는 6c14475d로 정해짐.
 - 옷 문장(중국풍·긴 머리 방지)은 `10/scenes_10r.py`의 OFF/ARM/FOLK/KING/MON/B를 다음 곡에도 쓴다. 20곡은 09·10에서 새로 고른 그림으로 바꾼다.
+- 11~13곡 살펴봄: 중국풍 6장면(12의 38, 13의 01·11·12·24·30)만 다시 그려 고르기 페이지에 넣음(문장 `13/scenes_13r.py`). 형님 고르기·노래 좋아요 기다림.
