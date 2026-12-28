@@ -17,7 +17,7 @@ QG='Manchu warriors in blue and white studded padded armor and pointed iron helm
 HT='the Qing emperor Hong Taiji, a heavy strong man in his forties with a mustache, in a dark blue silk robe and a red tasseled round fur hat'
 CH='Choe Myeong-gil, a calm wise Korean official in his fifties with a grey beard in a blue round collar robe and black gauze hat with flat side wings'
 KM='Kim Sang-heon, a stern thin old Korean official with a long white beard in a red round collar robe and black gauze hat with flat side wings'
-SO='Song Si-yeol, a big broad old Korean scholar with a white beard in a pale grey scholar robe with wide black edges and a tall black cloth hat'
+SO='Song Si-yeol, a big broad Korean scholar in his early fifties with a grey beard in a pale grey scholar robe with wide black edges and a tall black cloth hat'
 S={
 '01':(0,GH+' walks out of a half burned palace gate at sunrise and points at a ruined city, '+OF+' unroll building plans, carpenters raise new wooden pillars and '+VIL+' carry roof tiles.'),
 '02':(0,GH+' and three '+OF+' lean over a land register on a village threshing floor, farmers pour rice grain into wooden measuring boxes, one farmer laughs with relief, autumn sun.'),
@@ -54,7 +54,7 @@ S={
 '33':(0,'Huge training field of the Joseon army, '+HJ+' on a white horse inspects lines of '+KS+' firing matchlock guns at straw targets, cavalry practice behind, white smoke in the sun.'),
 '34':(1,'1658 on the wide Amur river, Korean matchlock soldiers in dark blue uniforms and black felt hats with red tassels fire in a line from river boats at Russian Cossack wooden sail boats, white smoke, birch forest, summer light.'),
 '35':(1,'Low angle close up of a Korean sharpshooter in his thirties in a black felt hat with a red tassel aiming a long matchlock gun on a river boat, surprised bearded Russian Cossacks in fur hats and red coats on the far boat.'),
-'36':(0,'Korean scholars in pale grey robes with wide black edges and black hats carry a wooden memorial tablet up the stone stairs to a small new shrine in a green mountain valley with a clear stream, incense smoke, '+SO+' portrait like leader in front.'),
+'36':(0,'Korean scholars in pale grey robes with wide black edges and black hats carry a wooden memorial tablet up the stone stairs to a small new shrine in a green mountain valley with a clear stream, incense smoke, an old white bearded scholar leads them.'),
 '37':(1,'A long Korean envoy caravan enters the busy market street of Qing Beijing, Korean officials in blue robes and wide black horsehair hats on horses look amazed at glass lenses, clocks, camels, brick houses and Qing merchants with shaved foreheads and long braids.'),
 '38':(0,'Korean scholars in white robes and black horsehair hats build a new water wheel by a stream in a Korean village, one holds an open book with drawings, farmers cheer as water flows into the rice field, bright summer.'),
 '39':(0,'High windy ridge of Baekdu mountain in 1712 with a big blue crater lake behind, Korean officials and Qing officials with shaved foreheads and braids set up a waist high grey stone marker, stonemasons with hammers, clouds below.'),
