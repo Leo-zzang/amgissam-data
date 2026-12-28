@@ -72,3 +72,9 @@
 - 11·12·13·15·18·19·20곡 고르기 페이지를 새 그림으로 갱신함(주소 그대로). 20곡은 09·10의 고른 그림·다시 그린 그림도 따라가게 build_picker 수정.
 - 배운 점: 여성에게 'hat that hides all of their hair' 문장이 섞이면 갓을 씀 → 여성은 'hair parted in the center, pinned low at the nape with a silver hairpin' 와 '--no woman wearing hat'.
 - 기다리는 것: 09(picks/s09redo + 노래), 10(picks/s10re2, 노래는 좋아요 있음), 11~13·15~20 고르기와 노래, 14곡 가마 그림.
+
+## 12-28 밤 (한국사1 9·10·11 고르기 끝, 10 영상)
+- 9번(38장면)·10번(43)·11번(44) 고르기 모두 저장: `hs1v2/NN/picks_NN.json`.
+- 9번·11번 노래: Suno 좋아요 기다림(후보 링크 보내 드림). 좋아요가 생기면 바로 영상.
+- 10번 "원 간섭기와 고려의 멸망": 노래 195초, 가사 52줄 빠짐없음. 롱폼 `video/build_10.py`(DUR=195), 숏츠 `build_short.py 10 6.4 48.9`, 썸네일 `thumbs/hs1_10_*.jpg`, 유튜브 글 `10/youtube_10.md`.
+- 미드저니 Fast hour가 다 됨(2027-01-23 새로 채워짐). 구매 금지 → 움직이는 장면은 그림 한 장으로 직접 만든다(`video/fx_wihwado_10.py`).

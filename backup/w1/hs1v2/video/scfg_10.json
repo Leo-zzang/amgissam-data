@@ -1,0 +1,143 @@
+{
+ "dur": 48.9,
+ "st": 6.4,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 10",
+ "title": "원 간섭기와<br>고려의 멸망",
+ "scenes": [
+  {
+   "t0": 6.34,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/01n_0.jpg"
+  },
+  {
+   "t0": 11.02,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/02s_1.jpg"
+  },
+  {
+   "t0": 14.82,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/03s_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/10_moko.jpg",
+    "cap": "몽고습래회사",
+    "src": "일본 원정 그림 · 퍼블릭 도메인",
+    "kind": "옛 그림"
+   }
+  },
+  {
+   "t0": 18.06,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/04n_3.jpg"
+  },
+  {
+   "t0": 21.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/05n_1.jpg",
+   "card": {
+    "t": "원이 직접 다스린 땅",
+    "l": [
+     "!쌍성총관부: 화주 (1258)",
+     "동녕부: 서경 (1270)",
+     "탐라총관부: 제주 (1273)"
+    ]
+   }
+  },
+  {
+   "t0": 26.12,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/06_3.jpg",
+   "card": {
+    "t": "원이 직접 다스린 땅",
+    "l": [
+     "쌍성총관부: 화주 (1258)",
+     "동녕부: 서경 (1270)",
+     "!탐라총관부: 제주 (1273)"
+    ]
+   }
+  },
+  {
+   "t0": 33.38,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/07n_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/10_gongmin.jpg",
+    "cap": "공민왕과 노국 공주",
+    "src": "국립고궁박물관 · 퍼블릭 도메인",
+    "kind": "초상화"
+   }
+  },
+  {
+   "t0": 38.28,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/08n_0.jpg",
+   "card": {
+    "t": "낮아진 이름",
+    "l": [
+     "!폐하: 전하로, 태자: 세자로",
+     "중서문하성+상서성: 첨의부",
+     "왕 이름 앞에 충성 충"
+    ]
+   }
+  },
+  {
+   "t0": 41.62,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/09_0.jpg"
+  },
+  {
+   "t0": 45.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/10_0.jpg"
+  },
+  {
+   "t0": 47.15,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert10/10_3.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 6.64,
+   "t1": 11.17,
+   "text": "고려 땅에 들어온 원나라의 간섭"
+  },
+  {
+   "t0": 11.32,
+   "t1": 14.97,
+   "text": "고려를 끌고 간 두 번의 일본 원정"
+  },
+  {
+   "t0": 15.12,
+   "t1": 18.21,
+   "text": "태풍에 배 뒤집혀 모두 실패했지만"
+  },
+  {
+   "t0": 18.36,
+   "t1": 22.05,
+   "text": "정동행성 남아서 나랏일에 간섭했네"
+  },
+  {
+   "t0": 22.2,
+   "t1": 26.27,
+   "text": "화주에 쌍성총관부, 서경에 동녕부"
+  },
+  {
+   "t0": 26.42,
+   "t1": 33.53,
+   "text": "제주엔 탐라총관부, 땅을 빼앗겼네"
+  },
+  {
+   "t0": 33.68,
+   "t1": 38.43,
+   "text": "공민왕은 전민변정도감, 쌍성총관부 되찾고"
+  },
+  {
+   "t0": 38.58,
+   "t1": 41.77,
+   "text": "폐하는 전하로, 태자는 세자로"
+  },
+  {
+   "t0": 41.92,
+   "t1": 45.75,
+   "text": "원나라 편 권문세족 큰 농장을 차지하고"
+  },
+  {
+   "t0": 45.9,
+   "t1": 48.85,
+   "text": "이성계는 위화도 회군"
+  }
+ ],
+ "v7": 1
+}
