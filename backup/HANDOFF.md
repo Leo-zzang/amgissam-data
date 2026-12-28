@@ -41,3 +41,6 @@
 - Suno 고급 모드 가사 칸은 textarea가 아니라 `[contenteditable=true]`라서 붙여넣기(paste) 이벤트로 넣어야 한다. 값만 바꾸면 가사 없는 연주곡이 나온다. 넣은 뒤 글자 수를 꼭 확인한다. 길이 칸 4:10에 84~90bpm이면 3:20~3:45로 나온다.
 
 - 12-28 14곡 임진왜란: 국악풍 이야기+노래 9막 5분, 구글 Flow 무료 동영상 15편+움직이는 그림. 구상안 https://claude.ai/artifact/U5BCmT13HYXzYqY9wNCJBy , 대본 hs1v2/14/script_14.txt, 첫 그림 14/first/. 형님 확인 기다림. Flow 무료 5편은 매일 16:50 갱신.
+- 12-28 14곡: 형님이 1번 노래와 구상을 "좋아". 롱폼 1차본 완성(`/mnt/project-files/hanguksa1/songs_v2/14/영상/imjin_draft1.mp4`, 설정 video/build_14.py). 구글 동영상은 `video/clip14/번호/`에 24fps 프레임으로 넣는다(05는 2배 느리게).
+- 구글 Flow 그림: Nano Banana 3이 한도에 걸리면 설정에서 **Nano Banana 2.1**로 바꾸면 계속 나온다(0크레딧). 동영상 크레딧 50은 계정 하나로 모든 스레드가 나눠 쓴다. 일본·중국 장면 문장에는 "Joseon Korea"를 넣지 말 것(한옥과 조선 사람이 섞임).
+- 다음 순서 9~15번: 숏츠 세로 그림은 Flow에서 원래 그림을 참고로 넣고 9:16으로 다시 그리면 된다.
