@@ -1,3 +1,7 @@
 # 19곡 Suno (v6.1, 고급, 길이 4:00) — 그림 먼저 그린 뒤 만들기
 A. Hybrid orchestral K-pop rap, 120 bpm, fast driving tempo, vocals start immediately within the first 3 seconds, powerful brass hits, staccato strings, heavy modern drums, commanding charismatic male rapper with every Korean word clearly pronounced at a relaxed pace, huge stadium group chorus with a super catchy melody, vocals much louder than the backing, no long breaks, no instrumental outro, proud and dramatic, clean modern mix
 B. City pop rock, 118 bpm, bright driving groove, vocals start immediately within the first 3 seconds, sparkling electric guitar, warm synths, punchy bass, clear strong female lead vocal with every Korean word clearly pronounced at a relaxed pace, powerful sing along group chorus with a super catchy melody, vocals much louder than the backing, no long breaks, no instrumental outro, cool and exciting, clean modern mix
+후보(12-28 만듦): 오케스트라 힙합 e9c19d0c-74f6-4c6d-9b99-573ff8c57adc, f87729db-7732-4fd4-ba10-a918f4af3439 / 시티 팝 록 947c82ce-b902-48df-b9cc-d56121479044, 6f94217c-18c9-4628-a033-18d28c0e2aad
+
+고르기 페이지: https://claude.ai/artifact/5uHatcjiPJPQdFaeBXT6f3 (slug 27b1737c-d696-48bf-aa34-4bb7c284c642, 결과 picks/s19new). 37장면만 있음.
+미드저니 필터 거절: 38(의궤 약탈, 서양 얼굴로 고친 문장). 다시 넣지 않는다. 28 29 30 32 33 34 35 36 37 40 41 44는 아직 넣지 않음(형님 답 기다림).

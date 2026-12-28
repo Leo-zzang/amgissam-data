@@ -68,7 +68,7 @@ if __name__=='__main__':
     t=open('../01/picker/index.html').read()
     a=t.index('const SC=');b=t.index('const SHOW=')
     t=t[:a]+'const SC='+json.dumps([[k,f'{n} · {l}'] for k,n,l,c in SC],ensure_ascii=False)+';\nconst NN='+json.dumps({k:c for k,n,l,c in SC})+';\n'+t[b:]
-    t=t.replace('picks/s01new','picks/s19new').replace("'01-'+n","'19-'+n").replace('한국사1 01곡 선사 시대와 고조선','한국사1 19곡 흥선 대원군').replace('01곡 선사 시대와 고조선','19곡 흥선 대원군').replace('한국사1 01곡','한국사1 19곡').replace('장면 20개','장면 50개')
+    t=t.replace('picks/s01new','picks/s19new').replace("'01-'+n","'19-'+n").replace('한국사1 01곡 선사 시대와 고조선','한국사1 19곡 흥선 대원군').replace('01곡 선사 시대와 고조선','19곡 흥선 대원군').replace('한국사1 01곡','한국사1 19곡').replace('장면 20개','장면 '+str(len(SC))+'개')
     open('picker/index.html','w').write(t)
     # 한 파일로 묶기(그림을 페이지 안에 넣음): picker/one.html
     import base64,glob
