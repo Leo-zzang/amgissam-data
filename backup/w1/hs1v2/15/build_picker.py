@@ -51,6 +51,7 @@ D=[
 ('43','비변사','전쟁 때 힘이',1,bib),('44','텅 빈 의정부','의정부와',1,T('V',1)),('45','평화로운 아침','세상 흐름',1,{}),
 ]
 S={k:(t,next(l for l in L if l.startswith(p)),[f'{k}_{f}',f'{k}_{1-f}'],c) for k,t,p,f,c in D}
+S['40']=S['40'][:2]+(['40_n1','40_n2','40_n0','40_n3'],)+S['40'][3:] # 조선 옷으로 다시 그린 그림
 if __name__=='__main__':
     O='/mnt/project-files/hanguksa1/songs_v2/15/화면/';os.makedirs(O,exist_ok=True);only=sys.argv[1:];SC=[]
     for k,(t,l,c,cd) in S.items():

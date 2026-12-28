@@ -66,3 +66,9 @@
 - 옷 문장(중국풍·긴 머리 방지)은 `10/scenes_10r.py`의 OFF/ARM/FOLK/KING/MON/B를 다음 곡에도 쓴다. 20곡은 09·10에서 새로 고른 그림으로 바꾼다.
 - 11~13곡 살펴봄: 중국풍 6장면(12의 38, 13의 01·11·12·24·30)만 다시 그려 고르기 페이지에 넣음(문장 `13/scenes_13r.py`). 형님 고르기·노래 좋아요 기다림.
 - **12-29 00:55 형님**: 전체적으로 중국식 옷과 머리 묶음이 많으니 시대에 맞는 우리 옷으로. 15·16·17곡과 18곡 앞쪽(01~25)은 괜찮음. 11·12·13·15·18·19곡 48장면을 `redo2/scenes.py`로 다시 그리는 중(작업 id는 `redo2/jobs.txt`). 10곡은 다시 그린 25장면 고르기(같은 주소, picks/s10re2).
+
+### 2026-12-29 새벽: redo2 다시 그리기 끝
+- 48장면 모두 완성(거절 0). 18곡 34번(주막)은 주모가 갓을 써서 34b로 한 번 더 그림. 작업 id `backup/w1/hs1v2/redo2/jobs.txt`, 그림 `/mnt/project-files/hanguksa1/songs_v2/redo2/`.
+- 11·12·13·15·18·19·20곡 고르기 페이지를 새 그림으로 갱신함(주소 그대로). 20곡은 09·10의 고른 그림·다시 그린 그림도 따라가게 build_picker 수정.
+- 배운 점: 여성에게 'hat that hides all of their hair' 문장이 섞이면 갓을 씀 → 여성은 'hair parted in the center, pinned low at the nape with a silver hairpin' 와 '--no woman wearing hat'.
+- 기다리는 것: 09(picks/s09redo + 노래), 10(picks/s10re2, 노래는 좋아요 있음), 11~13·15~20 고르기와 노래, 14곡 가마 그림.

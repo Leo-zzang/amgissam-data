@@ -33,13 +33,17 @@ D=[
 def src(x):
     n,k=x.split('/')
     if int(n)<9 or n=='14': c=[f'../video/img{n}/{k}.jpg']
-    else: c=[f'/tmp/w/fl{n}/{G(n,k)}.webp',f'../{n}/picker/img/{k}_0.webp']
+    else: c=[f'/tmp/w/fl{n}/{G(n,k)}.webp',f'/tmp/w/mj/h{n}_{G(n,k)}.png',f'../{n}/picker/img/{k}_0.webp']
     for f in c:
         if os.path.exists(f): return f
     raise SystemExit('그림 없음 '+x)
 _g={}
 def G(n,k):
-    if n not in _g: _g[n]=json.load(open(f'../{n}/candidates.json')) if os.path.exists(f'../{n}/candidates.json') else {}
+    if n not in _g:
+        _g[n]={}
+        # 뒤의 파일이 앞을 덮음: 첫 후보 < 다시 그린 그림 < 형님이 고른 그림
+        for f in ('candidates','redo_'+n,'picks_'+n):
+            if os.path.exists(f'../{n}/{f}.json'): _g[n].update(json.load(open(f'../{n}/{f}.json')))
     v=_g[n].get(k); return v[0] if v else k
 if __name__=='__main__':
     O='/mnt/project-files/hanguksa1/songs_v2/20/화면/';os.makedirs(O,exist_ok=True);SC=[];CA={}
