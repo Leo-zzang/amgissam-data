@@ -39,3 +39,5 @@
 - **고려 이전 남자 머리는 상투·관모**, 단발 금지(형님 12-27). 그림 문장 끝에 topknot, `--no short hair, bowl cut, bangs, modern haircut`를 넣는다.
 - 수노 영상(클링)은 얼굴이 크게 나온 그림을 "Impersonation"으로 막을 때가 있다. 그때는 같은 그림을 다시 넣지 말고 멀리서 본 다른 장면으로 만든다.
 - Suno 고급 모드 가사 칸은 textarea가 아니라 `[contenteditable=true]`라서 붙여넣기(paste) 이벤트로 넣어야 한다. 값만 바꾸면 가사 없는 연주곡이 나온다. 넣은 뒤 글자 수를 꼭 확인한다. 길이 칸 4:10에 84~90bpm이면 3:20~3:45로 나온다.
+
+- 12-28 14곡 임진왜란: 국악풍 이야기+노래 9막 5분, 구글 Flow 무료 동영상 15편+움직이는 그림. 구상안 https://claude.ai/artifact/U5BCmT13HYXzYqY9wNCJBy , 대본 hs1v2/14/script_14.txt, 첫 그림 14/first/. 형님 확인 기다림. Flow 무료 5편은 매일 16:50 갱신.
