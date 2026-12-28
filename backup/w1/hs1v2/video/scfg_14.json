@@ -1,0 +1,120 @@
+{
+ "dur": 107.9,
+ "st": 72.0,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 14",
+ "title": "임진왜란",
+ "scenes": [
+  {
+   "t0": 71.73,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/12.jpg"
+  },
+  {
+   "t0": 77.51,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/15b.jpg"
+  },
+  {
+   "t0": 81.29,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/14.jpg"
+  },
+  {
+   "t0": 83.31,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/15.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/14_kbs1795.jpg",
+    "cap": "1795년 책에 실린 거북선",
+    "src": "이충무공전서 · PHGCOM CC BY-SA 3.0",
+    "kind": "실제 자료"
+   }
+  },
+  {
+   "t0": 85.23,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/13.jpg"
+  },
+  {
+   "t0": 88.61,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/16.jpg"
+  },
+  {
+   "t0": 92.23,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/17.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/14_panok.jpg",
+    "cap": "판옥선 그림",
+    "src": "위키미디어 · 퍼블릭 도메인",
+    "kind": "실제 자료"
+   }
+  },
+  {
+   "t0": 93.99,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/18.jpg"
+  },
+  {
+   "t0": 99.71,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/16b.jpg"
+  },
+  {
+   "t0": 103.69,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/19.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 72.08,
+   "t1": 75.9,
+   "text": "바로 그때, 남쪽 바다에서"
+  },
+  {
+   "t0": 76.02,
+   "t1": 77.74,
+   "text": "북소리가 울린다"
+  },
+  {
+   "t0": 77.86,
+   "t1": 81.52,
+   "text": "둥, 둥, 둥!"
+  },
+  {
+   "t0": 81.64,
+   "t1": 83.54,
+   "text": "옥포에서 첫 승리"
+  },
+  {
+   "t0": 83.66,
+   "t1": 85.46,
+   "text": "사천에는 거북선"
+  },
+  {
+   "t0": 85.58,
+   "t1": 88.84,
+   "text": "한산도 앞바다"
+  },
+  {
+   "t0": 88.96,
+   "t1": 92.46,
+   "text": "학의 날개 펼쳐라"
+  },
+  {
+   "t0": 92.58,
+   "t1": 94.22,
+   "text": "바닷길 막아 내고"
+  },
+  {
+   "t0": 94.34,
+   "t1": 99.94,
+   "text": "전라도를 지켰네"
+  },
+  {
+   "t0": 100.06,
+   "t1": 103.92,
+   "text": "한산도는 학익진, 명량은 열세 척"
+  },
+  {
+   "t0": 104.04,
+   "t1": 107.6,
+   "text": "바다를 지켜 낸 이순신 장군"
+  }
+ ],
+ "v7": 1
+}
