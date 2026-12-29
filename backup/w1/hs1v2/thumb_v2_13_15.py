@@ -29,3 +29,12 @@ U={
 '15u2':f"a proud young Joseon Korean king on the right side of the frame turns his head and looks straight at the viewer, standing on a snowy stone fortress wall at blue dusk with falling snow, he wears {KI2}. a long line of torches runs along the winding Korean mountain fortress wall behind him, soldiers in black felt hats, waist up, {G}",
 }
 json.dump({k:f"{v} --ar 16:9 --style raw --v 8.1 {N2}" for k,v in U.items()},open('mj_thumb3.json','w'),ensure_ascii=False,indent=1)
+# 14곡(임진왜란)도 같은 느낌으로
+YI=f"a heroic Joseon Korean admiral with a short neat beard, handsome commanding face, looks straight at the viewer, he wears {AR2}"
+G4=G.replace(', clean shaven smooth skin','').replace('young ','')
+W={
+'14u1':f"{YI}, standing on the deck on the right side of the frame. behind him on the left a huge wooden Joseon turtle ship with a carved dragon head and an iron spiked roof breaks through giant waves, white smoke bursts from the dragon mouth, sea spray everywhere, dramatic golden storm sky, low angle, waist up, {G4}",
+'14u2':f"a huge wooden Joseon turtle ship with a carved dragon head at the bow and a low rounded iron spiked roof charges straight at the viewer through giant waves on the right side of the frame, thick white smoke and orange glow pour out of the dragon mouth, sea spray explodes, a fleet of Joseon panokseon ships behind, dramatic golden storm sky, very low angle, blockbuster historical movie poster, vivid saturated colors, razor sharp photorealistic detail",
+'14u3':f"{YI}, pointing forward with one arm on the deck of a wooden Joseon warship, waist up, large in the lower two thirds of the tall frame. behind him a huge wooden turtle ship with a carved dragon head breaks through giant waves, sea spray, open dramatic golden storm sky in the upper third, {G4}",
+}
+json.dump({k:f"{v} --ar {'9:16' if k=='14u3' else '16:9'} --style raw --v 8.1 {N2}" for k,v in W.items()},open('mj_thumb4.json','w'),ensure_ascii=False,indent=1)

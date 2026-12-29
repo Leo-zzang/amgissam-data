@@ -49,7 +49,7 @@ for t,l in zip(T,L):
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[{'t0':round(t,2),'t1':round((T[i+1] if i+1<len(T) else min(END,t+9))-.12,2),'text':l[0]} for i,(t,l) in enumerate(zip(T,L))]
 TL=[('세 항구','1510','삼포왜란'),('천오백','1592','임진왜란'),('학의 날개','1592','한산도 대첩'),('김시민','1592','진주 대첩'),('명나라 군대가','1593','평양성 탈환'),('권율은','1593','행주 대첩'),('조선은 훈련','1593','훈련도감'),('일본군이 다시','1597','정유재란'),('울어라','1597','명량 대첩'),('마지막 노량','1598','노량 해전'),('에도 막부를 열고','1603','에도 막부'),('만주에서는','1616','후금 건국')]
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':3.6},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 14','title':'임진왜란','introEnd':3.6,'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':3.6,'up':46,'sub':'노래로 외우는'},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 14','title':'임진왜란','introEnd':3.6,'scenes':sc,
  'tlx':[{'t0':at(q),'y':y,'e':e} for q,y,e in TL],'lines':ln}
 json.dump(C,open('cfg_14.json','w'),ensure_ascii=False,indent=1)
 D=[(x['k'],round((sc[i+1]['t0'] if i+1<len(sc) else END)-x['t0'],1)) for i,x in enumerate(sc)]

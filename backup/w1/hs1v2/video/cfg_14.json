@@ -3,7 +3,9 @@
   "style": 4,
   "subj": "고1 한국사1",
   "side": 1,
-  "end": 3.6
+  "end": 3.6,
+  "up": 46,
+  "sub": "노래로 외우는"
  },
  "tlw": 1250,
  "dur": 296.4,
@@ -137,7 +139,13 @@
    "gag": "",
    "hl": [],
    "img": "img14/10.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/10",
+    "n": 192,
+    "fps": 24,
+    "off": 0
+   }
   },
   {
    "t0": 66.23,
