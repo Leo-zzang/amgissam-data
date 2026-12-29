@@ -74,13 +74,13 @@ for i,x in enumerate(sc):
     if d/m<1.7: fast.append((k,round(d/m,1)))
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 제목 그림: 얼굴이 제목 오른쪽에 오게 잘라 쓴다.
-# 12-29: 썸네일과 같은 무지갯빛 고려 장수(thumb_bg_09.py의 rb_l.jpg)를 img09/title.jpg로 넣어 둠
+# 12-29: 형님이 보내 주신 물감 장수 그림(썸네일과 같음)을 img09/title.jpg로 넣어 둠
 if not os.path.exists('img09/title.jpg'):
     im=Image.open(MJ+'04_0.png').convert('RGB');w,h=im.size;im=im.crop((0,0,int(w*.8),int(h*.8))).resize((1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.15)).enhance(1.1).save('img09/title.jpg',quality=93)
 # 전주 15.8초: 제목 → 본 그림 네 장
 B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.3,2);d=(sc[0]['t0']-4.3)/4
-sc[0:0]=[{'t0':0,'k':'00','img':'img09/title.jpg','more':[],**B}]+[{'t0':round(4.3+d*j,2),'k':f'0{c}','img':img(q[:2],q),'more':[],**B} for j,(c,q) in enumerate(zip('abcd',('14s_0','23_1','32_0','21_3')))]
+sc[0:0]=[{'t0':0,'k':'00','img':'img09/title.jpg','more':[],'zin':['54% 0%',.06],**B}]+[{'t0':round(4.3+d*j,2),'k':f'0{c}','img':img(q[:2],q),'more':[],**B} for j,(c,q) in enumerate(zip('abcd',('14s_0','23_1','32_0','21_3')))]
 # 움직이는 장면: 황룡사 목탑(clip09/27)
 for x in sc:
     if x['k']=='27': x['vf']=1;x['more']=[]
@@ -97,6 +97,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 09','title':'무신 정권과<br>대몽 항쟁','introEnd':0,'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4,'sub':'노래로 외우는'},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 09','title':'무신 정권과<br>대몽 항쟁','introEnd':0,'scenes':sc,
  'tlx':[{'t0':at(q),'y':y,'e':e} for q,y,e in (('정중부와','1170','무신 정변'),('공주 명학소','1176','망이·망소이'),('개경의 노비','1198','만적'),('사신이 죽자','1231','몽골 침입'),('최우는 물','1232','강화 천도·처인성'),('부처님','1236','팔만대장경'),('개경으로','1270','삼별초의 항쟁'))],'lines':ln}
 json.dump(C,open('cfg_09.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
