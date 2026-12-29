@@ -1,0 +1,25 @@
+# 12-29 형님 "노래 목소리가 거의 똑같은 것 같아" → 곡마다 성별·나이·음색·창법을 다르게. 목소리를 문장 맨 앞에 쓴다.
+import json,re,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+E=', every Korean word clearly pronounced, vocals start within the first 3 seconds, super catchy chorus, rhythm changes between sections, vocals much louder than the backing, no long breaks, no instrumental outro, clean modern mix'
+X='trot, gugak, ballad, slow tempo, long intro, mumbled vocals, lo-fi, autotune, '
+V={
+'13':('사화와 붕당의 시작','M','gravelly raspy male baritone in his fifties','Gravelly, raspy, weathered male baritone in his fifties, rough whisky voice, growls and half-spoken storytelling verses, shouted chorus. Swaggering blues rock hip hop, 126 bpm, dirty slide guitar riff, stomping drums, honky tonk piano, harmonica stabs','young voice, smooth voice, female vocals, falsetto','3:40'),
+'15':('광해군과 호란','F','low smoky female contralto in her forties','Very low, smoky, velvety female contralto in her forties, calm jazz club diva, cool restrained phrasing, close to the microphone, no belting. Dark spy film funk pop, 128 bpm, twangy surf guitar, walking bass, muted trumpets, tense strings, tight drums','male vocals, high pitched voice, girlish voice, belting','3:40'),
+'16':('예송 환국과 탕평','M','very deep bass male voice','Extremely deep, booming bass male voice, super low rumbling tone, relaxed and funny, slow swagger on a quick beat, low call and response backing men. Sunny reggae dancehall pop, 116 bpm, offbeat guitar skanks, bubbling organ, fat dub bass, bright horns','female vocals, high tenor, falsetto, shouting','3:40'),
+'17':('세도 정치와 농민 봉기','M','classically trained operatic tenor','Classically trained male opera tenor, rich wide vibrato, soaring operatic high notes, dramatic musical theatre acting, big male choir answers. Epic rock opera, 128 bpm, galloping drums, pipe organ, orchestral strings, heavy guitars','female vocals, rap, breathy voice, whisper','3:40'),
+'18':('세금과 경제의 변화','F','bright high playful young woman in her twenties','Very high, bright, bubbly voice of a playful woman in her twenties, cute and cheeky, quick talk-singing, giggles and squeaky ad libs. Bouncy hyper funk pop, 138 bpm, chiptune synths, slap bass, claps, whistles, busy market energy','male vocals, deep voice, husky voice, soulful belting','3:40'),
+'19':('흥선 대원군','F','husky raspy female rock shouter in her thirties','Husky, raspy, scratchy female rock singer in her thirties, gritty screams and punk attitude, raw torn edges on high notes, gang shouts. Fast symphonic punk metal pop, 150 bpm, distorted guitars, double kick drums, brass fanfare','male vocals, soft voice, clean pop voice, soul, r&b','3:40'),
+'20':('1회고사 연대표송','D','airy boyish falsetto man and crisp fast female rapper duet','Duet of two contrasting singers trading lines: an airy, breathy, boyish male falsetto singer and a crisp, dry, rapid fire female rapper, both together in the chorus. Dreamy synthwave drum and bass, 170 bpm, shimmering arpeggios, rolling drums, warm sub bass','raspy voice, deep male voice, belting','4:00'),
+}
+o={}
+for n,(t,g,v,s,x,ln) in V.items():
+    L=open(f'../{n}/lyrics_{n}.txt').read().strip()
+    a=re.sub(r'\[(Verse|Rap|Chorus|Bridge|Final Chorus|Outro)( ?\d*)\]',lambda m:f'[{m[1]}{m[2]}: {v}]' if n!='20' else m[0],L)
+    if n=='20':
+        k=[0]
+        def f(m):
+            k[0]+=1;w='both voices together' if 'Chorus' in m[1] or m[1]=='Outro' else ('crisp dry female rapper' if m[1]=='Rap' or k[0]%2==0 else 'airy boyish male falsetto');return f'[{m[1]}{m[2]}: {w}]'
+        a=re.sub(r'\[(Verse|Rap|Chorus|Bridge|Final Chorus|Outro)( ?\d*)\]',f,L)
+    o[n]=dict(T=f'{t} (고1 한국사1 {n} 새 목소리)',G=g,S=s+E,X=X+x,L=a,D=ln);print(n,g,len(o[n]['S']),len(a))
+json.dump(o,open('v.json','w'),ensure_ascii=False,indent=1)
