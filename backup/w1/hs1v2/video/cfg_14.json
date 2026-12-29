@@ -16,6 +16,16 @@
  "scenes": [
   {
    "t0": 0,
+   "k": "19s",
+   "yr": "",
+   "card": null,
+   "gag": "",
+   "hl": [],
+   "img": "img14/19s.jpg",
+   "more": []
+  },
+  {
+   "t0": 3.6,
    "k": "01",
    "yr": "",
    "card": null,
@@ -281,12 +291,12 @@
   },
   {
    "t0": 103.69,
-   "k": "19",
+   "k": "19t",
    "yr": "",
    "card": null,
    "gag": "",
    "hl": [],
-   "img": "img14/19.jpg",
+   "img": "img14/19t.jpg",
    "more": []
   },
   {
@@ -468,7 +478,13 @@
    "gag": "",
    "hl": [],
    "img": "img14/37.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/37",
+    "n": 192,
+    "fps": 24,
+    "off": 1.4
+   }
   },
   {
    "t0": 190.27,
@@ -528,12 +544,12 @@
   },
   {
    "t0": 209.13,
-   "k": "13b",
+   "k": "19u",
    "yr": "",
    "card": null,
    "gag": "",
    "hl": [],
-   "img": "img14/13b.jpg",
+   "img": "img14/19u.jpg",
    "more": []
   },
   {
