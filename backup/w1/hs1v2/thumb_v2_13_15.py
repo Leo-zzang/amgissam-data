@@ -16,3 +16,16 @@ S={
 '15t3':f"a calm powerful young Joseon Korean king holds out both open palms to stop two armies, {F}, wearing a {KI}, on his left side far behind soldiers with red banners, on his right side far behind riders with blue banners, snow and dust clouds rising, bright sun breaking through dark clouds",
 }
 json.dump({k:f"{R}, {v} --ar 16:9 --style raw --v 7 --s 250 --sref {REF} --sw 60 {N}" for k,v in S.items()},open('mj_thumb2.json','w'),ensure_ascii=False,indent=1)
+# 둘째 판(v8.1): 첫 판은 얼굴은 멋있지만 모자·옷이 중국풍이라 조선 옷 문장으로 다시
+SA2="authentic Joseon Korean samo hat (a stiff black two-step rounded cap with two flat oval black wings pointing sideways at the back), a plain solid color round-neck Joseon danryeong robe with a small white inner collar, one square embroidered crane badge on the chest, like a real Joseon official portrait"
+KI2="authentic Joseon black ikseongwan cap with two small wings standing up at the back, authentic Joseon red gonryongpo robe with a round gold dragon badge on the chest and shoulders and a small white inner collar"
+AR2="authentic Joseon Korean helmet, a smooth black lacquered iron bowl with thin gold ridges and a tall spike with a red tassel on top and red studded cloth flaps beside the cheeks, red velvet Joseon dujeonggap coat armor covered with neat rows of small round brass studs"
+G="blockbuster Korean historical movie poster, extremely handsome young Korean leading actor, clean shaven smooth skin, sharp jawline, intense shining eyes, face large and brightly lit, strong golden rim light, vivid saturated colors, razor sharp photorealistic detail"
+N2="--no text, letters, Chinese hanfu, Ming dynasty, wuxia, crossed collar robe, hair bun, long loose hair, tall cone hat, dirt on face"
+U={
+'13u1':f"two rival handsome young Joseon Korean officials face each other in close side profile, almost nose to nose, glaring with burning anger, left man in a bright red robe, right man in a bright blue robe, both wearing {SA2}. white papers whirl through the air between them, hundreds of red robed officials behind the left man and hundreds of blue robed officials behind the right man, stormy golden sky over a Joseon palace gate, {G}",
+'13u2':f"a brave young Joseon Korean official on the right side of the frame looks straight at the viewer and thrusts a paper scroll forward toward the camera, he wears a bright blue {SA2}. behind him angry old officials in red robes point fingers at him, white papers fly everywhere, dark storm clouds with golden light, low angle, {G}",
+'15u1':f"a heroic young Joseon Korean general on the right side of the frame rides a white horse straight at the viewer at full gallop, powder snow explodes under the hooves, he wears {AR2}. a wide line of Joseon riders with red banners behind him, snowy mountains, bright blue sky and low golden sun, low angle, {G}",
+'15u2':f"a proud young Joseon Korean king on the right side of the frame turns his head and looks straight at the viewer, standing on a snowy stone fortress wall at blue dusk with falling snow, he wears {KI2}. a long line of torches runs along the winding Korean mountain fortress wall behind him, soldiers in black felt hats, waist up, {G}",
+}
+json.dump({k:f"{v} --ar 16:9 --style raw --v 8.1 {N2}" for k,v in U.items()},open('mj_thumb3.json','w'),ensure_ascii=False,indent=1)
