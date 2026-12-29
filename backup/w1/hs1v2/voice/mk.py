@@ -22,6 +22,9 @@ V['17b']=('세도 정치와 농민 봉기','M','nimble young male rapper in his 
 S18='Bouncy hyper funk pop, 138 bpm, chiptune synths, slap bass, claps, whistles, busy market energy'
 V['18a']=('세금과 경제의 변화','M','deep soulful pleading male baritone','Deep, rich, soulful male baritone in his forties, intensely heartfelt and pleading, tears in the voice, full chest power, gospel-like runs on the last words, tender low verses. '+S18,'high pitched voice, cute voice, girlish voice, opera, growling, female lead vocals','3:40')
 V['18b']=('세금과 경제의 변화','F','deep powerful emotional mezzo woman','Deep, powerful, emotional female mezzo in her late thirties, wide open chest voice, aching heartfelt delivery that grips the listener, long sustained notes, sincere storytelling verses. '+S18,'high pitched voice, cute voice, girlish voice, giggles, squeaky ad libs, smoky jazz voice, male lead vocals','3:40')
+# 12-29 형님 "19번 다시"
+V['19a']=('흥선 대원군','M','silky smooth young male r&b singer','Silky, smooth, warm young male r&b singer in his mid twenties, agile runs, velvety mid range, layered harmonies, charming and confident. New jack swing, 116 bpm, swinging snare, slap bass, bright synth stabs, vinyl scratches, funky guitar, group shout answers','female vocals, raspy voice, rock voice, opera, deep bass voice, metal guitars','3:40')
+V['19b']=('흥선 대원군','F','crystal clear soaring young woman','Crystal clear, pure, soaring female voice in her mid twenties, clean straight tone, powerful ringing high notes, bright and noble, sincere storytelling. Orchestral disco house, 124 bpm, sweeping strings, four on the floor kick, funky bass, bright piano, triumphant brass hits','male vocals, raspy voice, husky voice, smoky low voice, punk, metal, distorted guitars','3:40')
 o={}
 for n,(t,g,v,s,x,ln) in V.items():
     L=open(f'../{n[:2]}/lyrics_{n[:2]}.txt').read().strip()
