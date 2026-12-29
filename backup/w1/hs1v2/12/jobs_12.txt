@@ -109,3 +109,7 @@ w06 e7b0608f-ef57-4101-894a-5fc1050dbabb
 w24 47a10e1a-913f-41d0-ba6f-3747b8d2e36e
 y1 c406ece7-ab8d-4543-96a8-63f2b15eb138
 y2 50bff2fe-c3e9-4286-9b2d-ccbd378c229d
+# 12-29 형님 "12번 썸네일 장면 좋은데 잘생긴 얼굴로" (mj_12f.json)
+f1 ad94ce51-3446-4267-a936-639fd6a2c2c5
+f2 ec926bfe-92a8-4e46-b0af-ce911357f00c
+f3 0ccce718-5f87-4206-832d-da010b9ea378

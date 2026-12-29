@@ -39,16 +39,17 @@ const st=document.createElement('style');st.textContent=`
 #i5.v4 .s{display:inline-block;padding:62px 230px 74px 110px;background:url(fonts/brush.png) center/100% 100% no-repeat;margin-bottom:10px}
 #i5.v4 .s i{display:inline-block;font-style:normal;font-family:ESD;font-size:150px;line-height:.95;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
 #i5.v4 .t{margin-top:-10px}
+#i5.sub .s{padding:34px 150px 42px 80px;margin-bottom:0}#i5.sub .s i{font-size:112px}#i5.sub .s2{margin-top:-4px}#i5.sub .t{margin-top:0}/* 과목 아래 '노래로 외우는'(12-29 형님) */
 #i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}#i5.side .t span{font-size:270px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
 #i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
-const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'');if(I.up)R.style.transform='translate(0,-'+I.up+'px) scale(.94)',R.style.transformOrigin='0 0';
-R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
+const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'')+(I.sub?' sub':'');if(I.up)R.style.transform='translate(0,-'+I.up+'px) scale(.94)',R.style.transformOrigin='0 0';
+R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div>${I.sub?`<div class="s s2"><i>${I.sub}</i></div>`:''}<div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
 document.body.appendChild(R);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-const s=R.querySelector('.s'),t=R.querySelector('.t');
+const s=R.querySelector('.s'),s2=R.querySelector('.s2'),t=R.querySelector('.t');
 window.intro5=function(x){if(I.style==4)t.querySelectorAll('span').forEach(sp=>{const w=sp.scrollWidth;if(w>1780)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*1780/w)+'px'});R.style.display=x<E+0.3?'flex':'none';if(x>=E+0.3)return;R.style.opacity=x<E?1:1-(x-E)/0.3;
  const q=cl((x-0.05)/0.35);t.style.transform=`scale(${1.5-0.5*back(q)})`;t.style.opacity=cl(q*3);
- const k=cl((x-0.35)/0.3);s.style.opacity=cl(k*3);s.style.transform=`translateY(${-60*(1-back(k))}px)`+(I.style==3?' rotate(-2deg)':'');
+ const k=cl((x-0.35)/0.3);s.style.opacity=cl(k*3);s.style.transform=`translateY(${-60*(1-back(k))}px)`+(I.style==3?' rotate(-2deg)':'');if(s2){s2.style.opacity=s.style.opacity;s2.style.transform=s.style.transform}
  const p=x>0.6?1+0.015*Math.sin((x-0.6)*5):1;if(q>=1)t.style.transform=`scale(${p})`;};
 })();

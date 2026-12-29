@@ -80,6 +80,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 05','title':'통일 신라','introEnd':min(4.8,T[0]-.6),'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':4,'sub':'노래로 외우는'},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · 05','title':'통일 신라','introEnd':min(4.8,T[0]-.6),'scenes':sc,
  'tlx':[{'t0':at(s),'y':y,'e':e} for s,y,e in (('무열왕은','654','무열왕 즉위'),('문무왕은','676','삼국 통일'),('신문왕은 김흠돌','681','김흠돌의 난'),('귀족의 힘','689','녹읍 폐지'),('성덕왕은','722','정전 지급'),('원성왕은','788','독서삼품과'),('장보고는','828','청해진 설치'))],'lines':ln}
 json.dump(C,open('cfg_05.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')
