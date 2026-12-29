@@ -42,7 +42,7 @@ def G(n,k):
     if n not in _g:
         _g[n]={}
         # 뒤의 파일이 앞을 덮음: 첫 후보 < 다시 그린 그림 < 형님이 고른 그림
-        for f in ('candidates','redo_'+n,'picks_'+n):
+        for f in ('candidates','redo_'+n,'picks_'+n,{'11':'picks_11k','12':'picks_12v'}.get(n,'_')):
             if os.path.exists(f'../{n}/{f}.json'): _g[n].update(json.load(open(f'../{n}/{f}.json')))
     v=_g[n].get(k); return v[0] if v else k
 if __name__=='__main__':
