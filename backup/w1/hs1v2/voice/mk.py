@@ -25,6 +25,9 @@ V['18b']=('세금과 경제의 변화','F','deep powerful emotional mezzo woman'
 # 12-29 형님 "19번 다시"
 V['19a']=('흥선 대원군','M','silky smooth young male r&b singer','Silky, smooth, warm young male r&b singer in his mid twenties, agile runs, velvety mid range, layered harmonies, charming and confident. New jack swing, 116 bpm, swinging snare, slap bass, bright synth stabs, vinyl scratches, funky guitar, group shout answers','female vocals, raspy voice, rock voice, opera, deep bass voice, metal guitars','3:40')
 V['19b']=('흥선 대원군','F','crystal clear soaring young woman','Crystal clear, pure, soaring female voice in her mid twenties, clean straight tone, powerful ringing high notes, bright and noble, sincere storytelling. Orchestral disco house, 124 bpm, sweeping strings, four on the floor kick, funky bass, bright piano, triumphant brass hits','male vocals, raspy voice, husky voice, smoky low voice, punk, metal, distorted guitars','3:40')
+# 12-29 형님 "20번곡 다시"
+V['20a']=('1회고사 연대표송','M','bright powerful male stadium singer','Bright, powerful, wide open male stadium singer in his late twenties, clear strong high chest voice, thrilling big notes, sincere and hopeful, huge crowd chants the years back. Stadium pop rock, 144 bpm, driving live drums, shining electric guitars, piano, claps, hey hey shouts','female lead vocals, falsetto, raspy voice, deep bass voice, breathy voice, drum and bass','4:10')
+V['20b']=('1회고사 연대표송','F','lively girl group with five different voices','Lively girl group of five clearly different female voices trading lines, one sweet, one husky, one sharp rapper, one powerful high singer, one deep, all together in the chorus. Bright disco dance pop, 140 bpm, snappy drums, funky guitar, slap bass, handclaps, sparkling synth brass','male vocals, falsetto man, solo singer only, breathy voice, drum and bass','4:10')
 o={}
 for n,(t,g,v,s,x,ln) in V.items():
     L=open(f'../{n[:2]}/lyrics_{n[:2]}.txt').read().strip()
