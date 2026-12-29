@@ -42,7 +42,7 @@ const st=document.createElement('style');st.textContent=`
 #i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}#i5.side .t span{font-size:270px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
 #i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
-const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'');
+const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'');if(I.up)R.style.transform='translate(0,-'+I.up+'px) scale(.94)',R.style.transformOrigin='0 0';
 R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div><div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
 document.body.appendChild(R);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};

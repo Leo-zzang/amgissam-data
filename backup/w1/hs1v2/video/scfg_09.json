@@ -1,0 +1,181 @@
+{
+ "dur": 65.6,
+ "st": 14.7,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 09",
+ "title": "무신 정권과<br>대몽 항쟁",
+ "scenes": [
+  {
+   "t0": 14.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/01n_1.jpg"
+  },
+  {
+   "t0": 19.22,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/02_0.jpg"
+  },
+  {
+   "t0": 23.06,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/03_3.jpg"
+  },
+  {
+   "t0": 27.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/04_0.jpg"
+  },
+  {
+   "t0": 30.48,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/05n_3.jpg",
+   "card": {
+    "t": "무신 집권자 순서",
+    "l": [
+     "!① 이의방 ② 정중부",
+     "③ 경대승 ④ 이의민",
+     "⑤ 최충헌 (최씨 정권)"
+    ]
+   }
+  },
+  {
+   "t0": 34.56,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/06n_2.jpg",
+   "card": {
+    "t": "무신 집권자 순서",
+    "l": [
+     "① 이의방 ② 정중부",
+     "③ 경대승 ④ 이의민",
+     "!⑤ 최충헌 (최씨 정권)"
+    ]
+   }
+  },
+  {
+   "t0": 38.22,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/07n_3.jpg"
+  },
+  {
+   "t0": 42.44,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/08n_0.jpg"
+  },
+  {
+   "t0": 47.74,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/10_0.jpg",
+   "card": {
+    "t": "최씨 정권의 기구",
+    "l": [
+     "!최충헌: 교정도감 (1209)",
+     "최우: 정방 (관리 뽑기)",
+     "최우: 삼별초 (군사)"
+    ]
+   }
+  },
+  {
+   "t0": 50.02,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/14s_0.jpg",
+   "card": {
+    "t": "최씨 정권의 기구",
+    "l": [
+     "최충헌: 교정도감",
+     "!최우: 정방 (관리 뽑기)",
+     "최우: 삼별초 (군사)"
+    ]
+   }
+  },
+  {
+   "t0": 52.6,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/15_0.jpg",
+   "card": {
+    "t": "무신 정권 때의 봉기",
+    "l": [
+     "!망이·망소이: 공주 명학소",
+     "김사미·효심: 운문·초전",
+     "만적: 개경의 노비"
+    ]
+   }
+  },
+  {
+   "t0": 56.0,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/22_0.jpg",
+   "card": {
+    "t": "몽골에 맞선 고려",
+    "l": [
+     "처인성: 김윤후, 살리타",
+     "!강화 천도와 팔만대장경",
+     "삼별초: 강화, 진도, 제주"
+    ]
+   }
+  },
+  {
+   "t0": 59.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert09/24s_0.jpg",
+   "card": {
+    "t": "몽골에 맞선 고려",
+    "l": [
+     "!처인성: 김윤후, 살리타",
+     "강화 천도와 팔만대장경",
+     "삼별초: 강화, 진도, 제주"
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 15.0,
+   "t1": 19.37,
+   "text": "문신은 높은 자리, 무신은 뒷자리"
+  },
+  {
+   "t0": 19.52,
+   "t1": 23.21,
+   "text": "수염까지 태우며 무신을 놀려 댔네"
+  },
+  {
+   "t0": 23.36,
+   "t1": 27.35,
+   "text": "보현원 가던 길에 참던 화가 터졌다"
+  },
+  {
+   "t0": 27.5,
+   "t1": 30.63,
+   "text": "정중부와 이의방의 무신 정변"
+  },
+  {
+   "t0": 30.78,
+   "t1": 34.71,
+   "text": "이의방, 정중부, 경대승, 이의민"
+  },
+  {
+   "t0": 34.86,
+   "t1": 38.37,
+   "text": "마지막 최충헌, 순서대로 외워 봐"
+  },
+  {
+   "t0": 38.52,
+   "t1": 42.59,
+   "text": "높은 무신 모여서 중방에서 회의하고"
+  },
+  {
+   "t0": 42.74,
+   "t1": 47.89,
+   "text": "김보당은 왕을 돌려놓자 일어섰네"
+  },
+  {
+   "t0": 48.04,
+   "t1": 52.75,
+   "text": "최충헌은 교정도감, 최우는 정방과 삼별초"
+  },
+  {
+   "t0": 52.9,
+   "t1": 56.15,
+   "text": "망이 망소이, 만적도 일어섰다"
+  },
+  {
+   "t0": 56.3,
+   "t1": 60.05,
+   "text": "강화도로 도읍 옮겨 끝까지 버티고"
+  },
+  {
+   "t0": 60.2,
+   "t1": 71.23,
+   "text": "처인성에서 이긴 스님 김윤후"
+  }
+ ],
+ "v7": 1
+}

@@ -1,7 +1,8 @@
 # 가사 줄 ↔ 받아쓰기(단어 시각) 자모 정렬. python3 align.py 02 /tmp/w/w02.json → al_NN.json, split_NNl.json
 import sys,json,re,unicodedata,importlib.util,io,contextlib
 n,wf=sys.argv[1:3]
-src=open(f'build_{n}.py').read();ns={};
+src=open(f'build_{n}.py').read();ns={}
+if '\nC1,C2' in src: exec('C1,C2'+src.split('\nC1,C2',1)[1].split('\n',1)[0],ns)
 exec('L='+src.split('\nL=',1)[1].split('\n# ',1)[0].split('\nMID',1)[0],ns);L=[l[0] for l in ns['L']]
 exec('CUT='+src.split('\nCUT=',1)[1].split('\n',1)[0],ns);CUT=ns['CUT']
 MID=eval(src.split('\nMID=',1)[1].split('\n',1)[0])
