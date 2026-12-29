@@ -3,3 +3,5 @@ A. Drum and bass pop rap, 172 bpm half time vocal feel, energetic rolling drums,
 B. Latin pop dance, 104 bpm, reggaeton groove, vocals start immediately within the first 3 seconds, nylon guitar riff, punchy percussion, bright brass, clear charismatic female lead vocal with every Korean word clearly pronounced at a relaxed pace, powerful sing along group chorus with a super catchy melody, vocals much louder than the backing, no long breaks, no instrumental outro, sunny and exciting, clean modern mix
 후보(12-28 만듦): 드럼 앤 베이스 76dcfb44-ba2a-4216-901d-5a9766ccedb5, bac76849-4271-400e-9592-d5362e2bcfda / 라틴 팝 3afc2227-53ef-49d9-8888-f12553e44547, a6b4075f-dbdc-4f01-b51b-107ee835707b
 고르기 페이지: https://claude.ai/artifact/9BRvyQVYB9qFshJu3PWD3A (slug 423de936-3908-41d1-9cc7-7cee8d124ad5, 결과 picks/s20new). 59장면 모두 앞 곡 그림, 미드저니 안 씀.
+
+새 목소리 후보(12-29, voice/v.json): 가성 남자+여자 래퍼 듀엣 / 신스웨이브 (3:45로 짧음, 가사 확인 필요) 0ddea768-cd0a-4dc2-8d90-d81f7bf8c26a 91f6c8b3-4fed-43b5-9dfe-a9b218ad8ce3. 가사 확인은 고르신 뒤.

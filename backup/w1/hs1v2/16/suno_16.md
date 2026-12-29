@@ -2,3 +2,5 @@
 A. Afrobeats pop, 116 bpm, bright driving groove, vocals start immediately within the first 3 seconds, bouncy log drums, warm guitar licks, sunny synths, charismatic young male lead vocal with every Korean word clearly pronounced at a relaxed pace, huge mixed group chorus with a super catchy melody, vocals much louder than the backing, no long breaks, no instrumental outro, joyful and stylish, clean modern mix
 B. Pop punk rap, 132 bpm, fast driving tempo, vocals start immediately within the first 3 seconds, energetic palm muted guitars, punchy live drums, bright confident female rapper with every Korean word clearly pronounced at a relaxed pace, powerful sung chorus with a super catchy melody, vocals much louder than the backing, no long breaks, no instrumental outro, exciting and youthful, clean modern mix
 후보(12-28 만듦, 길이 칸 3:45): 팝 펑크 303bd4db-9c3e-4361-8e7a-53431ed88f77, 468bd520-6ab5-4ce0-9df5-a3a4788ab258 / 아프로비츠 6b6ef90f-1df6-4686-b722-145c804047d2, edd1fa95-ff4e-4506-9e7a-4518248092e8
+
+새 목소리 후보(12-29, voice/v.json): 아주 굵은 베이스 남자 / 레게 c0d45e5e-ced1-48c0-9e0c-620fe22781c6 4cc0a689-2193-4483-8a3e-ca35cc5b764c. 가사 확인은 고르신 뒤.
