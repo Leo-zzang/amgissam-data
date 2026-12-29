@@ -5,3 +5,6 @@
 A. Drum and bass K-pop rap, 172 bpm breakbeat with half-time vocals, fast driving energy, vocals start immediately within the first 3 seconds, crisp rolling drums, warm deep sub bass, emotional piano chords and airy synth pads, confident male rapper with every Korean word clearly pronounced at a relaxed pace, powerful bright female sung chorus with a super catchy melody, vocals much louder than the backing, no long breaks, thrilling and heroic, clean modern mix
 B. Eurodance pop rap, 128 bpm, fast driving tempo, vocals start immediately within the first 3 seconds, pumping four on the floor kick, bright lead synth hook, big hand claps, offbeat bass, charismatic male rapper with every Korean word clearly pronounced at a relaxed pace, soaring powerful female sung chorus with a super catchy melody, vocals much louder than the backing, no long breaks, heroic festival energy, clean modern mix
 후보: 저지클럽 a88d283a-8af9-4c80-bd91-576b5a57a8ca 3:14, bd2a4baa-f1f2-4a25-8749-f6ded878db34 3:22 / 드럼앤베이스 bfc25559-a9a7-461b-9c44-748fcea20f44 3:26, 8a2976a9-00fc-419f-a984-1522fcc3d35b 3:28 (유로댄스 4:00 두 개는 길어서 뺌)
+
+## 12-29 형님 "9번곡은 다시"
+가사 lyrics_09_v4.txt, 스타일 suno_v4.json: A 영화음악 오케스트라 록(남자), B 브라스 펑크 힙합

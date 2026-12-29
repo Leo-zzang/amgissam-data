@@ -6,3 +6,4 @@ B. Motown soul pop rap, 108 bpm, vocals start immediately within the first 3 sec
 
 # 12-29 형님 "소울 팝을 좀더 호소력있는 목소리와 좀더 다양한 리듬으로 다시"
 가사 lyrics_11_v3.txt(부분마다 리듬 지시), 스타일은 suno_v3.json A(남자 보컬)·B(여자 보컬)
+후보: 여자 1c864937-52af-40ff-ab64-43602bd281bc 3:49, 86492783-bcd4-4df9-9b6f-8ea9abec7f6d 3:51 / 남자 47e5f894-9ebf-4c34-a228-3167f8246b56 3:33, ab8bcfa7-94ad-48bf-9afc-241cea919571 3:43
