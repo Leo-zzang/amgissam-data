@@ -12,9 +12,12 @@ V={
 '19':('흥선 대원군','F','husky raspy female rock shouter in her thirties','Husky, raspy, scratchy female rock singer in her thirties, gritty screams and punk attitude, raw torn edges on high notes, gang shouts. Fast symphonic punk metal pop, 150 bpm, distorted guitars, double kick drums, brass fanfare','male vocals, soft voice, clean pop voice, soul, r&b','3:40'),
 '20':('1회고사 연대표송','D','airy boyish falsetto man and crisp fast female rapper duet','Duet of two contrasting singers trading lines: an airy, breathy, boyish male falsetto singer and a crisp, dry, rapid fire female rapper, both together in the chorus. Dreamy synthwave drum and bass, 170 bpm, shimmering arpeggios, rolling drums, warm sub bass','raspy voice, deep male voice, belting','4:00'),
 }
+# 12-29 형님 "16번은 다시": 두 가지 목소리로 새로 (a, b)
+V['16a']=('예송 환국과 탕평','M','bright ringing male tenor in his thirties','Bright, clear, ringing male tenor in his thirties, joyful Latin crooner with a smile in his voice, warm round vibrato on long notes, heartfelt pleading lines. Hot salsa pop, 120 bpm, piano montuno, congas and timbales, punchy trumpets, trombone riffs, crowd coro answers','female vocals, bass voice, raspy voice, whisper, reggae','3:40')
+V['16b']=('예송 환국과 탕평','F','sassy theatrical cabaret woman','Sassy, theatrical, nasal vintage cabaret woman, quick vibrato, witty storytelling, sly spoken asides, big show finish. Electro swing, 128 bpm, hot jazz clarinet and muted trumpet, stride piano, upright bass, four on the floor kick, scat backing trio','male lead vocals, raspy rock voice, smoky low voice, breathy voice, reggae','3:40')
 o={}
 for n,(t,g,v,s,x,ln) in V.items():
-    L=open(f'../{n}/lyrics_{n}.txt').read().strip()
+    L=open(f'../{n[:2]}/lyrics_{n[:2]}.txt').read().strip()
     a=re.sub(r'\[(Verse|Rap|Chorus|Bridge|Final Chorus|Outro)( ?\d*)\]',lambda m:f'[{m[1]}{m[2]}: {v}]' if n!='20' else m[0],L)
     if n=='20':
         k=[0]
