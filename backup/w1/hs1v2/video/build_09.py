@@ -74,6 +74,7 @@ for i,x in enumerate(sc):
     if d/m<1.7: fast.append((k,round(d/m,1)))
     x['img']=img(k,Q[0]);x['more']=[{'img':img(k,q),'t0':round(x['t0']+d*(j+1)/m,2)} for j,q in enumerate(Q[1:])]
 # 제목 그림: 얼굴이 제목 오른쪽에 오게 잘라 쓴다.
+# 12-29: 썸네일과 같은 무지갯빛 고려 장수(thumb_bg_09.py의 rb_l.jpg)를 img09/title.jpg로 넣어 둠
 if not os.path.exists('img09/title.jpg'):
     im=Image.open(MJ+'04_0.png').convert('RGB');w,h=im.size;im=im.crop((0,0,int(w*.8),int(h*.8))).resize((1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.15)).enhance(1.1).save('img09/title.jpg',quality=93)
