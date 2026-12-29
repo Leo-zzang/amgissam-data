@@ -18,6 +18,10 @@ V['16b']=('예송 환국과 탕평','F','sassy theatrical cabaret woman','Sassy,
 # 12-29 형님 "17번 다시"
 V['17a']=('세도 정치와 농민 봉기','F','mighty gospel mother in her fifties','Mighty, thick, warm gospel mother voice in her fifties, huge chest belting, moaning blue notes, sorrow turning into courage. Stomp and clap gospel pop anthem, 124 bpm, Hammond organ, tambourine, handclaps, marching drums, big gospel choir answers every chorus line','male lead vocals, opera, girlish voice, whisper, electro swing','3:40')
 V['17b']=('세도 정치와 농민 봉기','M','nimble young male rapper in his early twenties','Nimble, dry, crisp young male rapper in his early twenties, cheeky street storyteller, rapid playful flow, rapped verses, crowd shouted chant chorus with a simple sung hook. Marching band hip hop, 132 bpm, drumline snares, tuba bass, bright brass hits, whistles, stomps','opera, vibrato, female vocals, old voice, deep bass voice','3:40')
+# 12-29 형님 "18번 2번으로 다시 만들어줘 호소력깊은 목소리로" (2번 = 93144206, 하이퍼 펑크 팝)
+S18='Bouncy hyper funk pop, 138 bpm, chiptune synths, slap bass, claps, whistles, busy market energy'
+V['18a']=('세금과 경제의 변화','M','deep soulful pleading male baritone','Deep, rich, soulful male baritone in his forties, intensely heartfelt and pleading, tears in the voice, full chest power, gospel-like runs on the last words, tender low verses. '+S18,'high pitched voice, cute voice, girlish voice, opera, growling, female lead vocals','3:40')
+V['18b']=('세금과 경제의 변화','F','deep powerful emotional mezzo woman','Deep, powerful, emotional female mezzo in her late thirties, wide open chest voice, aching heartfelt delivery that grips the listener, long sustained notes, sincere storytelling verses. '+S18,'high pitched voice, cute voice, girlish voice, giggles, squeaky ad libs, smoky jazz voice, male lead vocals','3:40')
 o={}
 for n,(t,g,v,s,x,ln) in V.items():
     L=open(f'../{n[:2]}/lyrics_{n[:2]}.txt').read().strip()
