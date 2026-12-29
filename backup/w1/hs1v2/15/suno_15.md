@@ -6,3 +6,4 @@ B. Electro swing pop rap, 128 bpm, fast driving tempo, vocals start immediately 
 새 목소리 후보(12-29, voice/v.json): 낮은 40대 여자 / 첩보 영화 펑크 d56e59da-ee5d-40b9-b450-1694eeb9e87d 3373cae2-dc83-4a48-8c2f-77823747f96a. 가사 확인은 고르신 뒤.
 
 12-29 형님 "15번곡 1번" → d56e59da (Studio 내보내기 e715cb29). 끝 후렴 마지막 줄 중간(218.4초)부터 잘려 마지막 줄·끝 두 줄이 없음 → 이어 만들기(Extend).
+이어 만들기 결과 72daaf72(Studio 내보내기 e24d319e)를 207.02초에 이어 붙임 → 247.75초, 가사 53줄 모두 불림, 박자 어긋남 0.04초. 노래 파일 songs_v2/15/노래_15_확정.mp3. 영상 설정 video/build_15.py(추천 그림).
