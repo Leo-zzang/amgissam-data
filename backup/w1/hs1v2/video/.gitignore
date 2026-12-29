@@ -1,19 +1,2 @@
-img01/
-rel/
-vert01/
-img02/
-clip02/07/
-vert02/
-clip03/08/
-vert03/
-img04/
-vert04/
-clip04/26/
-clip05/05/
-clip06/02/
-clip07/08/
-img07/
-vert07/
-clip08/00/
-img14/
-clip14/
+# 움직이는 장면 프레임(fx_wihwado_10.py로 다시 만듦, 완성본은 clip10/wihwado.mp4)
+clip10/**/*.jpg
