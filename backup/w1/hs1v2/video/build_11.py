@@ -5,7 +5,7 @@ sp=importlib.util.spec_from_file_location('bp','../11/build_picker.py');bp=impor
 from PIL import Image,ImageEnhance,ImageOps
 from card import lower
 A='../11/';S=dict(bp.S);MJ=bp.M;STEP=4.8
-PK=json.load(open(A+'picks_11.json')) if os.path.exists(A+'picks_11.json') else {k:v[2][:2] for k,v in S.items()}
+PK=json.load(open(A+'picks_11k.json')) if os.path.exists(A+'picks_11k.json') else {k:v[2][:2] for k,v in S.items()}
 g=lambda *q:[PK[k][i%len(PK[k])] for k,i in q]
 NO={};BP=bp
 S['08']=(*S['08'][:3],dict(table=('태종이 한 일',BP.T2,1,BP.H)));S['09']=(*S['09'][:3],dict(table=('세종이 한 일',BP.T3,1,BP.H)))

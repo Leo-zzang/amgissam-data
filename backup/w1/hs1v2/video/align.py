@@ -7,7 +7,7 @@ exec('L='+src.split('\nL=',1)[1].split('\n# ',1)[0].split('\nMID',1)[0],ns);L=[l
 exec('CUT='+src.split('\nCUT=',1)[1].split('\n',1)[0],ns);CUT=ns['CUT']
 MID=eval(src.split('\nMID=',1)[1].split('\n',1)[0])
 J=lambda s:[c for c in unicodedata.normalize('NFD',re.sub(r'[^가-힣0-9]','',s))]
-NUM={'12':'열두','5월':'오월','10월':'시월'}
+NUM={'33명':'서른세명','3년':'삼년','8도':'팔도','12':'열두','5월':'오월','10월':'시월'}
 W=json.load(open(wf));A=[]
 for a,b,w in W:
     for k,v in NUM.items(): w=w.replace(k,v)

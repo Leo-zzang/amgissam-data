@@ -1,0 +1,323 @@
+{
+ "dur": 51.1,
+ "st": 7.3,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 12",
+ "title": "조선의<br>통치 제도",
+ "scenes": [
+  {
+   "t0": 7.3,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k01_2.jpg"
+  },
+  {
+   "t0": 9.43,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k01_3.jpg"
+  },
+  {
+   "t0": 11.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/02_3.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/12_yukjo.jpg",
+    "cap": "육조 거리 모형",
+    "src": "사진 Yanggyeong · CC BY 4.0",
+    "kind": "모형"
+   }
+  },
+  {
+   "t0": 15.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k03_2.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "!이조: 관리를 뽑음",
+     "호조: 세금과 인구",
+     "예조: 외교, 교육, 과거"
+    ]
+   }
+  },
+  {
+   "t0": 17.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k04_1.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "이조: 관리를 뽑음",
+     "!호조: 세금과 인구",
+     "예조: 외교, 교육, 과거"
+    ]
+   }
+  },
+  {
+   "t0": 19.74,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k05_2.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "이조: 관리를 뽑음",
+     "호조: 세금과 인구",
+     "!예조: 외교, 교육, 과거"
+    ]
+   }
+  },
+  {
+   "t0": 21.24,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/w06_1.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "!병조: 군사와 국방",
+     "형조: 법과 벌",
+     "공조: 건물과 다리"
+    ]
+   }
+  },
+  {
+   "t0": 22.86,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k07_1.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "병조: 군사와 국방",
+     "!형조: 법과 벌",
+     "공조: 건물과 다리"
+    ]
+   }
+  },
+  {
+   "t0": 25.26,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/08_2.jpg",
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "병조: 군사와 국방",
+     "형조: 법과 벌",
+     "!공조: 건물과 다리"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "육조가 하는 일",
+    "l": [
+     "병조: 군사와 국방",
+     "형조: 법과 벌",
+     "!공조: 건물과 다리"
+    ]
+   },
+   "t0": 26.61,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/08_1.jpg"
+  },
+  {
+   "t0": 27.96,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k03_0.jpg",
+   "card": {
+    "t": "육조 순서대로",
+    "l": [
+     "이조: 관리 뽑기",
+     "호조: 세금",
+     "예조: 외교, 과거",
+     "병조: 군사",
+     "형조: 벌",
+     "공조: 건물, 다리"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "육조 순서대로",
+    "l": [
+     "이조: 관리 뽑기",
+     "호조: 세금",
+     "예조: 외교, 과거",
+     "병조: 군사",
+     "형조: 벌",
+     "공조: 건물, 다리"
+    ]
+   },
+   "t0": 29.69,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k04_3.jpg"
+  },
+  {
+   "card": {
+    "t": "육조 순서대로",
+    "l": [
+     "이조: 관리 뽑기",
+     "호조: 세금",
+     "예조: 외교, 과거",
+     "병조: 군사",
+     "형조: 벌",
+     "공조: 건물, 다리"
+    ]
+   },
+   "t0": 31.41,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/w06_0.jpg"
+  },
+  {
+   "card": {
+    "t": "육조 순서대로",
+    "l": [
+     "이조: 관리 뽑기",
+     "호조: 세금",
+     "예조: 외교, 과거",
+     "병조: 군사",
+     "형조: 벌",
+     "공조: 건물, 다리"
+    ]
+   },
+   "t0": 33.13,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/08_1.jpg"
+  },
+  {
+   "t0": 34.86,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/10_1.jpg"
+  },
+  {
+   "t0": 36.88,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/10_3.jpg"
+  },
+  {
+   "t0": 38.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k11_1.jpg"
+  },
+  {
+   "t0": 40.66,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/12_3.jpg"
+  },
+  {
+   "t0": 42.84,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k13_2.jpg",
+   "card": {
+    "t": "조선의 삼사",
+    "l": [
+     "사헌부: 관리의 잘못 살핌",
+     "사간원: 왕의 잘못 말함",
+     "홍문관: 책 읽고 왕께 답함"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "조선의 삼사",
+    "l": [
+     "사헌부: 관리의 잘못 살핌",
+     "사간원: 왕의 잘못 말함",
+     "홍문관: 책 읽고 왕께 답함"
+    ]
+   },
+   "t0": 44.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k13_0.jpg"
+  },
+  {
+   "t0": 46.96,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k09_3.jpg"
+  },
+  {
+   "t0": 49.04,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert12/k09_0.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 7.62,
+   "t1": 9.729999999999999,
+   "text": "의정부 세 정승이"
+  },
+  {
+   "t0": 9.78,
+   "t1": 11.69,
+   "text": "둘러앉아 정하면"
+  },
+  {
+   "t0": 11.84,
+   "t1": 13.729999999999999,
+   "text": "여섯 조가 나누어"
+  },
+  {
+   "t0": 13.78,
+   "t1": 15.69,
+   "text": "나랏일을 했네"
+  },
+  {
+   "t0": 15.84,
+   "t1": 17.95,
+   "text": "이조는 관리 뽑고,"
+  },
+  {
+   "t0": 18.0,
+   "t1": 19.89,
+   "text": "호조는 세금 걷고"
+  },
+  {
+   "t0": 20.04,
+   "t1": 21.49,
+   "text": "예조는 외교와 과거,"
+  },
+  {
+   "t0": 21.54,
+   "t1": 23.01,
+   "text": "병조는 나라 지켜"
+  },
+  {
+   "t0": 23.16,
+   "t1": 25.509999999999998,
+   "text": "형조는 벌을 주고,"
+  },
+  {
+   "t0": 25.56,
+   "t1": 28.11,
+   "text": "공조는 집과 다리"
+  },
+  {
+   "t0": 28.26,
+   "t1": 30.95,
+   "text": "이, 호, 예, 병, 형, 공,"
+  },
+  {
+   "t0": 31.0,
+   "t1": 35.01,
+   "text": "순서대로 외워"
+  },
+  {
+   "t0": 35.16,
+   "t1": 37.13,
+   "text": "의정부는 의논하고,"
+  },
+  {
+   "t0": 37.18,
+   "t1": 39.05,
+   "text": "육조는 일을 하고"
+  },
+  {
+   "t0": 39.2,
+   "t1": 40.910000000000004,
+   "text": "승정원은 왕의 비서,"
+  },
+  {
+   "t0": 40.96,
+   "t1": 42.99,
+   "text": "의금부는 큰 죄인"
+  },
+  {
+   "t0": 43.14,
+   "t1": 45.510000000000005,
+   "text": "사헌부, 사간원,"
+  },
+  {
+   "t0": 45.56,
+   "t1": 47.11,
+   "text": "홍문관은 삼사"
+  },
+  {
+   "t0": 47.26,
+   "t1": 48.89,
+   "text": "임금님께 할 말은"
+  },
+  {
+   "t0": 48.94,
+   "t1": 51.27,
+   "text": "꼭 하는 조선"
+  }
+ ],
+ "v7": 1
+}
