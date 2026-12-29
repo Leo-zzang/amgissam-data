@@ -5,3 +5,5 @@ B. Latin pop dance, 104 bpm, reggaeton groove, vocals start immediately within t
 고르기 페이지: https://claude.ai/artifact/9BRvyQVYB9qFshJu3PWD3A (slug 423de936-3908-41d1-9cc7-7cee8d124ad5, 결과 picks/s20new). 59장면 모두 앞 곡 그림, 미드저니 안 씀.
 
 새 목소리 후보(12-29, voice/v.json): 가성 남자+여자 래퍼 듀엣 / 신스웨이브 (3:45로 짧음, 가사 확인 필요) 0ddea768-cd0a-4dc2-8d90-d81f7bf8c26a 91f6c8b3-4fed-43b5-9dfe-a9b218ad8ce3. 가사 확인은 고르신 뒤.
+
+12-29 저녁 형님 "20번 다시" → 새 후보(형님께 보낸 번호 순서, voice/v.json 20a·20b): 1·2번 스타디움 록 남자 50fd0a2b-42e4-437c-9cf9-052dc436c75b bda31575-2359-404b-bffe-d573ae1d3cc5 / 3·4번 걸그룹 5fd515a8-5cbe-4f07-8908-26f2203b7627 d6c41289-f030-417f-9410-8173628d4802. 가사 확인은 고르신 뒤.
