@@ -8,3 +8,4 @@ B. Eurodance pop rap, 128 bpm, fast driving tempo, vocals start immediately with
 
 ## 12-29 형님 "9번곡은 다시"
 가사 lyrics_09_v4.txt, 스타일 suno_v4.json: A 영화음악 오케스트라 록(남자), B 브라스 펑크 힙합
+후보: 오케스트라 록 140bpm 29a61c13-d196-4af0-87ce-4614ee0ca46e 3:39, b76df25f-ae5a-4570-ad71-2b7a83991a8b 3:39 / 브라스 펑크 7392f819-104b-41a5-8fa9-b679316e9e1b 3:36, e30ba301-135f-4e2a-a18f-9312c8b51445 3:52 (126bpm 록 12a94947 3:59, 5ab3fa13 4:04는 길어서 뺌)
