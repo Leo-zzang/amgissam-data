@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>원소 영웅 카드</title>
+<meta name="claude:search" content="주기율표 원소 1번부터 20번까지를 영웅 그림 카드로 외우는 학습 페이지. 카드를 눌러 뒤집으면 이름, 주기와 족, 전자 배치, 특징이 나오고, 맞히기에서는 영웅과 힌트를 보고 원소 이름을 고른다. 남색 바탕에 색색의 빛나는 카드. 암기 카드, 플래시카드, 원소 퀴즈.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0d1430;color:#fff;font:700 16px/1.5 'Nanum Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,.big{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:18px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:34px}
+.tabs{display:flex;background:#1b2550;border-radius:14px;padding:4px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:11px}
+.tabs [aria-pressed=true]{background:#ffd24a;color:#0d1430}
+.wrap{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
+.stage{perspective:1400px;width:100%;max-width:370px;margin:auto}
+.flip{display:block;position:relative;width:100%;aspect-ratio:370/520;padding:0;transform-style:preserve-3d;transition:transform .5s}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:5px solid var(--k);background:#111a3a;box-shadow:0 0 24px color-mix(in srgb,var(--k) 60%,transparent);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.front img{height:65%}.secret img{height:100%}
+.back{transform:rotateY(180deg)}
+.back img{height:43%;object-position:50% 25%}
+.num{position:absolute;left:16px;top:10px;font-size:38px;text-shadow:0 2px 8px #000}
+.sym{position:absolute;left:0;right:0;top:65%;bottom:36px;border-top:4px solid var(--k);display:grid;place-items:center;padding-top:14px;font-size:100px;color:var(--k)}
+.tip{position:absolute;left:0;right:0;bottom:0;padding:7px;text-align:center;font-size:14px;background:#0d1430d9}
+.info{padding:12px 18px;border-top:4px solid var(--k)}
+.info .big{font-size:38px}.info .big small{color:var(--k);font-size:30px;margin-left:8px}
+.meta{color:var(--k);font-size:15px;margin:4px 0 8px}
+.info p{margin:0 0 6px;padding-left:24px;position:relative;line-height:1.35}
+.info p:before,.hint:before{content:'★';color:#ffd24a;position:absolute;left:0}
+.nav{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;background:#24306a}
+.btn.go{background:#ffd24a;color:#0d1430}
+.pt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.pt button{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;padding:0;border:2px solid var(--k);background:#111a3a}
+.pt img{width:100%;height:100%;object-fit:cover;display:block}
+.pt b{position:absolute;left:0;right:0;bottom:0;padding:14px 0 3px;text-align:center;font-size:15px;line-height:1.15;background:linear-gradient(transparent,#0d1430 55%)}
+.pt i{position:absolute;left:5px;top:2px;font-style:normal;font-size:14px;text-shadow:0 1px 4px #000,0 0 3px #000}
+.pt [aria-current=true]{box-shadow:0 0 0 3px #ffd24a}
+.note{color:#c4cdf0;margin:0 0 12px}
+.hint{position:relative;padding-left:28px;font-size:20px;line-height:1.4;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.opts button{min-height:64px;border-radius:16px;background:#24306a;font-size:21px;border:3px solid transparent}
+.opts .ok{background:#0f7a4a;border-color:#5fe0a0}.opts .no{background:#a51d2d;border-color:#ff7a86}
+.msg{min-height:30px;font-size:19px;margin:0 0 12px}
+.score{display:flex;justify-content:space-between;gap:12px;color:#c4cdf0;margin-bottom:14px}.score b{color:#ffd24a}
+.miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:16px 0}
+[hidden]{display:none!important}
+@media(max-width:820px){main{padding-top:12px}h1{font-size:28px}.tabs button{padding:0 14px}.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.stage{max-width:320px}.pt{grid-template-columns:repeat(4,minmax(0,1fr))}.pt button{grid-area:auto!important}
+.quiz .stage{max-width:210px}.quiz .flip{aspect-ratio:1/1.05}.quiz .front img{height:100%}.hint{font-size:18px;margin-bottom:6px}.opts{margin:12px 0;gap:10px}.opts button{min-height:56px;font-size:19px}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+</style></head><body><main>
+<header><h1>원소 영웅 카드</h1><div class="tabs"><button id="tL" aria-pressed="true">외우기</button><button id="tQ" aria-pressed="false">맞히기</button></div></header>
+<div class="wrap" id="wrap"><div><div class="stage"><button class="flip" id="card"></button></div>
+<div class="nav" id="nav"><button class="btn" id="prev">이전</button><button class="btn go" id="turn">뒤집기</button><button class="btn" id="next">다음</button></div></div>
+<section id="side" aria-live="polite"></section></div></main>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),card=$('card'),side=$('side');
+let mode='L',cur=0,q=null;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const back=e=>`<img src="img/${e.n}.jpg" alt=""><span class="num big">${e.n}</span><div class="info"><div class="big">${e.k}<small>${e.s}</small></div><div class="meta">${e.p}주기 ${e.g}족, ${e.t}<br>전자 배치 ${e.e}</div>${e.f.map(x=>`<p>${x}</p>`).join('')}</div>`;
+function draw(e,secret,still){card.style.setProperty('--k',secret?'#8fa0e8':e.c);card.classList.remove('on');
+ card.innerHTML=`<div class="face ${secret||still?'secret':'front'}"><img src="img/${e.n}.jpg" alt="${secret?'영웅 그림':e.k+' 영웅'}">${still?`<span class="num big">${e.n} ${e.s}</span>`:secret?'':`<span class="num big">${e.n}</span><span class="sym big">${e.s}</span><span class="tip">누르면 뒤집혀요</span>`}</div>${secret||still?'':`<div class="face back">${back(e)}</div>`}`;
+ card.disabled=!!(secret||still)}
+const flip=()=>card.classList.toggle('on');
+const thumb=(e,pos)=>`<button data-i="${e.n-1}" style="--k:${e.c};${pos}" aria-label="${e.n}번 ${e.k}"><img src="img/${e.n}.jpg" alt="" loading="lazy"><i>${e.n}</i><b>${e.s}<br>${e.k}</b></button>`;
+const col=g=>g<3?g:g-10;
+function learn(){mode='L';tabs();side.innerHTML=`<p class="note">카드를 고르고, 이름과 특징을 떠올린 다음 뒤집어 확인하세요.</p><div class="pt">${EL.map(e=>thumb(e,`grid-area:${e.p}/${col(e.g)}`)).join('')}</div>`;show(cur)}
+function show(i){cur=(i+20)%20;draw(EL[cur]);side.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur))}
+function tabs(){const Q=mode==='Q';$('tL').setAttribute('aria-pressed',!Q);$('tQ').setAttribute('aria-pressed',Q);$('nav').hidden=Q;$('wrap').classList.toggle('quiz',Q)}
+function quiz(){mode='Q';tabs();q={list:shuf(EL.map((_,i)=>i)).slice(0,10),at:0,stars:0,miss:[]};ask()}
+function ask(){const i=q.list[q.at];q.hint=1;q.done=false;q.pick=null;q.opts=shuf([i,...shuf(EL.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);paint()}
+function paint(){const i=q.list[q.at],e=EL[i];draw(e,!q.done,q.done);
+ side.innerHTML=`<div class="score"><span>${q.at+1} / ${q.list.length} 문제</span><b>★ ${q.stars}</b></div><h2 style="font-size:28px;margin-bottom:14px">나는 어떤 원소일까요?</h2>
+ ${e.f.slice(0,q.done?3:q.hint).map(x=>`<p class="hint">${x}</p>`).join('')}
+ ${q.done||q.hint>2?'':`<button class="btn" id="more">힌트 더 보기</button>`}
+ <div class="opts">${q.opts.map(j=>`<button data-o="${j}" ${q.done?'disabled':''} class="${q.done?(j===i?'ok':j===q.pick?'no':''):''}">${EL[j].k}</button>`).join('')}</div>
+ ${q.done?`<p class="msg">${q.pick===i?`정답! 별 ${4-q.hint}개를 얻었어요.`:`아쉬워요. 정답은 ${e.n}번 ${e.k}(${e.s})예요.`} ${e.p}주기 ${e.g}족, ${e.t}.</p><button class="btn go" id="nx">${q.at+1<q.list.length?'다음 문제':'결과 보기'}</button>`:`<p class="note">힌트를 적게 볼수록 별을 많이 받아요.</p>`}`}
+function result(){$('wrap').classList.remove('quiz');const m=q.miss;draw(EL[m[0]??9]);
+ side.innerHTML=`<h2 style="font-size:32px">10문제 중 ${10-m.length}개 맞혔어요</h2><p class="big" style="font-size:44px;color:#ffd24a;margin:14px 0">★ ${q.stars} / 30</p>
+ ${m.length?`<p class="note">틀린 원소를 눌러 다시 확인하세요.</p><div class="miss pt">${m.map(i=>thumb(EL[i],'')).join('')}</div>`:'<p class="note">모두 맞혔어요. 대단해요!</p>'}<button class="btn go" id="again">다시 도전</button>`}
+card.onclick=flip;$('turn').onclick=flip;$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('tL').onclick=learn;$('tQ').onclick=quiz;
+side.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.i){if(mode==='L')show(+b.dataset.i);else draw(EL[+b.dataset.i]);if(innerWidth<821)card.scrollIntoView({block:'center',behavior:'smooth'})}
+ else if(b.id==='more'){q.hint++;paint()}
+ else if(b.dataset.o){q.pick=+b.dataset.o;q.done=true;if(q.pick===q.list[q.at])q.stars+=4-q.hint;else q.miss.push(q.list[q.at]);paint()}
+ else if(b.id==='nx'){q.at++;q.at<q.list.length?ask():result()}
+ else if(b.id==='again')quiz()};
+addEventListener('keydown',e=>{if(mode!=='L')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const start=d=>{if(d&&d.mode==='Q'&&d.q&&d.q.at<d.q.list.length){mode='Q';q=d.q;tabs();paint()}else{cur=d?.cur||0;learn()}};
+const h=window.claude?.hot;h?.snapshot?.(()=>({mode,cur,q}));h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
