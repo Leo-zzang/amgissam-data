@@ -127,18 +127,18 @@ side.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
 window.addEventListener('keydown',e=>{if(host.hidden)return;if(e.key==='Escape')return close();if(mode!=='L')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 learn();
 }
-/* 암기송 화면 위에 버튼 넣기: 고1 통합과학 N1, 중2 과학 SC2 */
-const KEYS=['N1','SC2'];
-function put(){const p=document.getElementById('psong');if(!p)return;let k=null;try{k=window.__amgi.cur()}catch(e){}
- const b=document.getElementById('elcardBtn'),on=KEYS.indexOf(typeof k==='object'&&k?k.key||k.k:k)>=0;
+/* 메뉴 버튼줄(#modes) 바로 아래에 버튼 넣기: 고1 통합과학 N1, 중2 과학 SC1·SC2 (어느 메뉴에서나 보임, 문제 푸는 중에는 숨김) */
+const KEYS=['N1','SC1','SC2'];
+function put(){const p=document.getElementById('modes');if(!p)return;let k=null;try{k=window.__amgi.cur()}catch(e){}
+ const b=document.getElementById('elcardBtn'),on=KEYS.indexOf(k)>=0&&p.offsetParent!==null;
  if(!on){if(b)b.remove();return}
- if(b&&b.parentNode===p&&p.firstElementChild===b)return;if(b)b.remove();
+ if(b&&b.previousElementSibling===p)return;if(b)b.remove();
  const n=document.createElement('button');n.id='elcardBtn';n.type='button';
- n.style.cssText='display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:10px 14px;border:2px solid #ffd24a;border-radius:16px;background:#111a3a;color:#fff;text-align:left;cursor:pointer;font:inherit;overflow:hidden';
+ n.style.cssText='display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 16px;padding:10px 14px;border:2px solid #ffd24a;border-radius:16px;background:#111a3a;color:#fff;text-align:left;cursor:pointer;font:inherit;overflow:hidden';
  n.innerHTML=[2,8,10,19].map(i=>'<img alt="" src="'+BASE+'img/'+i+'.jpg" style="width:44px;height:58px;object-fit:cover;border-radius:8px;flex:none;margin:0 -8px 0 0">').join('')+'<span style="padding-left:8px;line-height:1.4"><b style="display:block;font-size:18px;color:#ffd24a">원소 영웅 카드</b><span style="font-size:14px;color:#e4e9ff">원소 1~20번을 카드로 외우고 맞혀 보세요</span></span>';
- n.onclick=open;p.insertBefore(n,p.firstChild)}
-function init(){put();const p=document.getElementById('psong');if(p)new MutationObserver(put).observe(p,{childList:true});
- document.addEventListener('click',()=>setTimeout(put,60),true)}
+ n.onclick=open;p.after(n)}
+function init(){put();const p=document.getElementById('modes');if(p)new MutationObserver(put).observe(p,{attributes:true,childList:true});
+ document.addEventListener('click',()=>{setTimeout(put,60);setTimeout(put,600)},true)}
 window.__elcard={open:open,close:close};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 }catch(e){console.log('amgi ELCARD',e)}})();
