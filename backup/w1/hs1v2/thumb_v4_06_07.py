@@ -1,0 +1,18 @@
+# 12-30 형님 "썸네일 바꾸고 6,7번 올려야지": 6 왕건 VS 견훤, 7 광종 VS 호족(노래에 거란 없음, "힘센 호족 앞에 광종이 나섰다")
+import json
+G="blockbuster Korean historical film still, extremely handsome Korean leading actors, intense shining eyes, faces large and brightly lit, strong golden rim light, vivid saturated colors, razor sharp photorealistic detail"
+AR="authentic 10th century early Goryeo Korean lamellar armor, one long knee length vest of small black lacquered iron plates laced in tidy horizontal rows with {c} cord, a {c} silk scarf at the neck, plain long narrow sleeves, and a simple rounded riveted iron Korean helmet with a low spike and a short {c} horsehair tassel, small iron plate neck guard"
+KG="authentic Goryeo Korean king's golden yellow silk round neck robe with a plain white inner collar and a red leather belt, and a plain black stiff silk Goryeo court cap that fits the head, hair fully tucked under the cap"
+HO="authentic 10th century Goryeo Korean local lord clothes, a dark purple silk coat over a long vest of small black iron lamellar plates, a plain black cloth head wrap tied tight, hair fully tucked under it"
+N="--no text, letters, Chinese hanfu, Tang dynasty, Ming dynasty, wuxia, samurai, dragon helmet, wings on helmet, hair ornament, long loose hair, ponytail, hair bun, crossed collar robe, dirt on face"
+F="face each other in close side profile, almost nose to nose, glaring with burning eyes"
+U={
+'06u1':f"two rival Korean warlords of the year 930 {F}. left man is a handsome clean shaven young hero with a noble calm look, he wears {AR.format(c='red')}. right man is a fierce rugged handsome man with a short black beard and a cold smile, he wears {AR.format(c='blue')}. sparks and dust whirl between them, red banners and horsemen far behind the left man, blue banners and horsemen far behind the right man, Korean mountains, dramatic golden storm sky, {G}",
+'06u2':f"two rival Korean warlords of the year 930 on rearing horses {F.replace('almost nose to nose, ','')}, shouting, left rider on a white horse is a handsome clean shaven young hero, he wears {AR.format(c='red')}. right rider on a black horse is a fierce handsome man with a short black beard, he wears {AR.format(c='blue')}. river water and dust explode under the hooves, long lines of riders with red banners on the left and blue banners on the right, Korean mountains, dramatic golden sunset sky, low angle, {G}",
+'07u1':f"a young Korean king and a powerful Korean local lord {F}. left man is a handsome clean shaven young king with a cold determined look, he wears {KG}. right man is a rugged handsome lord in his forties with a short black beard and an angry snarl, he wears {HO}. sparks whirl between them, palace guards with red banners behind the king, armored men with torches behind the lord, a Goryeo Korean wooden palace hall with red pillars at dusk, stormy golden sky, {G}",
+'07u2':f"a handsome young Korean king stands high on stone palace steps on the left side and thrusts out one open palm, fierce shining eyes, he wears {KG}. on the right side a crowd of angry powerful Korean local lords push forward and point at him, they wear {HO}. white paper scrolls whirl through the air, a Goryeo Korean wooden palace hall with red pillars, stormy golden sky, low angle, {G}",
+}
+T="tall vertical film still, open sky in the upper third, faces in the middle of the frame, "
+D={k:f"{v} --ar 16:9 --style raw --v 8.1 {N}" for k,v in U.items()}
+D.update({'06w1':f"{T}{U['06u1']} --ar 9:16 --style raw --v 8.1 {N}",'07w1':f"{T}{U['07u1']} --ar 9:16 --style raw --v 8.1 {N}"})
+json.dump(D,open('mj_thumb7.json','w'),ensure_ascii=False,indent=1);print({k:len(v) for k,v in D.items()})
