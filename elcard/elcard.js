@@ -48,7 +48,7 @@ h1{font-size:42px}
 .back{transform:rotateY(180deg)}
 .back img{height:40%;object-position:50% 25%}
 .num{position:absolute;left:16px;top:10px;font-size:46px}
-.sym{position:absolute;left:0;right:0;top:65%;bottom:36px;display:grid;place-items:center;padding-top:6px;font-size:124px;color:#fff;text-shadow:0 3px 0 var(--k),0 6px 0 #00385f,0 0 10px #00385f,0 10px 20px #002a4a}
+.sym{position:absolute;left:0;right:0;top:65%;bottom:36px;display:grid;place-items:center;padding-bottom:10px;font-size:104px;color:#fff;text-shadow:0 3px 0 var(--k),0 6px 0 #00385f,0 0 10px #00385f,0 10px 20px #002a4a}
 .tip{position:absolute;left:0;right:0;bottom:0;padding:7px;text-align:center;font-size:16px;background:#fffffFe6;color:#06345c}
 .info{position:absolute;left:10px;right:10px;top:calc(40% + 10px);bottom:10px;border-radius:18px;background:#ffffffeb;color:#06294a;padding:12px 14px}
 .info .big{font-size:46px;color:#06294a}.info .big small{color:#e0452c;font-size:40px;margin-left:10px}
@@ -142,9 +142,23 @@ function put(){const p=document.getElementById('modes');if(!p)return;let k=null;
  cols(phone?(n>6?'repeat(4, minmax(0px, 1fr))':'repeat(3, minmax(0px, 1fr))'):'repeat('+n+', minmax(0px, 1fr))');
  const sp=phone&&n===7?'span 2':phone&&n===5?'span 2':'auto',fs="400 "+(phone?17:22)+"px Jua, sans-serif";
  if(b.dataset.v!==sp+fs){b.dataset.v=sp+fs;b.style.gridColumn=sp;b.style.font=fs}}
+/* 과학 첫 화면(핵심요점정리)에 주기율송·화학결합송 바로 듣기: 고1 통합과학 N1, 중2 1학기 2회 과학 SC2 */
+const SONGKEYS=['N1','SC2'],SONGS=[['QXg2m7-oUH4','주기율송','원소 1~20번'],['mz4sp1SqkEc','화학결합송','이온결합·공유결합']];
+function songs(){const p=document.getElementById('modes');if(!p)return;let k=null;try{k=window.__amgi.cur()}catch(e){}
+ let b=document.getElementById('elSongs');const note=document.getElementById('pnote');
+ const show=SONGKEYS.indexOf(k)>=0&&p.offsetParent!==null&&note&&note.offsetParent!==null;
+ if(!show){if(b)b.style.setProperty('display','none','important');return}
+ if(!b){b=document.createElement('div');b.id='elSongs';
+  const st=document.createElement('style');st.textContent='#elSongs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}#elSongs a{display:flex;align-items:center;gap:18px;min-width:0;padding:8px;box-sizing:border-box;border:3px solid #fff;border-radius:18px;background:#1593b5 url('+BASE+'img/water.jpg) center/cover;color:#fff;text-decoration:none;font-family:Jua,sans-serif;font-weight:400;text-shadow:0 2px 0 #00385f,0 0 6px #00385f,0 0 3px #00385f;cursor:pointer}#elSongs a:hover,#elSongs a:focus-visible{border-color:#ffd24a}#elSongs img{display:block;width:46%;max-width:250px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none}#elSongs span{display:block;min-width:0;line-height:1.2}#elSongs b{display:block;font-weight:400;font-size:28px}#elSongs i{display:block;font-style:normal;font-size:17px;margin:3px 0 9px}#elSongs u{display:inline-block;text-decoration:none;text-shadow:none;background:#ffd24a;color:#0b2a4a;border-radius:999px;padding:7px 15px;font-size:17px}@media(max-width:699px){#elSongs{gap:8px;margin-bottom:16px}#elSongs a{flex-direction:column;align-items:stretch;gap:7px;padding:5px 5px 9px;border-width:2px;border-radius:14px;text-align:center}#elSongs img{width:100%;max-width:none;border-radius:9px}#elSongs b{font-size:21px}#elSongs i{font-size:14px;margin:1px 0 6px}#elSongs u{font-size:15px;padding:6px 13px}}';document.head.appendChild(st);
+  b.innerHTML=SONGS.map(s=>'<a href="https://www.youtube.com/watch?v='+s[0]+'" target="_blank" rel="noopener" data-v="'+s[0]+'"><img alt="" src="https://i.ytimg.com/vi/'+s[0]+'/mqdefault.jpg"><span><b>'+s[1]+'</b><i>'+s[2]+'</i><u>▶ 바로 듣기</u></span></a>').join('');
+  /* 암기송 목록의 '전체 듣기'를 대신 눌러 홈페이지 안에서 재생한다. 목록에 없으면 유튜브로 간다 */
+  b.onclick=e=>{const a=e.target.closest('a');if(!a)return;let x=document.querySelector('#psong img[src*="/'+a.dataset.v+'/"]'),f=null;while(x&&x.id!=='psong'&&!f){x=x.parentElement;f=x&&x.id!=='psong'&&x.querySelector('button.full')}if(f){e.preventDefault();f.click()}}}
+ if(p.nextElementSibling!==b)p.after(b);
+ if(b.style.display!=='grid')b.style.setProperty('display','grid','important')}
+const tick=()=>{put();songs()};
 function font(){if(document.getElementById('elcardFont'))return;const l=document.createElement('link');l.id='elcardFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jua&display=swap';document.head.appendChild(l)}
-function init(){font();put();const p=document.getElementById('modes');if(p)new MutationObserver(put).observe(p,{attributes:true,childList:true});
- document.addEventListener('click',()=>{setTimeout(put,60);setTimeout(put,600)},true);addEventListener('resize',put)}
+function init(){font();tick();const p=document.getElementById('modes');if(p)new MutationObserver(tick).observe(p,{attributes:true,childList:true});
+ document.addEventListener('click',()=>{setTimeout(tick,60);setTimeout(tick,600)},true);addEventListener('resize',tick)}
 window.__elcard={open:open,close:close};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 }catch(e){console.log('amgi ELCARD',e)}})();
