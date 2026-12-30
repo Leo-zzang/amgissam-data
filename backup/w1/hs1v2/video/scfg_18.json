@@ -1,0 +1,210 @@
+{
+ "dur": 61.6,
+ "st": 6.85,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 18",
+ "title": "대동법과<br>상평통보",
+ "scenes": [
+  {
+   "t0": 6.85,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/01_1.jpg",
+   "card": {
+    "t": "조선의 세금 세 가지",
+    "l": [
+     "조세: 땅에 매긴 세금",
+     "공납: 고장의 특산물",
+     "역: 몸으로 하는 일"
+    ]
+   }
+  },
+  {
+   "t0": 13.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/02_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/18_tajak.jpg",
+    "cap": "벼 타작 (풍속도첩)",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 15.92,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/03_0.jpg",
+   "card": {
+    "t": "조선의 세금 세 가지",
+    "l": [
+     "조세: 땅에 매긴 세금",
+     "공납: 고장의 특산물",
+     "!역: 몸으로 하는 일"
+    ]
+   }
+  },
+  {
+   "t0": 19.72,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/04_0.jpg",
+   "card": {
+    "t": "조선의 세금 세 가지",
+    "l": [
+     "조세: 땅에 매긴 세금",
+     "!공납: 고장의 특산물",
+     "역: 몸으로 하는 일"
+    ]
+   }
+  },
+  {
+   "t0": 23.88,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/05_0.jpg",
+   "card": {
+    "t": "방납의 문제",
+    "l": [
+     "상인이 특산물을 대신 냄",
+     "!값을 몇 배로 받아 감"
+    ]
+   }
+  },
+  {
+   "t0": 27.58,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/06_0.jpg",
+   "card": {
+    "t": "세금 바꾸기",
+    "l": [
+     "영정법: 한 결에 쌀 4말",
+     "대동법: 쌀, 베, 동전으로",
+     "균역법: 군포 2필을 1필로"
+    ]
+   }
+  },
+  {
+   "t0": 31.34,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/06_1.jpg",
+   "card": {
+    "t": "세금 바꾸기",
+    "l": [
+     "영정법: 한 결에 쌀 4말",
+     "대동법: 쌀, 베, 동전으로",
+     "균역법: 군포 2필을 1필로"
+    ]
+   }
+  },
+  {
+   "t0": 33.93,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/28_n1.jpg",
+   "card": {
+    "t": "대동법",
+    "l": [
+     "땅 가진 만큼 냄",
+     "!쌀, 베, 동전으로 냄",
+     "광해군 때 경기도에서 시작",
+     "숙종 때 전국으로"
+    ]
+   }
+  },
+  {
+   "card": {
+    "t": "대동법",
+    "l": [
+     "땅 가진 만큼 냄",
+     "!쌀, 베, 동전으로 냄",
+     "광해군 때 경기도에서 시작",
+     "숙종 때 전국으로"
+    ]
+   },
+   "t0": 38.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/09_0.jpg"
+  },
+  {
+   "t0": 40.85,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/17_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/18_gils.jpg",
+    "cap": "길쌈 (풍속도첩)",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 48.43,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/35_2.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/18_haeng.jpg",
+    "cap": "행상",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 54.93,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/34_n2.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/18_juma.jpg",
+    "cap": "주막 (풍속도첩)",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/18_juma.jpg",
+    "cap": "주막 (풍속도첩)",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   },
+   "t0": 59.45,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert18/50_2.jpg"
+  }
+ ],
+ "lines": [
+  {
+   "t0": 7.11,
+   "t1": 13.69,
+   "text": "조선의 세금 세 가지 조세, 공납, 역"
+  },
+  {
+   "t0": 13.84,
+   "t1": 19.87,
+   "text": "조세는 땅 세금, 역은 몸으로 하는 일"
+  },
+  {
+   "t0": 20.02,
+   "t1": 24.03,
+   "text": "공납은 특산물, 그런데 방납이 문제"
+  },
+  {
+   "t0": 24.18,
+   "t1": 27.73,
+   "text": "대신 내 주는 척하며 몇 배로 받아 갔네"
+  },
+  {
+   "t0": 27.88,
+   "t1": 31.49,
+   "text": "전쟁 뒤에 고친 세금 차례로 외우자"
+  },
+  {
+   "t0": 31.64,
+   "t1": 34.08,
+   "text": "영정법, 대동법, 균역법"
+  },
+  {
+   "t0": 34.23,
+   "t1": 41.0,
+   "text": "대동법은 쌀로 내고 공인이 물건 사고"
+  },
+  {
+   "t0": 41.15,
+   "t1": 48.58,
+   "text": "균역법은 군포 두 필 한 필로 줄였네"
+  },
+  {
+   "t0": 48.73,
+   "t1": 55.08,
+   "text": "모내기로 쌀이 늘고 시장은 북적북적"
+  },
+  {
+   "t0": 55.23,
+   "t1": 61.86,
+   "text": "상평통보 짤랑짤랑 온 나라에 돌았네"
+  }
+ ],
+ "v7": 1
+}
