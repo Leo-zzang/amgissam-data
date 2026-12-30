@@ -118,3 +118,5 @@
 - 12-30 형님 "s자가 5자로 보여" → VS 글씨체를 Protest Revolution(video/fonts/vs.woff2)으로. `thumb_vs.js 바탕 출력 k|w|r|s 50 61.5 235`. 시안 썸네일_13_VS_색_시안_2.jpg(1 검정 2 흰색 3 빨강 4 은빛) 번호 기다림. East Sea Dokdo의 영문 S는 5처럼 보이니 쓰지 않기.
 - 12-30 13번 큰 제목 확정: **"동인 VS 서인"** 한 줄(위쪽 VS 없음, 제목 속 VS만 빨간 붓글씨). 그림은 좌우 뒤집어 왼쪽 푸른 옷=동인, 오른쪽 붉은 옷=서인. 썸네일 video/thumbs/hs1_13_long·shorts.jpg, 롱폼 13/영상/사림_롱폼_1080p.mp4(폰용_3차). thumb_long·thumb_short·intro5는 제목에 VS가 있으면 자동으로 빨간 글씨. build의 TITLE5=시작 화면 제목만 따로. 형님 "좋아" 기다림.
 - 12-30 13번 형님 "좋아"로 확정. PC Downloads에 hs1_13_long_new.mp4·hs1_13_shorts_new.mp4·썸네일 2장 넣음. 형님이 스튜디오에 올리고 "올렸어" 하시면 공개. (프로젝트 폴더는 저장된 mp4에 5,875바이트를 덧붙이므로 크기가 조금 달라도 정상)
+- 12-30 15번 완성본을 보여 드림(15/영상/광해군_롱폼_1080p.mp4·폰용, 광해군_숏츠.mp4·폰용, 썸네일_15_두장.jpg; 썸네일 15-1). 고르기 15/picks_15.json, video/build_15.py, 눈 장면 fx_snow_15.py, 숏츠 구간 7.9~50.9, 유튜브 글 15/youtube_15.md. "좋아" 하시면 AV1(/tmp/w/o13/a15.mp4)·숏츠·썸네일을 올릴것·PC에.
+- 12-30 16번 고르기 16/picks_16.json, 롱폼 틀 video/build_16.py(시각은 추정), 불 장면 fx_fire_16.py, 썸네일 시안 songs_v2/썸네일_시안_16.jpg(추천 16-1 장희빈 VS 인현 왕후). 노래 번호 기다림.
