@@ -84,3 +84,4 @@
 - 12/28: 한국사1 02(유튜브 숏츠 47FCoT1gUfY / 롱폼 m1qSVOZnLqk) 틱톡·인스타(BS) 12/29 14:00 예약, 그림 커버. 03(숏츠 15BcMFBQUqk / 롱폼 LHulxuARQpo)은 12/30 14:00.
 - 12/29: 한국사1 04(숏츠 Zw-gf-aPCO8/롱폼 E-Hthz1Sn_s) 12/31 14:00, 05(숏츠 ONNYJlZMK2A/롱폼 IC2zwPxBdtg) 1/1 14:00 예약(틱톡·인스타, 그림 커버).
 - 12/29: 한국사1 04·05 롱폼 주소 변경 → 04 rfn5sxNYDi4, 05 WAL0MrbL9OY (예전 E-Hthz1Sn_s·IC2zwPxBdtg 비공개). 인스타·틱톡 캡션엔 유튜브 주소 없음 → 수정 불필요.
+- 12/30: 한국사1 06 발해와 후삼국 통일(숏츠 JQDx301hQOo/롱폼 cAuUiz_G3ek) 1/2 14:00, 07 고려의 왕과 통치 제도(숏츠 fQjpvIpuMIE/롱폼 WSpnl1NUbEc) 1/3 14:00 예약.
