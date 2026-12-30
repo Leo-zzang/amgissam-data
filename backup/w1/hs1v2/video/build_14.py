@@ -40,14 +40,14 @@ for t,l in zip(T,L):
     if k==prev: continue
     x={'t0':0 if not sc else round(t-.35,2),'k':k,'yr':'','card':None,'gag':'','hl':[],'img':img(k),'more':[]}
     c=f'clip14/{k}'
-    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24,'off':{'15':4,'37':1.4}.get(k,0)}
+    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24,'off':{'15':4,'37':1.4}.get(k,0),'sp':{'23':.8,'27':.95}.get(k,1)}
     if k in R:
         f,n,s=R[k];p=next(A+'relics/'+q for q in sorted(os.listdir(A+'relics')) if os.path.splitext(q)[0]==f);w,h=Image.open(p).size;z=min(430/w,400/h)
         Image.open(p).convert('RGB').save(f'rel/14_{f}.jpg',quality=93)
         x['relic']={'img':f'rel/14_{f}.jpg','w':round(w*z),'cap':n,'src':s,'kind':'실제 자료'}
     sc.append(x);prev=k
 # 시작 화면 6초(12-30 형님: 제목 더 오래)는 썸네일 그림(img14/19s.jpg, 고르시면 바꾸기)
-sc[0]['t0']=6.0;sc.insert(0,{'t0':0,'k':'19s','yr':'','card':None,'gag':'','hl':[],'img':img('19s'),'more':[]})
+sc[0]['t0']=6.0;V=os.path.abspath('clip14/19s');sc.insert(0,{'t0':0,'k':'19s','vf':{'dir':V,'n':len(os.listdir(V)),'fps':24},'yr':'','card':None,'gag':'','hl':[],'img':img('19s'),'more':[]})
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[{'t0':round(t,2),'t1':round((T[i+1] if i+1<len(T) else min(END,t+9))-.12,2),'text':l[0]} for i,(t,l) in enumerate(zip(T,L))]
 TL=[('세 항구','1510','삼포왜란'),('천오백','1592','임진왜란'),('학의 날개','1592','한산도 대첩'),('김시민','1592','진주 대첩'),('명나라 군대가','1593','평양성 탈환'),('권율은','1593','행주 대첩'),('조선은 훈련','1593','훈련도감'),('일본군이 다시','1597','정유재란'),('울어라','1597','명량 대첩'),('마지막 노량','1598','노량 해전'),('에도 막부를 열고','1603','에도 막부'),('만주에서는','1616','후금 건국')]
