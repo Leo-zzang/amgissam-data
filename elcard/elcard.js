@@ -27,56 +27,57 @@ const EL=[
 const CSS=`
 *{box-sizing:border-box;min-width:0}
 :host{all:initial;position:fixed;inset:0;z-index:2147483000}:host([hidden]){display:none!important}
-.root{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;color-scheme:dark;background:#0d1430;color:#fff;font:700 16px/1.5 'Nanum Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
-h1,h2,.big{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1.05;margin:0}
+.root{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;color-scheme:light;background:#0a6f9c url(${BASE}img/sea.jpg) center/cover;color:#fff;font:400 18px/1.45 'Jua',sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,.big{font-family:'Jua',sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,.sym,.num,.note,.score,.msg,.hint{text-shadow:0 2px 0 #00385f,0 0 6px #00385f,0 3px 12px #002a4a}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
 main{max-width:1180px;margin:auto;padding:18px 16px 40px}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
-h1{font-size:34px}
-.tabs{display:flex;background:#1b2550;border-radius:14px;padding:4px}
-.tabs button{min-height:44px;padding:0 20px;border-radius:11px}
-.tabs [aria-pressed=true]{background:#ffd24a;color:#0d1430}
+h1{font-size:42px}
+.tabs{display:flex;background:#ffffffe0;color:#06345c;border-radius:16px;padding:4px;box-shadow:0 4px 14px #002a4a66}
+.tabs button{min-height:44px;padding:0 20px;border-radius:12px;font-size:19px}
+.tabs [aria-pressed=true]{background:#ffd24a}
 .wrap{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
 .stage{perspective:1400px;width:100%;max-width:370px;margin:auto}
 .flip{display:block;position:relative;width:100%;aspect-ratio:370/520;padding:0;transform-style:preserve-3d;transition:transform .5s}
 .flip.on{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:24px;overflow:hidden;border:5px solid var(--k);background:#111a3a;box-shadow:0 0 24px color-mix(in srgb,var(--k) 60%,transparent);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left}
+.face{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:6px solid #fff;background:#1593b5 url(${BASE}img/water.jpg) center/cover;box-shadow:0 0 0 4px var(--k),0 12px 30px #002a4a99;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left}
 .face img{display:block;width:100%;height:100%;object-fit:cover}
 .front img{height:65%}.secret img{height:100%}
 .back{transform:rotateY(180deg)}
-.back img{height:43%;object-position:50% 25%}
-.num{position:absolute;left:16px;top:10px;font-size:38px;text-shadow:0 2px 8px #000}
-.sym{position:absolute;left:0;right:0;top:65%;bottom:36px;border-top:4px solid var(--k);display:grid;place-items:center;padding-top:14px;font-size:100px;color:var(--k)}
-.tip{position:absolute;left:0;right:0;bottom:0;padding:7px;text-align:center;font-size:14px;background:#0d1430d9}
-.info{padding:12px 18px;border-top:4px solid var(--k)}
-.info .big{font-size:38px}.info .big small{color:var(--k);font-size:30px;margin-left:8px}
-.meta{color:var(--k);font-size:15px;margin:4px 0 8px}
-.info p{margin:0 0 6px;padding-left:24px;position:relative;line-height:1.35}
-.info p:before,.hint:before{content:'★';color:#ffd24a;position:absolute;left:0}
-.nav{display:flex;gap:10px;justify-content:center;margin-top:16px}
-.btn{min-height:48px;padding:0 20px;border-radius:14px;background:#24306a}
-.btn.go{background:#ffd24a;color:#0d1430}
-.pt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
-.pt button{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;padding:0;border:2px solid var(--k);background:#111a3a}
-.pt img{width:100%;height:100%;object-fit:cover;display:block}
-.pt b{position:absolute;left:0;right:0;bottom:0;padding:14px 0 3px;text-align:center;font-size:15px;line-height:1.15;background:linear-gradient(transparent,#0d1430 55%)}
-.pt i{position:absolute;left:5px;top:2px;font-style:normal;font-size:14px;text-shadow:0 1px 4px #000,0 0 3px #000}
-.pt [aria-current=true]{box-shadow:0 0 0 3px #ffd24a}
-.note{color:#c4cdf0;margin:0 0 12px}
-.hint{position:relative;padding-left:28px;font-size:20px;line-height:1.4;margin:0 0 10px}
+.back img{height:40%;object-position:50% 25%}
+.num{position:absolute;left:16px;top:10px;font-size:46px}
+.sym{position:absolute;left:0;right:0;top:65%;bottom:36px;display:grid;place-items:center;padding-top:6px;font-size:124px;color:#fff;text-shadow:0 3px 0 var(--k),0 6px 0 #00385f,0 0 10px #00385f,0 10px 20px #002a4a}
+.tip{position:absolute;left:0;right:0;bottom:0;padding:7px;text-align:center;font-size:16px;background:#fffffFe6;color:#06345c}
+.info{position:absolute;left:10px;right:10px;top:calc(40% + 10px);bottom:10px;border-radius:18px;background:#ffffffeb;color:#06294a;padding:12px 14px}
+.info .big{font-size:46px;color:#06294a}.info .big small{color:#e0452c;font-size:40px;margin-left:10px}
+.meta{color:#006a8e;font-size:17px;line-height:1.3;margin:4px 0 8px}
+.info p{margin:0 0 6px;padding-left:25px;position:relative;font-size:19px;line-height:1.25}
+.info p:before,.hint:before{content:'★';color:#f5a800;position:absolute;left:0}.hint:before{color:#ffd24a}
+.nav{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{min-height:48px;padding:0 22px;border-radius:16px;background:#ffffffeb;color:#06345c;font-size:20px;box-shadow:0 4px 12px #002a4a66}
+.btn.go{background:#ffd24a}
+.pt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.pt button{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;padding:0;border:3px solid #fff;background:#1593b5;box-shadow:0 3px 10px #002a4a80;display:flex;flex-direction:column}
+.pt img{width:100%;flex:1;height:0;object-fit:cover;display:block}
+.pt b{width:100%;padding:2px 0 3px;text-align:center;font-weight:400;font-size:15px;line-height:1.1;background:#fff;color:#06294a}.pt b em{font-style:normal;font-size:22px;color:#e0452c}
+.pt i{position:absolute;left:5px;top:1px;font-style:normal;font-size:17px;text-shadow:0 1px 3px #00233f,0 0 4px #00233f}
+.pt [aria-current=true]{border-color:#ffd24a;box-shadow:0 0 0 3px #ffd24a}
+.note{font-size:18px;margin:0 0 12px}
+.hint{position:relative;padding-left:32px;font-size:25px;line-height:1.35;margin:0 0 10px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-.opts button{min-height:64px;border-radius:16px;background:#24306a;font-size:21px;border:3px solid transparent}
-.opts .ok{background:#0f7a4a;border-color:#5fe0a0}.opts .no{background:#a51d2d;border-color:#ff7a86}
-.msg{min-height:30px;font-size:19px;margin:0 0 12px}
-.score{display:flex;justify-content:space-between;gap:12px;color:#c4cdf0;margin-bottom:14px}.score b{color:#ffd24a}
+.opts button{min-height:66px;border-radius:18px;background:#fffffff0;color:#06294a;font-size:26px;border:4px solid transparent;box-shadow:0 4px 12px #002a4a66}
+.opts .ok{background:#0f8a50;border-color:#b9ffd9;color:#fff}.opts .no{background:#d0243a;border-color:#ffc4ca;color:#fff}
+.msg{min-height:30px;font-size:22px;margin:0 0 12px}
+.score{display:flex;justify-content:space-between;gap:12px;font-size:20px;margin-bottom:14px}.score b{color:#ffd24a;font-weight:400}
 .miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:16px 0}
 [hidden]{display:none!important}
-@media(max-width:820px){main{padding-top:12px}h1{font-size:28px}.tabs button{padding:0 14px}.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.stage{max-width:320px}.pt{grid-template-columns:repeat(4,minmax(0,1fr))}.pt button{grid-area:auto!important}
-.quiz .stage{max-width:210px}.quiz .flip{aspect-ratio:1/1.05}.quiz .front img{height:100%}.hint{font-size:18px;margin-bottom:6px}.opts{margin:12px 0;gap:10px}.opts button{min-height:56px;font-size:19px}}
+@media(max-width:820px){main{padding-top:12px}h1{font-size:34px}.tabs button{padding:0 14px}.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.stage{max-width:320px}.info p{font-size:18px}.info{padding:9px 12px}.pt{grid-template-columns:repeat(4,minmax(0,1fr))}.pt button{grid-area:auto!important}
+.quiz .stage{max-width:210px}.quiz .flip{aspect-ratio:1/1.05}.quiz .front img{height:100%}.hint{font-size:21px;margin-bottom:6px}.opts{margin:12px 0;gap:10px}.opts button{min-height:56px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.flip{transition:none}}
 
-#x{background:#24306a;margin-left:4px}`;
+#x{background:#dff3fb;margin-left:4px}`;
 const HTML=`<main>
 <header><h1>원소 영웅 카드</h1><div class="tabs"><button id="tL" aria-pressed="true">외우기</button><button id="tQ" aria-pressed="false">맞히기</button><button id="x">닫기</button></div></header>
 <div class="wrap" id="wrap"><div><div class="stage"><button class="flip" id="card"></button></div>
@@ -86,7 +87,7 @@ let host=null,R=null,old='';
 function close(){host.hidden=true;document.documentElement.style.overflow=old}
 function open(){
  if(host){host.hidden=false}else{
- if(!document.getElementById('elcardFont')){const l=document.createElement('link');l.id='elcardFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@700;800&display=swap';document.head.appendChild(l)}
+ if(!document.getElementById('elcardFont')){const l=document.createElement('link');l.id='elcardFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jua&display=swap';document.head.appendChild(l)}
  host=document.createElement('div');host.id='elcard';R=host.attachShadow({mode:'open'});
  R.innerHTML='<style>'+CSS+'</style><div class="root">'+HTML+'</div>';
  document.body.appendChild(host);host.style.setProperty('display','block','important');
@@ -97,11 +98,11 @@ const $=i=>R.getElementById(i),card=$('card'),side=$('side');
 let mode='L',cur=0,q=null;
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const back=e=>`<img src="${BASE}img/${e.n}.jpg" alt=""><span class="num big">${e.n}</span><div class="info"><div class="big">${e.k}<small>${e.s}</small></div><div class="meta">${e.p}주기 ${e.g}족, ${e.t}<br>전자 배치 ${e.e}</div>${e.f.map(x=>`<p>${x}</p>`).join('')}</div>`;
-function draw(e,secret,still){card.style.setProperty('--k',secret?'#8fa0e8':e.c);card.classList.remove('on');
+function draw(e,secret,still){card.style.setProperty('--k',secret?'#ffd24a':e.c);card.classList.remove('on');
  card.innerHTML=`<div class="face ${secret||still?'secret':'front'}"><img src="${BASE}img/${e.n}.jpg" alt="${secret?'영웅 그림':e.k+' 영웅'}">${still?`<span class="num big">${e.n} ${e.s}</span>`:secret?'':`<span class="num big">${e.n}</span><span class="sym big">${e.s}</span><span class="tip">누르면 뒤집혀요</span>`}</div>${secret||still?'':`<div class="face back">${back(e)}</div>`}`;
  card.disabled=!!(secret||still)}
 const flip=()=>card.classList.toggle('on');
-const thumb=(e,pos)=>`<button data-i="${e.n-1}" style="--k:${e.c};${pos}" aria-label="${e.n}번 ${e.k}"><img src="${BASE}img/${e.n}.jpg" alt="" loading="lazy"><i>${e.n}</i><b>${e.s}<br>${e.k}</b></button>`;
+const thumb=(e,pos)=>`<button data-i="${e.n-1}" style="--k:${e.c};${pos}" aria-label="${e.n}번 ${e.k}"><img src="${BASE}img/${e.n}.jpg" alt="" loading="lazy"><i>${e.n}</i><b><em>${e.s}</em><br>${e.k}</b></button>`;
 const col=g=>g<3?g:g-10;
 function learn(){mode='L';tabs();side.innerHTML=`<p class="note">카드를 고르고, 이름과 특징을 떠올린 다음 뒤집어 확인하세요.</p><div class="pt">${EL.map(e=>thumb(e,`grid-area:${e.p}/${col(e.g)}`)).join('')}</div>`;show(cur)}
 function show(i){cur=(i+20)%20;draw(EL[cur]);side.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur))}
@@ -109,13 +110,13 @@ function tabs(){const Q=mode==='Q';$('tL').setAttribute('aria-pressed',!Q);$('tQ
 function quiz(){mode='Q';tabs();q={list:shuf(EL.map((_,i)=>i)).slice(0,10),at:0,stars:0,miss:[]};ask()}
 function ask(){const i=q.list[q.at];q.hint=1;q.done=false;q.pick=null;q.opts=shuf([i,...shuf(EL.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);paint()}
 function paint(){const i=q.list[q.at],e=EL[i];draw(e,!q.done,q.done);
- side.innerHTML=`<div class="score"><span>${q.at+1} / ${q.list.length} 문제</span><b>★ ${q.stars}</b></div><h2 style="font-size:28px;margin-bottom:14px">나는 어떤 원소일까요?</h2>
+ side.innerHTML=`<div class="score"><span>${q.at+1} / ${q.list.length} 문제</span><b>★ ${q.stars}</b></div><h2 style="font-size:34px;margin-bottom:14px">나는 어떤 원소일까요?</h2>
  ${e.f.slice(0,q.done?3:q.hint).map(x=>`<p class="hint">${x}</p>`).join('')}
  ${q.done||q.hint>2?'':`<button class="btn" id="more">힌트 더 보기</button>`}
  <div class="opts">${q.opts.map(j=>`<button data-o="${j}" ${q.done?'disabled':''} class="${q.done?(j===i?'ok':j===q.pick?'no':''):''}">${EL[j].k}</button>`).join('')}</div>
  ${q.done?`<p class="msg">${q.pick===i?`정답! 별 ${4-q.hint}개를 얻었어요.`:`아쉬워요. 정답은 ${e.n}번 ${e.k}(${e.s})예요.`} ${e.p}주기 ${e.g}족, ${e.t}.</p><button class="btn go" id="nx">${q.at+1<q.list.length?'다음 문제':'결과 보기'}</button>`:`<p class="note">힌트를 적게 볼수록 별을 많이 받아요.</p>`}`}
 function result(){$('wrap').classList.remove('quiz');const m=q.miss;draw(EL[m[0]??9]);
- side.innerHTML=`<h2 style="font-size:32px">10문제 중 ${10-m.length}개 맞혔어요</h2><p class="big" style="font-size:44px;color:#ffd24a;margin:14px 0">★ ${q.stars} / 30</p>
+ side.innerHTML=`<h2 style="font-size:32px">10문제 중 ${10-m.length}개 맞혔어요</h2><p class="big" style="font-size:44px;color:#ffd24a;margin:14px 0;text-shadow:0 2px 0 #00385f,0 0 8px #00385f">★ ${q.stars} / 30</p>
  ${m.length?`<p class="note">틀린 원소를 눌러 다시 확인하세요.</p><div class="miss pt">${m.map(i=>thumb(EL[i],'')).join('')}</div>`:'<p class="note">모두 맞혔어요. 대단해요!</p>'}<button class="btn go" id="again">다시 도전</button>`}
 card.onclick=flip;$('turn').onclick=flip;$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('tL').onclick=learn;$('tQ').onclick=quiz;
 side.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -127,18 +128,23 @@ side.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
 window.addEventListener('keydown',e=>{if(host.hidden)return;if(e.key==='Escape')return close();if(mode!=='L')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 learn();
 }
-/* 메뉴 버튼줄(#modes) 바로 아래에 버튼 넣기: 고1 통합과학 N1, 중2 과학 SC1·SC2 (어느 메뉴에서나 보임, 문제 푸는 중에는 숨김) */
+/* 메뉴 버튼줄(#modes) 안에 '영웅카드' 버튼 넣기: 고1 통합과학 N1, 중2 과학 SC1·SC2. 스킨이 button 개수를 세므로 div로 만든다 */
 const KEYS=['N1','SC1','SC2'];
 function put(){const p=document.getElementById('modes');if(!p)return;let k=null;try{k=window.__amgi.cur()}catch(e){}
- const b=document.getElementById('elcardBtn'),on=KEYS.indexOf(k)>=0&&p.offsetParent!==null;
- if(!on){if(b)b.remove();return}
- if(b&&b.previousElementSibling===p)return;if(b)b.remove();
- const n=document.createElement('button');n.id='elcardBtn';n.type='button';
- n.style.cssText='display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 16px;padding:10px 14px;border:2px solid #ffd24a;border-radius:16px;background:#111a3a;color:#fff;text-align:left;cursor:pointer;font:inherit;overflow:hidden';
- n.innerHTML=[2,8,10,19].map(i=>'<img alt="" src="'+BASE+'img/'+i+'.jpg" style="width:44px;height:58px;object-fit:cover;border-radius:8px;flex:none;margin:0 -8px 0 0">').join('')+'<span style="padding-left:8px;line-height:1.4"><b style="display:block;font-size:18px;color:#ffd24a">원소 영웅 카드</b><span style="font-size:14px;color:#e4e9ff">원소 1~20번을 카드로 외우고 맞혀 보세요</span></span>';
- n.onclick=open;p.after(n)}
-function init(){put();const p=document.getElementById('modes');if(p)new MutationObserver(put).observe(p,{attributes:true,childList:true});
- document.addEventListener('click',()=>{setTimeout(put,60);setTimeout(put,600)},true)}
+ let b=document.getElementById('elcardBtn');const cols=v=>{if(p.style.gridTemplateColumns!==v){if(v)p.style.setProperty('grid-template-columns',v,'important');else p.style.removeProperty('grid-template-columns')}};
+ if(KEYS.indexOf(k)<0){if(b){b.remove();cols('')}return}
+ if(!b){b=document.createElement('div');b.id='elcardBtn';b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','원소 영웅 카드 열기');
+  b.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;box-sizing:border-box;padding:4px 6px;border:2px solid #ffd24a;border-radius:14px;background:#1593b5 url('+BASE+'img/water.jpg) center/cover;color:#fff;cursor:pointer;overflow:hidden;white-space:nowrap;line-height:1.1;text-shadow:0 2px 0 #00385f,0 0 6px #00385f,0 0 3px #00385f';
+  b.innerHTML='<img alt="" src="'+BASE+'img/10.jpg" style="width:34px;height:34px;object-fit:cover;object-position:50% 20%;border-radius:50%;border:2px solid #fff;flex:none"><span>영웅카드</span>';
+  const go=e=>{e.stopPropagation();e.preventDefault();open()};b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go(e)}}
+ if(b.parentNode!==p)p.appendChild(b);
+ const n=[...p.children].filter(x=>x!==b&&x.offsetParent!==null).length+1,phone=innerWidth<700;if(n<2)return;
+ cols(phone?(n>6?'repeat(4, minmax(0px, 1fr))':'repeat(3, minmax(0px, 1fr))'):'repeat('+n+', minmax(0px, 1fr))');
+ const sp=phone&&n===7?'span 2':phone&&n===5?'span 2':'auto',fs="400 "+(phone?17:22)+"px Jua, sans-serif";
+ if(b.dataset.v!==sp+fs){b.dataset.v=sp+fs;b.style.gridColumn=sp;b.style.font=fs}}
+function font(){if(document.getElementById('elcardFont'))return;const l=document.createElement('link');l.id='elcardFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Jua&display=swap';document.head.appendChild(l)}
+function init(){font();put();const p=document.getElementById('modes');if(p)new MutationObserver(put).observe(p,{attributes:true,childList:true});
+ document.addEventListener('click',()=>{setTimeout(put,60);setTimeout(put,600)},true);addEventListener('resize',put)}
 window.__elcard={open:open,close:close};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 }catch(e){console.log('amgi ELCARD',e)}})();
