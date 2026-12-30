@@ -62,6 +62,6 @@ for i,(t,l) in enumerate(zip(T,L)):
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]
     else: ln.append({'t0':round(t,2),'t1':e,'text':l[0]})
 # 제목은 첫 가사가 시작될 때까지 보인다(12-30 형님 '제목이 금방 사라지는것 같아')
-C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':round(sc[1]['t0']-.15,2),**({'low':1} if globals().get('LOW5') else {'up':46}),'sub':'노래로 외우는'},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · '+N,'title':TITLE,'introEnd':0,'scenes':sc,
+C={'intro5':{'style':4,'subj':'고1 한국사1','side':1,'end':round(sc[1]['t0']-.15,2),**({'low':1} if globals().get('LOW5') else {'up':46}),'sub':'노래로 외우는',**({'title':TITLE5} if globals().get('TITLE5') else {})},'tlw':1250,'dur':END,'tag':'www.amgissam.com<br><b>무료기출문제</b>','kicker':'고1 한국사1 · '+N,'title':TITLE,'introEnd':0,'scenes':sc,
  'tlx':[{'t0':at(q),'y':y,'e':e} for q,y,e in TL],'lines':ln}
 json.dump(C,open(f'cfg_{N}.json','w'),ensure_ascii=False,indent=1);print(len(L),'줄',len(sc),'장면',END,'초',max(len(x['text']) for x in ln),'자')

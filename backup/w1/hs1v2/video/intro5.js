@@ -34,6 +34,8 @@ const st=document.createElement('style');st.textContent=`
 #i5.b3 .s{color:#fff!important;font-size:150px!important;opacity:.92}#i5.b3 .t{font-size:150px!important}#i5.b3 .t span{color:#fff!important}
 #i5 .t span{display:block}#i5.v3 .t span{display:inline-block}
 
+@font-face{font-family:VS;src:url(fonts/vs.woff2)}
+#i5.v4 .t em{font-style:normal;font-family:VS;font-size:.74em;color:#C4141A;-webkit-text-stroke:.016em #C4141A;margin:0 -.04em 0 .02em;text-shadow:1px 1px 0 #7d0610,3px 3px 0 #6a040d,4px 5px 4px rgba(0,0,0,.45),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}/* 제목 속 VS는 빨간 붓글씨(12-30 형님) */
 @font-face{font-family:ESD;src:url(fonts/esd.woff)}
 #i5.v4 .dim{background:none}
 #i5.v4 .s{display:inline-block;padding:62px 230px 74px 110px;background:url(fonts/brush.png) center/100% 100% no-repeat;margin-bottom:10px}
@@ -41,11 +43,11 @@ const st=document.createElement('style');st.textContent=`
 #i5.v4 .t{margin-top:-10px}
 #i5.sub .s{padding:34px 150px 42px 80px;margin-bottom:0}#i5.sub .s i{font-size:112px}#i5.sub .s2{margin-top:-4px}#i5.sub .t{margin-top:0}/* 과목 아래 '노래로 외우는'(12-29 형님) */
 #i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}#i5.side .t span{font-size:270px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
-#i5.low{justify-content:flex-start;padding-top:16px}#i5.low .t{position:absolute;left:0;right:0;bottom:-10px;padding:0;text-align:center}#i5.low .t span{display:table;margin:0 auto}/* 얼굴을 가리면 제목을 아래 가운데로 */
+#i5.low{justify-content:flex-start;padding-top:16px}#i5.low .t{position:absolute;left:0;right:0;bottom:22px;padding:0;text-align:center}#i5.low .t span{display:table;margin:0 auto}/* 얼굴을 가리면 제목을 아래 가운데로 */
 #i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
 const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'')+(I.sub?' sub':'')+(I.low?' low':'');if(I.up)R.style.transform='translate(0,-'+I.up+'px) scale(.94)',R.style.transformOrigin='0 0';
-R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div>${I.sub?`<div class="s s2"><i>${I.sub}</i></div>`:''}<div class="t">${C.title.split('<br>').map(x=>`<span>${x}</span>`).join(I.style==3?'<br>':'')}</div>`;
+R.innerHTML=`<div class="dim"></div><div class="s">${I.style==4?'<i>'+I.subj.replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>')+'</i>':I.subj}</div>${I.sub?`<div class="s s2"><i>${I.sub}</i></div>`:''}<div class="t">${(I.title||C.title).split('<br>').map(x=>`<span>${x.replace('VS','<em>VS</em>')}</span>`).join(I.style==3?'<br>':'')}</div>`;
 document.body.appendChild(R);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const back=x=>{const c1=1.70158*1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const s=R.querySelector('.s'),s2=R.querySelector('.s2'),t=R.querySelector('.t');

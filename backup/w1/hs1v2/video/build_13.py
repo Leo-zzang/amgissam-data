@@ -27,14 +27,15 @@ CUT={}
 MID={35:'향약으로'}
 NEXT={35:('33',None)}
 INTRO=6.1
-LOW5=1  # 제목이 얼굴을 안 가리게 아래 가운데
+TITLE5='동인 VS 서인';LOW5=1  # 제목이 얼굴을 안 가리게 아래 가운데
 TL=[('무오사화 불씨','1498','무오사화'),('갑자사화 불씨','1504','갑자사화'),('못 참은 신하','1506','중종반정'),('추천으로 뽑는','1518','현량과'),('나뭇잎에 꿀','1519','기묘사화'),('을사사화 불씨','1545','을사사화'),('이황이 건의','1550','소수 서원'),('동쪽 사는','1575','동인·서인'),('동인은 다시','1591','남인·북인')]
 EX={}
 # 전주 6초: 제목(잘생긴 조광조, 썸네일과 같은 그림) → 1절
 INTRO_CODE='''
 TI='/tmp/w/tb/13u1_3.png'  # 13-1 시안(임시), 13-2면 13u2_2.png
 if not os.path.exists('img13/title.jpg') or '--img' in sys.argv:
-    im=nobar(Image.open(TI).convert('RGB'));im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
+    im=ImageOps.mirror(nobar(Image.open(TI).convert('RGB')));  # 좌우 뒤집기: 노래 속 그림처럼 푸른 옷 동인이 왼쪽, 붉은 옷 서인이 오른쪽
+    im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).save('img13/title.jpg',quality=94)
 for x in sc:
     if x['k']=='17': x['vf']=1

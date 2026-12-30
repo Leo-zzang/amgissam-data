@@ -1,13 +1,15 @@
 <!DOCTYPE html><meta charset="utf-8"><style>
 /* 롱폼 썸네일: 멋진 그림 얼굴은 가운데 크게, 과목은 왼쪽 위, 제목은 아래 한 줄 6-나 붓글씨(12-27). ?img=&s=과목&t=줄|줄&flip=1&h=띠 문구&side=800&y=띠 높이(제목을 왼쪽에 여러 줄, 말·인물 안 가림) */
 @font-face{font-family:ESD;src:url(fonts/esd.woff)}
+@font-face{font-family:VS;src:url(fonts/vs.woff2)}
+.t em{font-style:normal;font-family:VS;font-size:.74em;color:#C4141A;-webkit-text-stroke:.016em #C4141A;margin:0 -.04em 0 .02em;text-shadow:1px 1px 0 #7d0610,3px 3px 0 #6a040d,4px 5px 4px rgba(0,0,0,.45),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}/* 제목 속 VS는 빨간 붓글씨(12-30 형님) */
 body{margin:0;width:1920px;height:1080px;position:relative;overflow:hidden}
 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .g{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 55%,rgba(255,250,235,.0) 60%,rgba(255,250,235,.35) 100%)}
 #c{position:absolute;inset:0}
 .s{position:absolute;left:6px;top:8px;padding:44px 170px 52px 78px;background:url(fonts/brush.png) center/100% 100% no-repeat}
 .s i{display:inline-block;font:normal 116px/.95 ESD;transform:skewX(-12deg);background:linear-gradient(180deg,#FFF6DC 0%,#F3D9A0 55%,#D9AE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;filter:drop-shadow(1px 1px 0 #6b3a12) drop-shadow(2px 2px 0 #5a300e) drop-shadow(3px 3px 0 #4a270b) drop-shadow(4px 5px 4px rgba(0,0,0,.7))}
-.t{position:absolute;bottom:-4px;left:50%;font:300px/1 ESD;color:#000;white-space:nowrap;transform:translateX(-50%) skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}
+.t{position:absolute;bottom:22px;left:50%;font:300px/1 ESD;color:#000;white-space:nowrap;transform:translateX(-50%) skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 10px #fff,0 0 18px #fff,0 0 30px #fff,0 0 50px #fff,0 0 80px rgba(255,255,255,.9)}
 .side .t{bottom:auto;left:44px;transform:skewX(-12deg);transform-origin:0 100%}
 .h{position:absolute;font:900 74px/1 N;color:#fff;background:#E3342F;border-radius:999px;padding:14px 46px 20px;letter-spacing:-1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)}
 /* 12-27 형님 "안 어울리네" → 제목과 같은 붓글씨. ?hs=1 진한 빨강, hs=2 흰 글씨+검은 먹 테, hs=0 예전 둥근 딱지 */
@@ -26,8 +28,8 @@ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @font-face{font-family:N;src:url(fonts/GothicA1Black.ttf)}
 </style><img id="i"><div class="g"></div><div id="c"><div class="s"><i id="s"></i></div></div>
 <script>const q=new URLSearchParams(location.search);i.src=q.get('img');if(q.get('flip'))i.style.transform='scaleX(-1)';s.innerHTML=q.get('s').replace(/(\D)(\d+)$/,'$1<span style="margin-left:.14em">$2</span>');
-const SD=q.get('side')*1;if(SD)c.className='side';q.get('t').split('|').forEach(x=>{const e=document.createElement('span');e.className='t';e.textContent=x;c.append(e)});
-document.fonts.load('300px ESD','가').then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=q.get('f')*1||380;do{f-=6;e.style.fontSize=f+'px'}while(e.offsetWidth>(SD||1800)&&f>120)});const H=document.createElement('span');const hs=q.get('hs')??'1';H.className='h'+(hs*1?' b b'+hs:'');H.textContent=q.get('h')||'노래로 외우는';c.append(H);if(SD){H.style.cssText='left:'+(hs*1?50:60)+'px;top:'+((q.get('y')*1||250)-(hs*1?22:0))+'px';const T=[...document.querySelectorAll('.t')],f=Math.min(...T.map(e=>parseInt(e.style.fontSize)));T.forEach((e,k)=>{e.style.fontSize=f+'px';e.style.top=((q.get('y')*1||250)+116+k*f*(q.get('lh')*1||.84))+'px'})};const v=q.get('v'),y0=q.get('y')*1||250;
+const SD=q.get('side')*1;if(SD)c.className='side';q.get('t').split('|').forEach(x=>{const e=document.createElement('span');e.className='t';e.innerHTML=x.replace('VS','<em>VS</em>');c.append(e)});
+Promise.all([document.fonts.load('300px ESD','가'),document.fonts.load('300px VS','VS')]).then(()=>document.fonts.ready).then(()=>{document.querySelectorAll('.t').forEach((e,k)=>{let f=q.get('f')*1||380;do{f-=6;e.style.fontSize=f+'px'}while(e.offsetWidth>(SD||1800)&&f>120)});const H=document.createElement('span');const hs=q.get('hs')??'1';H.className='h'+(hs*1?' b b'+hs:'');H.textContent=q.get('h')||'노래로 외우는';c.append(H);if(SD){H.style.cssText='left:'+(hs*1?50:60)+'px;top:'+((q.get('y')*1||250)-(hs*1?22:0))+'px';const T=[...document.querySelectorAll('.t')],f=Math.min(...T.map(e=>parseInt(e.style.fontSize)));T.forEach((e,k)=>{e.style.fontSize=f+'px';e.style.top=((q.get('y')*1||250)+116+k*f*(q.get('lh')*1||.84))+'px'})};const v=q.get('v'),y0=q.get('y')*1||250;
 if(v=='ga'){H.remove();const S0=document.querySelector('.s');S0.classList.add('ga');s.classList.add('k');const p=document.createElement('i');p.className='p';p.textContent='노래로 외우는';S0.append(p)}
 if(v=='du'){H.remove();const S0=document.querySelector('.s');S0.className='s du';const a=document.createElement('b'),b=document.createElement('b'),p=document.createElement('i');p.textContent='노래로 외우는';a.append(s);b.append(p);S0.append(a,b);const w=Math.max(a.offsetWidth,b.offsetWidth);a.style.width=b.style.width=(w-190)+'px'}
 if(v=='na'){H.className='h na';H.style.left='50px';H.style.top=(y0-34)+'px'}
