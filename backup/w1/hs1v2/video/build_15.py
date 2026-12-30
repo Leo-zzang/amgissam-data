@@ -3,14 +3,15 @@ import json,os,sys,re,importlib.util
 os.chdir(os.path.dirname(os.path.abspath(__file__)));V=os.getcwd();N='15'
 sp=importlib.util.spec_from_file_location('bp',f'../{N}/build_picker.py');bp=importlib.util.module_from_spec(sp);os.chdir('../'+N);sp.loader.exec_module(bp);os.chdir(V)
 from PIL import Image,ImageEnhance,ImageOps
-A=f'../{N}/';S=dict(bp.S);MJ=bp.M;EXT='.webp';STEP=4.6;TITLE='광해군과 호란'
+A=f'../{N}/';S=dict(bp.S);MJ=bp.M;EXT='.webp';STEP=4.6;TITLE='광해군과<br>호란'
 PK=json.load(open(A+'picks_15.json')) if os.path.exists(A+'picks_15.json') else {k:v[2][:2] for k,v in S.items()}
 g=lambda *q:[PK[k][i%len(PK[k])] for k,i in q]
 NO={}
 # 다시 나오는 후렴: (장면 이름, 바탕 장면, 카드, 그림들)
 for k,o,c,p in (('d1','06',NO,g(('06',1),('10',1))),('d2','28',NO,g(('26',1),('28',1))),('d3','33',NO,g(('32',1),('33',1))),('d4','43',NO,g(('09',1),('43',1))),
  ('c4','43',NO,g(('43',0),('44',1))),('e1','06',NO,g(('07',1),('12',1))),('e2','28',NO,g(('27',1),('29',1))),('e3','33',NO,g(('31',1),('33',0))),('e4','43',NO,g(('42',1),('43',1))),
- ('o1','45',NO,g(('45',0)))): S[k]=(*S[o][:3],c);PK[k]=p
+ ('o1','45',NO,['45_1'])): S[k]=(*S[o][:3],c);PK[k]=p
+PK['45']=['18_0','41_0','45_1']  # 의병 그림 → '나라를 지킨다'
 C1,C2,C3,C4='광해군은 중립 외교, 인조반정 서인','병자호란 남한산성, 삼전도에 무릎 꿇고','효종은 북벌 준비, 청에 원수 갚자 하고','비변사가 나랏일을 모두 맡아 보았네'
 L=[('전쟁 끝난 조선의 새 임금 광해군','01'),('북인들과 손잡고 나라를 고쳐 갔네','02'),('명나라가 후금과 싸운다며 군대 청해','03'),('강홍립을 보내면서 형편 보라 일렀네','04'),('명과 후금 사이에서 어느 쪽도 안 기운','06'),('광해군의 중립 외교, 전쟁을 피했네','07'),
 (C1,'12'),(C2,'27'),(C3,'33'),(C4,'c4'),
@@ -31,10 +32,12 @@ TL=[('전쟁 끝난','1608','광해군 즉위'),('강홍립을','1619','강홍�
 EX={}
 # 전주 7.9초: 제목(광해군) → 남한산성 겨울
 INTRO_CODE='''
-TI=PK['01'][0]
+TI='/tmp/w/tb/15u2_3.png'  # 15-1 눈 산성 왕(추천, 임시)
 if not os.path.exists('img15/title.jpg') or '--img' in sys.argv:
-    im=nobar(Image.open(MJ+TI+EXT).convert('RGB'));im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
+    im=nobar(Image.open(TI).convert('RGB'));im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).save('img15/title.jpg',quality=94)
+for x in sc:
+    if x['k']=='26': x['vf']=1
 B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.2,2)
 for m in sc[0].get('more',[]): m['t0']=round((sc[0]['t0']+sc[1]['t0'])/2,2)
 sc[0:0]=[{'t0':0,'k':'00','img':'img15/title.jpg','more':[],**B}]
