@@ -56,7 +56,7 @@ print('못 넣은 그림',[q for k,P in PK.items() if len(k)==2 for q in P if q 
 at=lambda s:next(round(t-.1,2) for t,l in zip(T,L) if s in l[0])
 ln=[]
 for i,(t,l) in enumerate(zip(T,L)):
-    e=round((T[i+1] if i+1<len(T) else min(END,t+7))-.15,2);c=CUT.get(i)
+    e=round((T[i+1] if i+1<len(T) else min(END,t+7))-.15,2);e=min(e,globals().get('LE',{}).get(i,e));c=CUT.get(i)  # LE: 반주 앞 줄의 자막 끝 시각
     if c:
         j=l[0].index(c)+len(c);m=SP.get(str(i)) or round(t+(e-t)*j/len(l[0]),2)
         ln+=[{'t0':round(t,2),'t1':round(m-.05,2),'text':l[0][:j].rstrip(', ')},{'t0':m,'t1':e,'text':l[0][j:].strip()}]

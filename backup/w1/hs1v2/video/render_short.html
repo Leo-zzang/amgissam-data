@@ -135,6 +135,7 @@ document.getElementById('st').innerHTML=C.scenes.map((s,i)=>'<div class="sc'+(s.
 C.lines.forEach(l=>l.h=chars(hl(l.text)));
 const VF={};C.scenes.forEach((s,k)=>{if(s.vf)VF[k]=[...Array(s.vf.n)].map((_,j)=>{const i=new Image();i.src=s.vf.dir+'/'+String(j+1).padStart(4,'0')+'.jpg';return i})});let lastL=-2,lastS=-1;const F=0.8;
 function wrapW(root){const els=[root,...root.querySelectorAll('b,span:not(.w)')];els.forEach(par=>{let run=[];const flush=()=>{if(run.length>1){const w=document.createElement('span');w.className='w';w.style.whiteSpace='nowrap';run[0].before(w);run.forEach(x=>w.appendChild(x))}run=[]};[...par.childNodes].forEach(c=>{if(c.nodeName==='I'&&c.textContent.trim())run.push(c);else flush()});flush()})}
+const fitN=()=>document.querySelectorAll('.note').forEach(n=>{let f=32;n.style.setProperty('font-size',f+'px','important');n.style.whiteSpace='nowrap';while(n.offsetWidth>458&&f>23){f--;n.style.setProperty('font-size',f+'px','important')}});fitN();document.fonts.ready.then(fitN); /* 표가 왼쪽 홈피 글자를 가리지 않게 */
 const TLY=[];C.scenes.forEach(s=>{const ev=(s.ev||(s.card&&s.card.t)||'').replace(/<[^>]+>/g,'');if(s.yr&&(!TLY.length||TLY[TLY.length-1].y!==s.yr))TLY.push({y:s.yr,e:ev,t0:s.t0});else if(s.yr&&TLY.length&&!TLY[TLY.length-1].e&&ev)TLY[TLY.length-1].e=ev});
 (function(){const d=document.createElement('div');d.id='tl';d.innerHTML='<div class="in"></div>';document.body.appendChild(d)})();let lastTL=-2;
 function tlRender(t){const tl=document.getElementById('tl'),inn=tl.querySelector('.in');let n=0;TLY.forEach((e,k)=>{if(t>=e.t0)n=k+1});

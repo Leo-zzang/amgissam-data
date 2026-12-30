@@ -1,0 +1,159 @@
+{
+ "dur": 45.1,
+ "st": 6.1,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 16",
+ "title": "예송·환국과<br>탕평",
+ "scenes": [
+  {
+   "t0": 6.1,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/01_1.jpg"
+  },
+  {
+   "t0": 10.2,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/02_1.jpg",
+   "card": {
+    "t": "예송 (상복 다툼)",
+    "l": [
+     "1차 1659: 서인 1년, 남인 3년",
+     "2차 1674: 서인 9개월, 남인 1년"
+    ]
+   }
+  },
+  {
+   "t0": 13.64,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/03_1.jpg",
+   "card": {
+    "t": "두 붕당의 생각",
+    "l": [
+     "!서인: 신하의 힘 (신권)",
+     "남인: 임금의 힘 (왕권)"
+    ]
+   }
+  },
+  {
+   "t0": 17.18,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/04_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/16_heomok.jpg",
+    "cap": "허목 초상 (남인)",
+    "src": "퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 21.02,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/05_0.jpg",
+   "card": {
+    "t": "예송 (상복 다툼)",
+    "l": [
+     "1차 1659: 서인 1년, 남인 3년",
+     "2차 1674: 서인 9개월, 남인 1년"
+    ]
+   }
+  },
+  {
+   "t0": 24.96,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/07_1.jpg",
+   "card": {
+    "t": "누가 이겼나",
+    "l": [
+     "1차 예송: 서인 승",
+     "2차 예송: 남인 승"
+    ]
+   }
+  },
+  {
+   "t0": 28.96,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/06_1.jpg"
+  },
+  {
+   "t0": 33.19,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/25_1.jpg"
+  },
+  {
+   "t0": 36.76,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/35_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/16_kyu.jpg",
+    "cap": "규장각도",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/16_kyu.jpg",
+    "cap": "규장각도",
+    "src": "김홍도 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   },
+   "t0": 38.62,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/38_1.jpg"
+  },
+  {
+   "t0": 40.48,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert16/40_0.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/16_paldal.jpg",
+    "cap": "수원 화성 팔달문",
+    "src": "사진 Jpbarrass · 퍼블릭 도메인",
+    "kind": "실제 유적"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 6.45,
+   "t1": 10.35,
+   "text": "효종이 세상 떠나 상복 문제 생겼네"
+  },
+  {
+   "t0": 10.5,
+   "t1": 13.79,
+   "text": "자의 대비 상복은 몇 해나 입어야 하나"
+  },
+  {
+   "t0": 13.94,
+   "t1": 17.33,
+   "text": "서인은 일 년이라, 신하의 힘 신권"
+  },
+  {
+   "t0": 17.48,
+   "t1": 21.17,
+   "text": "남인은 삼 년이라, 임금의 힘 왕권"
+  },
+  {
+   "t0": 21.32,
+   "t1": 25.11,
+   "text": "상복 두고 다투는 예송이라 한다네"
+  },
+  {
+   "t0": 25.26,
+   "t1": 29.11,
+   "text": "첫 번째는 서인 승, 두 번째는 남인 승"
+  },
+  {
+   "t0": 29.26,
+   "t1": 33.34,
+   "text": "예송은 상복 다툼, 환국은 주인 바뀜"
+  },
+  {
+   "t0": 33.49,
+   "t1": 36.91,
+   "text": "영조는 탕평비와 균역법을 만들고"
+  },
+  {
+   "t0": 37.06,
+   "t1": 40.63,
+   "text": "정조는 규장각과 장용영을 세우고"
+  },
+  {
+   "t0": 40.78,
+   "t1": 45.0,
+   "text": "수원에 화성 쌓아 새 나라를 꿈꿨네"
+  }
+ ],
+ "v7": 1
+}

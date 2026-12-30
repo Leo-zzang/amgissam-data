@@ -3,7 +3,7 @@ import json,os,sys,re,importlib.util
 os.chdir(os.path.dirname(os.path.abspath(__file__)));V=os.getcwd();N='18'
 sp=importlib.util.spec_from_file_location('bp',f'../{N}/build_picker.py');bp=importlib.util.module_from_spec(sp);os.chdir('../'+N);sp.loader.exec_module(bp);os.chdir(V)
 from PIL import Image,ImageEnhance,ImageOps
-A=f'../{N}/';S=dict(bp.S);MJ=bp.M;EXT='.webp';STEP=4.4;TITLE='세금과 경제의<br>변화'
+A=f'../{N}/';S=dict(bp.S);MJ=bp.M;EXT='.webp';STEP=4.4;TITLE='대동법과<br>상평통보'
 PK=json.load(open(A+'picks_18.json'))
 T=lambda k,n:{'table':(*bp.TT[k][:2],n,bp.H)}
 for k,o,c,p in (('06b','06',T('V',-1),['06_1']),('06c','06',T('V',-1),['13_1']),('25a','25',{},['25_1']),('49a','49',{},['49_3']),('c1','14',T('D',1),['28_n1','26_0','09_0'])): S[k]=(*S[o][:3],c);PK[k]=p
@@ -66,13 +66,15 @@ L=[
 ('불편한 걸 찾아내어 조금씩 고치면','49a'),
 ('모두가 살기 좋은 내일이 온다','49'),
 ]
-CUT={};MID={};EX={}
+MID={}
+CUT={}
+EX={}
 NEXT={1: ('03', None), 15: ('13', None), 29: ('24', None), 32: ('27', None), 33: ('29', None), 39: ('38', None), 49: ('48', None)}  # 한 줄에 두 장면: 줄 가운데에서 다음 장면으로(노래가 정해지면 split_18l.json에 시각)
 INTRO=6.0
 # 영정법(1635)은 노래에서 광해군(1608)보다 먼저 나와 연도가 거꾸로 되므로 연대표에서 뺐다
 TL=[('광해군','1608','대동법 시작'),('숙종 때는','1708','대동법 전국'),('영조의','1750','균역법'),('순조 때','1801','공노비 해방')]
 TI='img18/50_coin.jpg'  # 18-50 1번과 같은 구도, 동전을 네모 구멍 상평통보로 다시 그림(MJ 44080674 2번)
-TITLE5=os.environ.get('T5','세금과 경제의<br>변화')
+TITLE5='대동법과 상평통보';LOW5=1
 INTRO_CODE='''
 if not os.path.exists('img18/title.jpg') or '--img' in sys.argv:
     im=ImageOps.fit(nobar(Image.open(TI).convert('RGB')),(1920,1080),Image.LANCZOS)
