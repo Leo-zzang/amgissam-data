@@ -9,3 +9,11 @@ U={
 '15u5':f"a proud young Joseon Korean king stands large in the center and looks straight at the viewer with fierce eyes, both arms stretched wide to the sides holding back two crowds of riders, he wears {KI2}. on the left side riders with red banners and on the right side riders in blue coats with blue banners gallop toward him, snow and dust explode around him, stormy golden sky, very low angle, {G}",
 }
 json.dump({k:f"{v} --ar 16:9 --style raw --v 8.1 {N2}" for k,v in U.items()},open('mj_thumb5.json','w'),ensure_ascii=False,indent=1);print({k:len(v) for k,v in U.items()})
+# 모자 바로잡기 + 숏츠 세로판
+H="authentic Joseon Korean samo, a small brimless stiff black two-step rounded cap that fits the head like a skullcap, no brim at all, only two short flat oval wings pointing straight back behind the ears"
+def fx(t): return t.replace(SA2,f"{H}, a plain solid color round-neck Joseon danryeong robe with a small white inner collar and one square embroidered crane badge on the chest")
+N3=N2+", brimmed hat, wide brim, gat"
+T="tall vertical film still, open sky in the upper third, faces in the middle of the frame, "
+V={'15u3b':f"{fx(U['15u3'])} --ar 16:9 --style raw --v 8.1 {N3}",'15w3':f"{T}{fx(U['15u3'])} --ar 9:16 --style raw --v 8.1 {N3}",
+'15w4':f"{T}{U['15u4']} --ar 9:16 --style raw --v 8.1 {N2}",'15w5':f"{T}{U['15u5']} --ar 9:16 --style raw --v 8.1 {N2}"}
+json.dump(V,open('mj_thumb6.json','w'),ensure_ascii=False,indent=1);print({k:len(v) for k,v in V.items()})
