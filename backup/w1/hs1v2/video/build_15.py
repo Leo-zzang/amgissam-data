@@ -32,7 +32,7 @@ TL=[('전쟁 끝난','1608','광해군 즉위'),('강홍립을','1619','강홍�
 EX={}
 # 전주 7.9초: 제목(광해군) → 남한산성 겨울
 INTRO_CODE='''
-TI='/tmp/w/t3/d1.png'  # 15-3 주전 VS 주화(확정 전). 15-4면 /tmp/w/t3/b1.png + '조선 VS 청나라'
+TI='/tmp/w/t3/d1.png'  # 15-3 주전 VS 주화(확정 12-30 형님 "좋아"). 15-4면 /tmp/w/t3/b1.png + '조선 VS 청나라'
 TITLE5='주전 VS 주화';LOW5=1
 if not os.path.exists('img15/title.jpg') or '--img' in sys.argv:
     im=nobar(Image.open(TI).convert('RGB'));im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
