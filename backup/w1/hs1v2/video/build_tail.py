@@ -1,6 +1,6 @@
 # 13곡부터 함께 쓰는 뒷부분: 각 build_NN.py가 N·L·PK·S·EX·TL·TITLE·INTRO_CODE를 정한 뒤 exec 한다.
 T=json.load(open('al_'+N+'.json')) if os.path.exists('al_'+N+'.json') else [INTRO+i*STEP for i in range(len(L))]
-SP=json.load(open('split_'+N+'l.json')) if os.path.exists('split_'+N+'l.json') else {}
+SP=json.load(open('split_'+N+'l.json')) if os.path.exists('split_'+N+'l.json') else ({str(i):T[i]+STEP/2 for i in NEXT} if not os.path.exists('al_'+N+'.json') else {})
 END=float(os.environ.get('DUR',0)) or round(T[-1]+STEP+1,2)
 os.makedirs('img'+N,exist_ok=True)
 def nobar(im):  # 위아래 검은 띠 자르기
