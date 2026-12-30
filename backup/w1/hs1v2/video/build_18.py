@@ -66,9 +66,9 @@ L=[
 ('불편한 걸 찾아내어 조금씩 고치면','49a'),
 ('모두가 살기 좋은 내일이 온다','49'),
 ]
-MID={}
-CUT={}
-EX={}
+MID={1:'역은',15:'백',29:'시장에',32:'의주',33:'한강',39:'양반이',49:'수레를'}
+CUT={32:'인삼 장사,',33:'일본 무역,',38:'빈 벼슬 문서',40:'자식도 양인'}
+EX={('c1',1):['14_1','15_1'],('c1',2):['28_n1','26_0','09_0'],('17',1):['16_0','17_1'],('17',2):['17_0','19_0'],('06c',0):['18_0','13_1'],('35',2):['35_2','29_2'],('41',0):['38_3','41_n1','37_n0'],('49a',0):['40_n3','49_3']}
 NEXT={1: ('03', None), 15: ('13', None), 29: ('24', None), 32: ('27', None), 33: ('29', None), 39: ('38', None), 49: ('48', None)}  # 한 줄에 두 장면: 줄 가운데에서 다음 장면으로(노래가 정해지면 split_18l.json에 시각)
 INTRO=6.0
 # 영정법(1635)은 노래에서 광해군(1608)보다 먼저 나와 연도가 거꾸로 되므로 연대표에서 뺐다
@@ -79,6 +79,7 @@ INTRO_CODE='''
 if not os.path.exists('img18/title.jpg') or '--img' in sys.argv:
     im=ImageOps.fit(nobar(Image.open(TI).convert('RGB')),(1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).save('img18/title.jpg',quality=94)
+next(x for x in sc if x['k']=='40')['vf']=1
 B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.1,2)
 for m in sc[0].get('more',[]): m['t0']=round((sc[0]['t0']+sc[1]['t0'])/2,2)
 sc[0:0]=[{'t0':0,'k':'00','img':'img18/title.jpg','more':[],**B}]
