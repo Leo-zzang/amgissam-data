@@ -1,0 +1,150 @@
+{
+ "dur": 50.6,
+ "st": 6.1,
+ "introEnd": 0,
+ "tag": "",
+ "kicker": "고1 한국사1 · 13",
+ "title": "사림과 붕당",
+ "scenes": [
+  {
+   "t0": 5.74,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p01_n1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/13_sinsukju.jpg",
+    "cap": "신숙주 초상 (훈구)",
+    "src": "퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 9.76,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p02_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/13_apgu.jpg",
+    "cap": "압구정도 (한명회 정자)",
+    "src": "정선 · 퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 14.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/03_1.jpg",
+   "card": {
+    "t": "훈구와 사림",
+    "l": [
+     "훈구: 공신, 넓은 땅",
+     "!사림: 시골에서 공부한 선비"
+    ]
+   }
+  },
+  {
+   "t0": 19.14,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/04n_1.jpg"
+  },
+  {
+   "t0": 24.12,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p05_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/13_kimjj2.jpg",
+    "cap": "김종직에게 내린 교지",
+    "src": "퍼블릭 도메인",
+    "kind": "실제 유물"
+   }
+  },
+  {
+   "t0": 28.06,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p06_0.jpg"
+  },
+  {
+   "t0": 33.7,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/07_0.jpg",
+   "card": {
+    "t": "네 번의 사화",
+    "l": [
+     "무오 1498 연산군",
+     "갑자 1504 연산군",
+     "기묘 1519 중종",
+     "을사 1545 명종"
+    ]
+   }
+  },
+  {
+   "t0": 37.9,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p08_1.jpg",
+   "relic": {
+    "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/rel/13_yeonsan.jpg",
+    "cap": "연산군 묘",
+    "src": "사진 Tombus20032000 · CC BY-SA 4.0",
+    "kind": "실제 유적"
+   }
+  },
+  {
+   "t0": 41.54,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p09_3.jpg"
+  },
+  {
+   "t0": 45.64,
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert13/p10_0.jpg",
+   "card": {
+    "t": "사림이 갈라짐",
+    "l": [
+     "동인: 김효원, 새 사림",
+     "서인: 심의겸, 선배 사림"
+    ]
+   }
+  }
+ ],
+ "lines": [
+  {
+   "t0": 6.14,
+   "t1": 9.91,
+   "text": "세조를 도와서 공신이 된 훈구"
+  },
+  {
+   "t0": 10.06,
+   "t1": 14.85,
+   "text": "넓은 땅과 높은 벼슬 대대로 가졌네"
+  },
+  {
+   "t0": 15.0,
+   "t1": 19.29,
+   "text": "시골에서 공부하던 선비들은 사림"
+  },
+  {
+   "t0": 19.44,
+   "t1": 24.27,
+   "text": "길재의 학문을 영남에서 이었네"
+  },
+  {
+   "t0": 24.42,
+   "t1": 28.21,
+   "text": "성종이 김종직과 그 제자들 불러서"
+  },
+  {
+   "t0": 28.36,
+   "t1": 33.85,
+   "text": "삼사에 들어가 훈구 잘못 따졌네"
+  },
+  {
+   "t0": 34.0,
+   "t1": 38.05,
+   "text": "무오, 갑자, 기묘, 을사, 네 번의 사화"
+  },
+  {
+   "t0": 38.2,
+   "t1": 41.69,
+   "text": "연산군 때 두 번, 중종, 명종 한 번씩"
+  },
+  {
+   "t0": 41.84,
+   "t1": 45.79,
+   "text": "조광조는 현량과, 위훈 삭제 외치고"
+  },
+  {
+   "t0": 45.94,
+   "t1": 53.03,
+   "text": "이조 전랑 자리에 동인 서인 갈렸네"
+  }
+ ],
+ "v7": 1
+}
