@@ -35,8 +35,8 @@ TI=PK['01'][0]
 if not os.path.exists('img15/title.jpg') or '--img' in sys.argv:
     im=nobar(Image.open(MJ+TI+EXT).convert('RGB'));im=ImageOps.fit(im,(1920,1080),Image.LANCZOS)
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).save('img15/title.jpg',quality=94)
-B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.4,2)
+B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.2,2)
 for m in sc[0].get('more',[]): m['t0']=round((sc[0]['t0']+sc[1]['t0'])/2,2)
-sc[0:0]=[{'t0':0,'k':'00','img':'img15/title.jpg','more':[],**B},{'t0':4.3,'k':'24','img':img('24',PK['24'][-1]),'more':[],**B}]
+sc[0:0]=[{'t0':0,'k':'00','img':'img15/title.jpg','more':[],**B}]
 '''
 exec(open('build_tail.py').read())

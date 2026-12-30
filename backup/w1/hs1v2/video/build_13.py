@@ -38,7 +38,7 @@ if not os.path.exists('img13/title.jpg') or '--img' in sys.argv:
     ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.12)).enhance(1.12).save('img13/title.jpg',quality=94)
 for x in sc:
     if x['k']=='17': x['vf']=1
-B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.4,2)
+B={'yr':'','card':None,'gag':'','hl':[]};sc[0]['t0']=round(T[0]-.1,2)
 for m in sc[0].get('more',[]): m['t0']=round((sc[0]['t0']+sc[1]['t0'])/2,2)
 sc[0:0]=[{'t0':0,'k':'00','img':'img13/title.jpg','more':[],**B}]
 '''

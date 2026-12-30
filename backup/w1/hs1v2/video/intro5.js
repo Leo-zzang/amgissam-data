@@ -41,7 +41,7 @@ const st=document.createElement('style');st.textContent=`
 #i5.v4 .t{margin-top:-10px}
 #i5.sub .s{padding:34px 150px 42px 80px;margin-bottom:0}#i5.sub .s i{font-size:112px}#i5.sub .s2{margin-top:-4px}#i5.sub .t{margin-top:0}/* 과목 아래 '노래로 외우는'(12-29 형님) */
 #i5.side{align-items:flex-start;padding-left:56px;box-sizing:border-box}#i5.side .t{text-align:left;padding-left:30px}#i5.side .t span{font-size:270px}/* 말·인물을 안 가리게 왼쪽에(12-27 형님) */
-#i5.low{justify-content:flex-start;padding-top:16px}#i5.low .t{position:absolute;left:0;right:0;bottom:-10px;padding:0;text-align:center}/* 얼굴을 가리면 제목을 아래 가운데로 */
+#i5.low{justify-content:flex-start;padding-top:16px}#i5.low .t{position:absolute;left:0;right:0;bottom:-10px;padding:0;text-align:center}#i5.low .t span{display:table;margin:0 auto}/* 얼굴을 가리면 제목을 아래 가운데로 */
 #i5.v4 .t span{font-family:ESD;font-size:300px;line-height:1.0;color:#000;white-space:nowrap;transform:skewX(-12deg);text-shadow:2px 2px 0 #3a3a3a,4px 4px 0 #2e2e2e,6px 6px 0 #222,8px 9px 6px rgba(0,0,0,.6),0 0 14px #fff,0 0 28px #fff,0 0 50px rgba(255,255,255,.95),0 0 80px rgba(255,255,255,.75)}
 `;document.head.appendChild(st);
 const R=document.createElement('div');R.id='i5';R.className='v'+I.style+(I.border?' b'+I.border:'')+(I.side?' side':'')+(I.sub?' sub':'')+(I.low?' low':'');if(I.up)R.style.transform='translate(0,-'+I.up+'px) scale(.94)',R.style.transformOrigin='0 0';
