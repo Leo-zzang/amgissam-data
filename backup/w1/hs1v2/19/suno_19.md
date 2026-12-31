@@ -10,3 +10,5 @@ B. City pop rock, 118 bpm, bright driving groove, vocals start immediately withi
 새 목소리 후보(12-29, voice/v.json): 허스키 여자 로커 / 심포닉 펑크 록 de31d159-185e-4700-9038-5d9ad1364495 b0d6e207-59e4-4648-85de-8d4c81bc0754. 가사 확인은 고르신 뒤.
 
 12-29 저녁 형님 "19번 다시" → 새 후보(형님께 보낸 번호 순서, voice/v.json 19a·19b): 1·2번 R&B 남자 61430a4b-4cb0-40a3-bd06-deff7dd9f307 add30dd7-1019-4ad2-8f82-7f59f2a37fd7 / 3·4번 맑은 여자 디스코 a83db062-a6cf-4e11-bc64-72ea813a39c2 a6d0de0b-ac2e-4203-a930-132ce43de4f5. 가사 확인은 고르신 뒤.
+
+12-31 형님 "19번곡 다시" → 새 후보(형님께 보낸 번호 순서, voice/v.json 19c·19d, 전주 5초 문구): 1번 호소력 남자 행진 록 4d4aa673-dcf4-4c11-bfcd-09521ca333c9 3:55 / 2번 같은 스타일 30e2d2b3-b8a0-4a09-b94a-1562ed6f6fcd 4:00 / 3번 플라멩코 여자 336b4dfa-f78e-4098-b49e-805313924602 3:54 / 4번 같은 스타일 fb8ee854-cd1f-43f8-b3a5-9c0431e13212 3:50. 번호 기다림.
