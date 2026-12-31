@@ -1,18 +1,19 @@
 {
  "dur": 107.9,
- "st": 72.0,
+ "st": 77.72,
  "introEnd": 0,
  "tag": "",
  "kicker": "고1 한국사1 · 14",
  "title": "임진왜란",
  "scenes": [
   {
-   "t0": 71.73,
-   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/12.jpg"
-  },
-  {
    "t0": 77.51,
-   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/15b.jpg"
+   "img": "/home/user/amgissam-data/backup/w1/hs1v2/video/vert14/15b.jpg",
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/s15b",
+    "n": 112,
+    "fps": 24
+   }
   },
   {
    "t0": 81.29,
@@ -26,6 +27,11 @@
     "cap": "1795년 책에 실린 거북선",
     "src": "이충무공전서 · PHGCOM CC BY-SA 3.0",
     "kind": "실제 자료"
+   },
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/s15",
+    "n": 67,
+    "fps": 24
    }
   },
   {
@@ -60,11 +66,6 @@
   }
  ],
  "lines": [
-  {
-   "t0": 72.08,
-   "t1": 75.9,
-   "text": "바로 그때, 남쪽 바다에서"
-  },
   {
    "t0": 76.02,
    "t1": 77.74,
@@ -114,6 +115,11 @@
    "t0": 104.04,
    "t1": 107.6,
    "text": "바다를 지켜 낸 이순신 장군"
+  },
+  {
+   "t0": 107.72,
+   "t1": 111.62,
+   "text": "훈련도감 새로 세워 나라를 지키고"
   }
  ],
  "v7": 1

@@ -119,6 +119,13 @@
    "hl": [],
    "img": "img14/07.jpg",
    "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/07",
+    "n": 192,
+    "fps": 24,
+    "off": 0,
+    "sp": 0.76
+   },
    "relic": {
     "img": "rel/14_dongnae.jpg",
     "w": 295,
@@ -409,6 +416,13 @@
    "hl": [],
    "img": "img14/28.jpg",
    "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/28",
+    "n": 192,
+    "fps": 24,
+    "off": 6.4,
+    "sp": 0.62
+   },
    "relic": {
     "img": "rel/14_pyeong.jpg",
     "w": 259,
@@ -479,7 +493,14 @@
    "gag": "",
    "hl": [],
    "img": "img14/34.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/34",
+    "n": 192,
+    "fps": 24,
+    "off": 0,
+    "sp": 1
+   }
   },
   {
    "t0": 177.45,
@@ -570,7 +591,14 @@
    "gag": "",
    "hl": [],
    "img": "img14/42.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/42",
+    "n": 192,
+    "fps": 24,
+    "off": 0,
+    "sp": 1
+   }
   },
   {
    "t0": 205.05,
@@ -758,7 +786,14 @@
    "gag": "",
    "hl": [],
    "img": "img14/51.jpg",
-   "more": []
+   "more": [],
+   "vf": {
+    "dir": "/home/user/amgissam-data/backup/w1/hs1v2/video/clip14/51",
+    "n": 476,
+    "fps": 24,
+    "off": 0,
+    "sp": 1
+   }
   }
  ],
  "tlx": [

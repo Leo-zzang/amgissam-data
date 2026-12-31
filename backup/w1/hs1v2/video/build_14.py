@@ -40,7 +40,7 @@ for t,l in zip(T,L):
     if k==prev: continue
     x={'t0':0 if not sc else round(t-.35,2),'k':k,'yr':'','card':None,'gag':'','hl':[],'img':img(k),'more':[]}
     c=f'clip14/{k}'
-    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24,'off':{'15':4,'37':1.4}.get(k,0),'sp':{'23':.8,'27':.95}.get(k,1)}
+    if os.path.isdir(c): x['vf']={'dir':os.path.abspath(c),'n':len(os.listdir(c)),'fps':24,'off':{'15':4,'37':1.4,'28':6.4}.get(k,0),'sp':{'23':.8,'27':.95,'07':.76,'28':.62}.get(k,1)}
     if k in R:
         f,n,s=R[k];p=next(A+'relics/'+q for q in sorted(os.listdir(A+'relics')) if os.path.splitext(q)[0]==f);w,h=Image.open(p).size;z=min(430/w,400/h)
         Image.open(p).convert('RGB').save(f'rel/14_{f}.jpg',quality=93)
