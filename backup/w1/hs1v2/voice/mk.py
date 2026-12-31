@@ -31,6 +31,9 @@ V['20b']=('1회고사 연대표송','F','lively girl group with five different v
 # 12-31 형님 "19번곡 다시" → 호소력 있는 남자 행진 록 / 플라멩코 여자. 제목이 보이게 전주 5초
 V['19c']=('흥선 대원군','M','wounded pleading powerful male tenor','Heartfelt, pleading, powerful male tenor in his late thirties, slightly tearful grain, intimate storytelling verses, explosive emotional high belting in the chorus. Cinematic marching rock, 126 bpm, rolling snare drumline, piano, soaring strings, electric guitars, half time verses and double time chorus, marching choir answers','female vocals, r&b runs, opera, rapping only, deep bass voice, whisper, disco','3:45')
 V['19d']=('흥선 대원군','F','fiery passionate flamenco woman','Fiery, passionate flamenco woman in her late thirties, dark burnished tone, crying ornamented phrases, dramatic soulful delivery that grips the listener. Flamenco dance pop, 124 bpm, fast nylon guitar, cajon, syncopated handclaps, heel stomps, deep bass, trumpet, sudden stops, crowd shouts of ole','male vocals, girlish voice, clean pop voice, punk, metal, screaming, disco, reggaeton','3:45')
+# 12-31 형님 "20번 다시" → 빅밴드 스윙 남자 / 포크 스톰프 여자
+V['20c']=('1회고사 연대표송','M','charismatic big band showman','Charismatic big band showman in his forties, rich warm brassy voice, playful swagger, crisp swinging diction, thrilling big finish notes, heartfelt and proud. High energy big band swing, 168 bpm, blazing brass section, walking upright bass, swinging drums with tom breaks, stride piano, crowd shouts the years back','female lead vocals, falsetto, breathy voice, raspy growl, rock guitars, drum and bass, electro','4:10')
+V['20d']=('1회고사 연대표송','F','earthy soulful folk woman','Earthy, warm, soulful folk woman in her early thirties, honest slightly cracked tone, storytelling verses that pull the listener in, full throated emotional chorus. Foot stomping folk pop anthem, 132 bpm, banjo, acoustic guitar, fiddle hook, big kick drum stomps, handclaps, whole village sings the chorus','male lead vocals, girl group, girlish voice, opera, breathy voice, disco, drum and bass, synths','4:10')
 o={}
 for n,(t,g,v,s,x,ln) in V.items():
     L=open(f'../{n[:2]}/lyrics_{n[:2]}.txt').read().strip()
@@ -40,7 +43,7 @@ for n,(t,g,v,s,x,ln) in V.items():
         def f(m):
             k[0]+=1;w='both voices together' if 'Chorus' in m[1] or m[1]=='Outro' else ('crisp dry female rapper' if m[1]=='Rap' or k[0]%2==0 else 'airy boyish male falsetto');return f'[{m[1]}{m[2]}: {w}]'
         a=re.sub(r'\[(Verse|Rap|Chorus|Bridge|Final Chorus|Outro)( ?\d*)\]',f,L)
-    if n in('19c','19d'): s+=E.replace('vocals start within the first 3 seconds','short 5 second intro'); E0=''
+    if n in('19c','19d','20c','20d'): s+=E.replace('vocals start within the first 3 seconds','short 5 second intro'); E0=''
     else: E0=E
     o[n]=dict(T=f'{t} (고1 한국사1 {n} 새 목소리)',G=g,S=s+E0,X=X+x,L=a,D=ln);print(n,g,len(o[n]['S']),len(a))
 json.dump(o,open('v.json','w'),ensure_ascii=False,indent=1)
