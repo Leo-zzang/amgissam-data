@@ -1,6 +1,6 @@
 /*AMGI-HEROHIST 첫 화면 한국사1 그림 돌려 보기. 첫 그림과 배치는 스킨의 <style id="amgi-herohist">가 먼저 그린다*/(function(){try{
 if(window.__herohist)return;window.__herohist=1;
-var B=(document.currentScript&&document.currentScript.src||'').replace(/herohist\.js.*$/,''),N=7,GAP=6500;
+var B=(document.currentScript&&document.currentScript.src||'').replace(/herohist\.js.*$/,''),N=8,GAP=6500;
 function init(){var h=document.getElementById('hero');if(!h)return;
  var box=document.createElement('div');box.id='hhBox';
  var dots=document.createElement('div');dots.id='hhDots';
