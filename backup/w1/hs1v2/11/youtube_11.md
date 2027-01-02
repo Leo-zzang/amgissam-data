@@ -3,6 +3,8 @@
 숏츠 제목: 노래로 외우는 조선 건국과 왕들의 업적 | 고1 한국사1 11 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
+▶ 다음 곡: (다음 곡 공개 때 주소 넣기)
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 11 조선 건국과 왕들의 업적을 호소력 있는 소울 팝 한 곡으로 외워요.
@@ -24,6 +26,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #조선 #세종대왕 #경국대전
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 조선 건국, 한양 천도, 종묘와 사직, 태종·세종·세조·성종의 업적을 노래로 외워요.

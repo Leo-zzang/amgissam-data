@@ -3,6 +3,8 @@
 숏츠 제목: 노래로 외우는 광해군과 호란 | 고1 한국사1 15 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
+▶ 다음 곡: (다음 곡 공개 때 주소 넣기)
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 15 광해군과 호란을 노래 한 곡으로 외워요.
@@ -28,6 +30,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #조선 #광해군 #병자호란 #정묘호란
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 중립 외교, 인조반정, 병자호란, 북벌과 비변사를 노래로 외워요.

@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 신라와 삼국 통일 | 고1 한국사1 04 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 04 신라의 성장과 삼국 통일을 웅장한 오케스트라 힙합 한 곡으로 외워요.
@@ -26,6 +27,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #신라 #삼국통일
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/rfn5sxNYDi4
 ▶ 무료 기출문제: https://www.amgissam.com
 법흥왕, 진흥왕, 살수 대첩, 안시성, 나당 동맹, 매소성·기벌포까지 후렴 하나로 외워요.

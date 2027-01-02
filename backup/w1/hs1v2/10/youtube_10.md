@@ -3,6 +3,8 @@
 숏츠 제목: 노래로 외우는 원 간섭기와 고려의 멸망 | 고1 한국사1 10 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
+▶ 다음 곡: (다음 곡 공개 때 주소 넣기)
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 10 원 간섭기와 고려의 멸망을 신나는 레게톤 랩 한 곡으로 외워요.
@@ -28,6 +30,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고려 #공민왕 #위화도회군
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 일본 원정, 정동행성, 쌍성총관부·동녕부·탐라총관부, 공민왕의 개혁을 노래로 외워요.

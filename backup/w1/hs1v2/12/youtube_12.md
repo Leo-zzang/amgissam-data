@@ -3,6 +3,8 @@
 숏츠 제목: 노래로 외우는 조선의 통치 제도 | 고1 한국사1 12 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
+▶ 다음 곡: (다음 곡 공개 때 주소 넣기)
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 12 조선의 통치 제도를 신나는 일렉트로 스윙 한 곡으로 외워요.
@@ -26,6 +28,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #조선 #과거제 #6조
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 의정부와 6조가 하는 일, 승정원·의금부·3사를 노래로 외워요.

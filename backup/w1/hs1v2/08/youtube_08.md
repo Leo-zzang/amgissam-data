@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 거란·여진과 문벌 | 고1 한국사1 08 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 08 거란·여진과 문벌을 신나는 힙합 댄스팝 한 곡으로 외워요.
@@ -26,6 +27,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고려 #귀주대첩
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 서희의 강동 6주, 현종의 나주 피란, 강감찬의 귀주 대첩을 노래로 외워요.

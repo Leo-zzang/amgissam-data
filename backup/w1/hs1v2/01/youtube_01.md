@@ -3,6 +3,7 @@
 숏츠 제목: 고조선, 이 후렴만 외우면 끝! | 고1 한국사1 01 선사 시대와 고조선 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 01 선사 시대와 고조선을 노래 한 곡으로 외워요.
@@ -22,6 +23,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고조선 #선사시대
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 고인돌, 비파형 동검, 위만, 8조법까지 고조선 핵심을 후렴 하나로 외워요.

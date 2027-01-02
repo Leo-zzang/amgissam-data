@@ -3,6 +3,7 @@
 숏츠 제목: 부여 고구려 옥저 동예 삼한, 노래로 끝! | 고1 한국사1 02 여러 나라의 성장과 가야 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 02 여러 나라의 성장과 가야를 노래 한 곡으로 외워요.
@@ -24,6 +25,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #삼한 #가야
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/m1qSVOZnLqk
 ▶ 무료 기출문제: https://www.amgissam.com
 부여 사출도, 고구려 제가 회의, 옥저·동예 읍군과 삼로, 삼한 천군과 소도까지 후렴 하나로 외워요.

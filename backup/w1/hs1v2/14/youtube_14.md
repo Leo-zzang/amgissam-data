@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 임진왜란 | 고1 한국사1 14 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 14 임진왜란을 영화 같은 이야기와 국악풍 노래 한 곡으로 외워요.
@@ -27,6 +28,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #임진왜란 #이순신 #거북선
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 옥포, 사천의 거북선, 한산도의 학익진까지 이순신 장군의 바다 싸움을 노래로 외워요.

@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 고려의 왕과 통치 제도 | 고1 한국사1 07 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 07 고려의 왕과 통치 제도를 신나는 아프로비트 한 곡으로 외워요.
@@ -26,6 +27,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고려 #태조왕건
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/WSpnl1NUbEc
 ▶ 무료 기출문제: https://www.amgissam.com
 태조의 사심관과 기인 제도, 훈요 10조부터 광종과 성종의 핵심까지 노래로 외워요.

@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 무신 정권과 대몽 항쟁 | 고1 한국사1 09 | 예비 고1 겨울방학 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 09 무신 정권과 대몽 항쟁을 신나는 브라스 펑크 힙합 한 곡으로 외워요.
@@ -24,6 +25,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고려 #무신정변 #삼별초
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: (롱폼 주소)
 ▶ 무료 기출문제: https://www.amgissam.com
 무신 정변, 무신 집권자 순서, 교정도감과 정방, 만적과 김윤후를 노래로 외워요.

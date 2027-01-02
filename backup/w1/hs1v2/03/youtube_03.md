@@ -3,6 +3,7 @@
 숏츠 제목: 고구려 백제 왕 업적, 노래로 끝! | 고1 한국사1 03 고구려와 백제 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 03 고구려와 백제를 신나는 펑크 힙합 한 곡으로 외워요.
@@ -25,6 +26,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #고구려 #백제
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/LHulxuARQpo
 ▶ 무료 기출문제: https://www.amgissam.com
 나제 동맹, 웅진 천도, 무령왕 22담로, 성왕 사비 천도, 관산성, 귀족 회의까지 1분에 외워요.

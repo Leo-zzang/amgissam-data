@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 발해와 후삼국 통일 | 고1 한국사1 06 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 06 발해와 후삼국 통일을 편안한 시티팝 힙합 한 곡으로 외워요.
@@ -26,6 +27,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #발해 #후삼국통일
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/cAuUiz_G3ek
 ▶ 무료 기출문제: https://www.amgissam.com
 대조영의 건국부터 무왕, 문왕, 선왕의 해동성국까지 발해의 핵심을 노래로 외워요.

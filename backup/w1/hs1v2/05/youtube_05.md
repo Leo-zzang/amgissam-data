@@ -3,6 +3,7 @@
 숏츠 제목: 노래로 외우는 통일 신라 | 고1 한국사1 05 #한국사 #암기송 #shorts
 
 ## 롱폼 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 단원 무료 기출문제 풀기: https://www.amgissam.com
 
 고1 한국사1 05 통일 신라를 신나는 디스코 힙합 한 곡으로 외워요.
@@ -26,6 +27,7 @@
 #한국사 #고1한국사 #한국사1 #암기송 #통일신라 #신문왕
 
 ## 숏츠 설명
+▶ 고1 한국사1 1번부터 순서대로 듣기: https://www.youtube.com/watch?v=rgycs6cTejA&list=PLfhYC-Krc4DQ
 ▶ 이 노래 풀버전: https://youtu.be/WAL0MrbL9OY
 ▶ 무료 기출문제: https://www.amgissam.com
 무열왕, 문무왕, 신문왕의 녹읍 폐지와 관료전, 국학, 9주 5소경, 9서당까지 후렴 하나로 외워요.
